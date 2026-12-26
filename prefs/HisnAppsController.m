@@ -60,7 +60,9 @@ static NSString *line(NSString *key, NSInteger n) { return [NSString stringWithF
     for (HisnFix *f in v.fixes) { [rows addObject:[self fixRow:f]]; old |= f.old > 0; }
     NSUInteger without = v.withoutFixes.count;
     if (without) {
-        HisnRow *r = [HisnRow title:line(@"FIX_WITHOUT", (NSInteger)without) sub:HisnLatin(HisnShortList(v.withoutFixes)) value:nil];
+        NSMutableArray *names = [NSMutableArray array];
+        for (NSString *n in v.withoutFixes) [names addObject:HisnLatin(n)];
+        HisnRow *r = [HisnRow title:line(@"FIX_WITHOUT", (NSInteger)without) sub:HisnShortList(names) value:nil];
         r.symbol = @"circle.dashed";
         [rows addObject:r];
     }
