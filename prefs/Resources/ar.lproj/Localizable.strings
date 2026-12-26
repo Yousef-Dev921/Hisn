@@ -210,6 +210,8 @@
 "ST_REDUCED" = "أصعب استغلالًا";
 "ST_DETECT" = "كشف فقط";
 "ST_NONE" = "غير مشمولة";
+"COUNT_ITEM" = "%1$@: %2$@";
+"COUNT_SEPARATOR" = "، ";
 "RP_EXPLOITED" = "استُغلت في هجمات حقيقية";
 "RP_ALL" = "كل ثغرات إصدارك من iOS";
 "RP_YEARS" = "حسب السنة";

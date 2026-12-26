@@ -206,6 +206,8 @@
 "ST_REDUCED" = "Mitigiert";
 "ST_DETECT" = "Nur Erkennung";
 "ST_NONE" = "Nicht abgedeckt";
+"COUNT_ITEM" = "%1$@: %2$@";
+"COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Aktiv ausgenutzt";
 "RP_ALL" = "Alle CVEs in deiner iOS-Version";
 "RP_YEARS" = "Nach Jahr";

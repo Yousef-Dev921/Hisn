@@ -206,6 +206,8 @@
 "ST_REDUCED" = "Dimitigasi";
 "ST_DETECT" = "Hanya Deteksi";
 "ST_NONE" = "Tidak Dicakup";
+"COUNT_ITEM" = "%1$@: %2$@";
+"COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Dieksploitasi dalam Serangan Nyata";
 "RP_ALL" = "Semua CVE di Versi iOS Anda";
 "RP_YEARS" = "Menurut Tahun";

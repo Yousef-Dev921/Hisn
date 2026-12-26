@@ -206,6 +206,8 @@
 "ST_REDUCED" = "Đã giảm thiểu";
 "ST_DETECT" = "Chỉ phát hiện";
 "ST_NONE" = "Không xử lý";
+"COUNT_ITEM" = "%1$@: %2$@";
+"COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Đã bị khai thác trong thực tế";
 "RP_ALL" = "Mọi CVE trong phiên bản iOS của bạn";
 "RP_YEARS" = "Theo năm";

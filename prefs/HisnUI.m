@@ -117,10 +117,17 @@ NSString *HisnOldAppName(HisnOldApp *a) {
 }
 
 NSString *HisnCounts(const NSInteger count[HisnStatusCount]) {
+    NSString *separator = HisnL(@"COUNT_SEPARATOR");
+    BOOL spaces = [separator hasSuffix:@" "]; // Chinese and Japanese lines may break inside a word
     NSMutableArray *parts = [NSMutableArray array];
-    for (HisnStatus s = HisnStatusBlocked; s <= HisnStatusReduced; s++) // no "0" beside a number; a line only breaks between two of them
-        if (count[s]) [parts addObject:[[NSString stringWithFormat:@"%@: %@", HisnStatusName(s), HisnNumber(count[s])] stringByReplacingOccurrencesOfString:@" " withString:@"\u00a0"]];
-    return parts.count ? [parts componentsJoinedByString:@"\u00a0· "] : [NSString stringWithFormat:@"%@:\u00a0%@", HisnStatusName(HisnStatusBlocked), HisnNumber(0)];
+    for (HisnStatus s = HisnStatusBlocked; s <= HisnStatusReduced; s++) {
+        if (!count[s] && (s != HisnStatusReduced || parts.count)) continue; // no "0" beside a number
+        NSString *part = [NSString stringWithFormat:HisnL(@"COUNT_ITEM"), HisnStatusName(count[s] ? s : HisnStatusBlocked), HisnNumber(count[s])];
+        part = [part stringByReplacingOccurrencesOfString:@" " withString:@"\u00a0"]; // a line only breaks between two counts
+        if (!spaces) part = [part stringByReplacingOccurrencesOfString:@"(?<=.)(?=.)" withString:@"\u2060" options:NSRegularExpressionSearch range:NSMakeRange(0, part.length)];
+        [parts addObject:part];
+    }
+    return [parts componentsJoinedByString:separator];
 }
 
 NSArray<NSNumber *> *HisnBarOf(const NSInteger count[HisnStatusCount]) {

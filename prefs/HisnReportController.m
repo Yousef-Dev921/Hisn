@@ -254,7 +254,7 @@
         NSString *title = HisnL(HisnTitleKey(key));
         BOOL allowed = NO; // for a web feature it is "off" that helps
         for (NSUInteger i = 0; i < HisnSwitchCount; i++) allowed |= [HisnSwitches[i].key isEqual:key] && [HisnSwitches[i].group isEqual:@"ADV_ALLOWED"];
-        if ([key isEqual:@"web.jit"]) title = [NSString stringWithFormat:@"%@: %@", title, HisnL([@"JIT_" stringByAppendingString:[HisnMonitor.shared.policy[key] uppercaseString] ?: @""])];
+        if ([key isEqual:@"web.jit"]) title = [NSString stringWithFormat:HisnL(@"COUNT_ITEM"), title, HisnL([@"JIT_" stringByAppendingString:[HisnMonitor.shared.policy[key] uppercaseString] ?: @""])];
         [causes addObject:allowed ? [NSString stringWithFormat:HisnL(@"VD_BY_OFF"), title] : title];
     }
     NSMutableArray *first = [NSMutableArray arrayWithObject:[self status:e.status title:HisnL(@"VD_STATUS")]];

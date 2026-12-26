@@ -264,6 +264,10 @@
 "ST_DETECT" = "Detection Only";
 /* Status: Hisn does nothing about this CVE. */
 "ST_NONE" = "Not Covered";
+/* A name and its value: "Blocked: 34". */
+"COUNT_ITEM" = "%1$@: %2$@";
+/* Between two counts: "Blocked: 34, Patched: 6". Keep the space if your language has one. */
+"COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Exploited in the Wild";
 /* A number stands beside it. */
 "RP_ALL" = "All CVEs in Your iOS Version";

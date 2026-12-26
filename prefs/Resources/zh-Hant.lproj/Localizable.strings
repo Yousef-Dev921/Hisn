@@ -206,6 +206,8 @@
 "ST_REDUCED" = "已緩解";
 "ST_DETECT" = "僅能偵測";
 "ST_NONE" = "未涵蓋";
+"COUNT_ITEM" = "%1$@：%2$@";
+"COUNT_SEPARATOR" = "，";
 "RP_EXPLOITED" = "已遭實際利用";
 "RP_ALL" = "你的 iOS 版本中的所有 CVE";
 "RP_YEARS" = "依年份";

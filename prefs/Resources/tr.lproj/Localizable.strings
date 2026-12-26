@@ -206,6 +206,8 @@
 "ST_REDUCED" = "Zorlaştırıldı";
 "ST_DETECT" = "Yalnızca Tespit";
 "ST_NONE" = "Kapsanmıyor";
+"COUNT_ITEM" = "%1$@: %2$@";
+"COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Gerçek Saldırılarda Kullanılan";
 "RP_ALL" = "iOS Sürümünüzdeki Tüm CVE'ler";
 "RP_YEARS" = "Yıla Göre";

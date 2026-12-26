@@ -47,7 +47,7 @@
     if (changed.count) {
         HisnRow *reset = [HisnRow title:HisnL(@"RESET") sub:nil value:nil];
         reset.action = YES;
-        reset.tap = ^{ [weakSelf alert:HisnL(@"RESET") body:[NSString stringWithFormat:@"%@: %@", HisnL(@"ADV_CHANGED"), HisnNumber((NSInteger)changed.count)] action:HisnL(@"RESET") handler:^{ [weakSelf saved:[store restoreLevelValues]]; }]; };
+        reset.tap = ^{ [weakSelf alert:HisnL(@"RESET") body:[NSString stringWithFormat:HisnL(@"COUNT_ITEM"), HisnL(@"ADV_CHANGED"), HisnNumber((NSInteger)changed.count)] action:HisnL(@"RESET") handler:^{ [weakSelf saved:[store restoreLevelValues]]; }]; };
         [sections addObject:[HisnSection header:nil footer:nil rows:@[reset]]];
     }
     return sections;

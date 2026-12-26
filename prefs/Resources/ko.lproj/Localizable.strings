@@ -206,6 +206,8 @@
 "ST_REDUCED" = "완화됨";
 "ST_DETECT" = "탐지만 가능";
 "ST_NONE" = "미대응";
+"COUNT_ITEM" = "%1$@: %2$@";
+"COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "실제 공격에 악용됨";
 "RP_ALL" = "사용 중인 iOS 버전의 모든 CVE";
 "RP_YEARS" = "연도별";

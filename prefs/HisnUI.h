@@ -61,7 +61,7 @@ NSString *HisnOldAppName(HisnOldApp *app);
 - (void)loadReport:(void (^)(HisnReport *report))use;
 @end
 
-// "Closed: 34 · Made Harder: 20"
+// "Blocked: 34, Mitigated: 20"
 NSString *HisnCounts(const NSInteger count[HisnStatusCount]); // how many are blocked, patched and mitigated
 NSArray<NSNumber *> *HisnBarOf(const NSInteger count[HisnStatusCount]); // for `bar` of a row
 

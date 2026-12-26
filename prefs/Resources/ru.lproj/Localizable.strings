@@ -206,6 +206,8 @@
 "ST_REDUCED" = "Затруднено";
 "ST_DETECT" = "Только обнаружение";
 "ST_NONE" = "Не охвачено";
+"COUNT_ITEM" = "%1$@: %2$@";
+"COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Использовалось в реальных атаках";
 "RP_ALL" = "Все CVE вашей версии iOS";
 "RP_YEARS" = "По годам";

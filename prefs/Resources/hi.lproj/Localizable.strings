@@ -206,6 +206,8 @@
 "ST_REDUCED" = "जोखिम घटा";
 "ST_DETECT" = "केवल पहचान";
 "ST_NONE" = "कवर नहीं";
+"COUNT_ITEM" = "%1$@: %2$@";
+"COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "असली हमलों में इस्तेमाल";
 "RP_ALL" = "आपके iOS वर्शन के सभी CVE";
 "RP_YEARS" = "वर्ष के अनुसार";

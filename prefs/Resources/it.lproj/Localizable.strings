@@ -206,6 +206,8 @@
 "ST_REDUCED" = "Mitigata";
 "ST_DETECT" = "Solo rilevamento";
 "ST_NONE" = "Non coperta";
+"COUNT_ITEM" = "%1$@: %2$@";
+"COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Con sfruttamento attivo";
 "RP_ALL" = "Tutte le CVE della tua versione di iOS";
 "RP_YEARS" = "Per anno";

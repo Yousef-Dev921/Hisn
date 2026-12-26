@@ -206,6 +206,8 @@
 "ST_REDUCED" = "緩和済み";
 "ST_DETECT" = "検出のみ";
 "ST_NONE" = "対象外";
+"COUNT_ITEM" = "%1$@：%2$@";
+"COUNT_SEPARATOR" = "、";
 "RP_EXPLOITED" = "悪用確認済み";
 "RP_ALL" = "お使いのiOSバージョンの全CVE";
 "RP_YEARS" = "年別";
