@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf8><meta name=viewport content="width=device-width"><title>WebGL drawings</title><body><pre id=o>running</pre><script>
+// Ordinary WebGL drawings. serve.py compares the pictures with those of level 0, so a repair that changes one is noticed.
+const R={},SIZE=64;
+const hash=p=>{let h=2166136261;for(const b of p){h^=b;h=Math.imul(h,16777619)>>>0}return h.toString(16)};
+const context=(kind,o)=>{const c=document.createElement('canvas');c.width=c.height=SIZE;const g=c.getContext(kind,o);if(!g)throw 'no '+kind;return g};
+const picture=g=>{const p=new Uint8Array(SIZE*SIZE*4);g.readPixels(0,0,SIZE,SIZE,g.RGBA,g.UNSIGNED_BYTE,p);const e=g.getError();if(e)throw 'GL error '+e;const lit=p.filter((v,i)=>i%4<3&&v).length;return hash(p)+' lit '+lit};
+const program=(g,v,f)=>{const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]){const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw g.getShaderInfoLog(x);g.attachShader(p,x)}g.bindAttribLocation(p,0,'a');g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw g.getProgramInfoLog(p);g.useProgram(p);return p};
+const flat=(g,c='1.,.5,.25')=>program(g,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);gl_PointSize=6.;}','precision mediump float;void main(){gl_FragColor=vec4('+c+',1);}');
+const points=(g,xy)=>{g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(xy),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0)};
+const order=(g,a)=>{g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,a,g.STATIC_DRAW);return[a.length,{1:g.UNSIGNED_BYTE,2:g.UNSIGNED_SHORT,4:g.UNSIGNED_INT}[a.BYTES_PER_ELEMENT]]};
+const corners=[-.9,-.9,-.9,.9,-.1,-.9,-.1,.9,.1,-.9,.1,.9,.9,-.9,.9,.9];
+const T=(n,f)=>{try{R[n]=f()}catch(e){R[n]='FAIL '+(e&&e.message||e)}};
+for(const kind of['webgl','webgl2']){
+T(kind+' switches',()=>{const g=context(kind);for(const c of['BLEND','CULL_FACE','DEPTH_TEST','DITHER','POLYGON_OFFSET_FILL','SAMPLE_ALPHA_TO_COVERAGE','SAMPLE_COVERAGE','SCISSOR_TEST','STENCIL_TEST'].concat(kind=='webgl2'?['RASTERIZER_DISCARD']:[])){const b=g.isEnabled(g[c]);g.enable(g[c]);if(!g.isEnabled(g[c]))throw c+' stays off';g.disable(g[c]);if(g.isEnabled(g[c]))throw c+' stays on';if(b)g.enable(g[c])}g.clearColor(0,1,0,1);g.clear(g.COLOR_BUFFER_BIT);return picture(g)});
+T(kind+' triangles',()=>{const g=context(kind);flat(g);points(g,corners);g.drawArrays(g.TRIANGLES,0,6);return picture(g)});
+T(kind+' indexed',()=>{const g=context(kind);flat(g);points(g,corners);g.drawElements(g.TRIANGLES,...order(g,new Uint16Array([0,1,2,2,1,3,4,5,6,6,5,7])),0);return picture(g)});
+T(kind+' strip, fan, lines, points',()=>{const g=context(kind);flat(g);points(g,corners);const n=order(g,new Uint8Array([0,1,2,3]));g.drawElements(g.TRIANGLE_STRIP,...n,0);g.drawElements(g.LINE_LOOP,...n,0);g.drawArrays(g.TRIANGLE_FAN,4,3);g.drawArrays(g.POINTS,0,8);return picture(g)});
+T(kind+' texture',()=>{const g=context(kind),p=program(g,'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0,1);}','precision mediump float;varying vec2 v;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,v);}');points(g,[-1,-1,1,-1,-1,1,1,1]);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,16,16,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(1024).map((_,i)=>i%4==3?255:i*7));g.generateMipmap(g.TEXTURE_2D);g.uniform1i(g.getUniformLocation(p,'t'),0);g.drawArrays(g.TRIANGLE_STRIP,0,4);return picture(g)});
+// two drawings that take turns, and a change of the colour space in between
+T(kind+' colour space',()=>{const a=context(kind),b=context(kind);if(!('drawingBufferColorSpace'in a))return 'not on this iOS version';a.clearColor(1,0,0,1);b.clearColor(0,0,1,1);b.clear(b.COLOR_BUFFER_BIT);a.drawingBufferColorSpace='display-p3';a.clear(a.COLOR_BUFFER_BIT);b.drawingBufferColorSpace='display-p3';b.clear(b.COLOR_BUFFER_BIT);a.drawingBufferColorSpace='srgb';a.clear(a.COLOR_BUFFER_BIT);return a.drawingBufferColorSpace+' '+picture(a)+', '+b.drawingBufferColorSpace+' '+picture(b)});
+}
+// in WebGL 2 the largest index always starts a new strip; WebKit turns this on by itself
+for(const A of[Uint8Array,Uint16Array,Uint32Array])T('webgl2 new strip '+A.name,()=>{const g=context('webgl2');flat(g);points(g,corners);g.drawElements(g.TRIANGLE_STRIP,...order(g,new A([0,1,2,3,-1,4,5,6,7])),0);return picture(g)});
+document.getElementById('o').textContent=JSON.stringify(R,null,1);fetch('/report',{method:'POST',body:JSON.stringify({webgl:R})});
+</script>

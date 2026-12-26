@@ -1,0 +1,47 @@
+<!doctype html><meta charset=utf8><meta name=viewport content="width=device-width"><title>Animations and history</title>
+<style>#box,#svg{width:50px;height:50px}#box::before{content:'x';opacity:.5}@keyframes grow{to{width:90px}}.grow{animation:grow 10s 1s both}#slow{transition:opacity 5s}</style>
+<body><div id=box></div><div id=slow></div><svg id=svg><rect id=rect width=9 height=9 /></svg><pre id=o>running</pre><script>
+// Ordinary use of the functions that the repairs web.animation and web.history change. serve.py compares the answers with
+// those of level 0. Lines that begin with ~ are times and only shown.
+const R={},$=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const T=async(n,f)=>{try{R[n]=String(await f())}catch(e){R[n]=/^(TypeError|InvalidStateError|NoModificationAllowedError)$/.test(e&&e.name)?'refused: '+e.name:'FAIL '+(e&&e.message||e)}};
+const made=(e,frames,o={})=>{const a=e.animate(frames,Object.assign({duration:1000,fill:'both'},o));a.finish();return a};
+const fresh=()=>{const d=document.createElement('div');document.body.append(d);return d};
+const style=e=>e.getAttribute('style');
+(async()=>{
+await T('commit one',()=>{const d=fresh();made(d,{opacity:[0,.25]}).commitStyles();return style(d)});
+await T('commit half way',()=>{const d=fresh(),a=d.animate({marginLeft:['0px','80px']},{duration:1000,fill:'both'});a.pause();a.currentTime=500;a.commitStyles();return style(d)});
+await T('commit several properties',()=>{const d=fresh();made(d,{transform:['none','translate(10px,20px) rotate(5deg)'],color:['red','rgb(1,2,3)'],width:['1px','7px']}).commitStyles();return style(d)});
+await T('commit and keep other styles',()=>{const d=fresh();d.style.cssText='height: 5px; opacity: 1';made(d,{opacity:[0,.5]}).commitStyles();return style(d)});
+await T('commit two on one element',()=>{const d=fresh(),a=made(d,{opacity:[0,.2]}),b=made(d,{opacity:[0,.8]});a.commitStyles();const x=style(d);b.commitStyles();return x+' then '+style(d)});
+await T('commit, cancel, garbage',async()=>{const d=fresh();let s='';for(let i=0;i<200;i++){const a=made(d,{left:['0px',i+'px']});a.commitStyles();a.cancel();if(i%50==0){new Array(1e5).fill({});await wait(0);s+=style(d)}}return s+style(d)});
+await T('commit from an event',()=>new Promise(r=>{const d=fresh(),a=d.animate({opacity:[1,.75]},{duration:30,fill:'both'});a.onfinish=()=>{a.commitStyles();a.cancel();r(style(d))}}));
+await T('commit from a promise',async()=>{const d=fresh(),a=d.animate({opacity:[1,.6]},{duration:30,fill:'both'});await a.finished;a.commitStyles();return style(d)});
+await T('commit a CSS animation',()=>{const b=$('box');b.className='grow';const a=b.getAnimations()[0];a.finish();a.commitStyles();b.className='';const s=style(b);b.removeAttribute('style');return s});
+await T('commit a CSS transition',()=>{const s=$('slow');getComputedStyle(s).opacity;s.style.opacity='.1';const a=s.getAnimations()[0];a.finish();a.commitStyles();return style(s)});
+await T('commit on SVG',()=>{made($('rect'),{opacity:[0,.3]}).commitStyles();return style($('rect'))});
+await T('commit on a watched element',()=>{let n=0;customElements.define('x-watched',class extends HTMLElement{static get observedAttributes(){return['style']}attributeChangedCallback(){n++}});const e=document.createElement('x-watched');document.body.append(e);made(e,{opacity:[0,.4]}).commitStyles();return style(e)+' seen '+n});
+await T('commit, hidden element',()=>{const d=fresh(),a=made(d,{opacity:[0,1]});d.style.display='none';a.commitStyles()});
+await T('commit, removed element',()=>{const d=fresh(),a=made(d,{opacity:[0,1]});d.remove();a.commitStyles()});
+await T('commit, pseudo-element',()=>made($('box'),{opacity:[0,1]},{pseudoElement:'::before'}).commitStyles());
+await T('commit, no effect',()=>new Animation(null).commitStyles());
+await T('commit, no element',()=>new Animation(new KeyframeEffect(null,{opacity:[0,1]},1000)).commitStyles());
+await T('commit, not an animation',()=>Animation.prototype.commitStyles.call({}));
+await T('commit, not an object',()=>Animation.prototype.commitStyles.call(5));
+await T('change the target, before and after',()=>{const d=fresh(),e=fresh(),a=made(d,{opacity:[0,.35]});a.effect.target=e;a.commitStyles();a.effect.target=d;const s=style(e)+(a.effect.target===d);a.commitStyles();return s+style(d)});
+await T('commit with changed properties',()=>{const d=fresh(),a=made(d,{opacity:[0,.9]});let n=0;Object.defineProperty(a,'effect',{get(){n++;return null}});a.commitStyles();return style(d)+' asked '+n});
+{const d=fresh(),a=made(d,{opacity:[0,.5]}),t=performance.now();for(let i=0;i<3000;i++)a.commitStyles();R['~ 3000 commits, ms']=String(Math.round(performance.now()-t))}
+// moving inside the page, with objects that belong to the entries
+const moved=f=>new Promise(r=>{addEventListener('popstate',e=>r(e.state),{once:true});f()});
+await T('history',async()=>{
+ const text='s'.repeat(5000),seen=[];
+ history.replaceState({n:0,list:[1,2,{deep:text}],when:new Date(0),map:new Map([[1,'a']])},'','#a');history.pushState({n:1},'','#b');history.pushState(null,'','#c');history.pushState([3,text],'','?x#d');
+ seen.push(JSON.stringify(history.state).length);
+ let s=await moved(()=>history.back());seen.push(location.hash+s);s=await moved(()=>history.back());seen.push(location.hash+s.n);
+ s=await moved(()=>history.go(-1));seen.push(location.hash+s.n+s.list[2].deep.length+s.when.getTime()+s.map.get(1)+(history.state===s));
+ s=await moved(()=>history.go(3));seen.push(location.hash+s[0]+s[1].length);
+ s=await moved(()=>{location.hash='e'});seen.push(location.hash+s+history.state);s=await moved(()=>history.back());seen.push(location.hash+s[0]);return seen.join(' ')});
+{const t=performance.now();for(let i=0;i<40;i++)await moved(()=>{location.hash='h'+i});await T('history, 40 steps back',async()=>{for(let i=0;i<39;i++)await moved(()=>history.back());return location.hash});R['~ 80 moves, ms']=String(Math.round(performance.now()-t))}
+$('o').textContent=JSON.stringify(R,null,1);fetch('/report',{method:'POST',body:JSON.stringify({repairs:R})});
+})();
+</script>

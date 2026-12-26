@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>speed</title><body><pre id=o>running</pre><script>
+// Milliseconds for kinds of work that the compilers make fast; best of four. Compare a level with level 0 on the same phone.
+var r = {}, sink = 0;
+function best(f) { f(); var m = 1e9; for (var k = 0; k < 4; k++) { var t = performance.now(); f(); m = Math.min(m, performance.now() - t); } return Math.round(m * 10) / 10; }
+var T = {
+numbers:function(){var x=1;for(var i=0;i<12e6;i++){x=(x*31+i)|0;x^=x>>>7}sink+=x},
+floats:function(){var x=.5;for(var i=0;i<8e6;i++)x=x*1.0000001+.1/(i+1);sink+=x},
+typed:function(){var a=new Uint8Array(1<<20);for(var j=0;j<6;j++)for(var i=1;i<a.length;i++)a[i]=(a[i-1]*3+a[i]+j)&255;sink+=a[99]},
+objects:function(){var o={a:1,b:2,c:3};for(var i=0;i<4e6;i++){o.a=o.b+i;o.b=o.c-o.a;o.c=o.a&7}sink+=o.a},
+calls:function(){function P(x){this.x=x}P.prototype.f=function(y){return this.x+y};var p=new P(1),s=0;for(var i=0;i<4e6;i++)s=p.f(s)&65535;sink+=s},
+arrays:function(){var a=[];for(var i=0;i<2e5;i++)a.push((i*7919)%100003);a.sort(function(x,y){return x-y});sink+=a.map(function(x){return x*2}).filter(function(x){return x&4}).reduce(function(x,y){return x+y},0)},
+strings:function(){var s="";for(var i=0;i<3e5;i++)s+=String.fromCharCode(97+i%26);var n=0;for(i=0;i<s.length;i++)n+=s.charCodeAt(i);sink+=n+s.split("a").join("b").length},
+json:function(){var o=[];for(var i=0;i<2e4;i++)o.push({id:i,name:"n"+i,v:[i,i+1]});for(i=0;i<4;i++)o=JSON.parse(JSON.stringify(o));sink+=o.length},
+regex:function(){var s="the quick brown fox 2026-12-25 jumps over 192.168.1.1 and mail a.b@c.org ".repeat(2000);for(var i=0;i<6;i++)sink+=(s.match(/\d{4}-\d\d-\d\d/g)||[]).length+(s.match(/[\w.]+@[\w.]+\.[a-z]{2,}/gi)||[]).length}};
+// Two loops written directly as WebAssembly: a() mixes whole numbers, b() smooths decimal numbers in memory.
+var B = new Uint8Array([0,97,115,109,1,0,0,0,1,6,1,96,1,127,1,127,3,3,2,0,0,5,3,1,0,4,7,9,2,1,97,0,0,1,98,0,1,10,145,1,2,49,1,1,127,65,1,33,1,3,64,32,1,65,141,204,229,0,108,65,223,230,187,227,3,106,33,1,32,1,32,1,65,13,118,115,33,1,32,0,65,127,106,34,0,13,0,11,32,1,11,93,1,1,127,3,64,65,8,33,1,3,64,32,1,32,1,65,120,106,43,3,0,68,0,0,0,0,0,0,224,63,162,32,1,43,3,0,68,0,0,0,0,0,0,208,63,162,160,68,0,0,0,0,0,0,240,63,160,57,3,0,32,1,65,8,106,34,1,65,248,255,15,72,13,0,11,32,0,65,127,106,34,0,13,0,11,65,160,6,43,3,0,170,11]);
+setTimeout(async function () {
+  for (var k in T) r[k] = best(T[k]);
+  try {
+    var w = (await WebAssembly.instantiate(B)).instance.exports;
+    w.a(3e6); w.b(20); await new Promise(function (ok) { setTimeout(ok, 400); }); // time for the compilers in the background
+    r.wasmNumbers = best(function () { w.a(6e7); }); r.wasmMemory = best(function () { w.b(1500); });
+  } catch (e) { r.wasmNumbers = r.wasmMemory = null; }
+  document.getElementById("o").textContent = JSON.stringify(r, null, 1);
+  fetch("/report", {method: "POST", body: JSON.stringify({speed: r})});
+}, 300);
+</script>

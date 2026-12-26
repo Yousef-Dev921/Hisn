@@ -1,0 +1,12 @@
+Package: com.yousef.hisn
+Name: Hisn
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Makes a jailbroken iPhone or iPad harder to attack through web pages, messages and pictures
+ Four levels limit what web pages can use, refuse malformed and unusual pictures in Safari and messaging apps, and repair published flaws in Apple's own libraries, such as server certificates (CVE-2026-114015), compressed web data and iMessage. Settings shows whether the protection really works, lists what each level does about every known CVE (2021 to 2026), and chooses the protection after a few simple questions. Nothing runs in the background. It does not replace an iOS update. Settings page in 16 languages.
+Maintainer: Yousef <https://x.com/yousef_dev921>
+Author: Yousef <https://x.com/yousef_dev921>
+Homepage: https://github.com/Yousef-Dev921/Hisn
+Section: Tweaks
+Icon: file:///var/jb/Library/PreferenceBundles/HisnPrefs.bundle/icon@3x.png
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 15.0)

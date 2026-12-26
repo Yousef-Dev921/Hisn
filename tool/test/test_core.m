@@ -1,0 +1,207 @@
+#import "../HCore.h"
+#include "../../shared/hisn_policy.h"
+static int fails;
+#define T(x) do { if (!(x)) { fails++; printf("FAIL line %d: %s\n", __LINE__, #x); } } while (0)
+int main(void) { @autoreleasepool {
+    T(HVersionCompare(@"16.5", @"16.5.0") == NSOrderedSame);
+    T(HVersionCompare(@"16.5", @"16.10") == NSOrderedAscending);
+    T(HVersionCompare(@"16.5.1", @"16.5") == NSOrderedDescending);
+#define FIX(...) HExposureOf(@{@"fix": __VA_ARGS__}, @"16.5")
+    T(FIX(@{@"16": @"16.6", @"15": @"15.7.8"}) == HExposureOpen);
+    T(FIX(@{@"16": @"16.5"}) == HExposureFixed);
+    T(FIX(@{@"17": @"17.0", @"15": @"15.8"}) == HExposurePresumedOpen);
+    T(FIX(@{@"15": @"15.8"}) == HExposureUnknown && FIX(@{@"15": @"15.4.1"}) == HExposureFixed);
+    T(HExposureOf(@{}, @"16.5") == HExposureUnknown && FIX(@"junk") == HExposureUnknown);
+    NSDictionary *late = @{@"fix": @{@"18": @"18.2"}, @"absent": @"16.5"};
+    T(HExposureOf(late, @"15.8") == HExposureAbsent && HExposureOf(late, @"16.5") == HExposureAbsent && HExposureOf(late, @"16.5.1") == HExposurePresumedOpen);
+    T(HExposureOf(late, @"18.2") == HExposureFixed && HExposureOf(@{@"fix": @{@"16": @"16.6"}, @"absent": @7}, @"16.5") == HExposureOpen);
+
+    NSMutableArray *w = [NSMutableArray array];
+    NSDictionary *p = HBuildPolicy(@{}, 0, w);
+    T([p isEqual:HLevelDefaults(1)] && !w.count);
+    p = HBuildPolicy(@{@"level": @3, @"web_webgl": @YES, @"web_jit": @"evil\nenabled=0", @"media_types": @7, @"exclude": @"com.a.b, com.c"}, 0, w);
+    T([p[@"level"] isEqual:@"3"] && [p[@"web.webgl"] isEqual:@"1"] && [p[@"web.jit"] isEqual:@"off"]);
+    T([p[@"media.types"] isEqual:@"1"] && [p[@"exclude"] isEqual:@"com.a.b,com.c"] && w.count == 2);
+    T(!HNormalizeValue(@"exclude", @"com.a\nlevel=1") && !HNormalizeValue(@"level", @(HISN_LEVELS + 1)) && !HNormalizeValue(@"level", @1.5) && !HNormalizeValue(@"nope", @"1"));
+    T([HBuildPolicy(@{@"level": @"9"}, 0, w)[@"level"] isEqual:@"1"] && [HBuildPolicy(@{@"level": @1}, 3, w)[@"level"] isEqual:@"3"]);
+
+    NSData *d = [HSerializePolicy(p) dataUsingEncoding:NSASCIIStringEncoding];
+    T([HParsePolicy(d) isEqual:p]);
+    T(!HParsePolicy([@"version=1\nlevel=2\nweb.jit=x\n" dataUsingEncoding:NSASCIIStringEncoding]));
+    T(!HParsePolicy([@"level=2\n" dataUsingEncoding:NSASCIIStringEncoding]) && !HParsePolicy(nil));
+
+    // The library and the tool must read the same defaults from a file that names only the level.
+    for (int l = 1; l <= HISN_LEVELS; l++) {
+        hisn_policy c; hisn_policy_defaults(&c, 1);
+        NSString *t = [NSString stringWithFormat:@"version=1\nlevel=%d\n", l];
+        hisn_policy_parse(&c, t.UTF8String, t.length);
+        NSDictionary *have = @{@"enabled": @(c.enabled), @"level": @(c.level), @"web.jit": @[@"full", @"baseline", @"off"][c.web_jit], @"web.webgl": @(c.web_webgl), @"web.webaudio": @(c.web_webaudio),
+            @"web.webrtc": @(c.web_webrtc), @"web.mathml": @(c.web_mathml), @"web.xslt": @(c.web_xslt), @"web.extras": @(c.web_extras), @"web.sandbox": @(c.web_sandbox),
+            @"web.native_lockdown": @(c.web_native_lockdown), @"media.types": @(c.media_types), @"media.verify": @(c.media_verify), @"msg.rare_previews": @(c.msg_rare), @"exclude": @"", @"lock.screen": HLevelDefaults(l)[@"lock.screen"], @"airdrop.ask": HLevelDefaults(l)[@"airdrop.ask"], // only hisnctl uses those two
+#define X(id, name, key, mitigation, first, cve, since, fixed, program) @key: @(c.fix[HISN_FIX_##id]),
+            HISN_FIX_LIST(X)
+#undef X
+        };
+        for (NSString *k in HPolicyKeys()) if (![[have[k] description] isEqual:HLevelDefaults(l)[k]]) { fails++; printf("FAIL level %d: %s differs from shared/hisn_policy.c\n", l, k.UTF8String); }
+        T(have.count == HPolicyKeys().count);
+    }
+    // The libraries read every setting that the tool writes: each one turned round, and only that one changes.
+    for (NSString *k in HPolicyKeys()) {
+        if (![k containsString:@"."] || [@[@"web.jit", @"lock.screen", @"airdrop.ask"] containsObject:k]) continue; // three modes; only hisnctl uses the last two
+        hisn_policy a, b;
+        hisn_policy_defaults(&a, 1); b = a;
+        NSString *t = [NSString stringWithFormat:@"version=1\nlevel=1\n%@=%d\n", k, ![HLevelDefaults(1)[k] boolValue]];
+        hisn_policy_parse(&b, t.UTF8String, t.length);
+        int changed = 0;
+        for (size_t i = 0; i < sizeof a; i++) changed += ((char *)&a)[i] != ((char *)&b)[i];
+        if (changed != 1) { fails++; printf("FAIL shared/hisn_policy.c does not read %s\n", k.UTF8String); }
+    }
+
+#define ON(p, libs, os) HActiveMitigations(p, libs, os)
+#define ST(cve, p, libs, os) HEffectiveStatus(cve, p, ON(p, libs, os), os)
+    NSDictionary *jit = @{@"m": @[@"WEB_JIT_OPT_OFF", @"WEB_JIT_OFF"], @"s": @{@"1": @"reduced", @"2": @"reduced", @"3": @"blocked", @"4": @"blocked"}};
+    NSDictionary *l1 = HLevelDefaults(1), *rare = HLevelDefaults(2), *l2 = HLevelDefaults(3), *l3 = HLevelDefaults(4); // l1, l2, l3: without the level that only turns off rare features
+    T([ST(jit, l1, HLibAll, @"16.5") isEqual:@"reduced"] && [ST(jit, l2, HLibAll, @"16.5") isEqual:@"blocked"]);
+    NSDictionary *both = @{@"m": @[@"WEB_EXTRAS_OFF", @"WEB_JIT_OFF"], @"s": @{@"1": @"none", @"2": @"blocked", @"3": @"blocked", @"4": @"blocked"}}; // the first of the two already closes it
+    T([ST(jit, rare, HLibAll, @"16.5") isEqual:@"reduced"] && [ST(both, rare, HLibAll, @"16.5") isEqual:@"blocked"] && [ST(both, l1, HLibAll, @"16.5") isEqual:@"none"] && [rare[@"web.jit"] isEqual:l1[@"web.jit"]]);
+    NSDictionary *order = @{@"16.5": @"16.5.0", @"16": @"16.0", @"15.8.3": @"15.8.3"};
+    for (NSString *k in order) T(HVersionCompare(k, order[k]) == NSOrderedSame);
+    T(HVersionCompare(@"16.10", @"16.9") == NSOrderedDescending && HVersionCompare(@"9.3", @"16") == NSOrderedAscending && HVersionCompare(@"16.5.1", @"16.5") == NSOrderedDescending && HVersionCompare(nil, @"1") == NSOrderedAscending && HVersionCompare(@"x.1", @"0.1") == NSOrderedSame);
+    T([ST(jit, l2, HLibMedia | HLibFix, @"16.5") isEqual:@"none"]);      // library missing
+    NSDictionary *weaker = HBuildPolicy(@{@"level": @3, @"web_jit": @"baseline"}, 0, w), *off = HBuildPolicy(@{@"enabled": @NO}, 0, w);
+    NSDictionary *stronger = HBuildPolicy(@{@"web_jit": @"off"}, 0, w);
+    T([ST(jit, weaker, HLibAll, @"16.5") isEqual:@"reduced"] && [ST(jit, off, HLibAll, @"16.5") isEqual:@"none"] && [ST(jit, stronger, HLibAll, @"16.5") isEqual:@"blocked"]);
+    NSDictionary *scan = @{@"m": @[@"SCAN_IOC"], @"s": @{@"1": @"detect", @"2": @"detect", @"3": @"detect", @"4": @"blocked"}};
+    T([ST(scan, l1, HLibAll, @"16.5") isEqual:@"detect"] && [ST(scan, off, 0, @"16.5") isEqual:@"detect"]);
+    // ids without an implementation must never look like protection
+    T([ST((@{@"m": @[@"FONT_VERIFY_TTF"], @"s": @{@"1": @"reduced"}}), l1, HLibAll, @"16.5") isEqual:@"none"]);
+    T([ST((@{@"m": @[@"MSG_ATTACH_GUARD", @"SCAN_IOC"], @"s": @{@"1": @"blocked"}}), l1, HLibAll, @"16.5") isEqual:@"detect"]);
+    // the TLS fix needs its key and its library
+    NSDictionary *tls = @{@"m": @[@"NET_TLS_LEAF"], @"s": @{@"1": @"repaired", @"2": @"repaired", @"3": @"repaired", @"4": @"repaired"}}, *noTLS = HBuildPolicy(@{@"net_tls_leaf": @NO}, 0, w);
+    T([ST(tls, l1, HLibAll, @"16.5") isEqual:@"repaired"] && [ST(tls, l1, HLibWeb | HLibMedia, @"16.5") isEqual:@"none"] && [ST(tls, noTLS, HLibAll, @"16.5") isEqual:@"none"]);
+    // a fix is needed until the first version of the same major that has Apple's own
+#define NEED(fixed, os) hisn_fix_needed("", fixed, os)
+#define NEED2(since, fixed, os) hisn_fix_needed(since, fixed, os)
+    T(NEED("15.8.4 16.7.11", "16.5") && NEED("15.8.4 16.7.11", "16.7.10") && NEED("15.8.4 16.7.11", "15.8") && !NEED("15.8.4 16.7.11", "16.7.11") && !NEED("15.8.4 16.7.11", "16.7.11.1") && !NEED("15.8.4 16.7.11", "15.8.4"));
+    T(NEED("26.7.3 27.2.1", "16.5") && NEED("26.7.3 27.2.1", "27.2") && !NEED("26.7.3 27.2.1", "27.2.1") && !NEED("26.7.3 27.2.1", "28.0") && NEED("", "99.9") && NEED("16.5", "") && NEED("16.5", "x") && NEED("17.0", "16.99"));
+    // and not before the first version that has the flaw
+    T(!NEED2("16.4", "16.7.5 17.3", "15.8") && !NEED2("16.4", "16.7.5 17.3", "16.3.1") && NEED2("16.4", "16.7.5 17.3", "16.4") && NEED2("16.4", "16.7.5 17.3", "16.7.4") && !NEED2("16.4", "16.7.5 17.3", "16.7.5") && NEED2("16.4", "16.7.5 17.3", "17.2.1") && !NEED2("16.4", "16.7.5 17.3", "17.3") && NEED2("16.4", "16.7.5 17.3", "?"));
+    // a repair at level 1, and from level 2 on the whole feature is gone
+    NSDictionary *color = @{@"m": @[@"WEB_WEBGL_OFF", @"WEB_COLOR"], @"s": @{@"1": @"repaired", @"2": @"blocked", @"3": @"blocked", @"4": @"blocked"}};
+    T([ST(color, l1, HLibAll, @"16.5") isEqual:@"repaired"] && [ST(color, rare, HLibAll, @"16.5") isEqual:@"blocked"] && [ST(color, rare, HLibAll & ~HLibWebGL, @"16.5") isEqual:@"repaired"]);
+    // AirDrop's switch is one of iOS: without it the setting must not look active
+    T([l1[@"airdrop.ask"] isEqual:@"0"] && [rare[@"airdrop.ask"] isEqual:@"1"] && [HMitigationStates(rare, HLibAll, @"16.5")[@"AIRDROP_ASK"] isEqual:@"active"]);
+    T([HMitigationStates(rare, HLibAll & ~HLibAirDrop, @"16.5")[@"AIRDROP_ASK"] isEqual:@"preference"] && [HMitigationStates(l1, HLibAll, @"16.5")[@"AIRDROP_ASK"] isEqual:@"setting"]);
+    // three repairs of web pages also need WebKit's functions
+    T([HMitigationStates(l1, HLibAll & ~HLibColor, @"16.5")[@"WEB_COLOR"] isEqual:@"symbols"] && [HMitigationStates(l1, HLibAll & ~HLibColor, @"16.0")[@"WEB_COLOR"] isEqual:@"ios"] && [HMitigationStates(l1, HLibAll, @"16.5")[@"WEB_COLOR"] isEqual:@"active"]);
+    T([HMitigationStates(l1, HLibAll & ~HLibHistory, @"15.3")[@"WEB_HISTORY"] isEqual:@"symbols"] && [HMitigationStates(l1, HLibAll & ~HLibHistory, @"16.5")[@"WEB_HISTORY"] isEqual:@"ios"] && [HMitigationStates(l1, HLibAll & ~(HLibAnimation | HLibFix), @"16.4")[@"WEB_ANIMATION"] isEqual:@"library"]);
+    T([HMitigationStates(l1, HLibAll, @"16.5")[@"BACKUP_RESTORE_OFF"] isEqual:@"setting"] && [HMitigationStates(l2, HLibAll, @"16.5")[@"BACKUP_RESTORE_OFF"] isEqual:@"active"] && [HMitigationStates(l1, HLibAll, @"26.0.1")[@"BACKUP_FILES"] isEqual:@"active"]);
+    T([HMitigationStates(l1, HLibAll, @"18.7.13")[@"NET_TLS_LEAF"] isEqual:@"ios"] && [HMitigationStates(l1, HLibAll, @"18.7.12")[@"NET_TLS_LEAF"] isEqual:@"active"]);
+    // from iOS 17.2 on the image allow-list is not Hisn's
+    NSDictionary *s3 = @{@"1": @"reduced", @"2": @"reduced", @"3": @"reduced", @"4": @"reduced"}, *types = @{@"m": @[@"IMG_TYPE_ALLOWLIST"], @"s": s3}, *dng = @{@"m": @[@"IMG_TYPE_ALLOWLIST", @"IMG_VERIFY_DNG"], @"s": s3};
+    T([ON(l1, HLibAll, @"17.1.2") containsObject:@"IMG_TYPE_ALLOWLIST"] && ![ON(l1, HLibAll, @"17.2") containsObject:@"IMG_TYPE_ALLOWLIST"]);
+    T([ST(types, l1, HLibAll, @"17.1") isEqual:@"reduced"] && [ST(types, l1, HLibAll, @"17.2") isEqual:@"none"] && [ST(types, l3, HLibAll, @"18.0") isEqual:@"none"]);
+    T([ST(dng, l1, HLibAll, @"17.1") isEqual:@"reduced"] && [ST(dng, l1, HLibAll, @"18.0") isEqual:@"none"]);   // half of what it stands on is missing
+    NSDictionary *more = @{@"m": @[@"WEB_WASM_OFF", @"WEB_LDM_NATIVE"], @"s": @{@"1": @"none", @"2": @"none", @"3": @"reduced", @"4": @"blocked"}};
+    T([ST(more, l3, HLibAll, @"16.0") isEqual:@"blocked"] && [ST(more, l3, HLibAll, @"15.4.1") isEqual:@"reduced"]); // no Lockdown Mode there: only what level 2 does
+    T([ON(l1, HLibWeb, @"18.0") containsObject:@"WEB_PDF_OFF"] && ![ON(l1, HLibMedia, @"16.5") containsObject:@"WEB_PDF_OFF"]);
+    T([ON(l2, HLibAll, @"16.5") containsObject:@"WEB_EXTRAS_OFF"] && ![ON(l1, HLibAll, @"16.5") containsObject:@"WEB_EXTRAS_OFF"] && ![ON(l2, HLibMedia, @"16.5") containsObject:@"WEB_EXTRAS_OFF"]);
+    NSDictionary *pdf = @{@"m": @[@"WEB_PDF_OFF"], @"s": @{@"1": @"blocked", @"2": @"blocked", @"3": @"blocked", @"4": @"blocked"}}, *only = @{@"m": @[@"WEB_LDM_NATIVE"], @"s": @{@"1": @"none", @"2": @"none", @"3": @"none", @"4": @"reduced"}};
+    T([ST(pdf, l1, HLibAll, @"18.0") isEqual:@"blocked"] && [ST(only, l3, HLibAll, @"16.0") isEqual:@"reduced"] && [ST(only, l3, HLibAll, @"15.8.3") isEqual:@"none"] && [ST(only, l2, HLibAll, @"16.0") isEqual:@"none"]);
+    // one word for every mitigation says why it does not work
+    NSDictionary *why = HMitigationStates(l3, HLibAll & ~(HLibWebGL | HLibLockdown | HLibFix), @"17.4");
+    T([why[@"WEB_JIT_OFF"] isEqual:@"active"] && [why[@"WEB_WEBGL_OFF"] isEqual:@"symbols"] && [why[@"WEB_WEBAUDIO_OFF"] isEqual:@"active"] && [why[@"WEB_LDM_NATIVE"] isEqual:@"preference"]);
+    T([why[@"NET_TLS_LEAF"] isEqual:@"library"] && [why[@"IMG_TYPE_ALLOWLIST"] isEqual:@"ios"] && [HMitigationStates(l3, HLibAll, @"15.8")[@"WEB_LDM_NATIVE"] isEqual:@"ios"]);
+    T([HMitigationStates(l1, HLibAll & ~HLibWebGL, @"17.4")[@"WEB_WEBGL_OFF"] isEqual:@"setting"] && [HMitigationStates(off, HLibAll, @"16.5")[@"WEB_JIT_OFF"] isEqual:@"setting"]);
+    T([ON(l1, HLibAll, @"16.5") containsObject:@"WEB_XSLT_OFF"] && [ON(l1, HLibAll, @"16.5") containsObject:@"MSG_RARE_PREVIEW_OFF"]);
+    T(!HFunctionsIn(nil, @"16.5") && !HFunctionsIn([@"dsc=X n=18\n1f0 _webGLEnabledKey\n1f0 _webGL2EnabledKey\n" dataUsingEncoding:NSASCIIStringEncoding], @"16.5")); // nothing without the function that sets a value
+    // the whole file, as each iOS version has it: names that a version does not need may be missing
+    NSString *names = [NSString stringWithContentsOfFile:@HISN_SYMCACHE_C encoding:NSUTF8StringEncoding error:nil];
+    HLib (^with)(NSString *, NSString *) = ^(NSString *os, NSString *without) {
+        NSMutableString *file = [NSMutableString stringWithString:@"dsc=X n=25\n"];
+        for (NSString *part in [names componentsSeparatedByString:@"\""]) {
+            BOOL gone = ![part hasPrefix:@"__ZN"];
+            for (NSString *g in [without componentsSeparatedByString:@" "]) gone |= g.length && [part containsString:g];
+            if (!gone) [file appendFormat:@"1f0 %@\n", part];
+        }
+        for (NSString *key in @[@"backup.files", @"backup.restore"]) if (![without containsString:key]) [file appendFormat:@"0 %@\n", key];
+        return HFunctionsIn([file dataUsingEncoding:NSASCIIStringEncoding], os);
+    };
+    T(names.length && with(@"16.5", @"") == HLibFunctions && with(@"16.5", @"webGPUEnabledKey loadInSameDocument") == (HLibFunctions & ~HLibHistory));
+    T(with(@"15.0", @"webGPUEnabledKey webRTCEncodedTransform updateSettingsGenerated updatePreferencesGenerated setDrawingBufferColorSpace") == (HLibFunctions & ~HLibColor) && !(with(@"15.4", @"webRTCEncodedTransform") & HLibExtras));
+    T(!(with(@"16.5", @"webGL2EnabledKey") & HLibWebGL) && with(@"17.0", @"webGL2EnabledKey") & HLibWebGL && !(with(@"17.0", @"webGPUEnabledKey") & HLibWebGL) && with(@"26.0", @"webGL2EnabledKey hyperlinkAuditing") & HLibWebGL);
+    T(!(with(@"18.7.1", @"hyperlinkAuditing") & HLibExtras) && with(@"26.0", @"hyperlinkAuditing") & HLibExtras && !(with(@"16.4", @"jsWebAnimation_effect") & HLibAnimation) && !(with(@"17.0", @"setBoolValueForKey") & (HLibWebGL | HLibWebAudio | HLibWebRTC | HLibExtras)));
+    T(with(@"16.5", @"backup.files") == (HLibFunctions & ~HLibBackup) && with(@"16.5", @"__ZN backup.files") == HLibRestore);
+    T([HMitigationStates(l2, HLibAll & ~HLibBackup, @"16.5")[@"BACKUP_FILES"] isEqual:@"symbols"] && [HMitigationStates(l2, HLibAll & ~HLibBackup, @"16.5")[@"BACKUP_RESTORE_OFF"] isEqual:@"active"] && [HMitigationStates(l2, HLibAll & ~HLibRestore, @"16.5")[@"BACKUP_RESTORE_OFF"] isEqual:@"symbols"]);
+    // exclude limit of shared/hisn_policy.c; a list is measured before it is joined
+    NSMutableArray *same = [NSMutableArray array];
+    for (int i = 0; i < 400000; i++) [same addObject:@"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"];
+    clock_t begin = clock();
+    T(!HNormalizeValue(@"exclude", same) && clock() - begin < CLOCKS_PER_SEC / 500);
+    NSString *id100 = [@"" stringByPaddingToLength:99 withString:@"a" startingAtIndex:0];
+    NSMutableArray *ids = [NSMutableArray array];
+    for (int i = 0; i < 10; i++) [ids addObject:[id100 stringByAppendingFormat:@"%d", i]]; // 10 * 100 + 9 commas
+    T(!HNormalizeValue(@"exclude", ids));
+    ids[9] = [@"" stringByPaddingToLength:91 withString:@"b" startingAtIndex:0];
+    T([HNormalizeValue(@"exclude", ids) length] == 1000);
+    // state texts, as web/HisnWeb.c and media/HisnMedia.c write them
+#define P(state, p, web) HStateProblem(p, state, @"16.5", web, YES)
+#define PARTIAL(state, p, web, name) ([P(state, p, web) isEqual:@"partial"] && [HStateFailures(p, state, web) isEqual:@[name]])
+    NSString *w1 = @"jit=baseline;features=ok;off=0;extras=0;pdf=off;iokit=denied;xslt=off;types=1;hooks=7;policy=file;us=90", *w2 = @"jit=off;features=ok;off=3;extras=8;pdf=off;iokit=denied;xslt=off;types=1;hooks=7;policy=file;us=90";
+    NSString *w3 = [w2 stringByReplacingOccurrencesOfString:@"off=3;extras=8" withString:@"off=5;extras=8;shared=off"], *m1 = @"types=1;hooks=7;policy=file;us=9";
+#define WITH(state, a, b) [state stringByReplacingOccurrencesOfString:a withString:b]
+    T(!P(w1, l1, YES) && !P(w2, l2, YES) && !P(w3, l3, YES) && !P(m1, l1, NO));
+    T([P(w1, l2, YES) isEqual:@"outdated"] && [P(w2, l1, YES) isEqual:@"outdated"] && [P(w2, l3, YES) isEqual:@"outdated"] && [HStateProblem(l1, w1, @"16.5", YES, NO) isEqual:@"outdated"]);
+    T([P(@"off", l1, YES) isEqual:@"outdated"] && !HStateProblem(l1, @"off", @"16.5", YES, NO) && [P(@"", l1, NO) isEqual:@"outdated"] && !HStateProblem(l1, @"", @"16.5", NO, NO));
+    T(PARTIAL(WITH(w1, @"iokit=denied", @"iokit=UNAVAILABLE"), l1, YES, @"iokit") && PARTIAL(WITH(w2, @"xslt=off", @"xslt=UNAVAILABLE"), l2, YES, @"xslt"));
+    T(PARTIAL(WITH(w2, @"features=ok", @"features=UNAVAILABLE"), l2, YES, @"features") && PARTIAL(WITH(w2, @"extras=8", @"extras=0"), l2, YES, @"extras") && PARTIAL(WITH(w1, @"pdf=off", @"pdf=UNAVAILABLE"), l1, YES, @"pdf"));
+    T(PARTIAL(WITH(m1, @"types=1", @"types=-1"), l1, NO, @"types") && PARTIAL(WITH(m1, @"hooks=7", @"hooks=6"), l1, NO, @"hooks") && PARTIAL(@"types=2;hooks=7;msg=-1;policy=file;us=1", l1, NO, @"msg"));
+    T(PARTIAL(WITH(w1, @"policy=file", @"policy=default"), l1, YES, @"policy") && [P(WITH(w1, @"policy=file", @"policy=default"), l3, YES) isEqual:@"partial"]);
+    // shared workers are named only with Lockdown Mode for web pages
+    T(PARTIAL(WITH(w3, @"shared=off", @"shared=UNAVAILABLE"), l3, YES, @"shared") && [P(WITH(w3, @"shared=off;", @""), l3, YES) isEqual:@"outdated"] && [P(WITH(w2, @"extras=8", @"extras=8;shared=off"), l2, YES) isEqual:@"outdated"]);
+    // the policy wants features off, but the page process never read it; fewer extras are normal on other versions
+    T([P(WITH(w2, @"off=3;extras=8", @"off=0;extras=0"), l2, YES) isEqual:@"outdated"] && !P(WITH(w2, @"extras=8", @"extras=5"), l2, YES));
+    // two switches for WebGL everywhere: from 17.0 one covers both versions and the other WebGPU. MathML has none before 15.4, and the IOKit switch exists in 16.x only
+#define AT(state, p, os) HStateProblem(p, state, os, YES, YES)
+    T(!AT(w2, l2, @"17.0") && [AT(WITH(w2, @"off=3", @"off=2"), l2, @"17.0") isEqual:@"outdated"] && !AT(w2, l2, @"26.0") && !AT(w3, l3, @"17.0"));
+    T(!AT(WITH(w3, @"off=5", @"off=4"), l3, @"15.3") && !AT(w3, l3, @"15.4") && [AT(w3, l3, @"15.3") isEqual:@"outdated"]);
+    T(!AT(WITH(w1, @"iokit=denied", @"iokit=system"), l1, @"17.0") && !AT(WITH(WITH(w1, @"iokit=denied", @"iokit=none"), @"pdf=off", @"pdf=none"), l1, @"15.8"));
+    T([HMitigationStates(l1, HLibAll, @"15.8")[@"WEB_PDF_OFF"] isEqual:@"ios"] && [HMitigationStates(l1, HLibAll, @"16.0")[@"WEB_PDF_OFF"] isEqual:@"active"]);
+    T([HMitigationStates(l1, HLibAll, @"15.8")[@"WEB_SANDBOX_IOKIT"] isEqual:@"ios"] && [HMitigationStates(l1, HLibAll, @"16.0")[@"WEB_SANDBOX_IOKIT"] isEqual:@"active"] && [HMitigationStates(off, 0, @"17.0")[@"WEB_SANDBOX_IOKIT"] isEqual:@"active"]);
+    // a setting that was changed after the start
+    T([P(w1, HBuildPolicy(@{@"web_sandbox": @NO}, 0, w), YES) isEqual:@"outdated"] && [P(w2, HBuildPolicy(@{@"level": @2, @"web_xslt": @YES}, 0, w), YES) isEqual:@"outdated"]);
+    T([P(WITH(w1, @"features=ok", @"features=UNAVAILABLE"), l1, YES) isEqual:@"outdated"] && [P(w2, HBuildPolicy(@{@"level": @2, @"web_extras": @YES}, 0, w), YES) isEqual:@"outdated"]);
+    // types=2: the list belongs to iOS or to the app, whatever media.types says
+    NSDictionary *noTypes = HBuildPolicy(@{@"media_types": @NO}, 0, w);
+    T(!P(@"types=2;hooks=7;msg=2;policy=file;us=1", l1, NO) && !P(@"types=2;hooks=7;msg=2;policy=file;us=1", noTypes, NO) && [P(m1, noTypes, NO) isEqual:@"outdated"] && [P(w1, noTypes, YES) isEqual:@"outdated"] && !P(WITH(WITH(w1, @"pdf=off;", @""), @"types=1", @"types=0"), noTypes, YES) && !P(WITH(w1, @"types=1", @"types=2"), l1, YES));
+    T([P(@"types=2;hooks=7;msg=1;policy=file;us=1", l2, NO) isEqual:@"outdated"] && !P(@"types=2;hooks=7;msg=2;policy=file;us=1", l2, NO));
+    // a repair that Apple's own fix replaces on later versions still counts where it works
+    for (NSString *m in @[@"WEB_ANIMATION", @"WEB_HISTORY", @"WEB_COLOR"]) {
+        NSDictionary *one = @{@"m": @[m], @"s": @{@"1": @"repaired", @"2": @"repaired", @"3": @"repaired", @"4": @"repaired"}};
+        NSString *os = [m isEqual:@"WEB_COLOR"] ? @"16.4" : @"15.1";
+        for (NSInteger l = 1; l <= HISN_LEVELS; l++) T([HEffectiveStatus(one, HLevelDefaults(l), HActiveMitigations(HLevelDefaults(l), HLibAll, os), os) isEqual:@"repaired"]);
+        T([HEffectiveStatus(one, HLevelDefaults(1), HActiveMitigations(HLevelDefaults(1), HLibAll & ~HLibFunctions, os), os) isEqual:@"none"]);
+    }
+    // the compatibility report: no name of an app, nothing that the policy did not change
+    NSDictionary *own = HBuildPolicy(@{@"level": @2, @"web_webgl": @YES, @"exclude": @[@"net.secret", @"b.c"]}, 0, w);
+    NSMutableDictionary *facts = [@{@"hisn": @"1.0.0", @"os": @"16.5", @"build": @"20F66", @"model": @"iPhone14,7", @"cpu": @"arm64e", @"jailbreak": @"Dopamine=3.0.13", @"state": @"on", @"policy": own, @"installed": @(HLibAll & ~HLibExtras),
+        @"missing": @[@"__ZN6WebKit17WebPreferencesKey16webGPUEnabledKeyEv", @"__ZN7WebCoreL23jsKeyframeEffect_targetEPN3JSC14JSGlobalObjectE", @"__ZN7WebCore11FrameLoader18loadInSameDocumentERKN3WTF3URLE", @"odd"], @"services": @0,
+        @"fixes": @[@{@"key": @"net.brotli", @"on": @YES, @"covered": @3, @"waiting": @2, @"failed": @1}, @{@"key": @"msg.resend", @"on": @NO, @"covered": @0, @"waiting": @0, @"failed": @0}],
+        @"rows": @[@{@"kind": @"web", @"result": @"active", @"problems": @[], @"process": @"secret"}, @{@"kind": @"web", @"result": @"partial", @"problems": @[@"extras"]}, @{@"kind": @"web", @"result": @"active", @"problems": @[]}]} mutableCopy];
+    NSArray *lines = HReportLines(facts);
+    NSString *all = [lines componentsJoinedByString:@"\n"];
+    for (NSString *l in @[@"Hisn report 1", @"ios 16.5 20F66", @"device iPhone14,7 arm64e", @"jailbreak Dopamine=3.0.13", @"state on", @"settings level=2 web.webgl=1 exclude=2", @"missing webGPUEnabledKey jsKeyframeEffect_target FrameLoader.loadInSameDocument odd", @"fixes net.brotli=3/2/1", @"pages active=2 partial=1", @"messages none", @"trouble extras"]) T([lines containsObject:l]);
+    T([all containsString:@"not WEB_ANIMATION=ios WEB_EXTRAS_OFF=symbols WEB_HISTORY=ios\n"] && [all containsString:@"WEB_JIT_OPT_OFF"] && ![all containsString:@"WEB_WEBGL_OFF"] && ![all containsString:@"SCAN"] && ![all containsString:@"secret"] && ![all containsString:@"services"]);
+    T(![all containsString:@"unapplied"] && ![all containsString:@"higher"] && ![all containsString:@"\napps "]);
+    facts[@"services"] = @2; facts[@"unapplied"] = @[@"lock.screen"]; facts[@"policy"] = l1; facts[@"installed"] = @(HLibAll & ~(HLibExtras | HLibWebGL | HLibLockdown));
+    facts[@"rows"] = @[@{@"kind": @"app", @"result": @"active", @"problems": @[], @"bundle": @"com.apple.MobileSMS"}, @{@"kind": @"app", @"result": @"outdated", @"problems": @[], @"bundle": @"net.whatsapp.WhatsApp"}];
+    lines = HReportLines(facts);
+    for (NSString *l in @[@"services old=2", @"unapplied lock.screen", @"higher WEB_EXTRAS_OFF=symbols WEB_WEBGL_OFF=symbols", @"pages none", @"messages active=1", @"apps outdated=1"]) if (![lines containsObject:l]) { fails++; printf("FAIL report line %s\n", l.UTF8String); }
+    T(![[lines componentsJoinedByString:@" "] containsString:@"whatsapp"]);
+    NSDictionary *tried = @{@"devices": @[@{@"ios": @"16.5", @"cpu": @"arm64e", @"confirmed": @YES}, @{@"ios": @"17.0", @"cpu": @"arm64e", @"confirmed": @NO}, @5]};
+    T(HConfirmed(tried, @"16.5.0", @"arm64e") && !HConfirmed(tried, @"16.5", @"arm64") && !HConfirmed(tried, @"17.0", @"arm64e") && !HConfirmed(@[], @"16.5", @"arm64e") && !HConfirmed(nil, @"16.5", @"arm64e"));
+    T([HProcessor() hasPrefix:@"arm64"]);
+    T(HPathInside(@"/a/b/c", @"/a/b/") && !HPathInside(@"/a/bc", @"/a/b"));
+    printf(fails ? "%d test(s) failed\n" : "all tests passed\n", fails);
+    return fails != 0;
+} }

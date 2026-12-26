@@ -1,0 +1,23 @@
+# Reads a compatibility report and answers what it shows. It counts nothing: a maintainer does that (CONTRIBUTING.md).
+# The text of the issue is from a stranger, so it is only ever read from the event file by reports.py, never placed in a
+# command.
+name: report
+on:
+  issues: { types: [opened, edited] }
+permissions:
+  contents: read
+  issues: write
+concurrency: { group: "report-${{ github.event.issue.number }}", cancel-in-progress: true }
+jobs:
+  answer:
+    if: contains(github.event.issue.body, 'Hisn report ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Read the report
+        run: python3 -I tests/compat/reports.py check --event "$GITHUB_EVENT_PATH" >"$RUNNER_TEMP/answer.md" || [ $? = 3 ]   # 3 means that it cannot be read, and the answer says why
+      - name: Answer
+        env: { GH_TOKEN: "${{ github.token }}", NUMBER: "${{ github.event.issue.number }}" }
+        run: gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body-file "$RUNNER_TEMP/answer.md"

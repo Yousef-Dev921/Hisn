@@ -1,0 +1,8 @@
+.theos/
+packages/
+tests/verify/build/
+tests/fixes/build/
+tests/libraries/build/
+.DS_Store
+__pycache__/
+*.pyc

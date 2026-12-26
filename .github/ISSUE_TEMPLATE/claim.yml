@@ -1,0 +1,22 @@
+name: Wrong or missing CVE
+description: The list says too much or too little about a flaw, or lacks it
+body:
+  - type: input
+    id: cve
+    attributes:
+      label: "CVE"
+      placeholder: "CVE-2025-43300"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: "What is wrong, and how do you know?"
+      description: "Link Apple's advisory or the published fix. Please no exploits and no links to them."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "iOS version, if it concerns only some"
+      placeholder: "15.0 to 15.3"

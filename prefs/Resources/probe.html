@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><body><script>
+// Loaded without a network by the page "Compatibility Report" (HisnProbe.m): which web features exist here, and do ordinary
+// pages behave as they should? 3D previews (AR) and going back cannot be tried here: Settings has neither. The names go into the report; tests/compat/reports.py compares them with the level.
+const limit = p => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Error('timeout')), 2500))]);
+const el = n => document.createElement(n), has = n => typeof window[n] !== 'undefined';
+const picture = src => new Promise(yes => { const i = new Image; i.onload = () => yes(i.width > 0); i.onerror = () => yes(false); i.src = src; });
+const put = html => { const d = el('div'); d.innerHTML = html; document.body.append(d); return d; };
+
+const features = {
+  wasm: () => new WebAssembly.Instance(new WebAssembly.Module(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,127,3,2,1,0,7,5,1,1,102,0,0,10,6,1,4,0,65,42,11]))).exports.f() === 42,
+  webgl: () => { const g = el('canvas').getContext('webgl'), p = new Uint8Array(4); g.clearColor(1, 0, 0, 1); g.clear(g.COLOR_BUFFER_BIT); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p); return p[0] === 255; },
+  webgl2: () => !!el('canvas').getContext('webgl2'),
+  webgpu: () => !!navigator.gpu,
+  webaudio: async () => { const c = new OfflineAudioContext(1, 64, 44100), o = c.createOscillator(); o.connect(c.destination); o.start(); return (await c.startRendering()).length === 64; },
+  webrtc: async () => { const p = new RTCPeerConnection; p.createDataChannel('x'); const o = await p.createOffer(); p.close(); return !!o.sdp; },
+  'encoded-transform': () => has('RTCRtpScriptTransform'),
+  xslt: () => { const xml = s => new DOMParser().parseFromString(s, 'application/xml'), p = new XSLTProcessor;
+    p.importStylesheet(xml('<x:stylesheet version="1.0" xmlns:x="http://www.w3.org/1999/XSL/Transform"><x:template match="/"><b>done</b></x:template></x:stylesheet>'));
+    return p.transformToFragment(xml('<a/>'), document).textContent === 'done'; },
+  mathml: () => put('<math><mspace width="100px" height="9px"/></math>').querySelector('mspace').getBoundingClientRect().width > 90,
+  indexeddb: () => new Promise((yes, no) => { const q = indexedDB.open('hisn'); q.onsuccess = () => { q.result.close(); yes(true); }; q.onerror = no; }),
+  'broadcast-channel': () => has('BroadcastChannel'),
+  'offscreen-canvas': () => has('OffscreenCanvas'),
+  'suggestion-list': () => !!put('<input list="dl"><datalist id="dl"><option value="a"></datalist>').firstChild.list,
+  'speech-input': () => has('webkitSpeechRecognition'),
+  'folder-upload': () => 'webkitdirectory' in el('input'),
+  'shared-worker': () => has('SharedWorker'),
+  webcodecs: () => has('VideoDecoder'),
+  camera: () => !!navigator.mediaDevices,
+  'read-file': () => new Promise(yes => { const f = new FileReader; f.onload = () => yes(f.result === 'hi'); f.readAsText(new Blob(['hi'])); }),
+  'pdf-picture': () => picture('data:application/pdf;base64,' + btoa('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 9 9]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF')),
+};
+
+const committed = o => { const d = put('').appendChild(el('p')), a = d.animate(o, { duration: 9, fill: 'both' }); a.finish(); a.commitStyles(); return d; };
+const drawn = async type => { const c = el('canvas'); c.width = c.height = 9; c.getContext('2d').fillRect(0, 0, 9, 9); const u = c.toDataURL(type); return u.startsWith('data:' + type) && picture(u); };
+const ordinary = {   // these have to work at every level
+  png: () => drawn('image/png'), jpeg: () => drawn('image/jpeg'),
+  gif: () => picture('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'),
+  webp: () => picture('data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=='),
+  svg: () => picture('data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><rect width="9" height="9"/></svg>')),
+  canvas: () => { const x = el('canvas').getContext('2d'); x.fillStyle = '#0f0'; x.fillRect(0, 0, 4, 4); return x.getImageData(1, 1, 1, 1).data[1] === 255; },
+  text: () => { const x = el('canvas').getContext('2d'); x.font = '40px serif'; x.fillText('درع gß漢', 4, 44); return x.getImageData(0, 0, 200, 60).data.some(v => v) && x.measureText('mm').width > 20; },
+  worker: () => new Promise((yes, no) => { const w = new Worker(URL.createObjectURL(new Blob(['postMessage(1+1)']))); w.onmessage = e => yes(e.data === 2); w.onerror = no; }),
+  animation: () => committed({ opacity: [0, .25] }).style.opacity === '0.25' && committed({ marginLeft: ['0px', '80px'] }).style.marginLeft === '80px',
+  regex: () => /\p{Script=Arabic}+/u.test('درع') && 'a1b22'.replace(/\d+/g, m => '<' + m + '>') === 'a<1>b<22>',
+  numbers: () => { let s = 0; for (let i = 0; i < 3e5; i++) s = (s + i * 7) % 1000003; return s === 5006; },
+};
+
+async function hisn() {
+  const answer = { on: [], off: [], odd: [] }, ask = async f => { try { return !!await limit(Promise.resolve().then(f)); } catch (e) { return false; } };
+  for (const n in features) answer[await ask(features[n]) ? 'on' : 'off'].push(n);
+  for (const n in ordinary) if (!await ask(ordinary[n])) answer.odd.push(n);
+  return JSON.stringify(answer);
+}
+</script>

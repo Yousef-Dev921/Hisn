@@ -1,0 +1,11 @@
+#!/bin/sh
+J=/var/jb
+case "$1" in
+  remove|purge)
+    for n in apply guard respond; do
+      "$J/usr/bin/launchctl" bootout "system/com.yousef.hisn.$n" >/dev/null 2>&1 || true
+    done
+    # Undo what Hisn itself changed in iOS: Lockdown Mode for web pages, the lock screen and AirDrop.
+    "$J/usr/bin/hisnctl" cleanup || echo "Hisn: not every iOS setting could be set back (Lockdown Mode for web pages, lock screen, AirDrop). Reinstall Hisn, choose level 1 and remove it again." ;;
+esac
+exit 0

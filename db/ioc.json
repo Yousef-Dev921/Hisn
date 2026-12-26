@@ -1,0 +1,1058 @@
+{
+ "schema": 1,
+ "sources": {
+  "coruna": "https://cloud.google.com/blog/topics/threat-intelligence/coruna-powerful-ios-exploit-kit",
+  "darksword": "https://cloud.google.com/blog/topics/threat-intelligence/darksword-ios-exploit-chain"
+ },
+ "domains": [
+  {
+   "v": "26a.online",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "2s3b3rknfqtwwpo.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "3v5w1km5gv.xyz",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "4kgame.us",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "4u.game",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "62.72.21.10",
+   "src": "darksword",
+   "ctx": "GHOSTKNIFE C2 server (November 2025)"
+  },
+  {
+   "v": "65sse.668ddf.cc",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "6zvjeulzaw5c0mv.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "72.60.98.48",
+   "src": "darksword",
+   "ctx": "GHOSTKNIFE C2 server (November 2025)"
+  },
+  {
+   "v": "7ff.online",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "7fun.icu",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "7p.game",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "7uspin.us",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "8fn4957c5g986jp.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "98a.online",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "ai-scorepredict.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "ajskbnrs.xn--jor0b302fdhgwnccw8g.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "anygg.liquorfight.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "b27.icu",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "b38w09ecdejfqsf.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "bestcryptocurrency.top",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "binancealliancesintro.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "btrank.top",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "cdn.uacounter.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "cryptocurrencyworld.top",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "cy8.top",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "dbgopaxl.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "dd9l7e6ghme8pbk.xyz",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "ddus17.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "e5.malaymoil.com",
+   "src": "darksword",
+   "ctx": "DarkSword delivery used in Malaysia"
+  },
+  {
+   "v": "eg2bjo5x5r8yjb5.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "fxrhcnfwxes90q.xyz",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "gdvynopz3pa0tik.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "goanalytics.xyz",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "goodcryptocurrency.top",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "gqjs3ra34lyuvzb.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "h4k.icu",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "hfteigt3kt0sf3z.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "hui4tbh9uv9x4yi.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "i.binaner.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "ios.teegrom.top",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "iphonex.mjdqw.cn",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "k96.icu",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "kanav.blog",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "land.777bingos.xyz",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "land.77bingos.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "land.bingo777.now",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "lddx3z2d72aa8i6.xyz",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "lk4x6x2ejxaw2br.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "lsnngjyu9x6vcg0.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "m.pc6.com",
+   "src": "coruna",
+   "ctx": "delivery",
+   "note": "large third-party site; match the full URL path, not the domain alone",
+   "url": "m.pc6.com/test/tuiliu/group.html"
+  },
+  {
+   "v": "mkkku.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "n49.top",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "o08h5rhu2lu1x0q.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "ol67el6pxg03ad7.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "ose.668ddf.cc",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "osec2.668ddf.cc",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "pen0axt0u476duw.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "pepeairdrop01.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "res54allb.xn--xkrsa0078bd6d.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "rlau616jc7a7f7i.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "roy2tlop2u.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "sadjd.mijieqi.cn",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "sahibndn.io",
+   "src": "darksword",
+   "ctx": "DarkSword delivery used in Turkey"
+  },
+  {
+   "v": "seven7.to",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "seven7.vip",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "sf2bisx5nhdkygn3l.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "share.4u.game",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "share.7p.game",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "sj9ioz3a7y89cy7.xyz",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "snapshare.chat",
+   "src": "darksword",
+   "ctx": "DarkSword delivery used in Saudi Arabia"
+  },
+  {
+   "v": "so5083.tubeluck.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "spin7.icu",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "sqwas.shapelie.com",
+   "src": "darksword",
+   "ctx": "GHOSTBLADE exfiltration server"
+  },
+  {
+   "v": "static.cdncounter.net",
+   "src": "darksword",
+   "ctx": "DarkSword delivery via watering holes in Ukraine"
+  },
+  {
+   "v": "t7c.icu",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "uawwydy3qas6ykv.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "v2gmupm7o4zihc3.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "vvri8ocl4t3k8n6.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "w2a315.tubeluck.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "www.appstoreconn.com",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "xfal48cf0ies7ew.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "xittgveqaufogve.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "xjslbdt9jdijn15.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "xmmfrkq9oat1daq.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "y4w.icu",
+   "src": "coruna",
+   "ctx": "delivery"
+  },
+  {
+   "v": "yvgy29glwf72qnl.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "zcjdlb5ubkhy41u.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  },
+  {
+   "v": "ztvnhmhm4zj95w3.xyz",
+   "src": "coruna",
+   "ctx": "PLASMAGRID C2"
+  }
+ ],
+ "sha256": [
+  {
+   "hash": "2a9d21ca07244932939c6c58699448f2147992c1f49cd3bc7d067bd92cb54f3a",
+   "name": "PLASMAGRID implant com.apple.assistd",
+   "src": "coruna"
+  },
+  {
+   "hash": "18394fcc096344e0730e49a0098970b1c53c137f679cff5c7ff8902e651cd8a3",
+   "name": "PLASMAGRID module com.apple.springboard",
+   "src": "coruna"
+  },
+  {
+   "hash": "6eafd742f58db21fbaf5fd7636e6653446df04b4a5c9bca9104e5dfad34f547c",
+   "name": "PLASMAGRID module com.bitkeep.os",
+   "src": "coruna"
+  },
+  {
+   "hash": "42cc02cecd65f22a3658354c5a5efa6a6ec3d716c7fbbcd12df1d1b077d2591b",
+   "name": "PLASMAGRID module com.bitpie.wallet",
+   "src": "coruna"
+  },
+  {
+   "hash": "0dff17e3aa12c4928273c70a2e0a6fff25d3e43c0d1b71056abad34a22b03495",
+   "name": "PLASMAGRID module coin98.crypto.finance.insights",
+   "src": "coruna"
+  },
+  {
+   "hash": "05b5e4070b3b8a130b12ea96c5526b4615fcae121bb802b1a10c3a7a70f39901",
+   "name": "PLASMAGRID module org.toshi.distribution",
+   "src": "coruna"
+  },
+  {
+   "hash": "10bd8f2f8bb9595664bb9160fbc4136f1d796cb5705c551f7ab8b9b1e658085c",
+   "name": "PLASMAGRID module exodus-movement.exodus",
+   "src": "coruna"
+  },
+  {
+   "hash": "91d44c1f62fd863556aac0190cbef3b46abc4cbe880f80c580a1d258f0484c30",
+   "name": "PLASMAGRID module im.token.app",
+   "src": "coruna"
+  },
+  {
+   "hash": "721b46b43b7084b98e51ab00606f08a6ccd30b23bef5e542088f0b5706a8f780",
+   "name": "PLASMAGRID module com.kyrd.krystal.ios",
+   "src": "coruna"
+  },
+  {
+   "hash": "25a9b004cf61fb251c8d4024a8c7383a86cb30f60aa7d59ca53ce9460fcfb7de",
+   "name": "PLASMAGRID module io.metamask.MetaMask",
+   "src": "coruna"
+  },
+  {
+   "hash": "be28b40df919d3fa87ed49e51135a719bd0616c9ac346ea5f20095cb78031ed9",
+   "name": "PLASMAGRID module org.mytonwallet.app",
+   "src": "coruna"
+  },
+  {
+   "hash": "3c297829353778857edfeaed3ceeeca1bf8b60534f1979f7d442a0b03c56e541",
+   "name": "PLASMAGRID module app.phantom",
+   "src": "coruna"
+  },
+  {
+   "hash": "499f6b1e012d9bc947eea8e23635dfe6464cd7c9d99eb11d5874bd7b613297b1",
+   "name": "PLASMAGRID module com.skymavis.Genesis",
+   "src": "coruna"
+  },
+  {
+   "hash": "d517c3868c5e7808202f53fa78d827a308d94500ae9051db0a62e11f7852e802",
+   "name": "PLASMAGRID module com.solflare.mobile",
+   "src": "coruna"
+  },
+  {
+   "hash": "4dfcf5a71e5a8f27f748ac7fd7760dec0099ce338722215b4a5862b60c5b2bfd",
+   "name": "PLASMAGRID module com.global.wallet.ios",
+   "src": "coruna"
+  },
+  {
+   "hash": "d371e3bed18ee355438b166bbf3bdaf2e7c6a3af8931181b9649020553b07e7a",
+   "name": "PLASMAGRID module com.tonhub.app",
+   "src": "coruna"
+  },
+  {
+   "hash": "023e5fb71923cfa2088b9a48ad8566ff7ac92a99630add0629a5edf4679888de",
+   "name": "PLASMAGRID module com.jbig.tonkeeper",
+   "src": "coruna"
+  },
+  {
+   "hash": "f218068ea943a511b230f2a99991f6d1fbc2ac0aec7c796b261e2a26744929ac",
+   "name": "PLASMAGRID module com.tronlink.hdwallet",
+   "src": "coruna"
+  },
+  {
+   "hash": "1fb9dedf1de81d387eff4bd5e747f730dd03c440157a66f20fdb5e95f64318c0",
+   "name": "PLASMAGRID module com.sixdays.trust",
+   "src": "coruna"
+  },
+  {
+   "hash": "4dc255504a6c3ea8714ccdc95cc04138dc6c92130887274c8582b4a96ebab4a8",
+   "name": "PLASMAGRID module com.uniswap.mobile",
+   "src": "coruna"
+  },
+  {
+   "hash": "2e5a56beb63f21d9347310412ae6efb29fd3db2d3a3fc0798865a29a3c578d35",
+   "name": "GHOSTBLADE sample",
+   "src": "darksword"
+  }
+ ],
+ "paths": [
+  {
+   "v": "/var/mobile/Library/Preferences/com.plasma.photomonitor.plist",
+   "src": "coruna",
+   "ctx": "G_Backdoor_PLASMAGRID_Strings_1"
+  },
+  {
+   "v": "/private/var/tmp/wifi_passwords.txt",
+   "src": "darksword",
+   "ctx": "G_Datamine_GHOSTBLADE_1"
+  },
+  {
+   "v": "/private/var/tmp/wifi_passwords_securityd.txt",
+   "src": "darksword",
+   "ctx": "G_Datamine_GHOSTBLADE_1"
+  },
+  {
+   "v": "/tmp/<uuid>.<numbers>/STORAGE",
+   "src": "darksword",
+   "ctx": "GHOSTKNIFE working folder",
+   "pattern": true
+  },
+  {
+   "v": "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.osanalytics/DiagnosticReports/",
+   "src": "darksword",
+   "ctx": "legitimate folder that the malware empties",
+   "legit": true
+  },
+  {
+   "v": "/var/mobile/Library/Logs/CrashReporter/",
+   "src": "darksword",
+   "ctx": "legitimate folder; GHOSTKNIFE deletes crash logs here",
+   "legit": true
+  }
+ ],
+ "strings": [
+  {
+   "v": "com.plasma.appruntime.appdiscovery",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "com.plasma.appruntime.downloadmanager",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "com.plasma.appruntime.hotupdatemanager",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "com.plasma.appruntime.modulestore",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "com.plasma.appruntime.netconfig",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "com.plasma.bundlemapper",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "com.plasma.event.upload.serial",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "com.plasma.notes.monitor",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "com.plasma.photomonitor",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "com.plasma.PLProcessStateDetector",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "plasma_heartbeat_monitor",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "plasma_injection_dispatcher",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "plasma_ipc_processor",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "plasma_%@.jpg",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "/var/mobile/Library/Preferences/com.plasma.photomonitor.plist",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "helion_ipc_handler",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "PLInjectionStateInfo",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "PLExploitationInterface",
+   "src": "coruna",
+   "rule": "G_Backdoor_PLASMAGRID_Strings_1",
+   "min": 1
+  },
+  {
+   "v": "server_pub_ex",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTKNIFE_1",
+   "min": 4
+  },
+  {
+   "v": "client_pri_ds",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTKNIFE_1",
+   "min": 4
+  },
+  {
+   "v": "getfilebyExtention",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTKNIFE_1",
+   "min": 4
+  },
+  {
+   "v": "getContOfFilesForModule",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTKNIFE_1",
+   "min": 4
+  },
+  {
+   "v": "carPlayConnectionState",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTKNIFE_1",
+   "min": 4
+  },
+  {
+   "v": "saveRecordingApp",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTKNIFE_1",
+   "min": 4
+  },
+  {
+   "v": "getLastItemBack",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTKNIFE_1",
+   "min": 4
+  },
+  {
+   "v": "the inherted class",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTKNIFE_1",
+   "min": 4
+  },
+  {
+   "v": "passExtetion",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTKNIFE_1",
+   "min": 4
+  },
+  {
+   "v": "sendDeviceInfoJson",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTSABER_1",
+   "min": 4
+  },
+  {
+   "v": "merge2AppLists",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTSABER_1",
+   "min": 4
+  },
+  {
+   "v": "send_command_to_upper_process",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTSABER_1",
+   "min": 4
+  },
+  {
+   "v": "ChangeStatusCheckSleepInterval",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTSABER_1",
+   "min": 4
+  },
+  {
+   "v": "SendRegEx",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTSABER_1",
+   "min": 4
+  },
+  {
+   "v": "evalJsResponse.json",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTSABER_1",
+   "min": 4
+  },
+  {
+   "v": "sendSimpleUploadJsonObject",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTSABER_1",
+   "min": 4
+  },
+  {
+   "v": "device_info_all",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTSABER_1",
+   "min": 4
+  },
+  {
+   "v": "getPayloadForSimpleStatusRequest",
+   "src": "darksword",
+   "rule": "G_Backdoor_GHOSTSABER_1",
+   "min": 4
+  },
+  {
+   "v": "/private/var/tmp/wifi_passwords.txt",
+   "src": "darksword",
+   "rule": "G_Datamine_GHOSTBLADE_1",
+   "min": 3
+  },
+  {
+   "v": "/private/var/tmp/wifi_passwords_securityd.txt",
+   "src": "darksword",
+   "rule": "G_Datamine_GHOSTBLADE_1",
+   "min": 3
+  },
+  {
+   "v": "/.com.apple.mobile_container_manager.metadata.plist",
+   "src": "darksword",
+   "rule": "G_Datamine_GHOSTBLADE_1",
+   "min": 3
+  },
+  {
+   "v": "X-Device-UUID: ${",
+   "src": "darksword",
+   "rule": "G_Datamine_GHOSTBLADE_1",
+   "min": 3
+  },
+  {
+   "v": "/installed_apps.txt",
+   "src": "darksword",
+   "rule": "G_Datamine_GHOSTBLADE_1",
+   "min": 3
+  },
+  {
+   "v": "icloud_dump_",
+   "src": "darksword",
+   "rule": "G_Datamine_GHOSTBLADE_1",
+   "min": 3
+  },
+  {
+   "v": "src/InjectJS.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/Chain/Chain.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/Chain/Native.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/Chain/OffsetsStruct.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/Driver/Driver.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/Driver/DriverNewThread.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/Driver/Offsets.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/Driver/OffsetsTable.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/JSUtils/FileUtils.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/JSUtils/Logger.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/JSUtils/Utils.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/Exception.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/ExceptionMessageStruct.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/ExceptionReplyStruct.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/MachMsgHeaderStruct.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/PAC.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/PortRightInserter.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/RegistersStruct.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/RemoteCall.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/Sandbox.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/SelfTaskStruct.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/Task.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/TaskRop.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/Thread.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/ThreadState.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/VM.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/VmMapEntry.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/VMObject.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/VmPackingParams.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/libs/TaskRop/VMShmem.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  },
+  {
+   "v": "src/MigFilterBypassThread.js",
+   "src": "darksword",
+   "rule": "G_Hunting_DarkSwordExploitChain_ImplantLib_FilePaths_1",
+   "min": 1
+  }
+ ],
+ "processes": [
+  {
+   "v": "powerd",
+   "src": "coruna",
+   "ctx": "PLASMAGRID loader injects itself here",
+   "legit": true
+  },
+  {
+   "v": "com.apple.assistd",
+   "src": "coruna",
+   "ctx": "identifier used by the implant; also a legitimate Apple name, never a finding alone",
+   "legit": true
+  },
+  {
+   "v": "mediaplaybackd",
+   "src": "darksword",
+   "ctx": "sandbox escape pivot; crashes are weak evidence only",
+   "legit": true
+  }
+ ]
+}

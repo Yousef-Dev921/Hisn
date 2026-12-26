@@ -1,0 +1,27 @@
+name: Compatibility report
+description: Show what works on your iPhone or iPad and iOS version
+title: "Compatibility: iOS "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        1. On your device, open a website in Safari and open Messages.
+        2. Open **Settings → Hisn → Help Improve Hisn** and copy the text. It has no names of apps, accounts or files. This post is public.
+        3. Put the text below and send the form.
+
+        Within a few minutes, an automatic reply says what the report shows and what is still missing. You can edit your post and put a new report in the same field.
+
+        Two complete reports without a problem, from two people, confirm a version for one kind of processor. [Most wanted reports](https://github.com/Yousef-Dev921/Hisn/blob/main/docs/VERSIONS.md#most-wanted-reports)
+  - type: textarea
+    id: report
+    attributes:
+      label: "Report"
+      description: "From \"Hisn report 1\" to \"end\""
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Anything that does not work as before"
+      description: "For example a site, an app, previews in Messages, backups or battery. Leave it empty if everything is fine."

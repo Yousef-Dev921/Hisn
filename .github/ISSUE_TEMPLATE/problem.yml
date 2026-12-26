@@ -1,0 +1,45 @@
+name: Something stopped working
+description: A site, an app or a picture behaves differently with Hisn
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happens, and what did you expect?"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: "Device and iOS version"
+      placeholder: "iPhone 14, iOS 16.5, Dopamine 3.0.13"
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: "Level"
+      options:
+        - "1 Balanced"
+        - "2 Enhanced"
+        - "3 Strong"
+        - "4 Maximum"
+        - "Personal Setup, or changed in Advanced"
+    validations:
+      required: true
+  - type: dropdown
+    id: without-hisn
+    attributes:
+      label: "Does it work with Hisn turned off?"
+      description: "Settings → Hisn → Protection, or `hisnctl disable`. Then close the app and open it again."
+      options:
+        - "Yes, it works then"
+        - "No, it is the same"
+        - "Not tried"
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: "Report"
+      description: "The text from Settings → Hisn → Help Improve Hisn, or from `hisnctl report`. It names your device model, iOS version and Hisn's settings, but no apps, accounts or files."
+      render: text

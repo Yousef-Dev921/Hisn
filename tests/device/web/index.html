@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Hisn check</title>
+<pre id="out">running</pre>
+<script>
+const limit = (p, ms = 4000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(Error('timeout')), ms))]).catch(e => String(e.message || e));
+const wait = ms => new Promise(k => setTimeout(k, ms));
+const picture = src => limit(new Promise((yes, no) => { const i = new Image; i.onload = () => yes(true); i.onerror = () => yes(false); i.src = src; }));
+
+function numbers() {            // the same loop is several times slower without the optimizing compilers
+  const f = n => { let a = 1, b = 0; for (let i = 1; i < n; i++) { a = (a * 1.0000001 + i % 7) % 1000; b += a * .5; } return b; };
+  f(1e6);
+  let best = 1e9;
+  for (let k = 0; k < 3; k++) { const t = performance.now(); f(1e7); best = Math.min(best, performance.now() - t); }
+  return Math.round(best);
+}
+async function font() {
+  try {
+    const f = new FontFace('T', 'url(font.ttf)'); await f.load(); document.fonts.add(f);
+    const w = name => { const c = document.createElement('canvas').getContext('2d'); c.font = '40px ' + name; return c.measureText('mmmiii').width; };
+    return w('T, monospace') !== w('monospace');
+  } catch (e) { return false; }
+}
+async function framed(name) {   // a stylesheet named by the document itself
+  const f = document.createElement('iframe'); f.src = name; document.body.append(f);
+  await limit(new Promise(k => f.onload = k), 1500); await wait(250);
+  const done = !!f.contentDocument.getElementById('out'); f.remove(); return done;
+}
+async function scripted() {
+  try {
+    const xml = s => new DOMParser().parseFromString(s, 'application/xml'), p = new XSLTProcessor();
+    p.importStylesheet(xml(await (await fetch('sheet.xsl')).text()));
+    const r = p.transformToFragment(xml('<a/>'), document); return !!(r && r.textContent.includes('TRANSFORMED'));
+  } catch (e) { return false; }
+}
+async function serviceWorker() {
+  if (!navigator.serviceWorker) return null;
+  const g = await navigator.serviceWorker.register('worker.js?' + Date.now());
+  while (!g.active) await wait(50);
+  const c = new MessageChannel, r = await new Promise(k => { c.port1.onmessage = e => k(e.data); g.active.postMessage(1, [c.port2]); });
+  await g.unregister(); return r;
+}
+function suggestions() {
+  const d = document.createElement('div'); d.innerHTML = '<input list="dl"><datalist id="dl"><option value="a"></datalist>'; document.body.append(d);
+  const on = !!d.firstChild.list; d.remove(); return on;
+}
+(async () => {
+  const has = n => typeof window[n] !== 'undefined', el = n => document.createElement(n), r = { id: String(Math.random()).slice(2), page: {} };
+  for (const n of ['WebAssembly', 'AudioContext', 'webkitAudioContext', 'OfflineAudioContext', 'RTCPeerConnection', 'webkitRTCPeerConnection', 'indexedDB', 'VideoDecoder', 'VideoEncoder',
+    'BroadcastChannel', 'OffscreenCanvas', 'webkitSpeechRecognition', 'HTMLDataListElement', 'SharedWorker']) r.page[n] = has(n);
+  Object.assign(r.page, {
+    WebGL: !!el('canvas').getContext('webgl'), WebGL2: !!el('canvas').getContext('webgl2'), WebGPU: 'gpu' in navigator,
+    mediaDevices: !!navigator.mediaDevices, serviceWorker: 'serviceWorker' in navigator,
+    folderUpload: 'webkitdirectory' in el('input'), suggestionList: suggestions(), arLink: el('a').relList.supports('ar'),
+    webFont: await font(), goodWebP: await picture('good.webp'), malformedWebP: await picture('malformed.webp'), pdfPicture: await picture('page.pdf'),
+    xsltScript: await scripted(), xsltFile: await framed('xslt_file.xml'), xsltId: await framed('xslt_id.xml'), xsltXmlId: await framed('xslt_xmlid.xml'),
+  });
+  r.worker = await limit(new Promise(k => { const w = new Worker('worker.js'); w.onmessage = e => k(e.data); w.postMessage(1); }));
+  r.sharedWorker = has('SharedWorker') ? await limit(new Promise(k => { const w = new SharedWorker('worker.js?' + Date.now()); w.port.onmessage = e => k(e.data); w.port.start(); })) : null;
+  r.serviceWorker = await limit(serviceWorker());
+  const a = el('a'); a.href = '#x'; a.ping = '/ping?' + r.id; document.body.append(a); a.click(); await wait(600);
+  r.page.numbersMs = numbers();
+  const answer = await (await fetch('/report', { method: 'POST', body: JSON.stringify(r) })).text();
+  document.getElementById('out').textContent = answer;
+})();
+</script>

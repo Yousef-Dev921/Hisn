@@ -1,0 +1,14 @@
+#!/bin/sh
+# perms-backup.plist is kept on remove so that `harden --undo` stays possible after reinstalling.
+E=/var/jb/etc/hisn
+P=/var/mobile/Library/Preferences/com.yousef.hisn
+case "$1" in
+  remove|purge)
+    rm -f "$E/policy.conf" "$E/symbols.conf" "$E/disabled" "$E/.lock-respond" "$P.request.plist" "$P.result-verify.json" "$P.result-safety.json" "$P.result-restart.json" ;;
+esac
+if [ "$1" = purge ]; then
+  rm -f "$P.plist"
+  # state.plist is still there only if a setting of iOS could not be set back; a later installation needs it.
+  if [ -e "$E/state.plist" ]; then rm -f "$E/perms-backup.plist" "$E/.lock"; else rm -rf "$E"; fi
+fi
+exit 0

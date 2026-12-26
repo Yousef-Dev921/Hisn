@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key><string>com.yousef.hisn.respond</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/var/jb/usr/bin/hisnctl</string>
+		<string>respond</string>
+	</array>
+	<key>WatchPaths</key>
+	<array>
+		<string>/var/mobile/Library/Preferences/com.yousef.hisn.request.plist</string>
+	</array>
+	<key>ThrottleInterval</key><integer>2</integer>
+	<key>ProcessType</key><string>Interactive</string>
+</dict>
+</plist>

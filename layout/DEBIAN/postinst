@@ -1,0 +1,29 @@
+#!/bin/sh
+# Nothing here may fail the installation: without a policy file the libraries use safe built-in defaults.
+J=/var/jb
+E="$J/etc/hisn"
+[ -e "$E/policy.conf" ] || new=1   # `remove` deletes it
+mkdir -p "$E" && chown root:wheel "$E" && chmod 755 "$E"
+rm -f "$E/symbols.conf"   # a new version may need other symbols
+# A shut-off by an earlier version's crash guard ends with this version; one chosen by the user stays.
+grep -q '^automatic:' "$E/disabled" 2>/dev/null && rm -f "$E/disabled"
+"$J/usr/bin/hisnctl" apply || echo "Hisn: the settings could not be applied. Run as root: hisnctl apply"
+touch -c "$E/policy.conf"    # the guard ignores crashes from before this moment
+for n in apply guard respond; do
+  L="com.yousef.hisn.$n"; PL="$J/Library/LaunchDaemons/$L.plist"
+  chown root:wheel "$PL" && chmod 644 "$PL"
+  "$J/usr/bin/launchctl" bootout "system/$L" >/dev/null 2>&1
+  ok=0
+  for try in 1 2 3 4 5; do   # launchd needs a moment to drop the old job; until then it also still answers "print"
+    "$J/usr/bin/launchctl" bootstrap system "$PL" >/dev/null 2>&1 && { ok=1; break; }
+    sleep 1
+  done
+  [ $ok = 1 ] || { "$J/usr/bin/launchctl" print "system/$L" >/dev/null 2>&1 && ok=1; }
+  [ $ok = 1 ] || echo "Hisn: background job $L did not start. Restart the userspace, or changes and checks in Settings do not work."
+done
+# The repairs reach services that are already running only after a restart of the userspace. ElleKit asks the
+# same way.
+if [ -n "$CYDIA" ] && [ "${CYDIA#* }" = 1 ] && [ "$new" = 1 ]; then
+  echo "finish:usreboot" >&"${CYDIA%% *}"
+fi
+exit 0

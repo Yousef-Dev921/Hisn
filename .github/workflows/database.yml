@@ -1,0 +1,63 @@
+# Reads Apple's advisories again and opens a pull request if something changed. A person reviews it.
+# Twice a week, because GitHub deletes a cache that nobody used for seven days.
+name: database
+on:
+  schedule: [{ cron: "17 5 * * 1,4" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: { group: database }
+env:
+  ADVISORIES: advisories
+  BRANCH: database-update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Advisories from earlier runs
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: "${{ env.ADVISORIES }}", key: "advisories-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: advisories- }
+      - name: Fetch what is new or older than four weeks
+        run: |
+          mkdir -p "$ADVISORIES"
+          find "$ADVISORIES" -name 'a_*.html' -mtime +28 -delete
+          for try in 1 2 3 4 5; do   # Apple slows many requests down
+            if python3 -I db/tools/fetch_advisories.py "$ADVISORIES"; then exit 0; fi
+            sleep $((try * 60))
+          done
+          exit 1   # the next run continues with what is there
+      - name: Keep the advisories
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: { path: "${{ env.ADVISORIES }}", key: "advisories-${{ github.run_id }}-${{ github.run_attempt }}" }
+      - name: Rebuild
+        run: |
+          test -s "$ADVISORIES/kev.json"
+          python3 -I db/tools/build_db.py "$ADVISORIES" --generated "$(python3 -c 'import json; print(json.load(open("db/hisn-db.json"))["generated"])')"
+          if git diff --quiet; then echo "nothing new"; exit 0; fi
+          python3 -I db/tools/build_db.py "$ADVISORIES"
+          python3 db/tools/make_coverage.py
+          {
+            echo "New or changed entries in Apple's security advisories. New CVEs start with the automatic rules; check any that deserve better evidence."
+            echo
+            if python3 db/tools/test_db.py >"$RUNNER_TEMP/test.txt" 2>&1; then echo "\`test_db.py\` passed."; else
+              echo "**\`test_db.py\` failed.** Correct this before merging:"
+              echo; echo '~~~text'; tail -c 6000 "$RUNNER_TEMP/test.txt"; echo; echo '~~~'
+            fi
+          } >"$RUNNER_TEMP/text.md"
+      - name: Pull request
+        env: { GH_TOKEN: "${{ github.token }}", OWNER_ID: "${{ github.repository_owner_id }}" }
+        run: |
+          if git diff --quiet; then exit 0; fi
+          read -r number commits < <(gh pr list --head "$BRANCH" --state open --json number,commits --jq '.[0] // empty | "\(.number) \(.commits | length)"') || true
+          if [ "${commits:-1}" -gt 1 ]; then echo "somebody is working on pull request $number"; exit 0; fi
+          git config user.name "$GITHUB_REPOSITORY_OWNER"
+          git config user.email "$OWNER_ID+$GITHUB_REPOSITORY_OWNER@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -am "Update the vulnerability database"
+          git push --force origin "$BRANCH"
+          if [ -n "${number:-}" ]; then gh pr edit "$number" --body-file "$RUNNER_TEMP/text.md"
+          else gh pr create --head "$BRANCH" --title "Update the vulnerability database" --body-file "$RUNNER_TEMP/text.md"; fi

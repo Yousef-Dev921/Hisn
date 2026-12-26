@@ -1,0 +1,5 @@
+{ Filter = { Bundles = (
+    "com.apple.WebKit.WebContent", "com.apple.WebKit.WebContent.CaptivePortal",
+    "com.apple.WebKit.WebContent.Service", "com.apple.WebKit.WebContent.CaptivePortal.Service",
+    "com.apple.WebKit.WebContentExtension", "com.apple.WebKit.WebContentExtension.CaptivePortal"
+); }; }

@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""Write docs/COVERAGE.md, docs/VERSIONS.md and the CVE counts in the README files from hisn-db.json.
+
+usage: python3 make_coverage.py [--check | --version IOS]
+--version prints every CVE that this iOS version has no fix for ("!" = used in attacks) and its status at each level.
+In a README, <!--16.5:2:blocked-->107<!----> is replaced by the count for that iOS version, level and status
+("xblocked": only flaws used in attacks), <!--16.5:open--> by the flaws without a fix, <!--year:2024--> by the CVEs of a year,
+and <!--used:1:blocked--> by the names of the flaws used in attacks that have this status from level 1 on, on any iOS version.
+"""
+import collections
+import glob
+import json
+import os
+import re
+import signal
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import build_db as b  # noqa: E402
+
+OUT = os.path.join(b.DB, "..", "docs", "COVERAGE.md")
+OUT_VERSIONS = os.path.join(b.DB, "..", "docs", "VERSIONS.md")
+REPO = "https://github.com/Yousef-Dev921/Hisn"
+REPORT = REPO + "/issues/new?template=version.yml"   # the form for a compatibility report
+TESTED = "16.5"
+LEVELS = range(1, len(b.LEVELS) + 1)
+VERSIONS = ("15.4.1", "15.8.6", "16.5", "16.6.1", "17.0", "17.3.1", "18.7.1", "26.0.1")
+WORD = {"blocked": "Closed", "repaired": "Repaired", "reduced": "Harder", "detect": "Traces", "none": "–"}
+RANK = {s: i for i, s in enumerate(b.STATUS)}
+# id: (heading, first level, what was tried on the iPhone 14 with iOS 16.5)
+MITIGATIONS = collections.OrderedDict([
+    ("NET_TLS_LEAF", ("Repair: server certificates (TLS)", 1, "An unreadable first certificate is refused; ten HTTPS sites behave as before")),
+    ("NET_BROTLI", ("Repair: compressed web data (brotli)", 1, "Google's corrected decoder is in place in apps and web pages; downloads are identical with and without it")),
+    ("TEXT_GLYPHS", ("Repair: drawing of letters", 1, "The check is in place; 16 texts in four fonts and four sizes are identical with and without it")),
+    ("WEB_ANIMATION", ("Repair: animations on web pages (up to iOS 16.4)", 1, "iOS 16.5 has Apple's fix, so a copy of the repair took the iPhone for iOS 16.4: it was in place, and 21 ordinary uses of animations gave the same answers with and without it")),
+    ("WEB_HISTORY", ("Repair: history of web pages (iOS 15.0 to 15.3)", 1, "Not tried on a device: iOS 16.5 no longer has the faulty function. Its decision was tested on the Mac")),
+    ("WEB_COLOR", ("Repair: colours in WebGL (iOS 16.4 to 17.2)", 1, "The repair is in place, and 15 drawings are identical with and without it, two of them with a change of the colour space, which the repair caught every time")),
+    ("BACKUP_FILES", ("Repair: databases in backups", 1, "In place in iOS's own backup service. In a test program, Apple's backup code copies 24 ordinary databases to the same content with and without it, no longer opens files that somebody sent, and still leaves out what was deleted. A whole backup was not compared")),
+    ("MSG_RESEND", ("Repair: iMessage sends again only what you wrote", 1, "The check is in place in iOS's own iMessage service; its decision was tested on the Mac")),
+    ("LOCK_USB", ("Repair: USB accessories stay blocked on a locked iPhone", 1, "The check is in place in iOS's own settings service, and other settings can still be changed; its decision on a locked iPhone was tested on the Mac")),
+    ("WEB_JIT_OPT_OFF", ("Optimizing compilers off (DFG and FTL for JavaScript, OMG for WebAssembly)", 1, "Loops take 2 to 10 times as long in JavaScript and twice as long in WebAssembly, so the compilers are really off")),
+    ("WEB_WASM_OFF", ("WebAssembly off", 3, "`WebAssembly` does not exist in pages, workers, shared workers and service workers")),
+    ("WEB_XSLT_OFF", ("XSLT off", 1, "Stylesheets from scripts, from a file and inside the page itself are all refused")),
+    ("WEB_WEBGL_OFF", ("WebGL and WebGPU off", 2, "No WebGL context in pages; on iOS 16.5 workers have none even without Hisn. WebGPU came with a later iOS version, so turning it off was not tried")),
+    ("WEB_WEBAUDIO_OFF", ("Web Audio off", 2, "`AudioContext` and `OfflineAudioContext` do not exist")),
+    ("WEB_EXTRAS_OFF", ("Rarely used web features off", 2, "BroadcastChannel, OffscreenCanvas, suggestion lists, speech input, folder upload and link pings are gone, also in workers. On iOS 26 link pings stay, because WebKit no longer has a switch for them")),
+    ("WEB_WEBRTC_OFF", ("WebRTC off", 4, "`RTCPeerConnection` does not exist")),
+    ("WEB_LDM_NATIVE", ("Apple's Lockdown Mode for web pages (iOS 16 and later)", 4, "IndexedDB, WebCodecs, media capture, shared and service workers and most web fonts are gone")),
+    ("IMG_VERIFY_WEBP", ("WebP structure check", 1, "Files with malformed tables are refused; 1696 good images pass (on the Mac)")),
+    ("IMG_VERIFY_DNG", ("DNG structure check", 1, "A file with the mismatch gets no preview in iMessage, a good one does")),
+    ("MSG_RARE_PREVIEW_OFF", ("No automatic previews of passes in iMessage", 1, "A received pass is not handed to iMessage's parser (BlastDoor) by itself; without Hisn it is. Photos, movies and contacts still get previews")),
+    ("WEB_PDF_OFF", ("No PDF pictures in web pages", 1, "`<img src=file.pdf>` fails; opening a PDF still works")),
+    ("IMG_TYPE_ALLOWLIST", ("Common image formats only (up to iOS 17.1)", 1, "13 formats instead of 56 in Safari, messaging apps and Mail")),
+    ("BACKUP_RESTORE_OFF", ("No restoring from a computer", 2, "Apple's backup program answers the request with an error before it reads anything. No restore was started")),
+    ("MODEL_PREVIEW_OFF", ("No previews of 3D models", 2, "Quick Look's two programs for 3D files answer \"not supported\" before the file is opened")),
+    ("AIRDROP_ASK", ("AirDrop asks before every file", 2, "Apple's own setting is on, and the iPhone asked before a picture from a Mac with the same Apple Account. Not counted for any CVE")),
+    ("LOCK_SCREEN_OFF", ("No Siri and no Today View on the lock screen", 4, "Apple's own two settings are off, as if you had turned them off in Settings")),
+    ("WEB_REGEX_JIT_OFF", ("No compiler for regular expressions", 3, "The web process has no memory that is writable and executable, so no compiler runs. The fault in each of these flaws is in the compiler; the interpreter that takes over does not have it")),
+    ("WEB_JIT_OFF", ("General hardening only: no JavaScript compiler", 3, "The web process has no memory that is writable and executable. This removes a common tool of attacks, but nobody has shown for each of these flaws that an attack needs it")),
+    ("SCAN_IOC", ("Traces only (`hisnctl scan`)", 1, "Published file names, hashes and text markers are found")),
+])
+
+
+def active(level, version):
+    """Mitigations at a level, like HActiveMitigations in tool/HCore.m."""
+    v = b.vkey(version)
+    return {m for m, (_, first, _) in MITIGATIONS.items() if level >= first
+            and not (m == "IMG_TYPE_ALLOWLIST" and v >= (17, 2)) and not (m in ("WEB_LDM_NATIVE", "WEB_PDF_OFF", "WEB_SANDBOX_IOKIT") and v < (16,))} | {"SCAN_PROC"}
+
+
+def status(c, level, version):
+    """Like HEffectiveStatus in tool/HCore.m, for a level without changes in Advanced."""
+    m, have = set(c["m"]), active(level, version)
+    for l in range(level, 0, -1):
+        if m & active(l, "17.0") <= have:
+            return c["s"][str(l)]
+    return "detect" if m & {"SCAN_IOC", "SCAN_PROC"} else "none"
+
+
+def best(c):
+    return max((c["s"][l] for l in b.LEVELS), key=RANK.get)
+
+
+def group(c):
+    """The protection under which a CVE is listed: the one that gives the best status first."""
+    if only_jit(c) and best(c) == "blocked":
+        return "WEB_REGEX_JIT_OFF"   # a heading of its own, not a separate switch
+    for m, (_, first, _) in MITIGATIONS.items():
+        if m in c["m"] and (c["s"][str(first)] == best(c) or m == "SCAN_IOC"):
+            return m
+    return next(m for m in MITIGATIONS if m in c["m"])
+
+
+def link(c):
+    return "%s[%s](https://nvd.nist.gov/vuln/detail/%s)" % ("⚠️ " if c["exp"] else "", c["id"], c["id"])
+
+
+def component(c):
+    return (c["c"] + " (%s)" % c["aka"] if "aka" in c else c["c"]).replace("|", "/")
+
+
+def fixed(c):
+    return ", ".join(c["fix"][k] for k in sorted(c["fix"], key=int))
+
+
+# The flaw itself or a file with exactly its malformed structure was tried on the iPhone.
+FLAW_TESTED = {"CVE-2026-114015", "CVE-2023-4863", "CVE-2023-41064", "CVE-2025-43300"}
+
+
+def only_jit(c):
+    return [m for m in c["m"] if not m.startswith("SCAN_")] == ["WEB_JIT_OFF"]
+
+
+def three(n, x):
+    """Closed / repaired / harder, and in brackets how many of them attacks have used."""
+    return "%d / %d / %d (⚠️ %d / %d / %d)" % tuple(k[s] for k in (n, x) for s in ("blocked", "repaired", "reduced"))
+
+
+def general(c):
+    """Only the general hardening of level 3 applies, nothing that is specific to this flaw."""
+    return only_jit(c) and best(c) != "blocked"
+
+
+def proof(c):
+    if c["id"] in FLAW_TESTED:
+        return "Flaw tested"
+    if best(c) == "detect" or general(c):
+        return ""
+    here = b.affected(c, TESTED) in ("open", "presumed-open")
+    return "Repair in place" if here and "repaired" in c["s"].values() else "Switch tested" if here and best(c) == "blocked" else "Source"
+
+
+def render(db):
+    cves = db["cves"]
+    handled = [c for c in cves if best(c) != "none"]
+    w = []
+    p = w.append
+    p("# Vulnerabilities that Hisn addresses\n")
+    p("Generated from [`db/hisn-db.json`](../db/hisn-db.json) (%s) with `db/tools/make_coverage.py`. Do not edit by hand.\n" % db["generated"])
+    p("The database has %d CVEs from %d Apple security advisories. Hisn closes or repairs %d of them or makes them harder to use, at least at one level and on some versions. For %d more it can only look for traces; for the rest, only an iOS update helps.\n" % (len(cves), len(db["sources"]), sum(best(c) != "detect" for c in handled), sum(best(c) == "detect" for c in handled)))
+    p("## How to read it\n")
+    p("| Word | Meaning |\n|---|---|")
+    p("| **Closed** | The faulty code cannot be reached from the attack path that Hisn covers, or the harmful data is refused before it |")
+    p("| **Repaired** | Hisn corrects the fault itself, like Apple's fix, in the apps and services that load it. The parts of iOS that load no tweaks keep the fault |")
+    p("| **Harder** | The bug is still there. Only some of the ways in are covered, or an attack loses something that attacks commonly use |")
+    p("| **Traces** | Hisn does nothing against the bug; `hisnctl scan` looks for published traces of the tools that used it |")
+    p("| ⚠️ | Used in real attacks according to Apple, CISA or the published reports on Coruna, DarkSword and Triangulation |")
+    p("| **Flaw tested** | The flaw itself, or a file with exactly its malformed structure, was tried on an iPhone 14 with iOS %s and refused |" % TESTED)
+    p("| **Switch tested** | iOS %s has no fix, and the feature that contains the faulty code was gone when tried on that iPhone. That the flaw is in this feature comes from Apple's text and the published fix |" % TESTED)
+    p("| **Repair in place** | iOS %s has no fix. On that iPhone the repair was in place, and ordinary data gave the same results as before. The flaw itself was not tried |" % TESTED)
+    p("| **Source** | Not tried on a phone: iOS %s is not affected, or only a part of the ways in is covered. Rests on Apple's text and the published fix |\n" % TESTED)
+    p("No real exploit was used, for any entry. For WebKit flaws, the open source of iOS %s was searched for the faulty code; a CVE whose code this version does not have, or keeps switched off, is not counted for it.\n" % TESTED)
+    p("## Totals by iOS version\n")
+    p("| iOS | No fix installed | of these used in attacks | Level 1: closed / repaired / harder | Level 2 | Level 3 | Level 4 |\n|---|---|---|---|---|---|---|")
+    for v in VERSIONS:
+        on = [c for c in cves if b.affected(c, v) in ("open", "presumed-open")]
+        cell = []
+        for l in LEVELS:
+            n = collections.Counter(status(c, l, v) for c in on)
+            x = collections.Counter(status(c, l, v) for c in on if c["exp"])
+            g = sum(general(c) and status(c, l, v) == "reduced" for c in on)
+            cell.append(three(n, x) + (", %d general" % g if g else ""))
+        p("| %s | %d | %d | %s |" % (v, len(on), sum(c["exp"] for c in on), " | ".join(cell)))
+    p("\n\"General\" counts those of the harder ones for which only the general hardening of level 3 applies.")
+    p("\n\"No fix installed\" does not mean proven vulnerable: Apple does not say when a bug was introduced. Only iOS %s was tested.\n" % TESTED)
+    p("## What each level closes\n")
+    for l in LEVELS:
+        p("### Level %d%s\n" % (l, "" if l == 1 else ": everything above, and also"))
+        for want, name in (("blocked", "Closed"), ("repaired", "Repaired"), ("reduced", "Made harder")):
+            new = [c for c in handled if c["s"][str(l)] == want and (l == 1 or c["s"][str(l - 1)] != want)]
+            p("**%s (%d):** %s\n" % (name, len(new), ", ".join(("⚠️ " if c["exp"] else "") + c["id"] for c in new) or "nothing more"))
+    p("## Details by protection\n")
+    groups = collections.defaultdict(list)
+    for c in handled:
+        groups[group(c)].append(c)
+    for m, (title, first, tried) in MITIGATIONS.items():
+        if m not in groups:
+            continue
+        p("### %s\n" % title)
+        p("From level %d. %s%s.\n" % (first, "" if tried.startswith("Not tried") else "Tried on the iPhone: ", tried))
+        p("| CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Basis |\n|---|---|---|---|---|---|---|---|---|")
+        for c in sorted(groups[m], key=lambda c: (not c["exp"], c["id"].split("-")[1], int(c["id"].split("-")[2]))):
+            p("| %s | %s | %s | %s | %s | %s |" % (link(c), component(c), c["imp"], fixed(c), " | ".join(WORD[c["s"][l]] for l in b.LEVELS), proof(c)))
+        p("")
+    left = [c for c in cves if c["exp"] and best(c) in ("none", "detect") and b.affected(c, TESTED) in ("open", "presumed-open")]
+    p("## Used in attacks, not fixed in iOS %s, and not addressed by Hisn\n" % TESTED)
+    p("Only an iOS update closes these.\n")
+    p("| CVE | Component | Impact | Fixed in iOS |\n|---|---|---|---|")
+    for c in left:
+        p("| %s | %s | %s | %s |" % (link(c), c["c"], c["imp"], fixed(c)))
+    return "\n".join(w) + "\n"
+
+
+# What Dopamine 3 supports according to its README of November 2026: (first, last, processors)
+SUPPORTED = (("15.0", "17.3.1", "all"), ("17.4", "18.7.1", "up to A13"), ("26.0", "26.0.1", "A12 and A13"))
+BANDS = ("15.0–15.3", "15.4–15.8", "16.0–16.3", "16.4–16.7", "17.0–17.1", "17.2–17.3", "17.4–18.7", "26.0")
+MOST_WANTED = (
+    "A8 to A11 on 16.7.x (iPhone 8, iPhone X) and on 15.8.x (iPhone 6s, iPhone 7, the first iPhone SE)",
+    "15.0 to 15.3 on any device",
+    "18.4 to 18.7.1 on A12 or A13",
+    "26.0 to 26.0.1 on A12 or A13",
+    "17.0 to 17.3.1 on A14 and later",
+    "iPads, on any version",
+)
+WORKS = (  # protection, level, one cell for each band
+    ("Repair: server certificates (TLS)", 1, "yes " * 6 + "check " * 2),
+    ("Repair: compressed web data (brotli)", 1, "yes " * 8),
+    ("Repair: drawing of letters", 1, "yes " * 8),
+    ("Repair: animations on web pages", 1, "yes yes yes yes " + "iOS " * 4),
+    ("Repair: history of web pages", 1, "yes " + "iOS " * 7),
+    ("Repair: colours in WebGL", 1, "– – – yes yes yes iOS iOS"),
+    ("Repair: databases in backups", 1, "check " * 3 + "yes " + "check " * 4),
+    ("Repair: iMessage sends again only what you wrote", 1, "check " * 3 + "yes " + "check " * 3 + "iOS"),
+    ("Repair: USB accessories stay blocked on a locked iPhone", 1, "check " * 3 + "yes " + "check " * 3 + "iOS"),
+    ("JavaScript and WebAssembly: optimizing compilers off", 1, "yes " * 8),
+    ("XSLT off", 1, "yes " * 8),
+    ("WebP and DNG structure checks", 1, "yes " * 8),
+    ("No automatic previews of passes in iMessage", 1, "check " * 3 + "yes " + "check " * 4),
+    ("Common image formats only", 1, "yes " * 5 + "web " * 3),
+    ("No PDF pictures in web pages", 1, "– – " + "yes " * 6),
+    ("IOKit closed for web pages", 1, "– – yes yes " + "iOS " * 4),
+    ("No JavaScript compiler, no WebAssembly", 3, "yes " * 8),
+    ("WebGL, WebGPU, Web Audio and rarely used web features off", 2, "pages " + "yes " * 7),
+    ("No restoring from a computer", 2, "check " * 3 + "yes " + "check " * 4),
+    ("No previews of 3D models", 2, "check " * 3 + "yes " + "check " * 4),
+    ("AirDrop asks before every file", 2, "check " * 3 + "yes " + "check " * 4),
+    ("WebRTC off", 4, "yes " * 8),
+    ("MathML off", 4, "– " + "yes " * 7),
+    ("Apple's Lockdown Mode for web pages", 4, "– – " + "yes " * 6),
+    ("No Siri and no Today View on the lock screen", 4, "yes " * 8),
+)
+
+
+def in_scope(v):
+    return any(b.vkey(lo) <= b.vkey(v) <= b.vkey(hi) for lo, hi, _ in SUPPORTED)
+
+
+def render_devices(p):
+    """What people's reports (tests/compat/reports.py) have confirmed, and what is still wanted."""
+    devices = json.load(open(os.path.join(b.DB, "devices.json"), encoding="utf8"))["devices"]
+    starts = [b.vkey(x.split("–")[0]) for x in BANDS]
+    band = lambda d: max(i for i, s in enumerate(starts) if b.vkey(d["ios"]) >= s)
+    p("## Tried on devices\n")
+    p("Names inside iOS differ by version and by kind of processor, so each box needs its own devices. Two complete reports without a problem, from two people, confirm a version for one kind of processor. If yours is still wanted: open **Settings → Hisn → Help Improve Hisn** and send the text with [this form](%s), or without a GitHub account to [@yousef_dev921](https://x.com/yousef_dev921) on X.\n" % REPORT)
+    p("| iOS | A8 to A11 (arm64) | A12 and later (arm64e) |\n|---|---|---|")
+    for i, name in enumerate(BANDS):
+        cells = []
+        for cpu in ("arm64", "arm64e"):
+            here = [d for d in devices if d["cpu"] == cpu and band(d) == i]
+            text = ["**%s confirmed** (%s, level %s)" % (d["ios"], ", ".join(d["models"]), ", ".join(map(str, d["levels"]))) if d["confirmed"] else "%s: %d of 2 reports" % (d["ios"], d["works"]) for d in here]
+            text += ["%s: known problems: %d" % (d["ios"], len(d["problems"])) for d in here if d["problems"]]
+            text += ["%s has no switch for %s" % (d["ios"], ", ".join("`%s`" % x for x in d["lacks"])) for d in here if d.get("lacks")]
+            thanks = sorted({n for d in here for n in d["from"]})
+            text += ["thanks to " + ", ".join("[#%d](%s/issues/%d)" % (n, REPO, n) for n in thanks)] if thanks else []
+            cells.append("not supported by Dopamine" if name.startswith("26") and cpu == "arm64" else "; ".join(text) or "[wanted](%s)" % REPORT)
+        p("| %s | %s |" % (name, " | ".join(cells)))
+    p("\nA8 to A11 on iOS 17 and 18 means iPads only.\n")
+    p("### Most wanted reports\n")
+    for i, wanted in enumerate(MOST_WANTED, 1):
+        p("%d. %s" % (i, wanted))
+    p("")
+
+
+def render_versions(db):
+    w, cves = [], db["cves"]
+    p = w.append
+    is_open = lambda c, v: b.affected(c, v) in ("open", "presumed-open")
+    p("# Hisn on every iOS version that Dopamine 3 supports\n")
+    p("Generated from [`db/hisn-db.json`](../db/hisn-db.json) (%s) with `db/tools/make_coverage.py`. Do not edit by hand.\n" % db["generated"])
+    p("| iOS | Processors |\n|---|---|")
+    for lo, hi, cpu in SUPPORTED:
+        p("| %s to %s | %s |" % (lo, hi, cpu))
+    p("\nDopamine also runs on some betas, such as 26.1 beta 1 to 3. Hisn treats a beta like the finished version, so it may count flaws as fixed that are still open. 17.7.12 is not confirmed with Dopamine yet.")
+    p("\n**Only iOS %s on an iPhone 14 was tested on a device.** Everything else on this page comes from reading: the published WebKit source of more than 25 releases from 15.0 to 26.0 and the lists of functions in Apple's SDKs from 15.2 to 26.0 (`python3 tests/compat/symbols.py` repeats this for the repairs). WebKit's source for 18.6 to 18.7.1 is not published; those entries follow from 18.5 and 26.0.\n" % TESTED)
+    render_devices(p)
+    p("## What should work where\n")
+    p("| Protection | From level | %s |\n|---|---|%s" % (" | ".join(BANDS), "---|" * len(BANDS)))
+    for name, level, cells in WORKS:
+        cells = cells.split()
+        assert len(cells) == len(BANDS), name
+        p("| %s | %d | %s |" % (name, level, " | ".join(cells)))
+    p("\n- **yes**: all functions and switches that the protection needs exist in this version.")
+    p("- **iOS**: iOS does this itself, with its own fix, list or sandbox, so Hisn leaves it alone. Every repair is also left out from the version on that has Apple's own fix, for example from 15.8.4, 16.7.11, 17.7.5 and 18.3.1 for iMessage and USB.")
+    p("- **web**: WebKit has its own list for web pages; other apps open every format there.")
+    p("- **pages**: works in pages; workers have no Web Audio or WebGL in these versions anyway.")
+    p("- WebGPU has a switch from iOS 17.0 on. Link pings have none on iOS 26.")
+    p("- **check**: the parts exist, but one detail inside iOS could only be confirmed elsewhere: names of methods that Apple does not publish on iOS %s, and the layout of the certificate list (needed from 18.4 on) on macOS 27. If a class or function is missing, Hisn changes nothing there, and `hisnctl verify` says so. A different layout of the certificate list, or a backup file without a readable path, is not noticed by `verify`." % TESTED)
+    p("- **–**: this version has no such switch, and Hisn does not count the protection there.\n")
+    p("## Known flaws without a fix, by version\n")
+    p("\"No fix\" does not mean proven vulnerable: Apple does not say when a flaw was introduced. ⚠️ counts the flaws used in real attacks.\n")
+    p("| iOS | No fix | ⚠️ | Level 1: closed / repaired / harder | Level 2 | Level 3 | Level 4 |\n|---|---|---|---|---|---|---|")
+    last = None
+    for v in releases_of(db):
+        on = [c for c in cves if is_open(c, v)]
+        cell = []
+        for l in LEVELS:
+            n = collections.Counter(status(c, l, v) for c in on)
+            x = collections.Counter(status(c, l, v) for c in on if c["exp"])
+            cell.append(three(n, x))
+        row = "%d | %d | %s |" % (len(on), sum(c["exp"] for c in on), " | ".join(cell))
+        if row != last:
+            p("| %s | %s" % (v, row))
+        last = row
+    p("\nReleases that changed nothing are left out. `python3 db/tools/make_coverage.py --version 17.0` prints every CVE behind a line; on the phone, `hisnctl audit --all` does.\n")
+    p("## Flaws used in attacks, by version\n")
+    p("**fixed**: iOS has the fix. **1** to **4**: closed from this level. **R**: repaired at every level. **1+** to **4+**: made harder from this level. **no**: not fixed and not addressed; only an update helps. **?**: Apple does not say. **n/a**: the faulty code is not in this version.\n")
+    p("| CVE | Component | %s |\n|---|---|%s" % (" | ".join(VERSIONS), "---|" * len(VERSIONS)))
+    for c in sorted((c for c in cves if c["exp"]), key=lambda c: (c["id"].split("-")[1], int(c["id"].split("-")[2]))):
+        cells = []
+        for v in VERSIONS:
+            a = b.affected(c, v)
+            if a in ("open", "presumed-open"):
+                s = [status(c, l, v) for l in LEVELS]
+                cells.append("**%d**" % (s.index("blocked") + 1) if "blocked" in s else "**R**" if "repaired" in s else "%d+" % (s.index("reduced") + 1) if "reduced" in s else "no")
+            else:
+                cells.append({"fixed": "fixed", "absent": "n/a"}.get(a, "?"))
+        if set(cells) != {"fixed"}:
+            p("| %s | %s | %s |" % (link(c).replace("⚠️ ", ""), component(c), " | ".join(cells)))
+    return "\n".join(w) + "\n"
+
+
+def list_version(db, v):
+    b.vkey(v)
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    for c in db["cves"]:
+        if b.affected(c, v) in ("open", "presumed-open"):
+            print("%-17s %s %-28s %-36s %s" % (c["id"], "!" if c["exp"] else " ", " ".join(status(c, l, v) for l in LEVELS), c["c"][:36], c["imp"]))
+
+
+def releases_of(db):
+    return sorted({s["ver"] if "." in s["ver"] else s["ver"] + ".0" for s in db["sources"] if re.fullmatch(r"[\d.]+", s["ver"]) and in_scope(s["ver"])} | {lo for lo, _, _ in SUPPORTED} | {hi for _, hi, _ in SUPPORTED}, key=b.vkey)
+
+
+_used = {}
+
+
+def used(db, level, want):
+    """Flaws used in attacks that have this status at this level, on at least one supported version without Apple's fix."""
+    if (level, want) not in _used:
+        _used[level, want] = {c["id"] for c in db["cves"] if c["exp"] and level and any(status(c, level, v) == want for v in releases_of(db) if b.affected(c, v) in ("open", "presumed-open"))}
+    return _used[level, want]
+
+
+def readme(text, db):
+    def number(m):
+        if m.group(1) == "total":
+            n = len(db["cves"])
+        elif m.group(1).startswith("year:"):
+            year = lambda c: max(int(c["id"].split("-")[1]), 2021)   # the few older ones are in the column "≤ 2021"
+            n = sum(year(c) == int(m.group(1)[5:]) for c in db["cves"])
+        elif m.group(1).endswith("open"):  # all, or with "xopen" those that attacks have used
+            v, want = m.group(1).split(":")
+            n = sum(b.affected(c, v) in ("open", "presumed-open") and (want == "open" or bool(c["exp"])) for c in db["cves"])
+        elif m.group(1).startswith("used:"):
+            _, level, want = m.group(1).split(":")
+            return "<!--%s-->%s<!---->" % (m.group(1), ", ".join(sorted(used(db, int(level), want) - used(db, int(level) - 1, want), key=lambda i: [int(x) for x in i.split("-")[1:]])) or "–")
+        else:
+            v, level, want = m.group(1).split(":")
+            only, want = want[0] == "x", want.removeprefix("x")  # "xblocked": only flaws that attacks have used
+            n = sum((c["exp"] or not only) and general(c) and status(c, int(level), v) == "reduced" if want == "general" else bool(c["exp"] or not only) and status(c, int(level), v) == want for c in db["cves"] if b.affected(c, v) in ("open", "presumed-open"))
+        return "<!--%s-->%d<!---->" % (m.group(1), n)
+    return re.sub(r"<!--(total|year:\d{4}|used:[1-4]:\w+|[\d.]+:x?open|[\d.]+:[1-4]:\w+)-->[^<]*<!---->", number, text)
+
+
+def main():
+    root = os.path.normpath(os.path.join(b.DB, ".."))
+    db = json.load(open(os.path.join(b.DB, "hisn-db.json"), encoding="utf8"))
+    if "--version" in sys.argv:
+        return list_version(db, sys.argv[sys.argv.index("--version") + 1])
+    want = {OUT: render(db), OUT_VERSIONS: render_versions(db)}
+    for f in [os.path.join(root, "README.md")] + sorted(glob.glob(os.path.join(root, "docs", "i18n", "README.*.md"))):
+        want[f] = readme(open(f, encoding="utf8").read(), db)
+    old = [f for f, text in want.items() if not os.path.exists(f) or open(f, encoding="utf8").read() != text]
+    names = ", ".join(os.path.relpath(f, root) for f in old)
+    if "--check" in sys.argv:
+        if old:
+            sys.exit("not up to date: %s. Run python3 db/tools/make_coverage.py" % names)
+        print("ok: the CVE lists and the counts in %d README files are up to date" % (len(want) - 2))
+        return
+    for f in old:
+        open(f, "w", encoding="utf8").write(want[f])
+    print("written: " + (names or "nothing to change"))
+
+
+if __name__ == "__main__":
+    main()

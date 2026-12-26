@@ -1,0 +1,453 @@
+{
+ "CVE-2023-41061": {
+  "m": [
+   "MSG_RARE_PREVIEW_OFF"
+  ],
+  "s": {
+   "1": "reduced",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "BLASTPASS sent a Wallet pass that iMessage opened by itself. The preview service no longer hands passes to BlastDoor (seen on iOS 16.5). Opening one by hand is not covered",
+  "conf": "high"
+ },
+ "CVE-2023-41064": {
+  "why": "The WebP tables are checked before iOS decodes the picture, in web pages, the listed messaging apps, Mail and the iMessage attachment service. Other apps are not covered",
+  "conf": "high"
+ },
+ "CVE-2024-44240": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2024-44302": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2024-54486": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2025-24182": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2025-24200": {
+  "m": [
+   "LOCK_USB"
+  ],
+  "s": {
+   "1": "repaired",
+   "2": "repaired",
+   "3": "repaired",
+   "4": "repaired"
+  },
+  "why": "HisnFix adds Apple's rule to profiled: USB Restricted Mode cannot be changed while the device is locked. The rule is missing in iOS 16.5",
+  "conf": "high"
+ },
+ "CVE-2025-24244": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "medium"
+ },
+ "CVE-2025-31200": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "The fault is in the decoder for APAC audio; iOS 16.5 has no such decoder (list of decoders read on the iPhone)",
+  "conf": "high",
+  "absent": "16.5"
+ },
+ "CVE-2025-43200": {
+  "m": [
+   "MSG_RESEND"
+  ],
+  "s": {
+   "1": "repaired",
+   "2": "repaired",
+   "3": "repaired",
+   "4": "repaired"
+  },
+  "why": "HisnFix adds Apple's rule to imagent: only the user's own messages are sent again. The rule is missing in iOS 16.5",
+  "conf": "high"
+ },
+ "CVE-2025-43300": {
+  "why": "The DNG numbers that must agree are compared before iOS decodes the picture, in web pages, the listed messaging apps, Mail and the iMessage attachment service. Other apps are not covered",
+  "conf": "high"
+ },
+ "CVE-2025-43400": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2025-7425": {
+  "m": [
+   "WEB_XSLT_OFF"
+  ],
+  "s": {
+   "1": "blocked",
+   "2": "blocked",
+   "3": "blocked",
+   "4": "blocked"
+  },
+  "why": "The public CVE record puts the fault in libxslt (key() and result tree fragments). Web pages compile stylesheets through three functions, which Hisn refuses. Other apps that use libxslt are not covered",
+  "conf": "medium",
+  "surface": "web"
+ },
+ "CVE-2026-111497": {
+  "m": [
+   "NET_BROTLI"
+  ],
+  "s": {
+   "1": "repaired",
+   "2": "repaired",
+   "3": "repaired",
+   "4": "repaired"
+  },
+  "why": "HisnFix unpacks brotli data of web connections and web fonts with the corrected decoder 1.2.1; processes without tweaks and apps with their own decoder stay exposed. iOS 16.5 has the faulty version 1.0.9",
+  "conf": "high"
+ },
+ "CVE-2026-112610": {
+  "m": [
+   "WEB_PDF_OFF"
+  ],
+  "s": {
+   "1": "reduced",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "Web pages can no longer open PDF files as pictures. A PDF that the user opens is not covered",
+  "conf": "high"
+ },
+ "CVE-2026-112611": {
+  "m": [
+   "WEB_PDF_OFF"
+  ],
+  "s": {
+   "1": "reduced",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "Web pages can no longer open PDF files as pictures. A PDF that the user opens is not covered",
+  "conf": "high"
+ },
+ "CVE-2026-112642": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2026-112656": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2026-112683": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2026-113950": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2026-114015": {
+  "m": [
+   "NET_TLS_LEAF"
+  ],
+  "s": {
+   "1": "repaired",
+   "2": "repaired",
+   "3": "repaired",
+   "4": "repaired"
+  },
+  "why": "HisnFix adds Apple's rule in every process that loads tweaks, also for AirDrop; processes without tweaks stay exposed. Reproduced and fixed on iOS 16.5 (tests/device/tls.m)",
+  "conf": "high",
+  "aka": "AirDrop"
+ },
+ "CVE-2026-114026": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2026-125350": {
+  "m": [
+   "WEB_XSLT_OFF"
+  ],
+  "s": {
+   "1": "blocked",
+   "2": "blocked",
+   "3": "blocked",
+   "4": "blocked"
+  },
+  "why": "libxslt double free; web pages compile stylesheets through three libxslt functions, which Hisn refuses",
+  "conf": "high"
+ },
+ "CVE-2026-84524": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2026-84596": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2026-84597": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2026-86950": {
+  "m": [
+   "TEXT_GLYPHS"
+  ],
+  "s": {
+   "1": "repaired",
+   "2": "repaired",
+   "3": "repaired",
+   "4": "repaired"
+  },
+  "why": "HisnFix leaves out letters whose outline is too large for the faulty calculation; processes without tweaks stay exposed. The faulty code was found in iOS 16.5",
+  "conf": "high"
+ },
+ "CVE-2026-86970": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2026-145459": {
+  "m": [
+   "BACKUP_FILES"
+  ],
+  "s": {
+   "1": "reduced",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "Files that somebody sent are copied into the backup without being opened as a database, and other databases are opened so that nothing written in them runs. Apple's fix also limits which files are opened",
+  "conf": "high"
+ },
+ "CVE-2024-44252": {
+  "m": [
+   "BACKUP_RESTORE_OFF"
+  ],
+  "s": {
+   "1": "none",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "While this is on, a computer cannot restore a backup to the iPhone. Backups from iCloud are not covered",
+  "conf": "high"
+ },
+ "CVE-2024-44258": {
+  "m": [
+   "BACKUP_RESTORE_OFF"
+  ],
+  "s": {
+   "1": "none",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "While this is on, a computer cannot restore a backup to the iPhone. Backups from iCloud are not covered",
+  "conf": "high"
+ },
+ "CVE-2024-54525": {
+  "m": [
+   "BACKUP_RESTORE_OFF"
+  ],
+  "s": {
+   "1": "none",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "While this is on, a computer cannot restore a backup to the iPhone. Backups from iCloud are not covered",
+  "conf": "high"
+ },
+ "CVE-2025-24104": {
+  "m": [
+   "BACKUP_RESTORE_OFF"
+  ],
+  "s": {
+   "1": "none",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "While this is on, a computer cannot restore a backup to the iPhone. Backups from iCloud are not covered",
+  "conf": "high"
+ },
+ "CVE-2025-43537": {
+  "m": [
+   "BACKUP_RESTORE_OFF"
+  ],
+  "s": {
+   "1": "none",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "While this is on, a computer cannot restore a backup to the iPhone. Backups from iCloud are not covered",
+  "conf": "high"
+ },
+ "CVE-2023-32366": {
+  "m": [
+   "WEB_LDM_NATIVE"
+  ],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "reduced"
+  },
+  "why": "At level 4 web pages cannot load their own fonts, or from iOS 18 on only through another, safer parser. Fonts in documents are not covered",
+  "conf": "high"
+ },
+ "CVE-2022-22620": {
+  "m": [
+   "WEB_HISTORY"
+  ],
+  "s": {
+   "1": "repaired",
+   "2": "repaired",
+   "3": "repaired",
+   "4": "repaired"
+  },
+  "why": "Hisn counts the history state as in use for the duration of the call, like Apple's fix. Not tried on a device, because no test device has such an old version",
+  "conf": "high"
+ }
+}

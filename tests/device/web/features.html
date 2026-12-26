@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf8><meta name=viewport content="width=device-width"><title>24 web features</title><body><pre id=o>running</pre><script>
+// Do 24 common features still work, not only exist? serve.py prints and saves the answer.
+const R={};const T=(n,f,ms=4000)=>Promise.race([Promise.resolve().then(f),new Promise((_,j)=>setTimeout(()=>j(Error('timeout')),ms))]).then(v=>R[n]=v===undefined?'ok':v,e=>R[n]='FAIL '+(e&&e.message||e)).then(()=>{});
+(async()=>{
+await T('localStorage',()=>{localStorage.a='1';if(localStorage.a!='1')throw 'x'});
+await T('cookie',()=>{document.cookie='h=1';if(!/h=1/.test(document.cookie))throw 'nocookie'});
+await T('indexedDB',()=>new Promise((r,j)=>{const q=indexedDB.open('hisn',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>{const t=q.result.transaction('s','readwrite');t.objectStore('s').put(1,'k');t.oncomplete=()=>r()};q.onerror=()=>j(q.error)}));
+await T('fetch',async()=>{const r=await fetch('/');if(!r.ok)throw r.status});
+await T('worker',()=>new Promise((r,j)=>{const w=new Worker(URL.createObjectURL(new Blob(['postMessage(1+1)'])));w.onmessage=e=>e.data==2?r():j('bad');w.onerror=e=>j(e.message)}));
+await T('cryptoSubtle',async()=>{if(!crypto.subtle)return 'n/a insecure';await crypto.subtle.digest('SHA-256',new Uint8Array(4))});
+await T('canvas2d',()=>{const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle='#0f0';x.fillRect(0,0,4,4);if(x.getImageData(1,1,1,1).data[1]!=255)throw 'px'});
+await T('webgl',()=>{const g=document.createElement('canvas').getContext('webgl');if(!g)throw 'none';g.clearColor(1,0,0,1);g.clear(g.COLOR_BUFFER_BIT);const p=new Uint8Array(4);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,p);if(p[0]!=255)throw 'px'});
+await T('wasm',async()=>{const m=await WebAssembly.instantiate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,127,3,2,1,0,7,5,1,1,102,0,0,10,6,1,4,0,65,42,11]));if(m.instance.exports.f()!=42)throw 'val'});
+await T('webaudio',async()=>{const c=new OfflineAudioContext(1,64,44100);const o=c.createOscillator();o.connect(c.destination);o.start();const b=await c.startRendering();if(b.length!=64)throw 'len'});
+await T('webrtc',async()=>{const p=new RTCPeerConnection();p.createDataChannel('x');const o=await p.createOffer();p.close();if(!o.sdp)throw 'sdp'});
+await T('fileReader',()=>new Promise((r,j)=>{const f=new FileReader;f.onload=()=>f.result=='hi'?r():j('v');f.readAsText(new Blob(['hi']))}));
+await T('blobText',async()=>{if(await new Blob(['hi']).text()!='hi')throw 'v'});
+await T('regexUnicode',()=>{if(!/\p{Script=Arabic}+/u.test('درع'))throw 'no'});
+await T('intl',()=>{if(!new Intl.DateTimeFormat('ar-SA').format(new Date))throw 'no'});
+await T('bigInt',()=>{if(2n**64n!==18446744073709551616n)throw 'no'});
+await T('asyncIter',async()=>{async function*g(){yield 1;yield 2}let s=0;for await(const x of g())s+=x;if(s!=3)throw s});
+await T('proxyReflect',()=>{const p=new Proxy({},{get:(t,k)=>k});if(p.z!='z')throw 'no'});
+await T('typedArrays',()=>{const a=new Float64Array(1e5).map((_,i)=>i*.5);if(a.reduce((x,y)=>x+y)!==2499975000)throw a[3]});
+await T('svgFilter',()=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r();i.onerror=()=>j('img');i.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><filter id="b"><feGaussianBlur stdDeviation="1"/></filter><rect width="9" height="9" filter="url(#b)"/></svg>')}));
+await T('imgPNG',()=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r();i.onerror=()=>j('img');i.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='}));
+await T('imgWebP',()=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r();i.onerror=()=>j('img');i.src='data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=='}));
+await T('videoTypes',()=>{const v=document.createElement('video');return ['video/mp4; codecs="avc1.42E01E"','video/mp4; codecs="hvc1"','application/vnd.apple.mpegurl','audio/mpeg'].map(t=>v.canPlayType(t)||'-').join('|')});
+await T('serviceWorkerApi',()=>{if(!navigator.serviceWorker)throw 'none'});
+await T('mathml',()=>{const d=document.createElement('div');d.innerHTML='<math><mspace width="100px" height="9px"/></math>';document.body.append(d);const w=d.querySelector('mspace').getBoundingClientRect().width;d.remove();if(w<90)throw w});
+document.getElementById('o').textContent=JSON.stringify(R,null,1);await fetch('/report',{method:'POST',body:JSON.stringify({features:R})});
+})()</script>
