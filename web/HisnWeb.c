@@ -3,7 +3,7 @@
 //  2. WebGL / Web Audio / WebRTC / MathML and a few rarely used features are switched off with WebKit's own preference
 //     store, the same switches Apple's Lockdown Mode uses, where WebKit copies the store into a page or worker. This is
 //     skipped when nothing is disabled or when the symbol file does not match this iOS build.
-//  3. XSLT is refused at the public libxslt functions that compile a stylesheet, so libxslt bugs are out of
+//  3. XSLT is blocked at the public libxslt functions that compile a stylesheet, so libxslt bugs are out of
 //     reach of web pages. Pages see an ordinary "stylesheet could not be compiled" failure.
 //  4. iOS 16 has a sandbox switch that denies IOKit to WebContent but leaves it off. It is turned on here. The kernel
 //     enforces it, so code running in WebContent cannot turn it off again. From iOS 17 on, IOKit is always denied.
@@ -138,7 +138,7 @@ __attribute__((constructor)) static void hisn_web_init(void) {
     if (p.web_jit == HISN_JIT_OFF) {
         setenv("JSC_useJIT", "false", 1);
         setenv("JSC_useWasm", "false", 1);   // follows from useJIT up to iOS 18.3; later versions would interpret WebAssembly
-        // Apple does this in Lockdown Mode too: no arrays that hold raw numbers, which memory attacks like to use. Needs a
+        // Apple does this in Lockdown Mode too: no arrays that hold raw numbers, which memory corruption exploits often use. Needs a
         // disabled JIT. Versions before 16.4 do not know it and ignore it.
         setenv("JSC_allowDoubleShape", "false", 1);
         note("jit=off;");

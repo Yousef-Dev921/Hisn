@@ -6,10 +6,10 @@
 //
 // The function that builds the list is public in libboringssl. After it has run, the first object must still be the
 // certificate that was sent first; otherwise the list is dropped, which callers treat as a failed connection. An
-// unreadable extra certificate later in the list is harmless and stays allowed, so odd but honest servers keep working.
+// unreadable extra certificate later in the list is harmless and stays allowed, so misconfigured servers keep working.
 // Apple's fix in iOS 27.3.1 is in the same function and also makes an unreadable first certificate fatal. The function
 // serves both sides of a connection, so this also covers AirDrop, where the receiver checks the sender's certificate.
-// The cause was published by the authors of BoringSSLCertFix and cve-2026-114015-fix; this is an independent fix.
+// The cause was published by the authors of BoringSSLCertFix and cve-2026-114015-fix; this is an independent patch.
 #include "fix.h"
 #include <CoreFoundation/CoreFoundation.h>
 #include <Security/Security.h>

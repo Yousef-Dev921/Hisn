@@ -1,4 +1,4 @@
-// The questions of Personal Setup, without any view, so they can be tested on macOS.
+// The questions of Quick Setup, without any view, so they can be tested on macOS.
 //
 // Each question stands for a few settings, and an answer only sets those. There is no second place that remembers a
 // choice: levels, Advanced and these questions all change the same settings, so they cannot disagree. No answer goes
@@ -19,7 +19,7 @@
 - (void)answer:(HisnQuestion *)question strong:(BOOL)strong;
 - (NSNumber *)answerTo:(HisnQuestion *)question;          // given here, or what the settings already say; nil: neither
 - (BOOL)given:(HisnQuestion *)question;                   // answered here
-- (BOOL)suggestionFor:(HisnQuestion *)question;           // for a person who is not sure: is it the strong answer?
+- (BOOL)suggestionFor:(HisnQuestion *)question;           // for a user who is not sure: is it the strong answer?
 - (NSDictionary<NSString *, NSString *> *)policy;         // the settings with the answers so far
 - (NSDictionary<NSString *, NSString *> *)policyWith:(HisnQuestion *)question strong:(BOOL)strong; // to compare two answers
 @end

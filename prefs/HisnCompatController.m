@@ -1,7 +1,7 @@
 #import "HisnUI.h"
 #import "HisnProbe.h"
 
-// "Help Improve Hisn": the compatibility report. The whole text is on the page, and nothing leaves the phone before the
+// "Help Improve Hisn": the compatibility report. The whole text is on the page, and nothing leaves the device before the
 // person sends it.
 @implementation HisnCompatController {
     HisnProbe *_probe;            // its web page stays open while this page is, so that `verify` finds it
@@ -51,7 +51,7 @@
     return r;
 }
 
-// What else is missing: versions nobody has tried, problems, and wrong or missing flaws.
+// What else is missing: untested versions, problems, and wrong or missing CVEs.
 - (HisnSection *)others:(NSString *)report {
     HisnMonitor *m = HisnMonitor.shared;
     __weak HisnCompatController *weakSelf = self;

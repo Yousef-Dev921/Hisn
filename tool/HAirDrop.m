@@ -27,7 +27,7 @@ static int asks(void) {
 
 int HAirDropHelper(NSString *what) {
     int now = asks();
-    if ([what isEqual:@"get"] || now == ASK_YES) return now; // what somebody else set stays
+    if ([what isEqual:@"get"] || now == ASK_YES) return now; // a value that Hisn did not set stays
     BOOL on = [what isEqual:@"on"];
     if (!on && now == ASK_NO) return !readKey(kMark) || (writeKeys(NO) && !readKey(kMark)) ? now : 1; // a mark alone would claim what the user sets later
     if (on && now == ASK_OURS) return now;
@@ -41,7 +41,7 @@ BOOL HAirDropAsks(void) {
 
 BOOL HSyncAirDrop(BOOL want) {
     int now = HRunAsMobile("airdrop", want ? "on" : "off", -1);
-    if (now == ASK_CHANGED) HOut(want ? @"AirDrop: asks before every file, also from your own devices." : @"AirDrop: accepts files from your own devices again, as before Hisn.");
+    if (now == ASK_CHANGED) HOut(want ? @"AirDrop: asks before every file, also from your own devices." : @"AirDrop: restored to your previous setting.");
     if (now == ASK_CHANGED || now == ASK_YES || now == (want ? ASK_OURS : ASK_NO)) return YES;
     HErr(@"could not change AirDrop's setting as mobile (code %d)", now);
     return NO;

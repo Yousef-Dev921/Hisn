@@ -28,7 +28,7 @@
 - (void)appeared {
     HisnMonitor *m = HisnMonitor.shared;
     [m refresh];
-    // A result that is a few seconds old is still good when a person only comes back from another page.
+    // A result that is a few seconds old is still good when a user only comes back from another page.
     if (m.state >= HisnStateChecking && -m.verify.finished.timeIntervalSinceNow > 10) [m check:@"verify"];
 }
 
@@ -38,7 +38,7 @@
     return names;
 }
 
-// Two lines: apps that the button ends, and apps in use that only the person can close.
+// Two lines: apps that the button ends, and apps in use that only the user can close.
 - (NSString *)oldApps:(HisnVerify *)v {
     NSMutableOrderedSet *paused = [NSMutableOrderedSet orderedSet], *inUse = [NSMutableOrderedSet orderedSet];
     for (HisnOldApp *a in v.oldApps) [a.paused ? paused : inUse addObject:!a.paused && [a.title hasPrefix:@"com.apple.WebKit."] ? HisnL(@"WEB_APPS") : HisnOldAppName(a)];
@@ -92,7 +92,7 @@
     return r;
 }
 
-// The flaws used in attacks, as one line. Read again only when the settings have changed.
+// The CVEs exploited in the wild, as one line. Read again only when the settings have changed.
 - (HisnRow *)reportLink {
     HisnMonitor *m = HisnMonitor.shared;
     NSDictionary *now = @{@"policy": m.policy ?: @{}, @"running": @(m.running), @"installed": @(m.installed)};

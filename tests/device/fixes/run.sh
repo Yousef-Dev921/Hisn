@@ -34,7 +34,7 @@ for a in arm64 arm64e; do
     S$a/ASVAssetViewer ./HisnFix.dylib $F/AssetViewer.framework/AssetViewer 2>/dev/null >>r
     S$a/ASVAssetThumbnail ./HisnFix.dylib $F/AssetViewer.framework/AssetViewer 2>/dev/null >>r
     cat r
-    if [ $(grep -c HISNFIX1 r) = 4 ] && ! grep -q "=-1," r && [ $(grep -c "refused$" r) = 2 ] && grep -q "camera setting allowed" r; then echo "ok   $a: every fix found its place"; else echo "FAIL $a: see the lines above (=-1 means a fix could not be installed)"; bad=1; fi
+    if [ $(grep -c HISNFIX1 r) = 4 ] && ! grep -q "=-1," r && [ $(grep -c "refused$" r) = 2 ] && grep -q "camera setting allowed" r; then echo "ok   $a: every patch found its place"; else echo "FAIL $a: see the lines above (=-1 means a fix could not be installed)"; bad=1; fi
     echo "     $a app:     $(T$a.app/cost ./HisnFix.dylib 2>/dev/null)"; echo "     $a service: $(S$a/cost ./HisnFix.dylib 2>/dev/null)"
 done
 exit $bad

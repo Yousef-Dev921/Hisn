@@ -1,11 +1,11 @@
 #!/bin/sh
-# Nothing here may fail the installation: without a policy file the libraries use safe built-in defaults.
+# Errors here must not fail the installation: without a policy file the dylibs use the level 1 defaults.
 J=/var/jb
 E="$J/etc/hisn"
 [ -e "$E/policy.conf" ] || new=1   # `remove` deletes it
 mkdir -p "$E" && chown root:wheel "$E" && chmod 755 "$E"
 rm -f "$E/symbols.conf"   # a new version may need other symbols
-# A shut-off by an earlier version's crash guard ends with this version; one chosen by the user stays.
+# Clears a shut-off by the crash guard of an earlier version, but not one set by the user.
 grep -q '^automatic:' "$E/disabled" 2>/dev/null && rm -f "$E/disabled"
 "$J/usr/bin/hisnctl" apply || echo "Hisn: the settings could not be applied. Run as root: hisnctl apply"
 touch -c "$E/policy.conf"    # the guard ignores crashes from before this moment
@@ -19,10 +19,9 @@ for n in apply guard respond; do
     sleep 1
   done
   [ $ok = 1 ] || { "$J/usr/bin/launchctl" print "system/$L" >/dev/null 2>&1 && ok=1; }
-  [ $ok = 1 ] || echo "Hisn: background job $L did not start. Restart the userspace, or changes and checks in Settings do not work."
+  [ $ok = 1 ] || echo "Hisn: launchd job $L did not start. Reboot userspace, otherwise Settings cannot apply changes."
 done
-# The repairs reach services that are already running only after a restart of the userspace. ElleKit asks the
-# same way.
+# Services that are already running are patched after a userspace reboot. ElleKit asks for it in the same way.
 if [ -n "$CYDIA" ] && [ "${CYDIA#* }" = 1 ] && [ "$new" = 1 ]; then
   echo "finish:usreboot" >&"${CYDIA%% *}"
 fi

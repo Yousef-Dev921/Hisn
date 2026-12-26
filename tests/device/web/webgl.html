@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf8><meta name=viewport content="width=device-width"><title>WebGL drawings</title><body><pre id=o>running</pre><script>
-// Ordinary WebGL drawings. serve.py compares the pictures with those of level 0, so a repair that changes one is noticed.
+// Ordinary WebGL drawings. serve.py compares the pictures with those of level 0, so a patch that changes one is noticed.
 const R={},SIZE=64;
 const hash=p=>{let h=2166136261;for(const b of p){h^=b;h=Math.imul(h,16777619)>>>0}return h.toString(16)};
 const context=(kind,o)=>{const c=document.createElement('canvas');c.width=c.height=SIZE;const g=c.getContext(kind,o);if(!g)throw 'no '+kind;return g};

@@ -17,7 +17,7 @@
 - (HisnRow *)rowFor:(HisnApp *)a {
     // result: string key, symbol
     HisnState state = HisnMonitor.shared.state;
-    NSString *off = state == HisnStateStoppedItself || state == HisnStateKilled ? @"S_OFF_T" : @"OA_OFF"; // that was nobody's choice here
+    NSString *off = state == HisnStateStoppedItself || state == HisnStateKilled ? @"S_OFF_T" : @"OA_OFF"; // not turned off here by the user
     NSArray *text = @{@"active": @[@"OA_ACTIVE", @"checkmark.circle.fill"], @"off": @[off, @"minus.circle"], @"outdated": @[@"OA_OUTDATED", @"arrow.clockwise"],
                       @"partial": @[@"OA_PARTIAL", @"exclamationmark.triangle.fill"], @"not_loaded": @[@"OA_NOT_LOADED", @"exclamationmark.triangle.fill"],
                       @"native_lockdown": @[@"OA_NATIVE", @"checkmark.circle.fill"], @"rwx": @[@"OA_RWX", @"exclamationmark.triangle.fill"],

@@ -7,7 +7,7 @@
 #import "HCore.h"
 #import "../shared/hisn_fixes.h"
 
-// Called for every flaw and every version it names, so it makes no objects. What is no number counts as 0.
+// Called for every CVE and version, so it allocates nothing. Anything that is not a number counts as 0.
 NSComparisonResult HVersionCompare(NSString *a, NSString *b) {
     char x[64] = "", y[64] = "", *p = x, *q = y;
     if (![a getCString:x maxLength:sizeof x encoding:NSASCIIStringEncoding]) x[0] = 0;
@@ -73,7 +73,7 @@ NSArray<NSString *> *HPolicyKeys(void) {
     return k;
 }
 
-// iOS 16.5 and macOS 27.3 know the switch; another iOS may not, or may have dropped it without a word. So its name is looked up in
+// iOS 16.5 and macOS 27.3 know the switch; another iOS may not, or may have removed it. So its name is looked up in
 // the program that reads it.
 #ifndef HISN_SHARINGD
 #define HISN_SHARINGD "/usr/libexec/sharingd"
@@ -203,10 +203,10 @@ HLib HFunctionsIn(NSData *symbols, NSString *os) {
         for (NSString *n in [names componentsSeparatedByString:@" "]) if (![t containsString:n]) return NO;
         return YES;
     };
-    HLib repairs = (has(@"_commitStyles jsWebAnimation_effect 14JSWebAnimation9toWrapped setJSKeyframeEffect_target") ? HLibAnimation : 0) | (has(@"loadInSameDocument") ? HLibHistory : 0) |
+    HLib patches = (has(@"_commitStyles jsWebAnimation_effect 14JSWebAnimation9toWrapped setJSKeyframeEffect_target") ? HLibAnimation : 0) | (has(@"loadInSameDocument") ? HLibHistory : 0) |
         (has(@"setDrawingBufferColorSpace") ? HLibColor : 0) | (has(@"backup.files\n") ? HLibBackup : 0) | (has(@"backup.restore\n") ? HLibRestore : 0);
-    if (!has(@"setBoolValueForKey") || (!has(@"updateSettingsGenerated updatePreferencesGenerated") && !has(@"17updatePreferences"))) return repairs;
-    return repairs | (has(@"webGLEnabledKey") && has(oneWebGL(os) ? @"webGPUEnabledKey" : @"webGL2EnabledKey") ? HLibWebGL : 0) | (has(@"webAudioEnabledKey") ? HLibWebAudio : 0) | (has(@"peerConnectionEnabledKey") ? HLibWebRTC : 0) |
+    if (!has(@"setBoolValueForKey") || (!has(@"updateSettingsGenerated updatePreferencesGenerated") && !has(@"17updatePreferences"))) return patches;
+    return patches | (has(@"webGLEnabledKey") && has(oneWebGL(os) ? @"webGPUEnabledKey" : @"webGL2EnabledKey") ? HLibWebGL : 0) | (has(@"webAudioEnabledKey") ? HLibWebAudio : 0) | (has(@"peerConnectionEnabledKey") ? HLibWebRTC : 0) |
         ((HVersionCompare(os, @"26.0") != NSOrderedAscending || has(@"hyperlinkAuditingEnabledKey")) && // iOS 26 always allows link pings
          has(@"speechRecognitionEnabledKey broadcastChannelEnabledKey dataListElementEnabledKey directoryUploadEnabledKey offscreenCanvasEnabledKey offscreenCanvasInWorkersEnabledKey systemPreviewEnabledKey") &&
          (HVersionCompare(os, @"15.4") == NSOrderedAscending || has(@"webRTCEncodedTransformEnabledKey")) ? HLibExtras : 0);
@@ -229,7 +229,7 @@ NSDictionary<NSString *, NSString *> *HMitigationStates(NSDictionary *p, HLib in
 #define X(id, name, key, mitigation, first, cve, since, fixed, program) if (!hisn_fix_needed(since, fixed, os.UTF8String)) s[@mitigation] = @"ios"; // Apple's own fix is there
     HISN_FIX_LIST(X)
 #undef X
-    // These repairs change private functions of WebKit or methods of Apple's backup programs, which hisnctl must have found on this iOS.
+    // These patches hook private WebKit functions or methods of Apple's backup service, which hisnctl must have found on this iOS.
     static const struct { NSString *mitigation; HLib function; } private[] = {{@"WEB_ANIMATION", HLibAnimation}, {@"WEB_HISTORY", HLibHistory}, {@"WEB_COLOR", HLibColor}, {@"BACKUP_FILES", HLibBackup}, {@"BACKUP_RESTORE_OFF", HLibRestore}};
     for (size_t i = 0; i < sizeof private / sizeof *private; i++) if ([s[private[i].mitigation] isEqual:@"active"] && !(installed & private[i].function)) s[private[i].mitigation] = @"symbols";
     // iOS 15 cannot refuse PDF as an image and has no sandbox switch for IOKit; from 17.0 on, Apple's profile always denies IOKit.
@@ -243,7 +243,7 @@ NSSet<NSString *> *HActiveMitigations(NSDictionary *p, HLib installed, NSString 
 BOOL HHasLockdown(NSString *os) { return HVersionCompare(os, @"16.0") != NSOrderedAscending; }
 
 // What a level stands on. Not limited to this iOS version: a protection that does not exist here must be missed, or the
-// status would promise too much. On 17.0 every implemented id is available, or Apple has fixed the flaw ("ios").
+// status would claim too much. On 17.0 every implemented id is available, or Apple has fixed the bug ("ios").
 static NSSet *neededAt(NSSet *m, NSInteger level) {
     static NSSet *all[HISN_LEVELS + 1];
     static dispatch_once_t once;
@@ -376,7 +376,7 @@ NSArray<NSString *> *HReportLines(NSDictionary *f) {
     }
     add(@"settings", settings);
     add(@"unapplied", f[@"unapplied"]);
-    // higher: what a higher level would not find here. Most people use level 1, and their report should say this too.
+    // higher: what a higher level would not find here. Most users are at level 1, and their report should say this too.
     NSDictionary *all = HMitigationStates(HLevelDefaults(HISN_LEVELS), [f[@"installed"] unsignedIntegerValue], f[@"os"]);
     NSMutableArray *works = [NSMutableArray array], *not = [NSMutableArray array], *higher = [NSMutableArray array];
     for (NSString *m in [states.allKeys sortedArrayUsingSelector:@selector(compare:)]) {

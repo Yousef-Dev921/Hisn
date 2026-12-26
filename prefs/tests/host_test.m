@@ -86,7 +86,7 @@ static void testVersionsAndReport(void) {
     NSDictionary *custom = HBuildPolicy(@{@"web_webgl": @NO}, 0, [NSMutableArray array]);
     e = find(report(custom, HLibAll), @"CVE-2023-10");
     CHECK(e.status == HisnStatusBlocked && [e.causes isEqual:@[@"web.webgl"]] && [e statusAtLevel:1] == HisnStatusNone);
-    // A repair counts between closed and made harder, and people find it by the name they know.
+    // Patched ranks between blocked and mitigated, and the search also finds common names.
     NSDictionary *fix = @{@"cves": @[@{@"id": @"CVE-2026-1", @"c": @"boringssl", @"aka": @"AirDrop", @"fix": @{@"17": @"17.7"}, @"m": @[@"NET_TLS_LEAF"], @"s": @{@"1": @"repaired", @"2": @"repaired", @"3": @"repaired", @"4": @"repaired"}}]};
     e = [HisnReport reportWithDatabase:fix version:@"16.5" policy:HLevelDefaults(1) installed:HLibAll].entries[0];
     CHECK(e.status == HisnStatusRepaired && [e.component isEqual:@"boringssl (AirDrop)"] && [e.causes isEqual:@[@"net.tls_leaf"]] && [e isAddedByLevel:1] && ![e isAddedByLevel:2]);
@@ -152,7 +152,7 @@ static void testStates(void) {
     [rows addObject:row(@"y", @"ph.telegra.Telegraph", @"outdated", @[])];
     CHECK(after(m, rows, nil) == HisnStateReopen && m.verify.apps.count == 3);
     CHECK(after(m, rows, @{@"reboot": @[@"profiled", @4]}) == HisnStateReboot && [m.verify.rebootFor isEqual:@[@"profiled"]]);
-    CHECK(after(m, @[row(@"com.apple.WebKit.WebContent", @"", @"hidden", @[])], nil) == HisnStateNothingOpen); // of a part of iOS: nobody can close it
+    CHECK(after(m, @[row(@"com.apple.WebKit.WebContent", @"", @"hidden", @[])], nil) == HisnStateNothingOpen); // of a system app: the user cannot close it
     NSString *settings = [PREFS stringByAppendingString:@".plist"];
     CHECK(m.running && [m.store setEnabled:NO]);
     stamp(settings, now); [m refresh];
@@ -320,13 +320,13 @@ static void testReport(void) {
 static void testAutomaticChecks(void) {
     HisnMonitor *m = installed();
     now += 11; [m refresh];
-    CHECK([m errorFor:@"verify"]); // nobody answered
+    CHECK([m errorFor:@"verify"]); // no answer
     // The settings change, and the check that starts by itself works: the old error is gone, and later checks start again.
     now += 5; stamp(@"/var/jb/etc/hisn/policy.conf", now); [m refresh];
     CHECK([m isChecking:@"verify"]);
     answer(@"verify", @{@"verify": @{@"processes": @[row(@"p", @"b.WhatsApp", @"active", @[])]}}); [m refresh];
     CHECK(m.state == HisnStateWorking && ![m errorFor:@"verify"]);
-    // A restart that nobody answered is no longer news after a good check, and the other way round.
+    // A restart without an answer is no longer shown after a good check, and the other way round.
     for (NSArray *order in @[@[@"restart", @"verify"], @[@"verify", @"restart"]]) {
         [m check:order[0]]; now += 11; [m refresh];
         CHECK([m errorFor:order[0]]);

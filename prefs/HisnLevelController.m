@@ -1,6 +1,6 @@
 #import "HisnUI.h"
 
-// The tapped level becomes the one in use. Changes from Advanced or Personal Setup are lost then, so the page asks first.
+// The tapped level becomes the one in use. Changes from Advanced or Quick Setup are lost then, so the page asks first.
 static void choose(HisnPage *page, NSInteger level) {
     HisnStore *store = HisnMonitor.shared.store;
     NSUInteger changed = store.changedKeys.count;

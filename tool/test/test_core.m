@@ -84,15 +84,15 @@ int main(void) { @autoreleasepool {
 #define NEED2(since, fixed, os) hisn_fix_needed(since, fixed, os)
     T(NEED("15.8.4 16.7.11", "16.5") && NEED("15.8.4 16.7.11", "16.7.10") && NEED("15.8.4 16.7.11", "15.8") && !NEED("15.8.4 16.7.11", "16.7.11") && !NEED("15.8.4 16.7.11", "16.7.11.1") && !NEED("15.8.4 16.7.11", "15.8.4"));
     T(NEED("26.7.3 27.2.1", "16.5") && NEED("26.7.3 27.2.1", "27.2") && !NEED("26.7.3 27.2.1", "27.2.1") && !NEED("26.7.3 27.2.1", "28.0") && NEED("", "99.9") && NEED("16.5", "") && NEED("16.5", "x") && NEED("17.0", "16.99"));
-    // and not before the first version that has the flaw
+    // and not before the first vulnerable version
     T(!NEED2("16.4", "16.7.5 17.3", "15.8") && !NEED2("16.4", "16.7.5 17.3", "16.3.1") && NEED2("16.4", "16.7.5 17.3", "16.4") && NEED2("16.4", "16.7.5 17.3", "16.7.4") && !NEED2("16.4", "16.7.5 17.3", "16.7.5") && NEED2("16.4", "16.7.5 17.3", "17.2.1") && !NEED2("16.4", "16.7.5 17.3", "17.3") && NEED2("16.4", "16.7.5 17.3", "?"));
-    // a repair at level 1, and from level 2 on the whole feature is gone
+    // patched at level 1, and from level 2 on the whole feature is off
     NSDictionary *color = @{@"m": @[@"WEB_WEBGL_OFF", @"WEB_COLOR"], @"s": @{@"1": @"repaired", @"2": @"blocked", @"3": @"blocked", @"4": @"blocked"}};
     T([ST(color, l1, HLibAll, @"16.5") isEqual:@"repaired"] && [ST(color, rare, HLibAll, @"16.5") isEqual:@"blocked"] && [ST(color, rare, HLibAll & ~HLibWebGL, @"16.5") isEqual:@"repaired"]);
     // AirDrop's switch is one of iOS: without it the setting must not look active
     T([l1[@"airdrop.ask"] isEqual:@"0"] && [rare[@"airdrop.ask"] isEqual:@"1"] && [HMitigationStates(rare, HLibAll, @"16.5")[@"AIRDROP_ASK"] isEqual:@"active"]);
     T([HMitigationStates(rare, HLibAll & ~HLibAirDrop, @"16.5")[@"AIRDROP_ASK"] isEqual:@"preference"] && [HMitigationStates(l1, HLibAll, @"16.5")[@"AIRDROP_ASK"] isEqual:@"setting"]);
-    // three repairs of web pages also need WebKit's functions
+    // three WebKit patches also need WebKit's functions
     T([HMitigationStates(l1, HLibAll & ~HLibColor, @"16.5")[@"WEB_COLOR"] isEqual:@"symbols"] && [HMitigationStates(l1, HLibAll & ~HLibColor, @"16.0")[@"WEB_COLOR"] isEqual:@"ios"] && [HMitigationStates(l1, HLibAll, @"16.5")[@"WEB_COLOR"] isEqual:@"active"]);
     T([HMitigationStates(l1, HLibAll & ~HLibHistory, @"15.3")[@"WEB_HISTORY"] isEqual:@"symbols"] && [HMitigationStates(l1, HLibAll & ~HLibHistory, @"16.5")[@"WEB_HISTORY"] isEqual:@"ios"] && [HMitigationStates(l1, HLibAll & ~(HLibAnimation | HLibFix), @"16.4")[@"WEB_ANIMATION"] isEqual:@"library"]);
     T([HMitigationStates(l1, HLibAll, @"16.5")[@"BACKUP_RESTORE_OFF"] isEqual:@"setting"] && [HMitigationStates(l2, HLibAll, @"16.5")[@"BACKUP_RESTORE_OFF"] isEqual:@"active"] && [HMitigationStates(l1, HLibAll, @"26.0.1")[@"BACKUP_FILES"] isEqual:@"active"]);
@@ -175,7 +175,7 @@ int main(void) { @autoreleasepool {
     NSDictionary *noTypes = HBuildPolicy(@{@"media_types": @NO}, 0, w);
     T(!P(@"types=2;hooks=7;msg=2;policy=file;us=1", l1, NO) && !P(@"types=2;hooks=7;msg=2;policy=file;us=1", noTypes, NO) && [P(m1, noTypes, NO) isEqual:@"outdated"] && [P(w1, noTypes, YES) isEqual:@"outdated"] && !P(WITH(WITH(w1, @"pdf=off;", @""), @"types=1", @"types=0"), noTypes, YES) && !P(WITH(w1, @"types=1", @"types=2"), l1, YES));
     T([P(@"types=2;hooks=7;msg=1;policy=file;us=1", l2, NO) isEqual:@"outdated"] && !P(@"types=2;hooks=7;msg=2;policy=file;us=1", l2, NO));
-    // a repair that Apple's own fix replaces on later versions still counts where it works
+    // a patch that is not needed on later versions still counts on the older ones
     for (NSString *m in @[@"WEB_ANIMATION", @"WEB_HISTORY", @"WEB_COLOR"]) {
         NSDictionary *one = @{@"m": @[m], @"s": @{@"1": @"repaired", @"2": @"repaired", @"3": @"repaired", @"4": @"repaired"}};
         NSString *os = [m isEqual:@"WEB_COLOR"] ? @"16.4" : @"15.1";

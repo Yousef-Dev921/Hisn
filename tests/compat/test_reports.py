@@ -75,20 +75,20 @@ for name, text in {
     "a device with another processor": GOOD.replace("iPhone12,1 arm64e", "iPhone12,1 arm64"), "an older device with a newer processor": GOOD.replace("iPhone12,1", "iPhone10,3"),
     "an iPhone that never got this version": GOOD.replace("iPhone12,1 arm64e", "iPhone10,3 arm64"), "a build of another version": GOOD.replace("21A329", "20F66"),
     "a Hisn that does not exist yet": GOOD.replace("hisn 1.0.0", "hisn 99.0.0"), "no processes": GOOD.replace("pages active=1", "pages active=0"), "words for a number": GOOD.replace("pages active=1", "pages active=evil.example"),
-    "a result without a number": GOOD.replace("pages active=1", "pages active"), "a repair without numbers": GOOD.replace("net.tls_leaf=15/0/0", "net.tls_leaf"), "two levels": GOOD.replace("level=2", "level=2 level=1"),
+    "a result without a number": GOOD.replace("pages active=1", "pages active"), "a patch without numbers": GOOD.replace("net.tls_leaf=15/0/0", "net.tls_leaf"), "two levels": GOOD.replace("level=2", "level=2 level=1"),
     "an own value": GOOD.replace("level=2", "level=2 web.jit=visit.evil.example"), "a reason that is missing": GOOD.replace("WEB_ANIMATION=ios", "WEB_ANIMATION"), "another reason": GOOD.replace("WEB_ANIMATION=ios", "WEB_ANIMATION=evil"),
     "there and not there": GOOD.replace("web-off webgl", "web-off wasm webgl"), "works and does not": GOOD.replace("not WEB", "not WEB_WEBGL_OFF=symbols WEB"), "a feature twice": GOOD.replace("web-on wasm", "web-on wasm wasm"),
     "no level": GOOD.replace("level=2", "level=9"), "too long": GOOD + "x" * r.MAX_TEXT,
     "own words": GOOD.replace("state on", "state on\ntrouble Download it at evil.example"), "an own reason": GOOD.replace("WEB_ANIMATION=ios", "HELLO_YOU=ios"), "an own function": GOOD.replace("webGL2EnabledKey", "hello.example"),
-    "an own place": GOOD.replace("state on", "state stopped Evil.dylib+0x1"), "an own setting": GOOD.replace("level=2", "level=2 hello=1"), "an own repair": GOOD.replace("net.brotli=", "net.evil="),
+    "an own place": GOOD.replace("state on", "state stopped Evil.dylib+0x1"), "an own setting": GOOD.replace("level=2", "level=2 hello=1"), "an unknown patch": GOOD.replace("net.brotli=", "net.evil="),
     "an own feature": GOOD.replace("web-odd none", "web-odd hello"), "an own number": GOOD.replace("12/3/0", "12/3/x")}.items():
     check("refused: " + name, bad(text))
-check("a function with another name", "`WEB_WEBGL_OFF` is not in place" in r.problems(r.parse(GOOD.replace(" WEB_WEBGL_OFF", "").replace("not WEB_ANIMATION=ios", "not WEB_WEBGL_OFF=symbols WEB_ANIMATION=ios")))[0])
-check("a repair without its place", len(r.problems(with_("15/0/0", "15/0/2"))) == 1)
+check("a function with another name", "`WEB_WEBGL_OFF` is not active" in r.problems(r.parse(GOOD.replace(" WEB_WEBGL_OFF", "").replace("not WEB_ANIMATION=ios", "not WEB_WEBGL_OFF=symbols WEB_ANIMATION=ios")))[0])
+check("a patch that could not be installed", len(r.problems(with_("15/0/0", "15/0/2"))) == 1)
 check("a feature that should be gone", "`webgl`" in r.problems(r.parse(on("webgl")))[0])
 check("the same feature, allowed by the person", not r.problems(r.parse(on("webgl").replace("level=2", "level=2 web.webgl=1"))))
 check("no switch in this version", not r.problems(r.parse(on("pdf-picture encoded-transform").replace("17.0 21A329", "15.1 19B74"))))
-check("a broken ordinary page", r.problems(with_("web-odd none", "web-odd webp text")) == ["ordinary web pages: `webp` does not work", "ordinary web pages: `text` does not work"])
+check("a broken ordinary page", r.problems(with_("web-odd none", "web-odd webp text")) == ["web feature test: `webp` does not work", "web feature test: `text` does not work"])
 check("stopped by the crash guard", "`HisnWeb.dylib+0x1f0`" in r.problems(with_("state on", "state stopped HisnWeb.dylib+0x1f0"))[0])
 check("what is not covered", len(r.gaps(r.parse(GOOD.replace("messages active=2", "messages none").replace("state on", "state off")))) == 2 and not r.problems(with_("state on", "state off")) and len(r.gaps(with_("web-on ", "not2 ".replace("not2", "services") + "old=1\nweb-on "))) == 1)
 
@@ -99,9 +99,9 @@ check("a switch of Lockdown Mode that this version does not have yet", not r.pro
       and not r.problems(r.parse(on("webcodecs", level4).replace("17.0 21A329", "16.4.1 20E252"))) and len(r.problems(r.parse(on("indexeddb webcodecs", level4)))) == 2)
 check("a setting that iOS did not accept", "`web.native_lockdown` could not be set" in r.problems(r.parse(level4.replace("level=4", "level=4 web.native_lockdown=0\nunapplied web.native_lockdown")))[0])
 check("settings that are not in use yet", len(r.gaps(with_("state on", "state on\nunapplied web.webgl"))) == 1)
-check("a repair that is nowhere", "`net.tls_leaf` is not in place in any program" in r.problems(with_("net.tls_leaf=15/0/0 ", ""))[0] and len(r.problems(with_("15/0/0 text.glyphs=9/0/0", "0/0/0 text.glyphs=0/0/0"))) == 2)
-check("a repair whose program did not run", not r.problems(with_("msg.resend=1", "msg.resend=0")) and "`msg.resend`" in r.describe(with_("msg.resend=1", "msg.resend=0"), empty) and "`msg.resend`" not in r.describe(good, empty))
-check("a function that only a higher level needs", "`WEB_WEBRTC_OFF`, which a higher level turns on" in r.problems(with_("missing ", "higher WEB_WEBRTC_OFF=symbols\nmissing "))[0])
+check("a patch that is not active anywhere", "`net.tls_leaf` is not active in any process" in r.problems(with_("net.tls_leaf=15/0/0 ", ""))[0] and len(r.problems(with_("15/0/0 text.glyphs=9/0/0", "0/0/0 text.glyphs=0/0/0"))) == 2)
+check("a patch whose process did not run", not r.problems(with_("msg.resend=1", "msg.resend=0")) and "`msg.resend`" in r.describe(with_("msg.resend=1", "msg.resend=0"), empty) and "`msg.resend`" not in r.describe(good, empty))
+check("a function that only a higher level needs", "`WEB_WEBRTC_OFF`, used at a higher level" in r.problems(with_("missing ", "higher WEB_WEBRTC_OFF=symbols\nmissing "))[0])
 check("weaker than level 1", "`text.glyphs`, `web.jit`" in r.gaps(with_("level=2", "level=2 web.jit=full text.glyphs=0 web.webgl=1"))[0] and not r.gaps(r.parse(GOOD.replace("level=2", "level=1 web.webgl=0 web.jit=off").replace("works ", "works WEB_JIT_OFF WEB_WASM_OFF "))))
 stopped = GOOD.replace("state on", "state stopped HisnWeb.dylib+0x1f0").replace("pages active=1", "pages off=1").replace("messages active=2", "messages none")
 stopped = on("webgl", stopped)
@@ -125,7 +125,7 @@ for name, text in {"a line is gone": GOOD.replace("web-odd none\n", ""), "the pr
                    "one protection is gone": GOOD.replace(" TEXT_GLYPHS", ""), "the web line is cut": GOOD.replace(" folder-upload pdf-picture", ""), "no feature at all": GOOD.replace(GOOD[GOOD.index("web-on"):GOOD.index("web-odd")], "web-on none\nweb-off none\n")}.items():
     check("shortened: " + name, r.SHORTENED in r.gaps(r.parse(text)) and "missing; copy" in refused(r.add, copy.deepcopy(empty), r.parse(text), 1))
 no_switch = GOOD.replace(" AIRDROP_ASK", "").replace("level=2", "level=2\nunapplied airdrop.ask")
-check("an iOS without AirDrop's switch", not r.problems(r.parse(no_switch)) and not r.gaps(r.parse(no_switch)) and "gap of the version" in r.describe(r.parse(no_switch), empty))
+check("an iOS without AirDrop's switch", not r.problems(r.parse(no_switch)) and not r.gaps(r.parse(no_switch)) and "has no switch for" in r.describe(r.parse(no_switch), empty))
 check("AirDrop's switch did not stay on", "`airdrop.ask` could not be set" in r.problems(r.parse(no_switch.replace("not WEB", "not AIRDROP_ASK=library WEB")))[1])
 no_devices = copy.deepcopy(empty)
 check("the version keeps that gap", r.add(no_devices, r.parse(no_switch), 1)["lacks"] == ["airdrop.ask"] and json.loads(r.dump(no_devices)) == no_devices)

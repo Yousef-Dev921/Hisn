@@ -68,7 +68,7 @@ static NSString *lockdownKey(void) { return HVersionCompare(HOSVersion(), @"16.4
 // Stands next to WebKit's key when Hisn set that one. Everything in /var/jb goes with the jailbreak, but the key stays, and
 // after the next installation Hisn must still know that it may clear it.
 static NSString *mark(NSString *key) { return [@"com.yousef.hisn.set." stringByAppendingString:key]; }
-static int lockdown(NSString *key) { // LDM_SYSTEM: only because Lockdown Mode of the whole phone is on
+static int lockdown(NSString *key) { // LDM_SYSTEM: only because Lockdown Mode of the whole device is on
     if (isTrue(globalPref((__bridge CFStringRef)key))) return isTrue(globalPref((__bridge CFStringRef)mark(key))) ? LDM_OURS : LDM_ON;
     return isTrue(globalPref(CFSTR("LDMGlobalEnabled"))) ? LDM_SYSTEM : LDM_OFF;
 }
@@ -195,7 +195,7 @@ static BOOL syncNativeLockdown(BOOL want) {
     int cur = HRunAsMobile("ldm-get", key.UTF8String, -1);
     if (!isAnswer(cur)) { HErr(@"cannot read WebKit's lockdown preference as mobile (code %d)", cur); return NO; }
     if (cur == LDM_ON && !ours) {
-        HOut(@"WebKit lockdown was already on before Hisn; leaving ownership with you.");
+        HOut(@"Lockdown Mode for web pages was already on before Hisn. Hisn will not turn it off.");
         return YES;
     }
     if (cur == LDM_OURS && ours) return YES;
@@ -234,7 +234,7 @@ static int applyPolicy(NSInteger forced) {
     if (forced) {
         NSDictionary *old = HReadSettings(&broken);
         if (persistLevel(forced)) {
-            for (NSString *k in overridesIn(old)) HOut(@"Your own setting %@=%@ was removed; the level decides now.", stored(k), HNormalizeValue(k, old[stored(k)]) ?: @"(not valid)");
+            for (NSString *k in overridesIn(old)) HOut(@"Custom setting %@=%@ was removed; the level default is used.", stored(k), HNormalizeValue(k, old[stored(k)]) ?: @"(not valid)");
         } else {
             HErr(@"level %ld is applied now, but could not be saved to %@; a later apply may go back", (long)forced, H_PREFS);
             rc = H_FAIL;
@@ -252,7 +252,7 @@ static int applyPolicy(NSInteger forced) {
     BOOL want = [p[@"enabled"] isEqual:@"1"] && [p[@"web.native_lockdown"] isEqual:@"1"] && HHasLockdown(HOSVersion());
     if (!killed && !syncNativeLockdown(want)) {
         rc = H_FAIL;
-        if (want) { // the policy must not promise what is not there
+        if (want) { // the policy must not claim what is not active
             used[@"web.native_lockdown"] = @"0";
             HErr(@"level %@ is NOT complete: web pages are not in Lockdown Mode. Try again: hisnctl apply", p[@"level"]);
         }
@@ -262,7 +262,7 @@ static int applyPolicy(NSInteger forced) {
         rc = H_FAIL;
         if (wantLock) {
             used[@"lock.screen"] = @"0";
-            HErr(@"level %@ is NOT complete: Siri or Today View still works on the locked phone. Try again: hisnctl apply", p[@"level"]);
+            HErr(@"level %@ is NOT complete: Siri or Today View still works while the device is locked. Try again: hisnctl apply", p[@"level"]);
         }
     }
     BOOL wantAsk = [p[@"enabled"] isEqual:@"1"] && [p[@"airdrop.ask"] isEqual:@"1"];
@@ -271,7 +271,7 @@ static int applyPolicy(NSInteger forced) {
         rc = H_FAIL;
         if (wantAsk) {
             used[@"airdrop.ask"] = @"0";
-            HErr(@"level %@ is NOT complete: AirDrop still accepts files from your own devices without a question. Try again: hisnctl apply", p[@"level"]);
+            HErr(@"level %@ is NOT complete: AirDrop still accepts files from your own devices without asking. Try again: hisnctl apply", p[@"level"]);
         }
     }
     NSData *data = [HSerializePolicy(used) dataUsingEncoding:NSASCIIStringEncoding];
@@ -282,8 +282,8 @@ static int applyPolicy(NSInteger forced) {
     if (!stat(H_POLICY.fileSystemRepresentation, &st) && st.st_mtimespec.tv_sec > time(NULL)) utimes(H_POLICY.fileSystemRepresentation, NULL);
     HOut(@"Policy written: level %@%@%@.", p[@"level"], [p[@"enabled"] isEqual:@"1"] ? @"" : @", turned off in settings", killed ? @", kill switch is on" : @"");
     NSDictionary *def = HLevelDefaults([p[@"level"] integerValue]);
-    for (NSString *k in HPolicyKeys()) if (![p[k] isEqual:def[k]]) HOut(@"  your setting: %@=%@ (level default: %@)", k, p[k], [def[k] length] ? def[k] : @"empty");
-    HOut(@"Running apps keep their old policy until they are reopened.");
+    for (NSString *k in HPolicyKeys()) if (![p[k] isEqual:def[k]]) HOut(@"  custom: %@=%@ (level default: %@)", k, p[k], [def[k] length] ? def[k] : @"empty");
+    HOut(@"Open apps keep their old settings until they are reopened.");
     close(lock);
     return rc;
 }
@@ -310,7 +310,7 @@ int HCmdSwitch(BOOL disable) {
     if (disable && !HWriteAtomic(H_KILL, NSData.data, &e)) { HErr(@"%@", e); return H_FAIL; }
     if (!disable && unlink(k) && errno != ENOENT) { HErr(@"cannot remove %@: %s", H_KILL, strerror(errno)); return H_FAIL; }
     if (!disable) utimes(H_POLICY.fileSystemRepresentation, NULL); // `guard` ignores crashes from before this moment
-    HOut(disable ? @"Kill switch is on: Hisn does nothing in newly started processes." : @"Kill switch is off.");
+    HOut(disable ? @"Kill switch is on: Hisn is not active in newly started processes." : @"Kill switch is off.");
     return HCmdApply(0); // also lifts or restores WebKit's lockdown preference
 }
 
@@ -321,7 +321,7 @@ int HCmdCleanup(void) {
     BOOL lockdown = syncNativeLockdown(NO), lockScreen = HSyncLockScreen(NO), ok = HSyncAirDrop(NO) && lockScreen && lockdown;
     if (ok) {
         unlink(H_STATE.fileSystemRepresentation); // the package scripts keep it when this failed, so a later version can finish
-        HOut(@"WebKit's lockdown preference, the lock screen and AirDrop are no longer controlled by Hisn.");
+        HOut(@"Hisn no longer controls Lockdown Mode for web pages, the lock screen and AirDrop.");
     }
     close(lock);
     return ok ? H_OK : H_FAIL;
@@ -378,7 +378,7 @@ int HCmdStatus(BOOL json) {
     HOut(@"Kill switch: %@", killed ? [NSString stringWithFormat:@"ON, %@ exists (nothing is active). %@", H_KILL, why] : @"off");
     HOut(@"Safe mode: %@", safe ? [safe stringByAppendingString:@" exists, so Hisn is not loaded"] : @"off");
     HOut(@"Policy: %@", valid ? H_POLICY : @"missing or invalid; built-in level 1 defaults are used");
-    if (valid && !applied) HOut(@"  NOT what your settings ask for. Apply them as root: hisnctl apply");
+    if (valid && !applied) HOut(@"  NOT up to date with your settings. Run as root: hisnctl apply");
     for (NSString *k in HPolicyKeys()) HOut(@"  %@=%@", k, p[k]);
     HOut(@"HisnWeb.dylib: %@", web ? @"installed" : @"not installed");
     HOut(@"HisnMedia.dylib: %@", media ? @"installed" : @"not installed");

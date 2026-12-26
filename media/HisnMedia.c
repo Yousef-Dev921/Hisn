@@ -1,4 +1,4 @@
-// HisnMedia: runs only in the few processes listed in HisnMedia.plist, which decode images sent by strangers.
+// HisnMedia: runs only in the few processes listed in HisnMedia.plist, which decode untrusted images.
 // SpringBoard, Photos, Camera and Files are deliberately not touched: they need RAW and KTX files.
 #include "../shared/hisn_imageio.h"
 #include <CoreFoundation/CoreFoundation.h>
@@ -11,7 +11,7 @@ __attribute__((used, visibility("default"))) volatile char hisn_media_state[112]
 
 // iMessage attachments. imagent asks IMTranscoderAgent for a preview without any tap by the user, and this one method
 // picks who makes it: an image, a movie, a Wallet pass... For anything unknown it returns IMPreviewGenerator, which makes
-// no preview, so a refused file is treated like a zip file: it still arrives and can be opened by hand.
+// no preview, so a rejected file is treated like a zip file: it still arrives and can be opened manually.
 static Class (*o_pick)(id, SEL, CFURLRef);
 static Class c_none, c_rare[3];
 
@@ -45,8 +45,8 @@ __attribute__((constructor)) static void hisn_media_init(void) {
     CFStringRef s = b ? CFBundleGetIdentifier(b) : NULL;
     if (s) CFStringGetCString(s, id, sizeof id, kCFStringEncodingUTF8);
     if (hisn_policy_excluded(&p, id)) return;
-    // Apple's attachment service sets its own allow-list first thing in main() and exits when that fails, which it does
-    // if anybody was faster: attachments would lose their previews. Leave the list to it and keep the structure checks.
+    // Apple's attachment service sets its own allow-list at the start of main() and exits if that fails, which it does
+    // if a list was already set: attachments would lose their previews. Leave the list to it and keep the structure checks.
     bool transcoder = strcmp(id, "com.apple.imtranscoding.IMTranscoderAgent") == 0;
     if (transcoder) p.media_types = false;
     hisn_imageio_protect(&p, false);

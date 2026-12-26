@@ -60,7 +60,7 @@ NSArray<NSString *> *HMediaBundles(void);                  // apps that HisnMedi
 NSString *HSafeModeMarker(void);                           // nil when not in safe mode
 NSDictionary *HCurrentPolicy(BOOL *valid);                 // level 1 defaults when missing/invalid
 BOOL HLockdownMissing(NSDictionary *policy);               // it asks for Lockdown Mode for web pages, but WebKit's preference is not set
-BOOL HLockScreenIsOff(void);                               // Siri and Today View on the locked phone
+BOOL HLockScreenIsOff(void);                               // Siri and Today View on the locked device
 BOOL HSyncLockScreen(BOOL want);
 BOOL HAirDropAsks(void);                                   // before every file, also from the user's own devices
 BOOL HSyncAirDrop(BOOL want);
@@ -78,7 +78,7 @@ NSString *HCrashPlace(NSData *report);                     // "HisnWeb.dylib+0x1
 int HCmdMobileHelper(NSArray<NSString *> *args);
 BOOL HSaveResult(NSString *run, NSData *json);             // writes H_RESULT as mobile
 int HCmdRespond(void);                                     // HRespond.m
-// HRestart.m: apps that a new start would help. `hidden` gets the processes of parts of iOS that nobody can close.
+// HRestart.m: apps that need a restart. `hidden` gets the processes of system apps that the user cannot close.
 NSArray<NSDictionary *> *HOldApps(NSArray<NSNumber *> *old, NSDictionary<NSNumber *, NSString *> *procs, NSMutableSet<NSNumber *> *hidden);
 BOOL HIsApp(NSString *path);
 int HCmdRestart(BOOL json);

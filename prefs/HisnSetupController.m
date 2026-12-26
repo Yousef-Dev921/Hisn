@@ -10,11 +10,11 @@
 @property (nonatomic, copy) NSString *version;
 @property (nonatomic) HLib possible;                  // a setting can be used unless WebKit's function for it is missing here
 @property (nonatomic, copy) NSDictionary *before;     // the settings when the questions began
-@property (nonatomic) BOOL known;                     // they were a choice of this person, so they may be shown as answers
+@property (nonatomic) BOOL known;                     // they were a choice of this user, so they may be shown as answers
 @end
 
 @implementation HisnSetupFlow
-// The flaws whose status is better under `b`, with that status; and all flaws under both. nil: no usable database.
+// The CVEs whose status is better under `b`, with that status; and all CVEs under both. nil: no usable database.
 - (void)compare:(NSDictionary *)a with:(NSDictionary *)b then:(void (^)(NSArray<HisnEntry *> *better, HisnReport *was, HisnReport *is))use {
     dispatch_async(self.queue, ^{
         HisnReport *was, *is;
@@ -23,7 +23,7 @@
             if (!self.database) self.database = [HisnMonitor.shared database];
             was = [HisnReport reportWithDatabase:self.database version:self.version policy:a installed:self.possible];
             is = [HisnReport reportWithDatabase:self.database version:self.version policy:b installed:self.possible];
-            if (is && !is.tooOld && was.entries.count == is.entries.count) { // the same flaws in the same order
+            if (is && !is.tooOld && was.entries.count == is.entries.count) { // the same CVEs in the same order
                 better = [NSMutableArray array];
                 [is.entries enumerateObjectsUsingBlock:^(HisnEntry *e, NSUInteger i, BOOL *__unused stop) { if (e.status <= HisnStatusReduced && e.status < was.entries[i].status) [better addObject:e]; }];
             }

@@ -79,7 +79,7 @@ NSArray<NSDictionary *> *HOldApps(NSArray<NSNumber *> *old, NSDictionary<NSNumbe
         NSData *d = app ? HReadFile([path.stringByDeletingLastPathComponent stringByAppendingPathComponent:@"Info.plist"], 4 << 20, NULL) : nil;
         id info = d ? [NSPropertyListSerialization propertyListWithData:d options:0 format:NULL error:NULL] : nil;
         if (![info isKindOfClass:NSDictionary.class]) { info = @{}; paused &= !app; } // unknown what this is, so leave it alone
-        // Parts of iOS in the form of an app, like the wallpaper: nobody can open or close them.
+        // System apps such as the wallpaper, which the user cannot open or close.
         if ([info[@"SBAppTags"] isKindOfClass:NSArray.class] && [info[@"SBAppTags"] containsObject:@"hidden"]) { [hidden addObjectsFromArray:groups[first].array]; continue; }
         for (NSNumber *pid in groups[first]) paused &= mayEnd(state[pid], app) && !hasChildren(pid.intValue);
         NSString *(^text)(NSString *) = ^NSString *(NSString *k) { return [info[k] isKindOfClass:NSString.class] && [info[k] length] ? HPlain(info[k]) : nil; };
@@ -119,8 +119,8 @@ int HCmdRestart(BOOL json) {
     NSDictionary *r = HRestart();
     if (json) { HPrintJSON(r); return H_OK; }
     NSArray *ended = r[@"ended"], *inUse = r[@"in_use"];
-    if (ended.count) HOut(@"Were paused with old settings; they start with the current ones when you open them: %@", [ended componentsJoinedByString:@", "]);
-    if (inUse.count) HOut(@"In use, so left alone. Close them and open them again: %@", [inUse componentsJoinedByString:@", "]);
-    if (!ended.count && !inUse.count) HOut(@"No open app has old settings.");
+    if (ended.count) HOut(@"Closed suspended apps with old settings: %@", [ended componentsJoinedByString:@", "]);
+    if (inUse.count) HOut(@"In use and not closed. Reopen them yourself: %@", [inUse componentsJoinedByString:@", "]);
+    if (!ended.count && !inUse.count) HOut(@"No open app uses old settings.");
     return H_OK;
 }

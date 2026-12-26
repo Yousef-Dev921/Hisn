@@ -6,9 +6,9 @@ usage: python3 tests/compat/reports.py check [FILE]        what does this report
        gh issue view NUMBER --json body --jq .body | python3 tests/compat/reports.py add NUMBER
                                                            count the report of issue NUMBER in db/devices.json
 
-A report is a text from a stranger: only known lines with known words are read, and nothing changes db/devices.json but
+A report is untrusted input: only known lines with known words are read, and nothing changes db/devices.json but
 `add`, which a maintainer runs after reading the report. Two reports from different people without a problem confirm a
-version for one kind of processor; a problem in a newer Hisn ends that. A report never changes what Hisn claims about a flaw.
+version for one processor type; a problem in a newer Hisn revokes that. A report never changes the status of a CVE.
 Exit codes: 0 read, 3 the report cannot be read or counted (the text says why), 2 wrong use.
 """
 import json
@@ -26,7 +26,7 @@ MAX_TEXT = 64 << 10
 LINES = "hisn ios device jailbreak state settings unapplied works not higher missing fixes pages messages apps trouble services web-on web-off web-odd web-stopped".split()
 NEEDED = "hisn ios device jailbreak state settings pages messages".split()
 REASONS = {"ios", "symbols", "library", "preference"}   # why something does not work; "ios": this version does not need or have it
-WHY = {"symbols": "a function of WebKit has another name here", "library": "a library of Hisn is missing", "preference": "a setting of iOS could not be changed"}
+WHY = {"symbols": "a WebKit function was not found by name", "library": "a Hisn dylib is missing", "preference": "an iOS setting could not be changed"}
 # feature of prefs/Resources/probe.html: (setting, value that turns it off, first iOS version with the switch)
 OFF = {"wasm": ("web.jit", "off", "15.0"), "webgl": ("web.webgl", "0", "15.0"), "webgl2": ("web.webgl", "0", "15.0"), "webgpu": ("web.webgl", "0", "17.0"),
        "webaudio": ("web.webaudio", "0", "15.0"), "webrtc": ("web.webrtc", "0", "15.0"), "xslt": ("web.xslt", "0", "15.0"), "mathml": ("web.mathml", "0", "15.4"),
@@ -34,9 +34,9 @@ OFF = {"wasm": ("web.jit", "off", "15.0"), "webgl": ("web.webgl", "0", "15.0"), 
        "suggestion-list": ("web.extras", "0", "15.0"), "speech-input": ("web.extras", "0", "15.0"), "folder-upload": ("web.extras", "0", "15.0"),
        "pdf-picture": ("media.types", "1", "16.0"), "indexeddb": ("web.native_lockdown", "1", "16.4"), "shared-worker": ("web.native_lockdown", "1", "16.0"), "webcodecs": ("web.native_lockdown", "1", "16.5")}
 SEEN = {"active", "native_lockdown", "partial", "not_loaded", "rwx", "rwx_unknown", "unknown"}   # a process that shows whether Hisn works; the others only have to be opened again
-EVERYWHERE = ("net.tls_leaf", "text.glyphs")   # repairs that every page and app has
+EVERYWHERE = ("net.tls_leaf", "text.glyphs")   # patches that every page and app has
 BUILD = {15: 19, 16: 20, 17: 21, 18: 22, 26: 23}   # iOS version: first number of its builds
-SHORTENED = "words or lines are missing; copy the whole text again, from \"Hisn report 1\" to \"end\""
+SHORTENED = "words or lines are missing; copy the complete text again, from \"Hisn report 1\" to \"end\""
 
 
 class Bad(Exception):
@@ -62,7 +62,7 @@ FEATURES, ORDINARY = (set(re.findall(r"(?:^  |, )'?([a-z][a-z0-9-]*)'?: (?:async
 
 
 def defaults(level):
-    """The settings of a level, from the table in tool/HCore.m and the list of repairs."""
+    """The settings of a level, from the table in tool/HCore.m and the list of patches."""
     table = {k: re.findall(r'@"([^"]*)"', v)[level - 1] for k, v in re.findall(r'^    \{@"([a-z._]+)",\s*\{([^}]*)\}', source("tool", "HCore.m"), re.M)}
     table.update({key: "1" if level >= first else "0" for key, (_, first) in FIXES.items()})
     return table
@@ -95,16 +95,16 @@ def parse(text):
         raise Bad("the text is too long")
     found = re.search(r"^[ \t]*Hisn report (\d{1,4})[ \t]*$(.*?)^[ \t]*end[ \t]*$", text.replace("\r", ""), re.M | re.S)
     if not found:
-        raise Bad("there is no complete report in the text. It begins with \"Hisn report 1\" and ends with \"end\"")
+        raise Bad("the text contains no complete report. A report starts with \"Hisn report 1\" and ends with \"end\"")
     if found[1] != "1":
-        raise Bad("this form of report is not known here; update your copy of the project")
+        raise Bad("unknown report version; update your copy of the project")
     r = {}
     for line in filter(None, (l.strip() for l in found[2].split("\n"))):
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._,=/+-]{0,1999}", line):
-            raise Bad("a line has characters that no report contains")
+            raise Bad("a line contains invalid characters")
         name, *words = line.split()
         if name not in LINES or name in r or not words:
-            raise Bad("a line is unknown, empty or there twice")
+            raise Bad("a line is unknown, empty or duplicated")
         r[name] = words
     missing = [n for n in NEEDED if n not in r]
     if missing:
@@ -112,12 +112,12 @@ def parse(text):
     form = {"hisn": (r"\d+(\.\d+){1,2}",), "ios": (r"\d\d(\.\d+){1,2}", r"\d\d[A-Z]\d{1,6}[a-z]?"), "device": (r"(iPhone|iPad|iPod)\d\d?,\d\d?", r"arm64e?")}
     for name, want in form.items():
         if len(r[name]) != len(want) or not all(re.fullmatch(p, w) for p, w in zip(want, r[name])):
-            raise Bad("the line \"%s\" is not as Hisn writes it" % name)
+            raise Bad("the line \"%s\" has an invalid format" % name)
     if not re.fullmatch(r"(stopped )?[a-z-]+( Hisn(Web|Media|Fix)\.dylib\+0x[0-9a-f]{1,8})?", " ".join(r["state"])):
-        raise Bad("the line \"state\" is not as Hisn writes it")
+        raise Bad("the line \"state\" has an invalid format")
     for name, known in vocabulary().items():
         if any(w.split("=")[0] not in known for w in r.get(name, [])[:1 if name == "state" else None]):
-            raise Bad("the line \"%s\" has a word that this copy of the project does not know" % name)
+            raise Bad("the line \"%s\" has an unknown word; update your copy of the project" % name)
     value = {"settings": lambda k, v: v in {"level": ("1", "2", "3", "4"), "web.jit": ("full", "baseline", "off")}.get(k, ("0", "1")) if k != "exclude" else re.fullmatch(r"[1-9]\d?", v),
              "not": lambda k, v: v in REASONS, "higher": lambda k, v: v in REASONS, "fixes": lambda k, v: re.fullmatch(r"\d{1,6}/\d{1,6}/\d{1,6}", v)}
     for name in ("settings", "not", "higher", "fixes", "pages", "messages", "apps", "services"):
@@ -126,7 +126,7 @@ def parse(text):
             words = []
         good, found = value.get(name, lambda k, v: re.fullmatch(r"[1-9]\d{0,5}", v)), dict(w.split("=", 1) for w in words if "=" in w)
         if len(found) != len(words) or not all(v and good(k, v) for k, v in found.items()):
-            raise Bad("the line \"%s\" is not as Hisn writes it" % name)
+            raise Bad("the line \"%s\" has an invalid format" % name)
         r[name] = found
     if "level" not in r["settings"]:
         raise Bad("the level is missing")
@@ -142,33 +142,33 @@ def generation(r):
 
 
 def believable(r):
-    """Refuses what no device can say."""
+    """Rejects combinations that no device can have."""
     model, cpu, ios = r["device"][0], r["device"][1], vkey(r["ios"][0])
     if (generation(r) >= {"iPhone": 11, "iPad": 8, "iPod": 99}[re.match("[A-Za-z]+", model)[0]]) != (cpu == "arm64e") or (cpu == "arm64" and not model.startswith("iPad") and ios >= (17,)):
-        raise Bad("the device, its processor and the iOS version do not belong together")
+        raise Bad("device, processor and iOS version do not match")
     if BUILD.get(ios[0], int(r["ios"][1][:2])) != int(r["ios"][1][:2]):
-        raise Bad("the iOS version and its build do not belong together")
+        raise Bad("iOS version and build do not match")
     if vkey(r["hisn"][0]) > vkey(VERSION):
         raise Bad("it comes from a newer Hisn (%s) than this copy of the project (%s)" % (r["hisn"][0], VERSION))
     twice = [n for n in ("works", "web-on", "web-off", "web-odd") if len(set(r.get(n, []))) != len(r.get(n, []))]
     works = set(r.get("works", []))
     if twice or works & (set(r["not"]) | set(r["higher"])) or (set(r.get("web-on", [])) & set(r.get("web-off", []))) - {"none"}:
-        raise Bad("it says two different things about the same part")
+        raise Bad("it contains contradicting lines")
 
 
 def uncounted(r):
-    """Why a report cannot confirm a version, whatever it shows. None: it can."""
+    """Why a report cannot confirm a version, regardless of its result. None: it can."""
     ios, old = vkey(r["ios"][0]), generation(r) <= 12   # iPhone12 and iPad12 have the A13
     who = next((who for lo, hi, who in SUPPORTED if vkey(lo) <= ios <= vkey(hi)), None)
     if not (who == "all" or (who and old and (who == "up to A13" or r["device"][1] == "arm64e"))):
-        return "Hisn is not made for this iOS version on this device, so the report cannot confirm it. It still helps to know what works here."
+        return "Hisn does not support this iOS version on this device, so the report cannot confirm it. The results below are still useful."
     if re.fullmatch(r"\d\d[A-Z]5\d{3}[a-z]", r["ios"][1]):
-        return "This is a beta of iOS, so the report cannot confirm the finished version."
+        return "This is an iOS beta, so the report cannot confirm the release version."
     return None
 
 
 def shortened(r):
-    """Does something that Hisn always writes not appear? Only this version of Hisn is known well enough to tell."""
+    """Is a line missing that Hisn always writes? Can only be checked for the current version of Hisn."""
     if r["hisn"][0] != VERSION or r["state"][0] != "on":
         return False
     said, web = set(r.get("works", [])) | set(r["not"]), set(r.get("web-on", [])) | set(r.get("web-off", []))
@@ -177,66 +177,66 @@ def shortened(r):
 
 
 def lacking(r):
-    """Settings that this iOS version does not have at all. That is no fault of the device."""
+    """Settings that do not exist in this iOS version."""
     # If iOS has the switch but refused it, the report also has AIRDROP_ASK under "not".
     return ["airdrop.ask"] if "airdrop.ask" in r.get("unapplied", []) and "AIRDROP_ASK" not in {*r.get("works", []), *r["not"]} else []
 
 
 def nowhere(r):
-    """Repairs that no running program had in place when the report was made."""
+    """Patches that were not active in any running process when the report was made."""
     return sorted(k for k, (m, _) in FIXES.items() if m in r.get("works", []) and int(r["fixes"].get(k, "0/0/0").split("/")[0]) == 0)
 
 
 def problems(r):
-    """What does not work, as short sentences that hold only words from this file or known words of the report."""
+    """What does not work. The sentences contain only words from this file or known words of the report."""
     ios, p, out, on = r["ios"][0], r["policy"], [], r["state"][0] == "on"
     for m, why in sorted(r["not"].items()):
         if why != "ios":
-            out.append("`%s` is not in place: %s" % (m, WHY.get(why, "reason unknown")))
+            out.append("`%s` is not active: %s" % (m, WHY.get(why, "reason unknown")))
     for m, why in sorted(r["higher"].items()):
-        out.append("`%s`, which a higher level turns on, would not work: %s" % (m, WHY.get(why, "reason unknown")))
+        out.append("`%s`, used at a higher level, would not work: %s" % (m, WHY.get(why, "reason unknown")))
     for key in sorted({"web.native_lockdown", "lock.screen", "airdrop.ask"} & set(r.get("unapplied", [])) - set(lacking(r))):
-        out.append("`%s` could not be set: iOS did not accept it" % key)
+        out.append("`%s` could not be set" % key)
     for key, n in sorted(r["fixes"].items()):
         if int(n.split("/")[2]):
-            out.append("the repair `%s` found its library, but not the place in it" % key)
+            out.append("the patch `%s` could not be installed in its library" % key)
     if on and SEEN & set(r["processes"]["pages"]):
-        out += ["the repair `%s` is not in place in any program" % k for k in nowhere(r) if k in EVERYWHERE]
+        out += ["the patch `%s` is not active in any process" % k for k in nowhere(r) if k in EVERYWHERE]
     for t in r.get("trouble", []):
-        out.append("part of Hisn that failed: `%s`" % t)
+        out.append("failed component: `%s`" % t)
     for kind, n in r["processes"].items():
         for result in sorted(set(n) & {"not_loaded", "rwx", "unknown", "rwx_unknown"}):
             out.append("%s with the result `%s`" % (kind, result))
     for name in r.get("web-on", []) if on else []:
         key, value, since = OFF.get(name, (None, None, "0"))
         if key and p.get(key) == value and vkey(ios) >= vkey(since):
-            out.append("the web feature `%s` is still there, although `%s` turns it off" % (name, key))
-    out += ["ordinary web pages: `%s` does not work" % n for n in r.get("web-odd", []) if n != "none"] if on else []
+            out.append("the web feature `%s` is still available, although `%s` turns it off" % (name, key))
+    out += ["web feature test: `%s` does not work" % n for n in r.get("web-odd", []) if n != "none"] if on else []
     if "web-stopped" in r and on:
-        out.append("the test page ended before it could answer")
+        out.append("the test page crashed or was closed before it finished")
     if r["state"][0] == "stopped":
-        out.append("Hisn turned itself off after crashes while it was starting" + (" at `%s`" % r["state"][1] if len(r["state"]) > 1 else ""))
+        out.append("Hisn turned itself off after repeated crashes at startup" + (" at `%s`" % r["state"][1] if len(r["state"]) > 1 else ""))
     return out
 
 
 def gaps(r):
-    """What the report does not cover, so that it cannot confirm a version."""
+    """What is missing for the report to confirm a version."""
     out, state = [SHORTENED] if shortened(r) else [], r["state"][0]
     if state not in ("on", "stopped"):
         out.append("Hisn was not on (`%s`)" % state)
     weakest, strongest = defaults(1), defaults(4)
     weaker = sorted(k for k, v in weakest.items() if r["policy"][k] != v and (v == strongest[k] or r["policy"][k] == "full"))
     if weaker:
-        out.append("settings were weaker than level 1: " + ", ".join("`%s`" % k for k in weaker))
+        out.append("some settings are weaker than level 1: " + ", ".join("`%s`" % k for k in weaker))
     if set(r.get("unapplied", [])) - {"web.native_lockdown", "lock.screen", "airdrop.ask"}:
-        out.append("the last change of the settings was not in use yet; wait a moment and make the report again")
+        out.append("the last settings change was not applied yet; wait a moment and create the report again")
     for kind, app in (("pages", "a website in Safari"), ("messages", "Messages")):
         if state != "stopped" and not SEEN & set(r["processes"][kind]):
-            out.append("close and open %s, then make the report again" % app)
+            out.append("close and reopen %s, then create the report again" % app)
     if "web-on" not in r and "web-off" not in r and "web-stopped" not in r:
-        out.append("the web feature test is missing; only the report from Settings has it")
+        out.append("the web feature test is missing; it is only part of the report from Settings")
     if r["services"]:
-        out.append("some services still had old settings; reboot userspace first")
+        out.append("some services still use old settings; reboot userspace first")
     return out
 
 
@@ -256,23 +256,23 @@ def confirmed(devices, ios=None, cpu=None):
 def describe(r, devices):
     bad, open_, known = problems(r), gaps(r), cell(devices, r)
     w = ["**iOS %s (%s), %s, %s** with Hisn %s at level %s" % (*r["ios"], *r["device"], r["hisn"][0], r["policy"]["level"]), ""]
-    w.append("Nothing in this report points to a problem." if not bad else "This does not work here:")
+    w.append("No problems found." if not bad else "Problems:")
     w += ["- " + b for b in bad]
     if open_:
-        w += ["", "To make the report complete:"] + ["- " + g for g in open_]
+        w += ["", "Missing for a complete report:"] + ["- " + g for g in open_]
     idle = [k for k in nowhere(r) if k not in EVERYWHERE] if r["state"][0] == "on" else []
     if idle:
-        w += ["", "Repairs whose program was not running, so this report says nothing about them: " + ", ".join("`%s`" % k for k in idle)]
+        w += ["", "Not tested, because the process was not running: " + ", ".join("`%s`" % k for k in idle)]
     if lacking(r):
-        w += ["", "This iOS version has no switch for " + ", ".join("`%s`" % k for k in lacking(r)) + ". That is a gap of the version, not a fault of your device."]
+        w += ["", "This iOS version has no switch for " + ", ".join("`%s`" % k for k in lacking(r)) + ", so these settings have no effect."]
     if r.get("missing"):
-        w += ["", "Functions that WebKit does not have here under the name that Hisn knows (some are normal): " + ", ".join("`%s`" % m for m in r["missing"])]
+        w += ["", "WebKit functions not found by name (some of these are expected): " + ", ".join("`%s`" % m for m in r["missing"])]
     if uncounted(r):
         w += ["", uncounted(r)]
     elif known and known["confirmed"]:
         w += ["", "This version is already confirmed on %s." % ", ".join(known["models"])]
     else:
-        w += ["", "Reports without a problem for this version so far: %d of %d needed." % (known["works"], ENOUGH) if known else "This is the first report for this version and processor."]
+        w += ["", "Reports without problems for this version and processor: %d of %d." % (known["works"], ENOUGH) if known else "First report for this version and processor."]
     return "\n".join(w) + "\n"
 
 

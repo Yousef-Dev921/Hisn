@@ -73,8 +73,8 @@ hisn_type hisn_sniff(const uint8_t *d, size_t n) {
 // Reads every prefix code exactly like libwebp's ReadHuffmanCodes() and applies the size
 // check introduced by libwebp 902bc919 up front. Pixels are never stored: a parse only
 // needs symbol lengths, and the number of code groups is 1 + the largest meta-prefix
-// *literal* (back-references and colour-cache hits can only repeat earlier values).
-enum { ST_GO = 0, ST_STOP, ST_BAD, ST_LIMIT };  // STOP = truncated or refused by libwebp itself
+// *literal* (back-references and color-cache hits can only repeat earlier values).
+enum { ST_GO = 0, ST_STOP, ST_BAD, ST_LIMIT };  // STOP = truncated or rejected by libwebp itself
 #define MAX_CODE_LEN 15
 #define FAST_BITS 9
 #define GREEN_BASE (256 + 24)
@@ -232,7 +232,7 @@ static int read_code(br_t *b, unsigned alphabet, code_t *out) {
             else {
                 rep = v == 16 ? 3 + br_get(b, 2) : v == 17 ? 3 + br_get(b, 3) : 11 + br_get(b, 7);
                 v = v == 16 ? prev : 0;
-                if (rep > alphabet - s) return ST_STOP;  // libwebp refuses this itself
+                if (rep > alphabet - s) return ST_STOP;  // libwebp rejects this itself
             }
             c[v] += rep;
             if (out) memset(len + s, (int)v, rep);
@@ -351,7 +351,7 @@ static int vp8l_stream(br_t *b, uint32_t w, uint32_t h) {
 static int vp8l_check(const uint8_t *p, size_t n, int64_t *budget) {
     if (n < 5 || p[0] != 0x2F) return ST_GO;
     uint32_t v = le32(p + 1);
-    if (v >> 29) return ST_GO;  // unknown version: the decoder refuses it
+    if (v >> 29) return ST_GO;  // unknown version: the decoder rejects it
     br_t b = {p + 5, (uint64_t)(n - 5) * 8, 0, n - 5, budget};
     return vp8l_stream(&b, (v & 0x3FFF) + 1, (v >> 14 & 0x3FFF) + 1);
 }

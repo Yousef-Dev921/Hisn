@@ -42,7 +42,7 @@ HisnVerify *HisnParseVerify(id json) {
     NSMutableDictionary<NSString *, HisnApp *> *apps = [NSMutableDictionary dictionary];
     for (id r in rows) {
         NSString *process = HisnText(HisnDict(r)[@"process"]);
-        if (!process || [HisnText(r[@"result"]) isEqual:@"hidden"]) continue; // nobody can close that one
+        if (!process || [HisnText(r[@"result"]) isEqual:@"hidden"]) continue; // the user cannot close that one
         BOOL web = [HisnText(r[@"kind"]) isEqual:@"web"] || [process hasPrefix:@"com.apple.WebKit.WebContent"];
         NSString *name = web ? @"web" : [HisnText(r[@"bundle"]) componentsSeparatedByString:@"."].lastObject ?: process;
         NSString *result = [worstFirst containsObject:HisnText(r[@"result"]) ?: @""] ? r[@"result"] : @"unknown"; // a newer version may know more
@@ -389,7 +389,7 @@ static NSString *sysctlText(const char *name) {
     if (!v) return _errors[@"verify"] && _triedPolicy == [self changed:ETC @"/policy.conf"] ? HisnStateCheckFailed : HisnStateChecking;
     NSMutableSet *results = [NSMutableSet set];
     for (HisnApp *a in v.apps) [results addObject:a.result];
-    // First what one step of the person ends, then what stays.
+    // First what the user can solve in one step, then the rest.
     if (v.rebootFor.count) return HisnStateReboot;
     if ([results containsObject:@"outdated"] || v.oldApps.count) return HisnStateReopen;
     if ([results containsObject:@"not_loaded"]) return HisnStateNotLoaded;

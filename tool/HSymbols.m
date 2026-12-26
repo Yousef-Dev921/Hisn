@@ -15,7 +15,7 @@ static void *find(const char *image, const char *name) {
     return i ? findSymbol(i, name) : NULL;
 }
 
-// Both repairs of backups change methods of Apple's backup programs, which run only while a backup is made. So `verify`
+// Both backup patches hook methods of Apple's backup service, which only runs during a backup. So `verify`
 // often has no program to look at; look here whether the names exist on this iOS, in the program itself or in its library.
 static BOOL hasNames(NSString *program, const char *class, const char *const *methods) {
     NSData *d = [NSData dataWithContentsOfFile:program options:NSDataReadingMappedAlways error:NULL];
@@ -29,7 +29,7 @@ static BOOL hasNames(NSString *program, const char *class, const char *const *me
     return YES;
 }
 
-static NSArray<NSString *> *backupRepairs(void) {
+static NSArray<NSString *> *backupPatches(void) {
     static const char *const files[] = {"isSQLiteFileHandle:result:error:", "copySQLiteFileAtPath:toPath:timeout:error:", "compactSQLiteDatabaseAtPath:toPath:error:", NULL}, *const restore[] = {"_handleRestoreMessage:", "_sendResponseMessageWithError:", NULL};
     NSString *agent = @"/usr/libexec/BackupAgent2", *daemon = @"/System/Library/PrivateFrameworks/MobileBackup.framework/backupd";
     dlopen("/System/Library/PrivateFrameworks/MobileBackup.framework/MobileBackup", RTLD_LAZY);
@@ -50,7 +50,7 @@ int HCmdSymbolsHelper(void) {
     if (!getImage || !findSymbol) { HErr(@"ElleKit has no symbol search"); return H_FAIL; }
     static char buf[HISN_SYMS_MAX];
     int n = hisn_symcache_render(buf, sizeof buf, find);
-    if (n > 0) for (NSString *key in backupRepairs()) strlcat(buf, [NSString stringWithFormat:@"0 %@\n", key].UTF8String, sizeof buf); // 0: no address, only a name
+    if (n > 0) for (NSString *key in backupPatches()) strlcat(buf, [NSString stringWithFormat:@"0 %@\n", key].UTF8String, sizeof buf); // 0: no address, only a name
     if (n <= 0 || !hisn_symcache_seal(buf, sizeof buf)) { HErr(@"no WebKit functions were found"); return H_FAIL; }
     NSString *e = nil;
     if (!HWriteAtomic(@HISN_SYMS_PATH, [NSData dataWithBytes:buf length:strlen(buf)], &e)) { HErr(@"%@", e); return H_FAIL; }

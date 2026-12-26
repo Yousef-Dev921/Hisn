@@ -1,7 +1,7 @@
-// HisnFix: repairs published flaws in Apple's own libraries, one small fix per file (fix_*.c).
+// HisnFix: patches published vulnerabilities in Apple's libraries, one file per patch (fix_*.c).
 //
 // It is loaded into every process that loads tweaks and the Security framework. A fix is installed only when the
-// library with the flaw is loaded and the process is concerned, so most processes get one or two hooks or none.
+// vulnerable library is loaded and the process needs the patch, so most processes get one or two hooks or none.
 #include "fix.h"
 #include "../shared/hisn_policy.h"
 #include <mach-o/dyld.h>
@@ -41,7 +41,7 @@ static const hisn_fix *const kFixes[] = {
 #undef X
 };
 
-// Read from outside by `hisnctl verify`, for example "HISNFIX1:tls=1,0;glyph=wait,0;us=40". After the comma: refused items.
+// Read from outside by `hisnctl verify`, for example "HISNFIX1:tls=1,0;glyph=wait,0;us=40". After the comma: rejected items.
 // Fixes that do not concern the process, or that this iOS version already has from Apple, are left out.
 __attribute__((used, visibility("default"))) volatile char hisn_fix_state[HISN_FIX_STATE] = "HISNFIX1:";
 
@@ -104,7 +104,7 @@ static const char *own_name(const struct mach_header *mh) {
 static void install(int i, int tries, bool later) {
     uint64_t t0 = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
     bool done = kFixes[i]->install();
-    if (!later) spent += clock_gettime_nsec_np(CLOCK_UPTIME_RAW) - t0;   // a later try keeps nobody waiting
+    if (!later) spent += clock_gettime_nsec_np(CLOCK_UPTIME_RAW) - t0;   // a later try does not delay the start
     if (!done && tries) {
         // The system announces a new library before the Objective-C runtime knows its classes. That takes less than a
         // millisecond, so ask again after 1, 4, 16, 64 and 256 ms, then give up and say so.
@@ -137,7 +137,7 @@ __attribute__((constructor)) static void hisn_fix_init(void) {
     char os[32] = "";
     size_t size = sizeof os - 1;
     sysctlbyname("kern.osproductversion", os, &size, NULL, 0);
-#ifdef HISN_TEST_OS   // to try a repair on a version that Apple has already fixed
+#ifdef HISN_TEST_OS   // to test a patch on a version that Apple has already fixed
     strlcpy(os, HISN_TEST_OS, sizeof os);
 #endif
     int left = 0;

@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf8><meta name=viewport content="width=device-width"><title>Animations and history</title>
 <style>#box,#svg{width:50px;height:50px}#box::before{content:'x';opacity:.5}@keyframes grow{to{width:90px}}.grow{animation:grow 10s 1s both}#slow{transition:opacity 5s}</style>
 <body><div id=box></div><div id=slow></div><svg id=svg><rect id=rect width=9 height=9 /></svg><pre id=o>running</pre><script>
-// Ordinary use of the functions that the repairs web.animation and web.history change. serve.py compares the answers with
+// Ordinary use of the functions that the patches web.animation and web.history change. serve.py compares the answers with
 // those of level 0. Lines that begin with ~ are times and only shown.
 const R={},$=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const T=async(n,f)=>{try{R[n]=String(await f())}catch(e){R[n]=/^(TypeError|InvalidStateError|NoModificationAllowedError)$/.test(e&&e.name)?'refused: '+e.name:'FAIL '+(e&&e.message||e)}};

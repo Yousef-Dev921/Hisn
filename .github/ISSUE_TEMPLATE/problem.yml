@@ -1,5 +1,5 @@
-name: Something stopped working
-description: A site, an app or a picture behaves differently with Hisn
+name: Bug report
+description: A site, an app or a system feature does not work with Hisn
 body:
   - type: textarea
     id: what
@@ -23,23 +23,23 @@ body:
         - "2 Enhanced"
         - "3 Strong"
         - "4 Maximum"
-        - "Personal Setup, or changed in Advanced"
+        - "Changed in Advanced or by Quick Setup"
     validations:
       required: true
   - type: dropdown
     id: without-hisn
     attributes:
-      label: "Does it work with Hisn turned off?"
+      label: "Does it work with Hisn disabled?"
       description: "Settings → Hisn → Protection, or `hisnctl disable`. Then close the app and open it again."
       options:
-        - "Yes, it works then"
-        - "No, it is the same"
-        - "Not tried"
+        - "Yes"
+        - "No"
+        - "Not tested"
     validations:
       required: true
   - type: textarea
     id: report
     attributes:
       label: "Report"
-      description: "The text from Settings → Hisn → Help Improve Hisn, or from `hisnctl report`. It names your device model, iOS version and Hisn's settings, but no apps, accounts or files."
+      description: "The text from Settings → Hisn → Help Improve Hisn, or from `hisnctl report`. It contains your device model, iOS version and Hisn settings, but no apps, accounts or files."
       render: text

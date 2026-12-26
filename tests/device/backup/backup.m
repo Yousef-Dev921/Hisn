@@ -1,4 +1,4 @@
-// Calls Apple's own backup code on ordinary databases, without and with the repair
+// Calls Apple's own backup code on ordinary databases, without and with the patch
 // backup.files, and checks that backup.restore refuses (fixes/fix_backup.c, fix_restore.c). Nothing is backed up or restored.
 // usage: backup LIBRARY FOLDER            LIBRARY is made by as_library.py; FOLDER is created and removed again
 #import <Foundation/Foundation.h>
@@ -99,7 +99,7 @@ int main(int argc, char **argv) { @autoreleasepool {
     };
     NSMutableDictionary *before = [NSMutableDictionary dictionary];
     for (int with = 0; with < 2; with++) {
-        if (with) CHECK(hisn_fix_BACKUP.here() && hisn_fix_BACKUP.install(), "the repair is in place");
+        if (with) CHECK(hisn_fix_BACKUP.here() && hisn_fix_BACKUP.install(), "the patch is active");
         for (NSString *kind in [kinds.allKeys sortedArrayUsingSelector:@selector(compare:)]) for (NSString *journal in @[@"delete", @"wal"]) @autoreleasepool {
             NSString *path = [NSString stringWithFormat:@"%@/%d/Containers/Data/Application/A/Documents/%@-%@.db", root, with, kind, journal], *key = path.lastPathComponent;
             sqlite3 *db = make(path, journal, kinds[kind]);   // stays open, as in an app that is running

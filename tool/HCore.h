@@ -19,7 +19,7 @@ NSDictionary<NSString *, NSString *> *HBuildPolicy(NSDictionary *prefs, NSIntege
 NSString *HSerializePolicy(NSDictionary<NSString *, NSString *> *policy);
 NSDictionary<NSString *, NSString *> *HParsePolicy(NSData *data); // nil when invalid
 
-// What works on this phone: Hisn's libraries, the WebKit functions that turn a feature off, and settings of
+// What works on this device: Hisn's dylibs, the WebKit functions that turn a feature off, and settings of
 // iOS: WebKit's lockdown preference, Siri and Today View on the lock screen, AirDrop.
 typedef NS_OPTIONS(NSUInteger, HLib) {
     HLibWeb = 1, HLibMedia = 2, HLibFix = 4, HLibFiles = 7,
@@ -45,13 +45,13 @@ NSArray<NSString *> *HStateFailures(NSDictionary *policy, NSString *state, BOOL 
 // Compares the state text of HisnWeb (web) or HisnMedia with the policy. nil: matches; "outdated": the process
 // still has older settings; "partial": HStateFailures names what is missing.
 NSString *HStateProblem(NSDictionary *policy, NSString *state, NSString *os, BOOL web, BOOL on);
-// The compatibility report: short lines that a person reads before sending them, and tests/compat/reports.py reads
-// afterwards. No app names, no names of files, nothing that belongs to one phone only. `facts`: hisn, os, build, model, cpu,
+// The compatibility report: short lines that a user reads before sending them, and tests/compat/reports.py reads
+// afterwards. No app names, no names of files, nothing that belongs to one device only. `facts`: hisn, os, build, model, cpu,
 // jailbreak, state (on, off, disabled, safe-mode, stopped), policy, installed, missing (function names), fixes and rows (as in
 // `verify`), services (a number).
 NSArray<NSString *> *HReportLines(NSDictionary *facts);
 NSString *HProcessor(void);                                // "arm64" or "arm64e"
-// Did somebody confirm that Hisn works on this iOS version and kind of processor? `devices`: db/devices.json.
+// Is Hisn confirmed to work on this iOS version and processor type? `devices`: db/devices.json.
 BOOL HConfirmed(id devices, NSString *os, NSString *cpu);
 NSArray<NSString *> *HConfirmedVersions(id devices, NSInteger major); // of iOS 16, for example, on any processor
 #define H_REPORT_END @"end"                                // the last line, so a cut text is noticed

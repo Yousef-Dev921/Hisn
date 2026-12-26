@@ -39,7 +39,7 @@ static int restrict_types(bool jp2) {
     OSStatus r = CFArrayGetCount(a) ? set(a) : -1;   // an empty list would disable every format
     CFRelease(a);
     if (r == noErr) return 1;
-    // Refused. In WebKit's lockdown process that is because a stricter list is already in force; count to be sure.
+    // Rejected. In WebKit's lockdown process that is because a stricter list is already in force; count to be sure.
     CFArrayRef now = CGImageSourceCopyTypeIdentifiers();
     CFIndex n = now ? CFArrayGetCount(now) : 0;
     if (now) CFRelease(now);
@@ -70,8 +70,8 @@ bool hisn_imageio_bad_url(CFURLRef u) {
     bool bad = false, changed = true;
     struct stat st, now;
     uint8_t head[16];
-    // An app may write the file again at this very moment. MAP_RESILIENT_MEDIA gives zeros instead of a crash for a part
-    // that has just gone, and a file that changed during the check is looked at again. A later change is not noticed.
+    // An app may rewrite the file at the same time. MAP_RESILIENT_MEDIA returns zeros instead of crashing for a part
+    // that was removed, and a file that changed during the check is checked again. A later change is not noticed.
     for (int i = 0; i < 3 && changed; i++) {
         bad = changed = false;
         if (fstat(fd, &st) || !S_ISREG(st.st_mode) || st.st_size < 16 || pread(fd, head, sizeof head, 0) != (ssize_t)sizeof head) break;
@@ -142,8 +142,8 @@ static OSStatus h_anim_data(CFDataRef d, CFDictionaryRef o, CGImageSourceAnimati
 }
 // Progressive downloads hand over the whole buffer again for every new chunk. Verifying it each time would cost O(n^2),
 // and passing unverified chunks on would open a gap. So for WebP and TIFF the decoder is only given data that has been
-// verified, at doubling sizes and at the end: the preview is coarser, the final picture is the same.
-// An app that never says that the picture is complete keeps the last preview.
+// verified, at doubling sizes and at the end: the preview is coarser, the final image is the same.
+// An app that never marks the image as complete keeps the last preview.
 static struct { const void *src; CFIndex len; } seen[16];
 static unsigned seen_next;
 static os_unfair_lock seen_lock = OS_UNFAIR_LOCK_INIT;
@@ -192,7 +192,7 @@ void hisn_imageio_protect(const hisn_policy *p, bool allow_jp2) {
     if (p->media_types) hisn_imageio.types = restrict_types(allow_jp2);
     if (p->media_verify) {
         hook((void *)CGImageSourceCreateWithData, (void *)h_data, (void **)&o_data);
-        if (!o_data) return;   // the others need it to answer for a refused picture
+        if (!o_data) return;   // the others need it to answer for a rejected image
         hook((void *)CGImageSourceCreateWithURL, (void *)h_url, (void **)&o_url);
         hook((void *)CGImageSourceCreateWithDataProvider, (void *)h_prov, (void **)&o_prov);
         hook((void *)CGImageSourceUpdateData, (void *)h_upd, (void **)&o_upd);

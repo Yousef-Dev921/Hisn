@@ -1,6 +1,6 @@
 # Hisn vulnerability database
 
-`hisn-db.json` is generated. Do not edit it by hand; change the rules or an override file and rebuild.
+`hisn-db.json` is generated. Do not edit it manually; change the rules or an override file and rebuild.
 
 ```
 python3 -I tools/fetch_advisories.py <folder>      # resumable; --refresh downloads every page again
@@ -9,21 +9,21 @@ python3 tools/test_db.py
 python3 tools/make_coverage.py                     # writes ../docs/COVERAGE.md and VERSIONS.md, the lists for readers
 ```
 
-If the file has a `missing` list, those Apple advisories were not downloaded and their CVEs or older fix versions are absent.
-`fetch_advisories.py` prints "read by hand" for pages about iOS whose title names no iOS version, such as background security
-improvements. The builder cannot use them; compare their CVEs with the database yourself.
+A `missing` list in the file names Apple advisories that were not downloaded; their CVEs or older fix versions are absent.
+`fetch_advisories.py` prints "read manually" for iOS pages without an iOS version in the title, such as background security
+improvements. The builder cannot use them; compare their CVEs with the database manually.
 
 ## Fields
 `id`, `c` component, `fix` fixed version per major branch, `imp` impact category (our wording, not Apple's),
 `exp` exploited according to Apple, to CISA's KEV list (`kev: true`) or to the published reports on Coruna, DarkSword and Triangulation (`camp`), `surface`, `m` mitigation ids, `s` status per level.
-Optional: `absent` last iOS version known not to have the faulty code, `bz` WebKit Bugzilla number, `rsr` Rapid Security Response that also fixed it, `camp` exploit kit, `why` and `conf` from an override.
+Optional: `absent` last iOS version known not to have the vulnerable code, `bz` WebKit Bugzilla number, `rsr` Rapid Security Response that also fixed it, `camp` exploit kit, `why` and `conf` from an override.
 
 ## Is a device affected?
 `affected(cve, version)` in `tools/build_db.py`, checked in this order:
 
 | Result | Rule |
 |---|---|
-| `absent` | The code did not exist, or Apple kept it switched off, up to this version. Set by hand, only where checked: from the WebKit sources, or because the iPhone does not have the part at all (CVE-2025-31200: iOS 16.5 has no APAC decoder); `absent_why` in `webkit-evidence.json` says what was missing. Where Apple lists a fix for code that the sources show as switched off, Apple is believed |
+| `absent` | The code did not exist, or Apple kept it disabled, up to this version. Set manually and only where checked: in the WebKit source, or because iOS does not have the component at all (CVE-2025-31200: iOS 16.5 has no APAC decoder); `absent_why` in `webkit-evidence.json` says what was missing. If Apple lists a fix for code that the source shows as disabled, Apple's advisory counts |
 | `fixed` / `open` | The device's major branch has a fix: compare versions number by number (16.7.10 > 16.7.9) |
 | `presumed-open` | No fix on this major, but a newer major has one |
 | `fixed` | Only older majors have a fix, at least one in the main line (x.0 to x.6) |
@@ -31,8 +31,8 @@ Optional: `absent` last iOS version known not to have the faulty code, `bz` WebK
 
 A CVE fixed in iOS N is **presumed open** on earlier versions. Apple does not say when a bug was introduced, so an earlier
 version may not contain it. This applies to both results: `open` means the fix listed for this major is not installed, and
-`presumed-open` is weaker because no fix is listed for this major at all. Neither means "proven vulnerable", and the UI must not
-say so. The same sentence is in the `note` field of `hisn-db.json`.
+`presumed-open` is weaker because no fix is listed for this major at all. Neither means "confirmed vulnerable", and the UI must not
+say so. The `note` field of `hisn-db.json` has the same explanation.
 
 A Rapid Security Response does not change the version number, so 16.5.1 (a) is reported like 16.5.1.
 If Apple lists a CVE twice for one major, the higher version counts: the later release completed the fix or brought it to older
@@ -44,31 +44,31 @@ The default is `none`. Except for libxslt, no rule assigns `blocked`; only the e
 - WebKit memory bugs: `reduced` from level 3 on (JIT off removes the RWX region), but `none` when Apple names only a crash as
   the impact, except where the evidence says more. If nothing more specific applies, COVERAGE.md calls this general hardening. Level 1 is `reduced` only when the text
   points to the JIT, JavaScriptCore or type confusion. This is inferred from the text, not from root cause.
-- libxslt: `blocked` at every level. The three functions that web pages can reach are refused, which was tested with stylesheets
+- libxslt: `blocked` at every level. The three functions that web pages can reach are blocked, which was tested with stylesheets
   from a script, from a file and inside the page. Other apps that use libxslt are not covered.
 - WebGL/ANGLE and Web Audio: `reduced` from level 2. WebRTC: `reduced` at level 4.
 - WebKit leaks, spoofing, cross-origin bugs and sandbox escapes: `none`.
-- RawCamera, and ImageIO when Apple names a format that the allow-list refuses: `reduced`, only in covered processes.
-- The allow-list does not count from iOS 17.2, where Apple sets its own, and Lockdown Mode and the block of PDF pictures do not count
+- RawCamera, and ImageIO when Apple names a format that the allow-list rejects: `reduced`, only in covered processes.
+- The allow-list does not count from iOS 17.2, where Apple sets its own, and Lockdown Mode and the block of PDF images do not count
   before iOS 16.
-- ImageIO without a named format: `none` with `maybe: true`. The allow-list (56 -> 13 formats) may help, but nobody can confirm it from Apple's text.
-- Repairs (`fixes/`) count only for the CVE in `shared/hisn_fixes.h`. `repaired` means that Hisn corrects the fault itself, as Apple's fix does, in the
-  processes that load tweaks; the other parts of iOS keep it. It needs Apple's published fix or the faulty code as evidence. Where Apple's fix does more
-  than the repair (CVE-2026-145459), the status stays `reduced`.
+- ImageIO without a named format: `none` with `maybe: true`. The allow-list (56 -> 13 formats) may help, but Apple's text does not confirm it.
+- Patches (`fixes/`) count only for the CVE in `shared/hisn_fixes.h`. `repaired` means that Hisn corrects the bug, as Apple's fix does, in the
+  processes that load tweaks; other processes stay vulnerable. It needs Apple's published fix or the vulnerable code as evidence. Where Apple's fix does more
+  than the patch (CVE-2026-145459), the status stays `reduced`.
 - Model I/O, RealityKit and ARKit: `reduced` from level 2, because Quick Look no longer opens 3D models; not when Apple says that an app is the attacker.
 - Siri, Spotlight and others when Apple's text names the lock screen or physical access: `reduced` at level 4.
-- The WebP and DNG checks count only for CVE-2023-41064 (the WebP flaw, which Google lists as CVE-2023-4863) and CVE-2025-43300. The TrueType check for CVE-2023-41990 exists only
+- The WebP and DNG checks count only for CVE-2023-41064 (the WebP bug, which Google lists as CVE-2023-4863) and CVE-2025-43300. The TrueType check for CVE-2023-41990 exists only
   as a command (`hisnctl check`), so it does not count at any level.
 - Kernel, driver and other system bugs: `none`.
 - `detect` instead of `none` for every CVE of a campaign that has entries in `ioc.json` (Coruna and DarkSword). It means that known
-  traces of the kit can be found, not that the bug itself is seen. Triangulation has none, so CVEs known only from there get no `detect`.
+  traces of the kit can be found, not that exploitation of the bug itself is detected. Triangulation has none, so CVEs known only from there get no `detect`.
 
 ## Overrides
-Format: `{cve: {"m":[...], "s":{"1":...}, "why":..., "conf":"high|medium|low", "absent":"16.5", "aka":"AirDrop"}}`. `aka` is a name under which people
-know the flaw.
+Format: `{cve: {"m":[...], "s":{"1":...}, "why":..., "conf":"high|medium|low", "absent":"16.5", "aka":"AirDrop"}}`. `aka` is a name under which the
+bug is known.
 
-`blocked` means that the faulty code cannot be reached through the attack path Hisn covers. Before you use it, show that on a
-device (`tests/device/web`) or from the source: every way in counts, workers included.
+`blocked` means that the vulnerable code cannot be reached through the attack path that Hisn covers. It needs evidence from a
+device (`tests/device/web`) or from the source, for every way in, including workers.
 
 1. `webkit-evidence.json` sets the status of WebKit CVEs from their fix commits. An entry with `low` confidence or no `commit`
    is never `blocked`; it is capped at `reduced`. The next section shows how to write one.
@@ -106,23 +106,23 @@ device (`tests/device/web`) or from the source: every way in counts, workers inc
 | `files` | The corrected source files without tests, at most six of the important ones; a folder if a whole library was replaced |
 | `tiers` | The parts of WebKit that were corrected, in the words below. For readers only; it does not set the status |
 | `m`, `s` | The protections that matter (`MITS` in `build_db.py`) and the status at each level |
-| `why` | One or two plain sentences, up to 240 characters: what was faulty, and why the status follows from it |
-| `conf` | `high`: the change shows the fault. `medium`: it does not name the fault (a bundle, a rewrite), or the old code was not found in an affected version. `low`: the commit may not be the fix |
-| `absent`, `absent_why` | Last iOS version without the faulty code, and what is missing there; only after a look at the sources |
+| `why` | One or two sentences, up to 240 characters: what the bug is, and why the status follows from it |
+| `conf` | `high`: the change shows the bug. `medium`: it does not name the bug (a bundle, a rewrite), or the old code was not found in an affected version. `low`: the commit may not be the fix |
+| `absent`, `absent_why` | Last iOS version without the vulnerable code, and what is missing there; only after checking the source |
 
 | Tier | Part of WebKit | Usual status |
 |---|---|---|
 | `dfg`, `ftl`, `b3/air` | Optimizing compilers | `blocked` at every level, if no other part was corrected and nothing else uses the code |
-| `wasm` | WebAssembly | `blocked` from level 3; at every level only if the fault is in OMG alone |
+| `wasm` | WebAssembly | `blocked` from level 3; at every level if the bug is only in OMG |
 | `webgl/angle`, `webaudio` | WebGL, Web Audio | `blocked` from level 2 |
-| `webrtc` | WebRTC | `blocked` at level 4; `reduced` if the faulty code has other users |
-| `yarr` | Regular expressions | `blocked` from level 3 only if the fault is in the compiler and not in the interpreter |
+| `webrtc` | WebRTC | `blocked` at level 4; `reduced` if other components also use the vulnerable code |
+| `yarr` | Regular expressions | `blocked` from level 3 only if the bug is in the compiler and not in the interpreter |
 | `baseline`, `llint/interpreter`, `jsc-runtime`, `gc/heap` | First compiler, interpreter, built-in functions and memory of JavaScript | `reduced` from level 3 for memory bugs |
 | `dom`, `css/layout`, `svg`, `canvas`, `media` | Page content | `reduced` from level 3 for memory bugs in the process of the web page |
-| `policy` | Rules between sites, leaks, addresses that look like others | `none` |
+| `policy` | Cross-origin rules, leaks, address bar spoofing | `none` |
 | `networking`, `webkit-ipc/gpu-process`, `other` | Often another process than the web page's | `none` there, because turning the JavaScript compiler off does not help |
 
-Memory bugs for which Apple names only a crash get `none` unless the faulty code itself cannot be reached. If in doubt, take the weaker status.
+Memory bugs for which Apple names only a crash get `none` unless the vulnerable code itself cannot be reached. If in doubt, use the weaker status.
 
 ## ioc.json
 Exact values from the two Google GTIG posts, with the source on each entry. `min` is how many strings of the same `rule` must match.

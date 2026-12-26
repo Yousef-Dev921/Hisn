@@ -2,9 +2,9 @@
 // list, so a new fix starts here. docs/ADDING_A_FIX.md explains the other steps.
 //
 // id, name in the state text, setting, mitigation id in db/, first level at which it is on, CVE ("" for a whole group),
-// first iOS version with the flaw ("" when 15.0 has it), first version of each major that has Apple's own fix
+// first vulnerable iOS version ("" when 15.0 has it), first version of each major that has Apple's own fix
 // (db/tools/test_db.py compares both with the database),
-// the only program that has the flaw ("" when there are several).
+// the only vulnerable process ("" when there are several).
 #pragma once
 #include <stdbool.h>
 #include <stdlib.h>
@@ -43,7 +43,7 @@ static inline bool hisn_read_version(const char **at, long v[4]) {
     return true;
 }
 
-// Is the flaw in this iOS version? A version that cannot be read counts as "yes": every fix looks for the code it needs
+// Is this iOS version vulnerable? A version that cannot be read counts as "yes": every fix looks for the code it needs
 // and stays out when that is not there.
 static inline bool hisn_fix_needed(const char *since, const char *fixed, const char *os) {
     long have[4], first[4];

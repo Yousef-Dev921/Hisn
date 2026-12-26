@@ -15,7 +15,7 @@ static void load_in_same_document(void *loader, const void *url, count *state, b
     if (state) atomic_fetch_add(state, 1);
     orig(loader, url, state, is_new);
     if (!state) return;
-    // If everyone else has let go of it, the object would have to be destroyed here. It is left alone instead: a few
+    // If this was the last reference, the object would have to be destroyed here. It is leaked instead: a few
     // bytes until the page closes.
     unsigned now = atomic_load(state);
     while (now > 1 && !atomic_compare_exchange_weak(state, &now, now - 1)) {}

@@ -62,11 +62,11 @@ int main(void) { @autoreleasepool {
     // a method of another form is left alone, and the text says so
     start(kService, 1); form = "#32@0:8@16@24"; hisn_media_init(); form = NULL;
     SAME(said(), "types=2;hooks=7;msg=-1;policy=default"); CHECK(method_getImplementation(method()) == apple);
-    // turned off, or left out by the person: nothing is touched
+    // turned off, or left out by the user: nothing is touched
     start(kService, 1); given.enabled = false; hisn_media_init(); SAME(said(), ""); CHECK(!protections && method_getImplementation(method()) == apple);
     start(@"net.whatsapp.WhatsApp", 1); strcpy(given.exclude, ",com.a,net.whatsapp.WhatsApp,"); hisn_media_init(); SAME(said(), ""); CHECK(!protections);
     start(@"ph.telegra.Telegraph", 1); strcpy(given.exclude, ",com.a,net.whatsapp.WhatsApp,"); hisn_media_init(); CHECK(protections == 1);
-    // the programs that open pictures from strangers; one that is missing here would lose its protection without a word
+    // the processes that open untrusted images; without this test, a missing one would not be noticed
     NSArray *want = @[@"com.apple.MobileSMS", @"com.apple.mobilemail", @"net.whatsapp.WhatsApp", @"ph.telegra.Telegraph", @"org.whispersystems.signal", kService];
     NSDictionary *filter = [NSDictionary dictionaryWithContentsOfFile:@"../../media/HisnMedia.plist"];
     CHECK([[NSSet setWithArray:filter[@"Filter"][@"Bundles"]] isEqual:[NSSet setWithArray:want]]);

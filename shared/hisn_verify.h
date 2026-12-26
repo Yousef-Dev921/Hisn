@@ -2,7 +2,7 @@
 // Pure C11 + libc. No allocation, no globals, thread-safe, < 32 KiB of stack.
 //
 // Policy: data that is truncated, of another type, or that the real decoder is certain to
-// refuse harmlessly returns HISN_OK. The malformations below are rejected, and so is an
+// reject harmlessly returns HISN_OK. The malformations below are rejected, and so is an
 // inspected file that needs more work than the fixed budget (HISN_REJECT_LIMITS): real
 // files stay far below it, and running out must never let a file through unchecked.
 #ifndef HISN_VERIFY_H

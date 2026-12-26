@@ -1,5 +1,5 @@
 # Reads Apple's advisories again and opens a pull request if something changed. A person reviews it.
-# Twice a week, because GitHub deletes a cache that nobody used for seven days.
+# Twice a week, because GitHub deletes caches that were not used for seven days.
 name: database
 on:
   schedule: [{ cron: "17 5 * * 1,4" }]
@@ -53,7 +53,7 @@ jobs:
         run: |
           if git diff --quiet; then exit 0; fi
           read -r number commits < <(gh pr list --head "$BRANCH" --state open --json number,commits --jq '.[0] // empty | "\(.number) \(.commits | length)"') || true
-          if [ "${commits:-1}" -gt 1 ]; then echo "somebody is working on pull request $number"; exit 0; fi
+          if [ "${commits:-1}" -gt 1 ]; then echo "pull request $number has other commits"; exit 0; fi
           git config user.name "$GITHUB_REPOSITORY_OWNER"
           git config user.email "$OWNER_ID+$GITHUB_REPOSITORY_OWNER@users.noreply.github.com"
           git switch -c "$BRANCH"

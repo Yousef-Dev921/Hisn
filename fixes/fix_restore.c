@@ -1,7 +1,7 @@
-// Several flaws let a changed backup write to places outside of it while a computer restores it: CVE-2024-44252,
+// Several vulnerabilities let a modified backup write to places outside of it while a computer restores it: CVE-2024-44252,
 // CVE-2024-44258, CVE-2024-54525, CVE-2025-24104 and CVE-2025-43537. Known tools for installing TrollStore use the same way.
 //
-// Restoring from a computer starts with one message. This fix answers it with an error before anything is read, so the
+// Restoring from a computer starts with one message. This patch answers it with an error before anything is read, so the
 // computer shows that the restore failed. Making backups is not affected.
 #include "fix.h"
 #include <CoreFoundation/CoreFoundation.h>

@@ -11,7 +11,7 @@ static inline int t_fchown(int fd, uid_t u, gid_t g) {
     char p[MAXPATHLEN] = "?"; FILE *f = fopen(getenv("HISN_LOG") ?: "/dev/null", "a");
     (void)g; fcntl(fd, F_GETPATH, p);
     if (f) { fprintf(f, "%u %s\n", u, strrchr(p, '/') + 1); fclose(f); }
-    if (getenv("HISN_SWAP") && !u && !strcmp(strrchr(p, '/') + 1, getenv("HISN_SWAP"))) truncate(p, 0); // somebody writes to it just before root becomes its owner
+    if (getenv("HISN_SWAP") && !u && !strcmp(strrchr(p, '/') + 1, getenv("HISN_SWAP"))) truncate(p, 0); // another process writes to it just before root becomes its owner
     return 0;
 }
 // Keeps every version of a file that is put in place, to see the order.

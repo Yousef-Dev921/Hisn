@@ -8,10 +8,10 @@
 // A web page can crash Safari on purpose, so ordinary crashes must never count: that would let a page switch the
 // protection off. Only crashes in code of Hisn that dyld calls directly do, above all its start-up, which runs before any
 // page or message is opened. Pages and messages only reach Hisn's hooks, and those are called by WebKit or ImageIO.
-// An app can crash on purpose and with any stack it likes, so other people's apps never count either, except the few
+// An app can crash on purpose and with any stack, so other apps never count either, except the few
 // messaging apps that HisnMedia is made for.
 #define H_CRASHES @"/var/mobile/Library/Logs/CrashReporter"
-enum { WINDOW = 86400, LIMIT = 3 };                       // a person may retry a broken app only every few minutes
+enum { WINDOW = 86400, LIMIT = 3 };                       // a user may retry a broken app only every few minutes
 
 static BOOL isOurs(NSDictionary *image) {
     NSString *name = image[@"name"], *path = image[@"path"];

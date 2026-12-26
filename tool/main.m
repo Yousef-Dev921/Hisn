@@ -2,21 +2,21 @@
 #import <sys/stat.h>
 
 static int usage(void) {
-    fputs("hisnctl " HISN_VERSION " - defensive hardening for rootless iOS\n\n"
-          "  status [--json]            version, policy, kill switch, installed parts\n"
-          "  apply                      validate settings and write the policy\n"
-          "  level 1|2|3|4              choose a level and apply it\n"
-          "  disable | enable           turn the kill switch on or off\n"
-          "  audit [--json] [--all]     known CVEs that this iOS version does not fix\n"
-          "  verify [--json]            check that Hisn is active in running web and message apps\n"
-          "  report                     how Hisn works on this iPhone, as a short text for the project; nothing is sent\n"
-          "  restart [--json]           end paused apps that still have old settings; they start again when opened\n"
-          "  check [--json] FILE...     test images and fonts for known malicious structures\n"
-          "  scan [--json]              read-only search for known traces of attacks\n"
-          "  harden --check|--fix|--undo [--json]   file permissions and SSH risks\n"
+    fputs("hisnctl " HISN_VERSION " - iOS hardening for rootless jailbreaks\n\n"
+          "  status [--json]            version, settings, kill switch, installed components\n"
+          "  apply                      validate the settings and write policy.conf\n"
+          "  level 1|2|3|4              set the protection level\n"
+          "  disable | enable           turn Hisn off or on (kill switch)\n"
+          "  audit [--json] [--all]     known CVEs that are not fixed in this iOS version\n"
+          "  verify [--json]            check that Hisn is active in open apps\n"
+          "  report                     print a compatibility report for this device (sends nothing)\n"
+          "  restart [--json]           close suspended apps that still use old settings\n"
+          "  check [--json] FILE...     check WebP, TIFF, DNG and font files for known malicious structures\n"
+          "  scan [--json]              search for traces of known exploit kits (read-only)\n"
+          "  harden --check|--fix|--undo [--json]   check or fix file permissions, report SSH risks\n"
           "  cleanup                    undo changes outside Hisn's own files (used on removal)\n"
-          "  guard                      turn Hisn off if it keeps crashing at start-up (used by launchd)\n"
-          "  respond                    answer a request of the Settings page (used by launchd)\n\n"
+          "  guard                      turn Hisn off after repeated crashes at startup (used by launchd)\n"
+          "  respond                    answer a request from Settings (used by launchd)\n\n"
           "Exit codes: 0 ok, 1 error, 2 wrong usage, 3 findings\n", stderr);
     return H_USAGE;
 }

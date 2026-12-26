@@ -1,5 +1,5 @@
-// Asks iOS's real thumbnail service for a picture of an ordinary 3D model that this program writes itself.
-// usage: model   Expected: a picture at level 1; "no picture" from level 2 on, where Quick Look does not open 3D models.
+// Asks iOS's real thumbnail service for an image of an ordinary 3D model that this program writes itself.
+// usage: model   Expected: an image at level 1; "no image" from level 2 on, where Quick Look does not open 3D models.
 #import <Foundation/Foundation.h>
 #import <QuickLookThumbnailing/QuickLookThumbnailing.h>
 #import <zlib.h>
@@ -28,8 +28,8 @@ int main(void) { @autoreleasepool {
     QLThumbnailGenerationRequest *r = [[QLThumbnailGenerationRequest alloc] initWithFileAtURL:u size:CGSizeMake(200, 200) scale:1 representationTypes:QLThumbnailGenerationRequestRepresentationTypeThumbnail];
     dispatch_semaphore_t s = dispatch_semaphore_create(0);
     [QLThumbnailGenerator.sharedGenerator generateBestRepresentationForRequest:r completionHandler:^(QLThumbnailRepresentation *t, NSError *e) {
-        if (t) printf("picture of %zu x %zu\n", CGImageGetWidth(t.CGImage), CGImageGetHeight(t.CGImage));
-        else printf("no picture (%s %ld)\n", e.domain.UTF8String, (long)e.code);
+        if (t) printf("image of %zu x %zu\n", CGImageGetWidth(t.CGImage), CGImageGetHeight(t.CGImage));
+        else printf("no image (%s %ld)\n", e.domain.UTF8String, (long)e.code);
         dispatch_semaphore_signal(s);
     }];
     if (dispatch_semaphore_wait(s, dispatch_time(DISPATCH_TIME_NOW, 25 * NSEC_PER_SEC))) puts("no answer");

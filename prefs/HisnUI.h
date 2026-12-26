@@ -25,7 +25,7 @@ NSString *HisnOldAppName(HisnOldApp *app);
 
 @interface HisnRow : NSObject
 + (instancetype)title:(NSString *)title sub:(NSString *)sub value:(NSString *)value;
-@property (nonatomic, copy) NSString *caption, *title, *sub, *note, *value; // note: in the tint colour under `sub`
+@property (nonatomic, copy) NSString *caption, *title, *sub, *note, *value; // note: in the tint color under `sub`
 @property (nonatomic, copy) NSString *symbol;      // of HisnIcons.m, or an SF Symbol; the words must say the same, it is only decoration
 @property (nonatomic, strong) UIColor *color;      // of the symbol
 @property (nonatomic) BOOL tile;                   // the symbol is white on a square of `color`, as in Settings itself; with `big`: as on the Home Screen
@@ -62,7 +62,7 @@ NSString *HisnOldAppName(HisnOldApp *app);
 @end
 
 // "Closed: 34 · Made Harder: 20"
-NSString *HisnCounts(const NSInteger count[HisnStatusCount]); // how many are closed, repaired and made harder
+NSString *HisnCounts(const NSInteger count[HisnStatusCount]); // how many are blocked, patched and mitigated
 NSArray<NSNumber *> *HisnBarOf(const NSInteger count[HisnStatusCount]); // for `bar` of a row
 
 // The questions of HisnSetup.h, one page for each, and a page with the result. Nothing is saved before the last button.

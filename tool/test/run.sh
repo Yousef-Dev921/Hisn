@@ -233,9 +233,9 @@ i=$(stat -f %i "$E/policy.conf"); "$T/h2" apply >/dev/null 2>&1; ok "policy file
 rm "$S.plist"; echo junk >"$E/policy.conf"; hj status; ok "policy file: damaged, and there are no settings" 'valid False 1'; h apply; hj status; ok "policy file: apply repairs it" 'valid True 1'
 # Siri and Today View on the lock screen
 off() { ls "$T" | grep -c '^lock-allow'; }
-rm -f "$T"/lock-allow*   # left from the tests that remove the jailbreak at level 4: what nobody recorded counts as the user's choice
+rm -f "$T"/lock-allow*   # left from the tests that remove the jailbreak at level 4: what is not recorded counts as the user's choice
 h level 4; ok "lock screen: level 4 turns both off" '[ $rc = 0 ] && [ "$(off)" = 2 ]'
-h level 1; h level 4; ok "lock screen: says so" 'grep -q "off while the phone is locked" "$T/out"'; h apply; ok "lock screen: nothing to do the second time" '! grep -q "Siri" "$T/out"'
+h level 1; h level 4; ok "lock screen: says so" 'grep -q "off while the device is locked" "$T/out"'; h apply; ok "lock screen: nothing to do the second time" '! grep -q "Siri" "$T/out"'
 rm "$T/lock-allowAssistantWhileLocked"; hj status; ok "lock screen: turned on elsewhere" 'js "$T/out" "not d[\"applied\"]"'; h apply; ok "lock screen: apply repairs it" '[ "$(off)" = 2 ]'
 h level 2; ok "lock screen: level 2 gives both back" '[ $rc = 0 ] && [ "$(off)" = 0 ]'
 touch "$T/lock-allowAssistantWhileLocked"; h level 4; h level 1; ok "lock screen: what the user turned off stays off" '[ "$(off)" = 1 ] && [ -e "$T/lock-allowAssistantWhileLocked" ]'; rm "$T/lock-allowAssistantWhileLocked"
@@ -250,14 +250,14 @@ h level 1; ok "airdrop: level 1 leaves it alone" '[ "$(air)" = 0 ]'
 h level 2; ok "airdrop: level 2 turns it on" '[ $rc = 0 ] && [ -e "$T/air" ] && [ -e "$T/air-mark" ] && grep -q "asks before every file" "$T/out" && grep -q "^airdrop.ask=1" "$E/policy.conf"'
 h level 4; ok "airdrop: nothing to do the second time" '[ $rc = 0 ] && ! grep -q AirDrop "$T/out"'
 rm "$T/air" "$T/air-mark"; hj status; ok "airdrop: turned off elsewhere" 'js "$T/out" "not d[\"applied\"]"'; h apply; ok "airdrop: apply repairs it" '[ $rc = 0 ] && [ "$(air)" = 2 ]'; hj status; ok "airdrop: applied again" 'js "$T/out" "d[\"applied\"]"'
-h level 1; ok "airdrop: level 1 gives it back" '[ $rc = 0 ] && [ "$(air)" = 0 ] && grep -q "as before Hisn" "$T/out"'
+h level 1; ok "airdrop: level 1 gives it back" '[ $rc = 0 ] && [ "$(air)" = 0 ] && grep -q "restored to your previous setting" "$T/out"'
 touch "$T/air"; h level 2; hj status; ok "airdrop: what the user turned on is the user's" '[ ! -e "$T/air-mark" ] && js "$T/out" "d[\"applied\"]"'; h level 1; ok "airdrop: and stays on" '[ $rc = 0 ] && [ -e "$T/air" ]'; rm "$T/air"
 touch "$T/air-number"; h level 2; ok "airdrop: a number means nothing to iOS" '[ $rc = 1 ] && grep -q "NOT complete: AirDrop" "$T/out"'; rm "$T/air-number"; h level 1; h level 2
 h disable; ok "airdrop: the kill switch gives it back" '[ $rc = 0 ] && [ "$(air)" = 0 ]'; h enable; ok "airdrop: on again" '[ "$(air)" = 2 ]'
 rm "$E/state.plist"; h cleanup; ok "airdrop: cleanup knows its own mark without the state file" '[ $rc = 0 ] && [ "$(air)" = 0 ]'
 h level 2; touch "$T/air-stuck"; h cleanup; ok "airdrop: a cleanup that failed is an error" '[ $rc = 1 ] && [ -e "$T/air-mark" ]'; rm "$T/air-stuck"; h cleanup; ok "airdrop: the next one works" '[ $rc = 0 ] && [ "$(air)" = 0 ]'
 touch "$T/air-stuck"; h level 2; ok "airdrop: no false promise" '[ $rc = 1 ] && grep -q "NOT complete: AirDrop" "$T/out" && grep -q "^airdrop.ask=0" "$E/policy.conf"'; rm "$T/air-stuck"
-echo other >"$T/sharingd"; h level 2; ok "airdrop: an iOS without the switch is no failure" '[ $rc = 0 ] && [ "$(air)" = 0 ] && grep -q "has no setting" "$T/out" && grep -q "^airdrop.ask=0" "$E/policy.conf"'; hj status; ok "airdrop: and asks for no repair" 'js "$T/out" "d[\"applied\"]"'; h report; ok "airdrop: the report says so" 'grep -qx "unapplied airdrop.ask" "$T/out"'; printf 'x\0DisableAutoAccept\0' >"$T/sharingd"
+echo other >"$T/sharingd"; h level 2; ok "airdrop: iOS without the switch is not a failure" '[ $rc = 0 ] && [ "$(air)" = 0 ] && grep -q "has no setting" "$T/out" && grep -q "^airdrop.ask=0" "$E/policy.conf"'; hj status; ok "airdrop: and no apply is requested" 'js "$T/out" "d[\"applied\"]"'; h report; ok "airdrop: the report says so" 'grep -qx "unapplied airdrop.ask" "$T/out"'; printf 'x\0DisableAutoAccept\0' >"$T/sharingd"
 # a mark alone, left when something else removed the switch, would claim what the user sets later
 h level 1; touch "$T/air-mark" "$T/air-stuck"; h apply; ok "airdrop: a mark that stays is an error" '[ $rc = 1 ]'; rm "$T/air-stuck"; h apply; ok "airdrop: a mark without the switch is removed" '[ $rc = 0 ] && [ "$(air)" = 0 ]'
 touch "$T/air"; h level 2; h level 1; h cleanup; ok "airdrop: what the user sets after that stays" '[ $rc = 0 ] && [ -e "$T/air" ]'; rm "$T/air"
@@ -266,7 +266,7 @@ set_() { python3 -I -c 'import plistlib, sys; plistlib.dump(eval(sys.argv[2]), o
 set_ '{"level": 1, "web_webgl": False, "exclude": "a.b", "web_future": 1}'; h apply
 hj status; ok "status: applied" 'js "$T/out" "d[\"applied\"] and d[\"kill_reason\"] == \"\" and d[\"ios\"] and d[\"model\"] and not d[\"tested\"] and d[\"dylibs\"][\"HisnFix\"] is False and d[\"version\"] == \"$version\""'
 set_ '{"level": 2, "web_webgl": True, "exclude": "a.b", "web_future": 1}'
-hj status; ok "status: settings not applied yet" 'js "$T/out" "not d[\"applied\"]"'; h status; ok "status says so" 'grep -q "NOT what your settings ask for" "$T/out"'
+hj status; ok "status: settings not applied yet" 'js "$T/out" "not d[\"applied\"]"'; h status; ok "status says so" 'grep -q "NOT up to date with your settings" "$T/out"'
 h level 2; ok "level names what it removed" '[ $rc = 0 ] && grep -q "web_webgl=1 was removed" "$T/out" && ! grep -q "exclude.*was removed" "$T/out"'
 ok "level removes only known keys" 'python3 -I -c "import plistlib, sys; assert plistlib.load(open(sys.argv[1], \"rb\")) == {\"level\": 2, \"exclude\": \"a.b\", \"web_future\": 1}" "$S.plist"'
 hj status; ok "applied after level" 'js "$T/out" "d[\"applied\"]"'
@@ -304,13 +304,13 @@ done; done <"$T/rows"
 export HISN_OS=17.4; hj audit; ok "audit: every mitigation has its word" 'js "$T/out" "d[\"mitigations\"][\"WEB_WEBGL_OFF\"] == \"active\" and d[\"mitigations\"][\"IMG_TYPE_ALLOWLIST\"] == \"ios\""'
 all="$(python3 -I -c 'import json, sys; print(json.load(open(sys.argv[1]))["counts"]["blocked"])' "$T/out")"
 rm "$E/symbols.conf"; hj audit; ok "audit: WebKit functions not found" 'js "$T/out" "d[\"mitigations\"][\"WEB_WEBGL_OFF\"] == d[\"mitigations\"][\"WEB_WEBRTC_OFF\"] == \"symbols\" and d[\"mitigations\"][\"WEB_JIT_OFF\"] == \"active\" and 0 < d[\"counts\"][\"blocked\"] < $all - 10 and not [c for c in d[\"groups\"][\"blocked\"] if c[\"mitigations\"] == [\"WEB_WEBGL_OFF\"]]"'
-h audit; ok "audit: says so" 'grep -q "Not possible on this iOS build.*WEB_WEBGL_OFF" "$T/out"'
+h audit; ok "audit: says so" 'grep -q "Not available on this iOS build.*WEB_WEBGL_OFF" "$T/out"'
 touch "$J/basebin/.safe_mode"; hj audit; ok "audit: safe mode turns off the libraries, not the lockdown preference" 'js "$T/out" "d[\"mitigations\"][\"WEB_LDM_NATIVE\"] == \"active\" and d[\"mitigations\"][\"IMG_VERIFY_WEBP\"] == \"library\""'; rm "$J/basebin/.safe_mode"
 rm "$T/ldm"; hj audit; ok "audit: lockdown preference not set" 'js "$T/out" "d[\"mitigations\"][\"WEB_LDM_NATIVE\"] == \"preference\""'
 rm "$L/HisnFix.plist"; hj audit; ok "audit: a library without its filter is not loaded" 'js "$T/out" "d[\"mitigations\"][\"NET_TLS_LEAF\"] == \"library\""'
 symbols; export HISN_OS=17.0; sed -i '' /webGL2/d "$E/symbols.conf"; hj audit; ok "audit: from 17.0 one switch covers both WebGL versions, and iOS denies IOKit itself" 'js "$T/out" "d[\"mitigations\"][\"WEB_WEBGL_OFF\"] == d[\"mitigations\"][\"WEB_SANDBOX_IOKIT\"] == \"active\""'
 export HISN_OS=15.8.3; hj audit; ok "audit: iOS 15 has no IOKit switch, and WebGL has two" 'js "$T/out" "d[\"mitigations\"][\"WEB_WEBGL_OFF\"] == \"symbols\" and d[\"mitigations\"][\"WEB_SANDBOX_IOKIT\"] == \"ios\""'
-export HISN_OS=16.5; symbols; h audit; ok "audit: wording" 'grep -q "have no fix installed" "$T/out" && ! grep -qi "are open" "$T/out" && grep -q "not present in this iOS version" "$T/out"'
+export HISN_OS=16.5; symbols; h audit; ok "audit: wording" 'grep -q "are not fixed in this iOS version" "$T/out" && ! grep -qi "are open" "$T/out" && grep -q "not present in this iOS version" "$T/out"'
 h level 2; hj audit; ok "audit: AirDrop asks" 'js "$T/out" "d[\"mitigations\"][\"AIRDROP_ASK\"] == \"active\""'
 echo other >"$T/sharingd"; h level 2; hj audit; ok "audit: AirDrop has no such switch, so nothing is claimed" '[ $rc = 0 ] && js "$T/out" "d[\"mitigations\"][\"AIRDROP_ASK\"] != \"active\" and not [c for s in (\"blocked\", \"repaired\", \"reduced\") for c in d[\"groups\"][s] if c[\"mitigations\"] == [\"AIRDROP_ASK\"]]"'
 rm "$L"/*.dylib; h level 2; hj audit; ok "audit: nothing without the libraries" 'js "$T/out" "d[\"counts\"][\"blocked\"] == d[\"counts\"][\"repaired\"] == d[\"counts\"][\"reduced\"] == 0"'
@@ -370,7 +370,7 @@ sys.exit(0 if n(t) == [2, 1, 1, 1, 4] and n(g) == [1, 2, 0, 1, 3] and {k for k, 
 P
 ok "verify: fixes" 'python3 -I "$T/fix.py" "$T/out"'
 echo 3.0.13 >"$J/basebin/.version"
-h report; ok "report: complete, and tests/compat/reports.py understands it" '[ $rc = 0 ] && grep -qx "jailbreak Dopamine=3.0.13" "$T/out" && grep -q "^fixes net.tls_leaf=2/1/1 " "$T/out" && [ "$(tail -1 "$T/out")" = end ] && sed "s/^device .*/device iPhone10,1 arm64/; s/^\(ios [^ ]*\) .*/\1 20F66/" "$T/out" | python3 -I "$src/../tests/compat/reports.py" check >"$T/md" && awk "length > 1200 { exit 1 }" "$T/out" && grep -q "part of Hisn that failed: .iokit" "$T/md" && grep -q "net.tls_leaf. found its library, but not the place" "$T/md"'
+h report; ok "report: complete, and tests/compat/reports.py understands it" '[ $rc = 0 ] && grep -qx "jailbreak Dopamine=3.0.13" "$T/out" && grep -q "^fixes net.tls_leaf=2/1/1 " "$T/out" && [ "$(tail -1 "$T/out")" = end ] && sed "s/^device .*/device iPhone10,1 arm64/; s/^\(ios [^ ]*\) .*/\1 20F66/" "$T/out" | python3 -I "$src/../tests/compat/reports.py" check >"$T/md" && awk "length > 1200 { exit 1 }" "$T/out" && grep -q "failed component: .iokit" "$T/md" && grep -q "net.tls_leaf. could not be installed in its library" "$T/md"'
 ok "report: no process names and no paths" '! grep -Eq "tls(yes|none|wait)|IMTranscoder|WebContent|/var|/usr" "$T/out"'
 h verify
 ok "verify: text" 'grep -q "did not work: the IOKit block, the XSLT block" "$T/out" && grep -q "allow-list left to iOS" "$T/out" && grep -q "pid $sleepy.*not opened yet" "$T/out" && [ "$(grep -c CVE-2026-114015 "$T/out")" = 1 ]'
@@ -397,8 +397,8 @@ end; h level 3; old; cp "$T/p" "$T/imagent"; cp "$T/p" "$T/apsd"; lib "$T/sent/H
 run "$W" "$L/HisnWeb.dylib"; run "$T/apsd" "$TLS"; sleep 1.1; echo x >"$L/HisnFix.plist"; touch "$L/HisnFix.dylib"; chmod 755 "$L/HisnFix.dylib"
 hj verify; ok "verify: a service that needs a userspace reboot is not a success" '[ $rc = 3 ] && fixed "[0, 0, 0]" 0 "[\"apsd\"]"'
 end; sleep 0.2; run "$W" "$L/HisnWeb.dylib"; run "$T/imagent" "$T/sent/HisnFix.dylib"; sleep 1; hj verify; ok "verify: everything in place" '[ $rc = 0 ] && fixed "[1, 0, 0]" 0 "[]"'
-run "$T/imagent" "$J/basebin/systemhook.dylib"; sleep 1; hj verify; ok "verify: tweaks are kept out of the only program with the flaw" '[ $rc = 3 ] && fixed "[1, 0, 1]" 1 "[]"'
-h verify; ok "verify: says so" 'grep -q "msg.resend.*in place in 1, NOT in place in 1 that" "$T/out"'
+run "$T/imagent" "$J/basebin/systemhook.dylib"; sleep 1; hj verify; ok "verify: tweaks are kept out of the only process with the bug" '[ $rc = 3 ] && fixed "[1, 0, 1]" 1 "[]"'
+h verify; ok "verify: says so" 'grep -q "msg.resend.*active in 1, NOT active in 1 that" "$T/out"'
 end; run "$T/closed/com.apple.WebKit.WebContent"; p=$!; sleep 1; hj verify; ok "verify: a web page that cannot be inspected is not a success" '[ $rc = 3 ] && r $p result "\"unknown\"" && js "$T/out" "d[\"problems\"] == 1"'
 end
 }
@@ -424,14 +424,14 @@ run() { s=$1; f=$2; shift 2; "$@" & p=$!; all="$all $p"; echo "$p $s $f" >>"$T/k
 run 1 1 "$T/Mail.app/Mail" "$L/HisnMedia.dylib" "$L/HisnFix.dylib"; mail=$p          # paused, own old settings
 run 1 2 "$T/Browser.app/Browser" "$L/HisnFix.dylib"; browser=$p; run 25 2 "$W" "$L/HisnWeb.dylib"; page=$p   # paused, only its web process is old
 run 64 3 "$T/Player.app/Player" "$L/HisnFix.dylib"; player=$p; run 25 3 "$W" "$L/HisnWeb.dylib"; song=$p      # plays: not paused although its page is
-run 25 9 "$W" "$L/HisnWeb.dylib"; alone=$p                       # nobody knows whose page this is
+run 25 9 "$W" "$L/HisnWeb.dylib"; alone=$p                       # the owner of this page is unknown
 run 1 4 "$T/Chat.app/Chat" "$T/off/HisnFix.dylib" "$TLS"; chat=$p  # started while the certificate check was off
 run 1 5 "$T/Early.app/Early" "$TLS"; early=$p                      # started before Hisn was installed
 run 24 6 "$T/IMTranscoderAgent" "$L/HisnMedia.dylib"; idle=$p     # a service without work
 run 8 7 "$T/service" "$TLS"; service=$p                            # a service of iOS: only a restart of the phone's software helps
-run 1 10 "$T/Paper.app/Paper" "$TLS"; paper=$p                     # a part of iOS that nobody can close
+run 1 10 "$T/Paper.app/Paper" "$TLS"; paper=$p                     # a system app that the user cannot close
 run 1 10 "$W" "$L/HisnWeb.dylib"; inside=$p                       # its web page: no app that anybody could close
-run 8 12 "$T/profiled"; run 8 13 "$T/apsd" "$TLS"                 # services that need a repair and started without it
+run 8 12 "$T/profiled"; run 8 13 "$T/apsd" "$TLS"                 # services that need a patch and started without it
 run 1 11 "$T/Store.app/Store" child "$TLS"; store=$p               # paused, but the program that it has started goes on
 sleep 1.5; touch "$L/HisnFix.dylib"; chmod 755 "$L/HisnFix.dylib"; python3 -I -c 'import os, sys; os.utime(sys.argv[1])' "$E/policy.conf"; sleep 1.1
 run 1 8 "$T/New.app/New" "$L/HisnFix.dylib" "$TLS"; new=$p         # paused, current settings
@@ -440,14 +440,14 @@ names() { js "$T/out" "sorted((a[\"name\"], a[\"paused\"]) for a in d[\"old_apps
 alive() { for x in "$@"; do kill -0 $x 2>/dev/null || return 1; done; }
 gone() { for x in "$@"; do ! kill -0 $x 2>/dev/null || return 1; done; }
 hj verify; ok "restart: without the kernel's answer nothing counts as paused" 'js "$T/out" "len(d[\"old_apps\"]) == 9 and not any(a[\"paused\"] for a in d[\"old_apps\"])"'
-h restart; ok "restart: without the kernel's answer nothing is ended" '[ $rc = 0 ] && alive $all && ! grep -q "Were paused" "$T/out"'
-cp "$T/kernel.all" "$T/kernel"; hj verify; ok "restart: the web page of a part of iOS is no problem of the person" 'js "$T/out" "[(p[\"result\"], p[\"text\"][:5]) for p in d[\"processes\"] if p[\"pid\"] == $inside] == [(\"hidden\", \"still\")]"'
+h restart; ok "restart: without the kernel's answer nothing is ended" '[ $rc = 0 ] && alive $all && ! grep -q "Closed suspended" "$T/out"'
+cp "$T/kernel.all" "$T/kernel"; hj verify; ok "restart: a web page of a system app is not reported to the user" 'js "$T/out" "[(p[\"result\"], p[\"text\"][:7]) for p in d[\"processes\"] if p[\"pid\"] == $inside] == [(\"hidden\", \"running\")]"'
 ok "restart: services that only a userspace reboot helps" 'js "$T/out" "d[\"reboot_for\"] == [\"apsd\", \"profiled\"] and [f[\"old\"] for f in d[\"fixes\"] if f[\"key\"] in (\"msg.resend\", \"lock.usb\")] == [0, 1]"'
 ok "restart: who is old, and who is paused" 'names "[(\"Browser\", True), (\"Chat\", True), (\"Early\", True), (\"IMTranscoderAgent\", True), (\"My Mail\", True), (\"Player\", False), (\"Store\", False), (\"com.apple.WebKit.WebContent\", False)]"'
 ok "restart: an app and its pages belong together" 'js "$T/out" "[a[\"pids\"] for a in d[\"old_apps\"] if a[\"bundle\"] == \"com.test.browser\"] == [[$browser, $page]]"'
 sed "s/^$mail 1 /$mail 64 /; s/^$idle 24 /$idle 56 /" "$T/kernel.all" >"$T/opened"; h restart   # opened after the first look; the service got work
 ok "restart: paused apps end, all others stay" '[ $rc = 0 ] && gone $browser $page $chat $early && alive $mail $idle $player $song $alone $service $new $paper $store'
-ok "restart: says what it did" 'grep -q "open them: Browser, Chat, Early$" "$T/out" && grep "left alone" "$T/out" | grep "My Mail" | grep -q Player'
+ok "restart: says what it did" 'grep -q "old settings: Browser, Chat, Early$" "$T/out" && grep "not closed" "$T/out" | grep "My Mail" | grep -q Player'
 cp "$T/kernel.all" "$T/kernel"; Q="$S.request.plist"; V="$S.result-restart.json"; A=6F0C0000-0000-4000-8000-000000000001
 python3 -I -c 'import plistlib, sys; plistlib.dump({"id": sys.argv[2], "run": "restart"}, open(sys.argv[1], "wb"))' "$Q" $A; h respond
 ok "restart: asked by Settings" '[ $rc = 0 ] && gone $mail $idle && alive $player $song $alone $service $new $paper $store && js "$V" "d[\"id\"] == \"$A\" and d[\"state\"] == \"done\" and d[\"restart\"][\"ended\"] == [\"My Mail\", \"IMTranscoderAgent\"] and [a[\"name\"] for a in d[\"verify\"][\"old_apps\"]] == [\"Player\", \"com.apple.WebKit.WebContent\", \"Store\"]"'
@@ -457,9 +457,9 @@ all=''; : >"$T/kernel.all"; lib "$L/Other.dylib" x
 run 1 1 "$T/Mail.app/Mail" "$L/Other.dylib"; mail=$p; run 1 2 "$T/Chat.app/Chat" "$L/HisnFix.dylib" "$TLS"; chat=$p; run 8 3 "$T/service" "$L/HisnFix.dylib"; sleep 1; cp "$T/kernel.all" "$T/kernel"
 hj restart; ok "restart: an app without tweaks is not ended for nothing" '[ $rc = 0 ] && alive $mail $chat && js "$T/out" "d[\"ended\"] == d[\"in_use\"] == []"'
 hj verify; ok "restart: it is named as not loaded" 'js "$T/out" "[p[\"result\"] for p in d[\"processes\"]] == [\"not_loaded\"] and d[\"reboot_for\"] == []"'
-# A repair is turned off, perhaps because somebody looks for the cause of a problem: apps that have it are old.
+# A patch is turned off: apps that have it use old settings.
 python3 -I -c 'import plistlib, sys; plistlib.dump({"level": 1, "net_tls_leaf": False}, open(sys.argv[1], "wb"))' "$S.plist"; h apply; hj verify
-ok "restart: a repair that was turned off" 'names "[(\"Chat\", True)]" && js "$T/out" "d[\"fixes\"][0][\"old\"] == 2 and d[\"fixes\"][0][\"covered\"] == 0 and d[\"reboot_for\"] == [\"service\"]"'
+ok "restart: a patch that was turned off" 'names "[(\"Chat\", True)]" && js "$T/out" "d[\"fixes\"][0][\"old\"] == 2 and d[\"fixes\"][0][\"covered\"] == 0 and d[\"reboot_for\"] == [\"service\"]"'
 mv "$T/Chat.app/Info.plist" "$T/i"; hj verify; ok "restart: an app that cannot be identified is left alone" 'names "[(\"Chat\", False)]"'; mv "$T/i" "$T/Chat.app/Info.plist"
 kill $all 2>/dev/null; wait $all 2>/dev/null
 # iOS holds a small service although it could end: something still needs it
@@ -548,7 +548,7 @@ mv "$ioc" "$ioc.x"; echo '{"state": "done", "finished": "junk", "id": 5}' >"$Y";
 ok "respond: failure is reported" '[ $rc = 1 ] && js "$Y" "d[\"state\"] == \"failed\" and d[\"error\"] == \"trace_list_unreadable\" and \"scan\" not in d and d[\"finished\"] > 0"'; mv "$ioc.x" "$ioc"
 rm "$V"; echo keep >"$T/victim"; ln -s "$T/victim" "$V"; req "{'id': '$C', 'run': 'verify'}"; h respond
 ok "respond: a planted link is replaced, not followed" '[ "$(cat "$T/victim")" = keep ] && [ ! -L "$V" ] && js "$V" "d[\"id\"] == \"$C\""'
-# somebody who asks again and again gets one check per second, and the first answer does not wait for that
+# repeated requests are limited to one check per second, and the first answer does not wait for that
 rm "$V"; req "{'id': '$A', 'run': 'verify'}"; "$T/h" respond >/dev/null 2>&1 & w=$!
 done_() { i=0; while ! js "$V" "d[\"id\"] == \"$1\" and d[\"state\"] == \"done\"" 2>/dev/null; do sleep 0.05; i=$((i + 1)); [ $i -lt 100 ] || break; done; }
 done_ $A; ok "respond: the answer comes before the pause" 'kill -0 $w'; a=$(python3 -I -c 'import os, sys; print(os.stat(sys.argv[1]).st_mtime)' "$V")

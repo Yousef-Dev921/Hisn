@@ -15,7 +15,7 @@
 #include <substrate.h>
 
 typedef uint64_t value;            // a JavaScript value; 0 means that an exception is waiting
-enum { JS_NULL = 2, THIS = 5 };    // position of `this` in JavaScriptCore's call frame, the same in all versions with the flaw
+enum { JS_NULL = 2, THIS = 5 };    // position of `this` in JavaScriptCore's call frame, the same in all vulnerable versions
 static value (*orig)(void *global, value *frame);
 static bool (*orig_set_target)(void *global, value effect, value target, void *name);
 static value (*get_effect)(void *global, value animation, void *name);

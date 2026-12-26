@@ -1,6 +1,5 @@
-# Reads a compatibility report and answers what it shows. It counts nothing: a maintainer does that (CONTRIBUTING.md).
-# The text of the issue is from a stranger, so it is only ever read from the event file by reports.py, never placed in a
-# command.
+# Reads a compatibility report and replies with the result. Only a maintainer can count a report (CONTRIBUTING.md).
+# The issue text is untrusted, so it is only read from the event file by reports.py and never used in a command.
 name: report
 on:
   issues: { types: [opened, edited] }

@@ -76,7 +76,7 @@ static void openAddress(NSString *address) { [UIApplication.sharedApplication op
     if (license) {
         HisnRow *all = [HisnRow title:license sub:nil value:nil];
         all.code = YES;
-        [more addObject:[self icon:@"licence" color:UIColor.systemGrayColor title:@"AB_LICENSE" sections:@[[HisnSection header:nil footer:nil rows:@[all]]]]];
+        [more addObject:[self icon:@"license" color:UIColor.systemGrayColor title:@"AB_LICENSE" sections:@[[HisnSection header:nil footer:nil rows:@[all]]]]];
     }
     return @[[HisnSection header:nil footer:nil rows:@[head]],
              [HisnSection header:nil footer:nil rows:@[

@@ -7,7 +7,7 @@
 #include <string.h>
 
 typedef struct {
-    const char *library;     // end of the path of the library with the flaw; the fix waits until it is loaded
+    const char *library;     // end of the path of the vulnerable library; the patch waits until it is loaded
     bool (*here)(void);      // is this process concerned? NULL: every process that loads the library
     bool (*install)(void);   // true if the fix is in place; on false nothing may have changed
     bool classes;            // it changes Objective-C methods: on false try again a little later (see HisnFix.c)
@@ -17,7 +17,7 @@ typedef struct {
 HISN_FIX_LIST(X)
 #undef X
 
-// Counts something that was refused; `hisnctl verify` shows the number.
+// Counts rejected data; `hisnctl verify` shows the number.
 void hisn_fix_refused(hisn_fix_id id);
 // A private WebKit or WebCore function that can be called or replaced; NULL when `hisnctl apply` did not find it here.
 void *hisn_fix_symbol(hisn_sym s);

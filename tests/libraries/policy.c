@@ -40,7 +40,7 @@ int main(int c, char **v) {   // FOLDER
     CHECK(hisn_policy_load(&p) && defaults(&p));   // no file
     put(text, 0644);
     CHECK(hisn_policy_load(&p) && p.from_file && p.level == 4 && p.web_jit == HISN_JIT_OFF && p.web_native_lockdown && p.web_webrtc && !p.fix[HISN_FIX_BROTLI] && p.fix[HISN_FIX_TLS] && hisn_policy_excluded(&p, "com.a"));
-    owner = 501; CHECK(hisn_policy_load(&p) && defaults(&p)); owner = 0;   // somebody else's
+    owner = 501; CHECK(hisn_policy_load(&p) && defaults(&p)); owner = 0;   // owned by another user
     put(text, 0664); CHECK(hisn_policy_load(&p) && defaults(&p));   // others may write to it
     put(text, 0646); CHECK(hisn_policy_load(&p) && defaults(&p));
     save(other, text, sizeof text - 1, 0644); unlink(policy);

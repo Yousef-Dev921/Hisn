@@ -1,5 +1,5 @@
 name: Wrong or missing CVE
-description: The list says too much or too little about a flaw, or lacks it
+description: A CVE is missing or has the wrong status
 body:
   - type: input
     id: cve
@@ -11,12 +11,12 @@ body:
   - type: textarea
     id: why
     attributes:
-      label: "What is wrong, and how do you know?"
-      description: "Link Apple's advisory or the published fix. Please no exploits and no links to them."
+      label: "What is wrong?"
+      description: "Link Apple's advisory or the published fix. No exploits or links to them."
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: "iOS version, if it concerns only some"
+      label: "Affected iOS versions, if not all"
       placeholder: "15.0 to 15.3"

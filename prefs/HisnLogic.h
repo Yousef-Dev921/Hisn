@@ -13,7 +13,7 @@ typedef struct {
 extern const HisnSwitch HisnSwitches[];
 extern const NSUInteger HisnSwitchCount;
 
-NSArray<NSString *> *HisnChoiceKeys(void);             // every policy key a person can change on the Advanced page
+NSArray<NSString *> *HisnChoiceKeys(void);             // every policy key a user can change on the Advanced page
 NSArray<NSString *> *HisnFixKeys(void);                // the settings of HisnFix.dylib, from shared/hisn_fixes.h
 BOOL HisnFixNeeded(NSString *policyKey, NSString *version); // NO: this iOS version has Apple's own fix
 BOOL HisnSwitchHere(NSString *policyKey, NSString *version); // NO: this iOS version has no such switch, or does it by itself
@@ -44,7 +44,7 @@ typedef NS_ENUM(NSInteger, HisnStatus) { HisnStatusBlocked, HisnStatusRepaired, 
 #define HISN_OLDEST_IOS @"15.0"
 #define HISN_NEWEST_IOS @"26.0.1"
 
-// Flaws by year, the newest first. The few from before HISN_FIRST_YEAR come last, as year 0.
+// CVEs by year, the newest first. The few from before HISN_FIRST_YEAR come last, as year 0.
 enum { HISN_FIRST_YEAR = 2021 };
 @interface HisnYear : NSObject
 @property (nonatomic) NSInteger year;
@@ -62,6 +62,6 @@ NSString *HisnLevelLine(NSString *key, NSString *version);
 @property (nonatomic, copy) NSString *generated;           // "2026-12-24", or nil
 @property (nonatomic, copy) NSString *years;               // of the whole database, "2021–2026"
 @property (nonatomic) BOOL tooOld;                         // this iOS version is newer than the database: no entries
-// nil if `root` does not have the expected form. `policy` is the one in use, `installed` what works on this phone.
+// nil if `root` does not have the expected form. `policy` is the one in use, `installed` what works on this device.
 + (instancetype)reportWithDatabase:(id)root version:(NSString *)version policy:(NSDictionary *)policy installed:(HLib)installed;
 @end

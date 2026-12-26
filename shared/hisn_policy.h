@@ -28,7 +28,7 @@ typedef struct {
     bool msg_rare;             // automatic iMessage previews of passes, watch faces and orders stay available
     bool web_extras;           // rarely used web features: link pings, speech input, 3D previews...
     bool from_file;            // false: policy.conf could not be used, these are the level 1 defaults
-    bool fix[HISN_FIX_COUNT];  // repairs of system libraries, see hisn_fixes.h
+    bool fix[HISN_FIX_COUNT];  // patches of system libraries, see hisn_fixes.h
     char exclude[1024];        // ",com.a,com.b,"
 } hisn_policy;
 

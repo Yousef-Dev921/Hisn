@@ -1,171 +1,181 @@
-# How Hisn works, and why
+# Design
 
-Hisn never patches the kernel, ships no exploit code and leaves nothing running. It consists of small libraries inside a few processes, which mostly turn Apple's own switches, and a root tool that works only when it is called. Measured values come from an iPhone 14 with iOS 16.5 and Dopamine 3.0.13.
+Hisn consists of small dylibs that are injected into a few processes, and `hisnctl`, a root tool that only runs when it is called. The dylibs mostly use switches that Apple already built into iOS. Hisn does not touch the kernel, has no background daemon and contains no exploit code. Measured values are from an iPhone 14 with iOS 16.5 and Dopamine 3.0.13.
 
-## Parts
+## Components
 
-| Folder | What it is | Where it runs |
+| Folder | Contents | Runs in |
 |---|---|---|
-| `web/` | HisnWeb.dylib | Safari's and other apps' web page processes |
-| `media/` | HisnMedia.dylib | messaging apps, Mail and iMessage's preview service (list in `HisnMedia.plist`) |
-| `fixes/` | HisnFix.dylib: one small repair per file, for flaws in Apple's libraries whose cause is published | processes that load the `Security` framework and tweaks; each repair is only installed where its library is used and Apple has not fixed it |
-| `shared/` | policy reader, picture checks (plain C, no dependencies), symbol file | compiled into the above |
-| `tool/` | `hisnctl` and three launchd jobs that start on a file change and end | root |
-| `prefs/` | the Settings page | Settings, as `mobile` |
-| `db/` | CVE database, published traces, the scripts that build them | read by `hisnctl` and Settings |
+| `web/` | HisnWeb.dylib | WebContent processes of Safari and other apps |
+| `media/` | HisnMedia.dylib | Messaging apps, Mail and iMessage's preview service (list in `HisnMedia.plist`) |
+| `fixes/` | HisnFix.dylib: one file per patch, for bugs in Apple's libraries with a published cause | Processes that load the `Security` framework and tweaks. A patch is only installed where its library is used and Apple has not fixed the bug |
+| `shared/` | Policy reader, image checks (plain C, no dependencies), symbol file | Compiled into the dylibs above |
+| `tool/` | `hisnctl` and three launchd jobs that start on a file change and exit | root |
+| `prefs/` | Preference bundle | Settings, as `mobile` |
+| `db/` | CVE database, list of published traces, and the scripts that build them | Read by `hisnctl` and Settings |
 
-## How a setting takes effect
+## How settings are applied
 
-Settings writes `/var/mobile/Library/Preferences/com.yousef.hisn.plist`. launchd sees the change and starts `hisnctl apply`, which checks every value and writes `/var/jb/etc/hisn/policy.conf`, owned by root. The libraries read only that file when a process starts. If it is missing or damaged, they use level 1. If `/var/jb/etc/hisn/disabled` exists, they do nothing.
+Settings writes `/var/mobile/Library/Preferences/com.yousef.hisn.plist`. launchd notices the change and starts `hisnctl apply`, which validates every value and writes `/var/jb/etc/hisn/policy.conf`, owned by root. The dylibs only read that file, once at process start. If it is missing or damaged, they use level 1. If `/var/jb/etc/hisn/disabled` exists, they do nothing.
 
-The settings file is outside `/var/jb/var/mobile` on purpose. With Dopamine every process can write there: a web page process and an App Store app could both create files in it, and both were refused in the folders that Hisn uses.
+The settings file is intentionally outside `/var/jb/var/mobile`. With Dopamine, every process can write there: a WebContent process and an App Store app could both create files in it, and both were denied in the folders that Hisn uses.
 
-Settings may not look into other processes, so it asks: it writes an id and one of four words (`verify`, `safety`, `enable`, `restart`) to a request file, and `hisnctl respond` answers in a file that only `mobile` can read. Nothing else is taken from the request.
+Settings cannot inspect other processes, so it writes an ID and one of four words (`verify`, `safety`, `enable`, `restart`) to a request file. `hisnctl respond` answers in a file that only `mobile` can read. Nothing else in the request is used.
 
 ## Apps that are already open
 
-The libraries read the settings when a process starts, so an app that is open keeps the old ones. iOS itself ends apps that are paused in the background whenever it needs memory. `hisnctl restart` uses the same moment: it ends only apps that the kernel reports as paused and not busy, together with their web page processes, and only when they still use old settings. An app that is on the screen, plays sound, downloads or has started another program is never touched, and neither are parts of iOS that are busy. Settings offers this as a button and never does it by itself.
+An app that is already open keeps the settings it started with. `hisnctl restart` ends only apps that the kernel reports as suspended and idle, together with their WebContent processes, and only if they use old settings. This is the same state in which iOS ends apps when it needs memory. Apps that are in the foreground, play audio, download or have started another process are left alone, and so are busy system processes. Settings offers this as a button and never does it automatically.
 
-## Personal Setup
+## Quick Setup
 
-`prefs/HisnSetup.m` holds the questions, at most ten. The first only changes which answers are suggested. Each of the others belongs to a few settings of level 2 to 4, and the safe answer turns them to the stricter value. The result starts from the level that fits best and keeps the rest as changes of single settings, so Advanced shows exactly what was chosen. No answer weakens level 1, but a protection of level 1 that you turned off in Advanced stays off. An answer shows how many flaws it adds, counted for the iOS version of the phone.
+`prefs/HisnSetup.m` contains the questions, ten at most. The first one only changes which answers are suggested. Each of the others belongs to a few settings of levels 2 to 4, and the strict answer selects the stricter value. The result starts from the closest level and stores the rest as single changes, so Advanced shows exactly what was selected. No answer weakens level 1, but a level 1 protection that was turned off in Advanced stays off. The number of CVEs shown with an answer is calculated for the iOS version of the device.
 
 ## policy.conf
 
 | Key | Meaning | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
-| `web.jit` | `full`; `baseline`: no optimizing compilers (DFG and FTL for JavaScript, OMG for WebAssembly); `off`: no compiler, no memory that is writable and executable, no WebAssembly | baseline | baseline | off | off |
-| `web.webgl` | 1 = WebGL and WebGPU stay available (WebGPU has a switch from iOS 17.0 on) | 1 | 0 | 0 | 0 |
-| `web.webaudio` | 1 = the feature stays available | 1 | 0 | 0 | 0 |
-| `web.xslt` | 1 = web pages may use XSLT style sheets | 0 | 0 | 0 | 0 |
-| `web.extras` | link pings, speech input, BroadcastChannel, suggestion lists, folder upload, OffscreenCanvas, AR previews, encoded transforms of WebRTC | 1 | 0 | 0 | 0 |
-| `web.webrtc`, `web.mathml` | 1 = the feature stays available | 1 | 1 | 1 | 0 |
-| `web.sandbox` | WebKit's own sandbox switch that denies IOKit to web pages (iOS 16; later versions always deny it, iOS 15 has no such switch) | 1 | 1 | 1 | 1 |
-| `web.native_lockdown` | Apple's Lockdown Mode for web pages (iOS 16 and later), and no shared workers | 0 | 0 | 0 | 1 |
-| `media.types` | only common picture formats (up to iOS 17.1; later only WebKit has a list of its own), no PDF as a picture in web pages (iOS 16 and later) | 1 | 1 | 1 | 1 |
-| `media.verify` | check WebP, TIFF and DNG structure before iOS decodes them | 1 | 1 | 1 | 1 |
-| `msg.rare_previews` | 1 = iMessage previews passes, watch faces and orders by itself | 0 | 0 | 0 | 0 |
+| `web.jit` | `full`; `baseline`: no optimizing compilers (DFG and FTL for JavaScript, OMG for WebAssembly); `off`: no JIT, no RWX memory, no WebAssembly | baseline | baseline | off | off |
+| `web.webgl` | 1 = WebGL and WebGPU available (WebGPU can be turned off from iOS 17.0 on) | 1 | 0 | 0 | 0 |
+| `web.webaudio` | 1 = available | 1 | 0 | 0 | 0 |
+| `web.xslt` | 1 = available | 0 | 0 | 0 | 0 |
+| `web.extras` | 1 = available: link pings, speech input, BroadcastChannel, suggestion lists, folder upload, OffscreenCanvas, AR previews, encoded transforms of WebRTC | 1 | 0 | 0 | 0 |
+| `web.webrtc`, `web.mathml` | 1 = available | 1 | 1 | 1 | 0 |
+| `web.sandbox` | 1 = WebKit's own sandbox switch that denies IOKit to web pages (iOS 16; later versions always deny it, iOS 15 has no such switch) | 1 | 1 | 1 | 1 |
+| `web.native_lockdown` | 1 = Apple's Lockdown Mode for web pages (iOS 16 and later), and no shared workers | 0 | 0 | 0 | 1 |
+| `media.types` | 1 = common image formats only (up to iOS 17.1; later versions only have WebKit's own list), no PDF images in web pages (iOS 16 and later) | 1 | 1 | 1 | 1 |
+| `media.verify` | 1 = check the structure of WebP, TIFF and DNG files before iOS decodes them | 1 | 1 | 1 | 1 |
+| `msg.rare_previews` | 1 = iMessage previews passes, watch faces and orders automatically | 0 | 0 | 0 | 0 |
 | `media.models` | 1 = Quick Look does not open 3D models | 0 | 1 | 1 | 1 |
-| `lock.screen` | 1 = no Siri and no Today View on the lock screen (Apple's own settings; turned on again only if Hisn turned them off) | 0 | 0 | 0 | 1 |
-| `airdrop.ask` | 1 = AirDrop asks before every file, also from the user's own devices (Apple's own setting; taken back only if Hisn set it) | 0 | 1 | 1 | 1 |
-| `net.tls_leaf` | refuse a server or AirDrop sender whose own certificate cannot be read (CVE-2026-114015) | 1 | 1 | 1 | 1 |
-| `net.brotli` | unpack brotli data with Google's corrected decoder (CVE-2026-111497) | 1 | 1 | 1 | 1 |
-| `text.glyphs` | do not draw letters with extremely distant points (CVE-2026-86950) | 1 | 1 | 1 | 1 |
-| `msg.resend` | iMessage sends again only messages you wrote (CVE-2025-43200) | 1 | 1 | 1 | 1 |
-| `lock.usb` | a locked iPhone does not let USB accessories change their own restriction (CVE-2025-24200) | 1 | 1 | 1 | 1 |
-| `web.animation` | an element stays in memory while the styles of its animation are saved (CVE-2023-32373, up to iOS 16.4) | 1 | 1 | 1 | 1 |
-| `web.history` | what a page saved stays in memory while it moves between its states (CVE-2022-22620, up to iOS 15.3) | 1 | 1 | 1 | 1 |
-| `web.color` | web pages cannot change the colour space of a WebGL drawing (CVE-2024-23214, iOS 16.4 to 17.2) | 1 | 1 | 1 | 1 |
-| `backup.files` | files that somebody sent are copied into a backup without being opened as databases (CVE-2026-145459) | 1 | 1 | 1 | 1 |
-| `backup.restore` | 1 = a computer cannot load a backup onto the device | 0 | 1 | 1 | 1 |
-| `exclude` | bundle ids of messaging apps that `media.*` leaves alone | | | |
+| `lock.screen` | 1 = no Siri and no Today View on the lock screen (Apple's own settings; only reverted if Hisn changed them) | 0 | 0 | 0 | 1 |
+| `airdrop.ask` | 1 = AirDrop asks before every file, also from the user's own devices (Apple's own setting; only reverted if Hisn changed it) | 0 | 1 | 1 | 1 |
+| `net.tls_leaf` | Reject a server or AirDrop sender with an unreadable certificate (CVE-2026-114015) | 1 | 1 | 1 | 1 |
+| `net.brotli` | Decompress Brotli data with Google's fixed decoder (CVE-2026-111497) | 1 | 1 | 1 | 1 |
+| `text.glyphs` | Do not draw glyphs with extremely distant points (CVE-2026-86950) | 1 | 1 | 1 | 1 |
+| `msg.resend` | iMessage only resends messages sent from this device (CVE-2025-43200) | 1 | 1 | 1 | 1 |
+| `lock.usb` | USB Restricted Mode cannot be changed while the device is locked (CVE-2025-24200) | 1 | 1 | 1 | 1 |
+| `web.animation` | Keep an element alive while its animation styles are saved (CVE-2023-32373, up to iOS 16.4) | 1 | 1 | 1 | 1 |
+| `web.history` | Keep the saved state of a page alive while the page navigates (CVE-2022-22620, up to iOS 15.3) | 1 | 1 | 1 | 1 |
+| `web.color` | Web pages cannot change the color space of a WebGL drawing (CVE-2024-23214, iOS 16.4 to 17.2) | 1 | 1 | 1 | 1 |
+| `backup.files` | Received files are copied into a backup without being opened as databases (CVE-2026-145459) | 1 | 1 | 1 | 1 |
+| `backup.restore` | 1 = a computer cannot restore a backup to the device | 0 | 1 | 1 | 1 |
+| `exclude` | Bundle IDs of messaging apps that `media.*` ignores | | | | |
 
-## Words
+## Status of a CVE
 
-`blocked` (shown as *Closed*): the faulty code cannot be reached through the attack path that Hisn covers, or harmful data is refused before it. `repaired` (*Repaired*): Hisn corrects the fault itself, as Apple's fix does, in every app and service that loads it; the parts of iOS that load no tweaks keep the fault. `reduced` (*Made Harder*): only some of the ways in are covered, or an attack loses something that attacks commonly use. Where that is only the memory of level 3 that is no longer writable and executable, [COVERAGE.md](COVERAGE.md) counts it separately as general hardening. `detect`: only traces can be found afterwards. `none`: only an iOS update helps. The rules are in [db/README.md](../db/README.md).
+| In the database | Shown as | Meaning |
+|---|---|---|
+| `blocked` | Blocked | The vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected before it gets there |
+| `repaired` | Patched | Hisn corrects the bug in memory in every app and service that loads the patch. Services that do not load tweaks stay vulnerable |
+| `reduced` | Mitigated | Only some attack paths are covered, or a technique that exploits commonly use is not available. Where that is only the missing RWX memory of level 3, [COVERAGE.md](COVERAGE.md) counts it separately as general hardening |
+| `detect` | Detection Only | Only traces can be found |
+| `none` | Not Covered | Needs an iOS update |
 
-## Why libraries in a few processes
+The rules are in [db/README.md](../db/README.md).
 
-| Way | Result |
+## Alternatives considered
+
+| Approach | Result |
 |---|---|
-| Patch the kernel | Impossible: its code is locked by hardware after start-up |
-| Change system files | The volume is sealed; changing it endangers the phone's start-up and the jailbreak |
-| A service that watches all the time | Uses battery and sees too late what happens inside the browser |
-| A library in every process | Many places to break something. Only the repairs need it, because Apple's libraries are used everywhere. Each waits until its library is loaded, and stays out of processes it does not concern |
-| **Small libraries in the processes that open strangers' data** | **Chosen.** Loading takes about 1 to 6 ms per process |
+| Kernel patches | Not possible: kernel code is protected by hardware after boot |
+| Changed system files | The system volume is sealed. Changes could break booting and the jailbreak |
+| A background daemon that monitors apps | Uses battery and sees what happens inside WebContent too late |
+| A dylib in every process | More places where something can break. Only the patches need it, because Apple's libraries are used everywhere. Each patch waits until its library is loaded and stays out of processes that do not need it |
+| Small dylibs in processes that handle untrusted data | Used by Hisn. Loading takes about 1 to 6 ms per process |
 
-## Why not one patch per CVE
+## Attack surface
 
-Apple's code is closed, and most flaws are never described in detail. But attack chains go through the same few steps: a flaw in WebKit, then running code, then leaving the sandbox, then the kernel. So Hisn removes what many of them need:
+Most vulnerabilities in Apple's closed-source code are not described in enough detail to patch them one by one. Exploit chains usually follow the same steps, though: a WebKit bug, code execution, sandbox escape, kernel. Hisn removes what many of them need:
 
 | Step | What Hisn does | Measured |
 |---|---|---|
-| Flaws in the optimizing JavaScript compilers | off from level 1 | no difference in Speedometer 3.0; most heavy calculations take 2 to 10 times as long |
-| Memory that is writable and executable | none from level 3 | from 512 MB to 0 |
-| Direct access from web pages to drivers | off from level 1, enforced by the kernel, cannot be undone from inside the page | opening `IOSurfaceRoot` worked before and is refused now |
-| Rarely used features with many past flaws | XSLT and previews of passes off from level 1, others from level 2 | see [COVERAGE.md](COVERAGE.md) |
-| Passes that iMessage opens by itself | not handed to BlastDoor, the closed-off process that reads them; Hisn itself does not run there | asked for once per pass before, not at all now |
-| PAC, KASLR, PPL, SPTM | cannot be repaired from here | only published traces are searched |
+| Optimizing JIT compilers | Off from level 1 | No difference in Speedometer 3.0; most heavy calculations take 2 to 10 times as long |
+| RWX memory | None from level 3 | From 512 MB to 0 |
+| Access from web pages to drivers | Off from level 1, enforced by the kernel, cannot be reverted from inside the process | Opening `IOSurfaceRoot` worked before and is denied now |
+| Rarely used features with many past vulnerabilities | XSLT and previews of passes off from level 1, others from level 2 | See [COVERAGE.md](COVERAGE.md) |
+| Passes that iMessage opens automatically | Not sent to BlastDoor, the sandboxed process that parses them. Hisn itself does not run there | Requested once per pass before, not at all now |
+| PAC, KASLR, PPL, SPTM | Cannot be patched from a tweak | Only published traces are searched |
 
-**Other sandbox switches for web pages.** Apple's profile for the web process has more switches than the one that denies IOKit, and all of them were read in WebKit's published source. None is worth adding. On iOS 16.5, one is turned on by WebKit as soon as a page appears, and another belongs to an old cache that WebKit has turned off already. On iOS 17 and later there is an experimental one. In 17.4 to 17.7 it also denies system calls that pages rarely need, and from 18 on it only affects a few services. It could not be tried on a device, and a wrong guess would end every web page, so Hisn leaves it alone.
+Apple's sandbox profile for WebContent has more switches than the one that denies IOKit. All of them were checked in the published WebKit source, and none is worth adding. On iOS 16.5, one is turned on by WebKit as soon as a page appears, and another belongs to a cache that WebKit has already turned off. iOS 17 and later have an experimental one. In 17.4 to 17.7 it also denies system calls that pages rarely need, and from 18 on it only affects a few services. It could not be tested on a device, and a mistake would crash every web page, so Hisn does not use it.
 
-## Repairs
+## Patches
 
-A few flaws are understood well enough to be repaired in the running program. `shared/hisn_fixes.h` lists them; [ADDING_A_FIX.md](ADDING_A_FIX.md) explains how to add one.
+`shared/hisn_fixes.h` lists the patches, and [ADDING_A_FIX.md](ADDING_A_FIX.md) explains how to add one.
 
-| Flaw | What the repair does | Where |
+| CVE | What the patch does | Where |
 |---|---|---|
-| CVE-2026-114015, server certificates | the first certificate must still be the one the server sent first, as in Apple's fix | every process that uses TLS |
-| CVE-2026-111497, brotli | Google's corrected decoder 1.2.1 takes the place of Apple's old one | apps, extensions, web pages |
-| CVE-2026-86950, letters | an outline with a point more than 65536 pixels away is drawn as an empty letter | apps, extensions, web pages |
-| CVE-2025-43200, iMessage | a message is only sent again if this iPhone wrote it, as in Apple's fix | `imagent` |
-| CVE-2025-24200, USB | the setting for USB accessories cannot be changed while the iPhone is locked, as in Apple's fix | `profiled` |
-| CVE-2023-32373, animations | WebKit's own check of the animation runs first, and its element is kept until the work is done | web pages, up to iOS 16.4 |
-| CVE-2022-22620, history | the saved state is kept until the page has moved | web pages, up to iOS 15.3 |
-| CVE-2024-23214, WebGL | a change of the colour space is ignored, so the picture keeps ordinary colours | web pages, iOS 16.4 to 17.2 |
-| CVE-2026-145459, backups | files that somebody sent are copied like a photo, and nothing written in other databases runs while they are copied | the backup service |
-| 3D models, dozens of CVEs | Quick Look says "not supported" before it opens the file (from level 2) | Quick Look's two programs for 3D files |
+| CVE-2026-114015, TLS certificates | The first certificate must still be the one the server sent first, as in Apple's fix | Every process that uses TLS |
+| CVE-2026-111497, Brotli | Google's fixed decoder 1.2.1 replaces Apple's older copy | Apps, extensions, web pages |
+| CVE-2026-86950, font rendering | An outline with a point more than 65536 pixels away is drawn as an empty glyph | Apps, extensions, web pages |
+| CVE-2025-43200, iMessage | A message is only resent if it was sent from this device, as in Apple's fix | `imagent` |
+| CVE-2025-24200, USB Restricted Mode | The setting cannot be changed while the device is locked, as in Apple's fix | `profiled` |
+| CVE-2023-32373, animations | WebKit's own check of the animation runs first, and its element is retained until the work is done | Web pages, up to iOS 16.4 |
+| CVE-2022-22620, history | The saved state is retained until the page has navigated | Web pages, up to iOS 15.3 |
+| CVE-2024-23214, WebGL | A change of the color space is ignored, so the drawing keeps the default colors | Web pages, iOS 16.4 to 17.2 |
+| CVE-2026-145459, backups | Received files are copied like photos, and triggers and views in other databases do not run while they are copied | The backup service |
+| 3D models, dozens of CVEs | Quick Look returns "not supported" before it opens the file (from level 2; counted as mitigated) | Quick Look's two extensions for 3D files |
 
-On an iPhone 14, all repairs together take about 0.4 ms and 390 KB in an app, and 0.1 ms and 190 KB in a system service.
+All patches together take about 0.4 ms and 390 KB in an app, and 0.1 ms and 190 KB in a system service.
 
-**AirDrop.** In December 2026 [Calif](https://calif.io/research/airdrop) showed that CVE-2026-114015 also lets a sender nearby pass as the owner of the iPhone, so that a file is accepted and opened without a tap, even with "Contacts Only". The repair for certificates works in AirDrop's service (`sharingd`) too, at every level. It does not cover the rest of that article: a second way for strangers, which has no CVE and no fix from Apple yet, keys that were already stolen from a device, and the later steps of the attack, which were not published. From level 2 on there is a second line of defence. `sharingd` accepts a file without a question only when it takes the sender for one of your own devices, and Apple's own switch `DisableAutoAccept` makes it ask then too. So a sender that gets past the certificate check still needs your tap. The switch closes no CVE by itself, and it is not counted for any. "Receiving Off" in Settings > General > AirDrop is the safest choice while you do not use it.
+### AirDrop
 
-## Flaws that the jailbreak and TrollStore use themselves
+In December 2026, [Calif](https://calif.io/research/airdrop) showed that CVE-2026-114015 also lets a nearby sender impersonate the owner of the iPhone, so that a file is accepted and opened without a tap, even with "Contacts Only". The certificate patch is also active in AirDrop's service (`sharingd`), at every level. It does not cover the rest of that article: a second method for unknown senders, which has no CVE and no fix from Apple yet, keys that were already stolen from a device, and the later steps of the attack, which were not published.
 
-Dopamine and TrollStore exist because of open flaws, so the same flaws are open for an attacker who already runs code on the phone. These are the ones known from public descriptions:
+From level 2 on, Apple's own switch `DisableAutoAccept` makes `sharingd` ask before every file, also if it takes the sender for one of the user's own devices. A sender that gets past the certificate check still needs a tap. The switch is not counted for any CVE. The safest setting while AirDrop is not in use is "Receiving Off" in Settings > General > AirDrop.
 
-| Used for | Flaws | Can Hisn repair it? |
+## Vulnerabilities used by Dopamine and TrollStore
+
+Dopamine and TrollStore depend on unpatched vulnerabilities, so the same vulnerabilities are open to an attacker who already runs code on the device. These are the ones known from public descriptions:
+
+| Used for | Vulnerabilities | Can Hisn patch it? |
 |---|---|---|
-| Kernel | CVE-2025-43520 and CVE-2025-43510 (15.0 to 18.7.1, 26.0 to 26.0.1), CVE-2023-41974, CVE-2023-32434, CVE-2023-23536, CVE-2022-32845, CVE-2021-30937 (older versions) | No. The hardware locks the kernel's code after start-up |
-| Page protection (PPL) and pointer signing (PAC) | CVE-2023-38606 and flaws without a CVE | No, same reason |
-| App signatures (CoreTrust), which TrollStore needs | CVE-2023-41991 (up to 16.6.1, and 17.0), CVE-2022-26766 (up to 15.4.1) | No. The check is part of the kernel's locked code. Even if it were possible, TrollStore's apps would stop opening |
+| Kernel | CVE-2025-43520 and CVE-2025-43510 (15.0 to 18.7.1, 26.0 to 26.0.1), CVE-2023-41974, CVE-2023-32434, CVE-2023-23536, CVE-2022-32845, CVE-2021-30937 (older versions) | No. Kernel code is protected by hardware after boot |
+| Page protection (PPL) and pointer authentication (PAC) | CVE-2023-38606 and vulnerabilities without a CVE | No, same reason |
+| App signatures (CoreTrust), needed by TrollStore | CVE-2023-41991 (up to 16.6.1, and 17.0), CVE-2022-26766 (up to 15.4.1) | No. The check is part of the protected kernel code, and TrollStore apps would stop opening |
 
-What helps instead: every one of these needs code that already runs on the phone. So Hisn works on the steps before that:
+All of them need code that already runs on the device. Hisn covers the steps before that:
 
-- the usual ways in: web pages, messages, pictures and connections;
-- from level 2, a computer cannot load a manipulated backup onto the device. That is also how TrollStore is installed on some versions, so allow it in Advanced while you need it;
-- `hisnctl scan` looks for published traces of the kits that used these flaws.
+- the usual entry points: web pages, messages, images and network connections;
+- restoring a modified backup from a computer, blocked from level 2. TrollStore is installed this way on some versions, so allow it in Advanced while you need it;
+- `hisnctl scan` looks for published traces of the kits that used these vulnerabilities.
 
-What you can do yourself: install only apps you trust, above all with TrollStore, whose apps may ask for more rights than others. Leave TrollStore's "URL Scheme" switch off, so that a web page cannot offer you an app to install. If you do not need the jailbreak, update iOS.
+Only install apps that you trust, especially with TrollStore, whose apps can have more entitlements than others. Leave TrollStore's "URL Scheme" switch off, so that a web page cannot offer an app to install. If you do not need the jailbreak, update iOS.
 
 ## Compatibility reports
 
-One iPhone cannot show what works on dozens of versions, but people who use Hisn have them all. `hisnctl` already knows which functions it found, which repairs are in place and which parts failed. **Help Improve Hisn** in Settings turns this into a short text, tries the web features on a page that is part of the package, and lets the person read everything before sending it.
+`hisnctl` knows which functions it found, which patches are active and which parts failed. **Help Improve Hisn** in Settings turns this into a short text, tests the web features on a page that is part of the package, and shows the full text before it is sent.
 
-- Nothing is sent automatically and there is no server. The text has the device model, versions, settings and names of Hisn's parts, but no apps, accounts, files or serial numbers.
-- A report may be wrong or invented. `tests/compat/reports.py` reads only known lines with known words, refuses what no device can say, notices when lines are missing, and only a maintainer can count a report, in `db/devices.json`.
-- Two complete reports from different people confirm a version for one kind of processor, because arm64 and arm64e run different code. A problem with a newer Hisn ends that. Settings and [VERSIONS.md](VERSIONS.md) show it.
-- A report never makes a claim about a flaw stronger. It shows that a part is in place, not that an attack fails.
+- Nothing is sent automatically and there is no server. The text contains the device model, versions, settings and names of Hisn's components, but no apps, accounts, files or serial numbers.
+- A report may be wrong or made up. `tests/compat/reports.py` accepts only known lines with known words, rejects combinations that no device can have, and detects missing lines. Only a maintainer can count a report, in `db/devices.json`.
+- Two complete reports from different people confirm a version for one processor type, because arm64 and arm64e run different code. A problem with a newer version of Hisn revokes that. Settings and [VERSIONS.md](VERSIONS.md) show the result.
+- Reports do not change the status of a CVE. They show that a component is active, not that an exploit fails.
 
-## Other iOS versions
+## Differences between iOS versions
 
-Names and switches differ between versions, so each one was looked up in WebKit's published source and in the function lists of Apple's SDKs. [VERSIONS.md](VERSIONS.md) has the result. What Hisn does differently:
+Names and switches differ between versions. They were looked up in the published WebKit source and in the symbol lists of Apple's SDKs; [VERSIONS.md](VERSIONS.md) has the result.
 
 | iOS | Difference |
 |---|---|
-| 15 | No Lockdown Mode, no switch for PDF pictures or IOKit; Hisn does not count them. Before 15.4, settings reach pages through another function |
+| 15 | No Lockdown Mode, and no switch for PDF images or IOKit; Hisn does not count them. Before 15.4, settings reach pages through another function |
 | 16.0 to 16.3 | Lockdown Mode for web pages has another name |
 | 17.0 and later | WebGL has one switch instead of two; iOS always denies IOKit to web pages |
-| 17.2 and later | WebKit sets its own list of picture formats for web pages. Hisn no longer limits the formats in other apps |
-| 18.4 and later | WebAssembly has to be turned off by its own option. The TLS library no longer offers the functions that read the certificate list, so Hisn reads it directly |
+| 17.2 and later | WebKit sets its own list of image formats for web pages. Hisn no longer limits the formats in other apps |
+| 18.4 and later | WebAssembly has to be turned off by its own option. The TLS library no longer exports the functions that read the certificate list, so Hisn reads it directly |
 
-## Rules the code follows
+## Code guidelines
 
-- Prefer a switch that Apple already built over patching a function, and a public function over a private one.
-- Private WebKit functions are found by name, once, by root, and stored together with the ID of the iOS build. If a name is missing, nothing is guessed: `hisnctl verify` and Settings say what does not work.
-- Every check of a file has a fixed limit of work. A file that needs more is refused.
-- A refused picture becomes an empty one, so that apps which do not check for errors keep working.
+- Prefer Apple's own switch over a hook, and a public function over a private one.
+- Private WebKit functions are looked up by name, once, by root, and stored with the ID of the iOS build. If a name is missing, Hisn does nothing there; `hisnctl verify` and Settings report it.
+- Every file check has a fixed work limit. A file that needs more is rejected.
+- A rejected image is replaced by an empty one, so that apps which do not check for errors keep working.
 - A file may change while it is being checked. Parts that disappear read as zeros, and the file is checked again.
-- A crash caused by a web page never turns Hisn off, or a page could switch the protection off. Only crashes in Hisn's own start-up count.
+- A crash caused by a web page never turns Hisn off, because a page could use that to disable the protection. Only crashes while Hisn itself is loading count.
 
-## Easy to get wrong
+## Implementation notes
 
-Whoever changes the code should know these cases.
-
-- iMessage's preview service sets its own picture list when it starts and quits if that call fails. So Hisn sets its list only after the service did.
-- Web pages reach XSLT in three ways: from a script, from a style sheet in a file, and from one inside the page. All three are refused.
+- iMessage's preview service sets its own image format list at start and exits if that call fails, so Hisn sets its list after the service did.
+- Web pages reach XSLT in three ways: from a script, from an external stylesheet and from one inside the page. All three are blocked.
 - A web feature that is off in pages can still exist in workers, shared workers and service workers. With Lockdown Mode, shared workers would keep IndexedDB, so they are off at level 4.
-- An app may rewrite a picture file at the moment in which it is checked.
-- A small file can ask for a lot of work: a TIFF file of 57 KB can keep a checker busy for seconds. That is why every check has a limit.
-- Many flaws in Apple's lists do not exist in every iOS version. A flaw whose code a version does not have is not counted there.
-- `harden --fix` runs as root in folders where others may write. It changes no ownership of files that no package installed.
+- An app may rewrite an image file while it is being checked.
+- A small file can cause a lot of work: a TIFF file of 57 KB can keep a checker busy for seconds. That is why every check has a limit.
+- Many CVEs in Apple's advisories do not affect every iOS version. If a version does not have the vulnerable code, the CVE is not counted there.
+- `harden --fix` runs as root in folders that other users can write to. It never changes the owner of files that do not belong to an installed package.

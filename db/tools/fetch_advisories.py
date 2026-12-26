@@ -8,7 +8,7 @@ page (https://support.apple.com/en-us/100100) on every run. Apple removes old
 advisories from that page, so the ones in ../hisn-db.json are added. Pages already
 present are skipped, so the command can be repeated until nothing is missing.
 Pages for iOS whose title names no iOS version cannot be used; they are listed
-as "read by hand".
+as "read manually".
 --refresh downloads every page again: Apple adds entries to old advisories.
 """
 import concurrent.futures as cf
@@ -105,7 +105,7 @@ def build_list(index_url):
         elif not m and re.search(r"\b(?:iOS|iPadOS)\b", title):
             unread[ident] = title
     for ident, title in unread.items():
-        print("read by hand, no iOS version in the title: https://support.apple.com/en-us/%s %s" % (ident, title), flush=True)
+        print("read manually, no iOS version in the title: https://support.apple.com/en-us/%s %s" % (ident, title), flush=True)
     return {**EXTRA, **out}
 
 

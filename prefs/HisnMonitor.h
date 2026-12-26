@@ -33,8 +33,8 @@ typedef NS_ENUM(NSInteger, HisnState) { // the first one that is true wins
 @property (nonatomic, readonly) BOOL needsAttention;
 @end
 
-// One fix of HisnFix.dylib: the number of running programs in which it is on, waits for the library with the flaw, could
-// not be installed, or is missing because they started with older settings; and what it has refused in them.
+// One fix of HisnFix.dylib: the number of running programs in which it is on, waits for the vulnerable library, could
+// not be installed, or is missing because they started with older settings; and what it has rejected in them.
 @interface HisnFix : NSObject
 @property (nonatomic, copy) NSString *key;      // of the policy
 @property (nonatomic) BOOL on;                  // asked for, and needed on this iOS version
@@ -83,7 +83,7 @@ typedef NS_ENUM(NSInteger, HisnState) { // the first one that is true wins
 
 @property (nonatomic, readonly) HisnStore *store;
 @property (nonatomic, readonly) NSString *version, *model;      // "16.5", "iPhone14,7"
-@property (nonatomic, readonly) BOOL tested;                    // somebody confirmed that Hisn works on this iOS version and kind of processor
+@property (nonatomic, readonly) BOOL tested;                    // Hisn is confirmed to work on this iOS version and processor type
 - (NSArray<NSString *> *)confirmedIn:(NSInteger)major;        // versions of iOS 16, for example, on any processor
 @property (nonatomic, readonly) BOOL hasLockdownMode;           // iOS 16 and later
 @property (nonatomic, readonly) NSInteger daysSinceRestart;

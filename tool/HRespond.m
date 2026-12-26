@@ -65,7 +65,7 @@ static BOOL answer(NSString *ident, NSString *run) {
     return save(r) && !error.length;
 }
 
-// Turns Hisn on again only if it was already off when the person asked.
+// Turns Hisn on again only if it was already off when the user asked.
 static BOOL enable(struct timespec asked) {
     struct stat st;
     if (lstat(H_KILL.fileSystemRepresentation, &st)) return YES;
@@ -89,7 +89,7 @@ int HCmdRespond(void) {
         if (!r || [r[@"id"] isEqual:done]) break;
         done = r[@"id"];
         ok &= [r[@"run"] isEqual:@"enable"] ? enable(asked) : answer(done, r[@"run"]);
-        // After the answer, so nobody waits for it: a program that keeps asking gets one check per second.
+        // After the answer, so that it is not delayed: limits repeated requests to one check per second.
         if (![r[@"run"] isEqual:@"safety"]) sleep(1);
     }
     close(lock);

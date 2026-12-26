@@ -8,7 +8,7 @@
 #import <sys/sysctl.h>
 #import <unistd.h>
 
-// Hisn's libraries keep short texts in their data segments that say what they did: hisn_web_state (HISNWEB1:),
+// Hisn's dylibs keep short texts in their data segments that say what they did: hisn_web_state (HISNWEB1:),
 // hisn_media_state (HISNMED1:), hisn_image_state (HISNIMG1:) and hisn_fix_state (HISNFIX1:).
 enum { STATE_LEN = HISN_FIX_STATE }; // the longest of them
 
@@ -110,7 +110,7 @@ static const struct { __unsafe_unretained NSString *name, *key, *cve, *since, *f
 #undef X
 };
 
-// What the report says about the phone itself. Only fixed words and numbers.
+// What the report says about the device itself. Only fixed words and numbers.
 static NSString *jailbreak(void) {
     NSData *d = HReadTrusted(@"/var/jb/basebin/.version", 32);
     NSString *v = d ? [[[NSString alloc] initWithData:d encoding:NSASCIIStringEncoding] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet] : nil;
@@ -143,13 +143,13 @@ NSDictionary *HVerify(void) {
     struct { BOOL want; NSUInteger covered, waiting, failed, refused, old, without; } fix[HISN_FIX_COUNT] = {0};
     for (int i = 0; i < HISN_FIX_COUNT; i++) wantFix |= fix[i].want = on && [p[kFixes[i].key] isEqual:@"1"] && hisn_fix_needed(kFixes[i].since.UTF8String, kFixes[i].fixed.UTF8String, HOSVersion().UTF8String);
     NSArray *bundles = HMediaBundles(), *excluded = [p[@"exclude"] componentsSeparatedByString:@","];
-    NSDictionary *texts = @{@"active": @"active, matches the current settings", @"off": @"off, as set", @"outdated": @"still on the old settings, reopen it",
+    NSDictionary *texts = @{@"active": @"active, current settings", @"off": @"off, as set", @"outdated": @"running with old settings, reopen it",
                             @"partial": @"partly active, this did not work: ", @"not_loaded": @"Hisn is NOT loaded",
-                            @"not_started": @"not opened yet; iOS prepared it in advance, or tweaks are turned off for it",
-                            @"hidden": @"still on the old settings; a part of iOS shows it, and it ends when that is closed",
+                            @"not_started": @"not opened yet: prewarmed by iOS, or tweak injection is off for this app",
+                            @"hidden": @"running with old settings; belongs to a system app and ends together with it",
                             @"unknown": @"could not be inspected", @"native_lockdown": @"WebKit's own lockdown process; HisnWeb is not loaded in it",
-                            @"rwx": @"JavaScript compilers are set to off, but memory that is writable and executable exists",
-                            @"rwx_unknown": @"matches the settings, but its memory could not be checked for writable code"};
+                            @"rwx": @"JIT is set to off, but RWX memory was found",
+                            @"rwx_unknown": @"active, current settings; its memory could not be checked for RWX pages"};
     NSMutableArray *rows = [NSMutableArray array], *old = [NSMutableArray array]; // old: a new start would help
     struct timespec changed = policyTime(), installed = installTime();
     NSMutableSet *uncovered = [NSMutableSet set], *services = [NSMutableSet set]; // services: only a userspace reboot gives them the current settings
@@ -165,12 +165,12 @@ NSDictionary *HVerify(void) {
         Loaded l = look(task, web ? @"HisnWeb.dylib" : bundle ? @"HisnMedia.dylib" : nil);
         BOOL asleep = l.hook && !l.tweaks; // the jailbreak is there, but its tweaks are not loaded
         if (wantFix && !l.readable && (!kill(pid.intValue, 0) || errno != ESRCH)) unreadable++;
-        BOOL before = startedBefore(pid.intValue, installed), stale = NO; // stale: a new start would change something about the repairs
+        BOOL before = startedBefore(pid.intValue, installed), stale = NO; // stale: a new start would change which patches are active
         NSDictionary *v = l.fix ? HStateParts(stateIn(task, l.fix, "HISNFIX1:")) : nil;
         for (int i = 0; i < HISN_FIX_COUNT; i++) {
             NSArray *f = [v[kFixes[i].name] componentsSeparatedByString:@","]; // state, refused items; missing where the fix has nothing to do
             BOOL off = [f[0] isEqual:@"0"], missing = !f && l.readable && fix[i].want && before && [name isEqual:kFixes[i].program];
-            // Started after the installation, but something keeps tweaks out of the only program that has the flaw.
+            // Started after the installation, but something keeps tweaks out of the only vulnerable process.
             if (!l.fix && !before && l.readable && fix[i].want && [name isEqual:kFixes[i].program]) { fix[i].without++; failed++; }
             if (missing || (f && off == fix[i].want)) { fix[i].old++; stale = YES; } // started before the installation, or with the other setting
             if (!f || off || !fix[i].want) continue;
@@ -221,7 +221,7 @@ NSDictionary *HVerify(void) {
     }
     NSMutableSet *hidden = [NSMutableSet set];
     NSArray *oldApps = HOldApps(old, procs, hidden);
-    for (NSMutableDictionary *r in rows) if ([hidden containsObject:r[@"pid"]] && [r[@"result"] isEqual:@"outdated"]) { // nobody can close it
+    for (NSMutableDictionary *r in rows) if ([hidden containsObject:r[@"pid"]] && [r[@"result"] isEqual:@"outdated"]) { // the user cannot close it
         r[@"result"] = @"hidden"; r[@"text"] = texts[@"hidden"];
         bad--;
     }
@@ -229,7 +229,7 @@ NSDictionary *HVerify(void) {
     for (int i = 0; i < HISN_FIX_COUNT; i++)
         [fixes addObject:@{@"key": kFixes[i].key, @"cve": kFixes[i].cve, @"on": fix[i].want ? @YES : @NO, @"covered": @(fix[i].covered), @"waiting": @(fix[i].waiting),
                            @"failed": @(fix[i].failed), @"refused": @(fix[i].refused), @"old": @(fix[i].old), @"without": @(fix[i].without)}];
-    // An iOS without AirDrop's switch is no fault on this phone, but the project wants to know which one it is.
+    // An iOS without AirDrop's switch is not an error on this device, but the project wants to know which one it is.
     NSArray *unapplied = [p[@"level"] integerValue] > 1 && !HAirDropCanAsk() ? [notApplied arrayByAddingObject:@"airdrop.ask"] : notApplied;
     NSArray *report = HReportLines(@{@"hisn": @HISN_VERSION, @"os": HOSVersion(), @"build": HBuild(), @"model": HModel(), @"cpu": HProcessor(), @"jailbreak": jailbreak(), @"state": stateWord(safe, killed, on), @"policy": p,
                                      @"installed": @(HInstalledLibs()), @"missing": missingFunctions(), @"fixes": fixes, @"rows": rows, @"unapplied": unapplied, @"services": @(services.count)});
@@ -247,13 +247,13 @@ int HCmdVerify(BOOL json) {
     if (!HNeedRoot()) return H_FAIL;
     NSDictionary *v = HVerify();
     BOOL killed = [v[@"kill_switch"] boolValue], safe = [v[@"safe_mode"] boolValue], checked = [v[@"checked"] boolValue], applied = [v[@"applied"] boolValue];
-    // Nothing checked is not a success, and neither is a service that still runs without its repair.
+    // Nothing checked is not a success, and neither is a service that still runs without its patch.
     int rc = killed || safe || !applied || [v[@"problems"] boolValue] || [v[@"reboot_for"] count] ? H_FINDINGS : checked ? H_OK : H_FAIL;
     if (json) { HPrintJSON(v); return rc; }
     if (safe) HOut(@"Safe mode is on (%@): Hisn is not loaded.", HSafeModeMarker());
-    if (killed) HOut(@"The kill switch is on: Hisn protects nothing. Turn it off with: hisnctl enable");
+    if (killed) HOut(@"The kill switch is on: Hisn is not active. Turn it off with: hisnctl enable");
     else if (![v[@"policy_active"] boolValue]) HOut(@"Hisn is turned off in Settings.");
-    if (!applied) HOut(@"Not everything that your settings ask for is in use. Run as root: hisnctl apply");
+    if (!applied) HOut(@"Some settings are not applied yet. Run as root: hisnctl apply");
     for (NSDictionary *r in v[@"processes"]) {
         HOut(@"%@ (pid %@): %@", HPlain(r[@"process"]), r[@"pid"], r[@"text"]);
         if (![r[@"state"] length]) continue;
@@ -262,16 +262,16 @@ int HCmdVerify(BOOL json) {
              r[@"writable_code_regions"] ? [NSString stringWithFormat:@"; writable code regions: %@", r[@"writable_code_regions"]] : @"");
     }
     if (!checked) HErr(@"no web page or message app is running; open one and try again");
-    if ([v[@"reboot_for"] count]) HOut(@"Reboot userspace to finish. These services still run without a repair or with old settings: %@", HPlain([v[@"reboot_for"] componentsJoinedByString:@", "]));
+    if ([v[@"reboot_for"] count]) HOut(@"Userspace reboot required. These services run without a patch or with old settings: %@", HPlain([v[@"reboot_for"] componentsJoinedByString:@", "]));
     if (![v[@"policy_active"] boolValue]) return rc;
     BOOL any = NO;
-    HOut(@"Repairs in Apple's libraries:");
+    HOut(@"Patches:");
     for (NSDictionary *f in v[@"fixes"]) {
         NSString *what = [f[@"cve"] length] ? [NSString stringWithFormat:@"%@ (%@)", f[@"key"], f[@"cve"]] : f[@"key"];
         any |= [f[@"on"] boolValue];
         if ([f[@"on"] boolValue]) {
             NSMutableArray *t = [NSMutableArray array];
-            for (NSArray *p in @[@[@"covered", @"in place in %@"], @[@"waiting", @"%@ do not use the library yet"], @[@"failed", @"FAILED in %@"], @[@"without", @"NOT in place in %@ that should have it: HisnFix is not loaded there"], @[@"old", @"%@ still on the old settings"], @[@"refused", @"refused so far: %@"]])
+            for (NSArray *p in @[@[@"covered", @"active in %@"], @[@"waiting", @"%@ have not loaded the library yet"], @[@"failed", @"FAILED in %@"], @[@"without", @"NOT active in %@ that should have it: HisnFix is not loaded there"], @[@"old", @"%@ with old settings"], @[@"refused", @"rejected so far: %@"]])
                 if ([f[p[0]] intValue]) [t addObject:[p[1] stringByReplacingOccurrencesOfString:@"%@" withString:[f[p[0]] stringValue]]];
             HOut(@"  %@: %@", what, t.count ? [t componentsJoinedByString:@", "] : @"no running process needs it");
         } else HOut(@"  %@: %@", what, [HCurrentPolicy(NULL)[f[@"key"]] isEqual:@"1"] ? @"not needed on this iOS version" : @"off, as set");
@@ -279,7 +279,7 @@ int HCmdVerify(BOOL json) {
     if (!any) return rc;
     NSArray *no = v[@"fix_not_covered"];
     NSString *names = !no.count ? @"" : [NSString stringWithFormat:@": %@%@", [[no subarrayWithRange:NSMakeRange(0, MIN(no.count, 5u))] componentsJoinedByString:@", "], no.count > 5 ? @" ... (all: --json)" : @""];
-    if (no.count) HOut(@"  %lu processes run without the repairs%@. They started before Hisn was installed, or tweaks are turned off for them; a userspace reboot helps in the first case.", (unsigned long)no.count, HPlain(names));
+    if (no.count) HOut(@"  %lu processes run without the patches%@. They started before Hisn was installed (reboot userspace), or tweak injection is off for them.", (unsigned long)no.count, HPlain(names));
     if ([v[@"fix_unreadable"] intValue]) HOut(@"  %@ processes could not be inspected", v[@"fix_unreadable"]);
     return rc;
 }

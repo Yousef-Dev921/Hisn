@@ -4,5 +4,5 @@
 
 NSArray<NSString *> *HisnIconNames(void);
 BOOL HisnHasIcon(NSString *name);
-// Into a square of this side, y pointing down, in the fill and stroke colour black. NO when the description is faulty.
+// Into a square of this side, y pointing down, in the fill and stroke color black. NO when the description is faulty.
 BOOL HisnDrawIcon(CGContextRef c, NSString *name, CGFloat side);

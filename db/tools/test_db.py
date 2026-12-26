@@ -81,7 +81,7 @@ if os.path.exists(ev_path):
         assert set(e["s"]) == set(b.LEVELS) and set(e["s"].values()) <= set(b.STATUS), here + "`s` needs one status of %s for each level" % (b.STATUS,)
         assert set(e["m"]) <= set(b.MITS), here + "unknown protection %s; the names are in MITS in build_db.py" % sorted(set(e["m"]) - set(b.MITS))
         assert set(e["tiers"]) <= TIERS, here + "unknown tier %s; the names are in db/README.md" % sorted(set(e["tiers"]) - TIERS)
-        assert e["why"].strip(), here + "say in `why` what was faulty and why the status follows from it"
+        assert e["why"].strip(), here + "`why` must describe the bug and why the status follows from it"
         if cid not in index or cid in manual:
             continue
         assert not e.get("bz") or index[cid].get("bz") in (None, e["bz"]), here + "Apple lists Bugzilla number %s, the entry has %s; correct `bz`" % (index[cid].get("bz"), e["bz"])
@@ -97,12 +97,12 @@ assert "presumed open" in db["note"], "NOTE in build_db.py must say that an earl
 # fixes/ in the library and in the database: same CVE, same first fixed versions, same first level
 import make_coverage as cov  # noqa: E402
 rows = re.findall(r'^ *X\([A-Z]+, *"([a-z]+)", *"([a-z_.]+)", *"([A-Z_]+)", *([1-4]), *"([^"]*)", *"([^"]*)", *"([^"]*)", *"[^"]*"\)', open(os.path.join(b.DB, "..", "shared", "hisn_fixes.h"), encoding="utf8").read(), re.M)
-assert len(rows) >= 11, "only %d repairs read from shared/hisn_fixes.h; its layout may have changed, see the pattern above" % len(rows)
+assert len(rows) >= 11, "only %d patches read from shared/hisn_fixes.h; its layout may have changed, see the pattern above" % len(rows)
 for i, what in enumerate(("name", "key", "protection")):
     twice = [k for k, n in collections.Counter(r[i] for r in rows).items() if n > 1]
-    assert not twice, "shared/hisn_fixes.h: %s used by two repairs: %s" % (what, twice)
+    assert not twice, "shared/hisn_fixes.h: %s used by two patches: %s" % (what, twice)
 for name, key, mitigation, first, cve, since, fixed in rows:
-    here = "repair %s (%s): " % (name, mitigation)
+    here = "patch %s (%s): " % (name, mitigation)
     assert mitigation in b.MITS and mitigation in cov.MITIGATIONS, here + "add %s to MITS in db/tools/build_db.py and to MITIGATIONS in db/tools/make_coverage.py" % mitigation
     assert cov.MITIGATIONS[mitigation][1] == int(first), here + "first level is %s in shared/hisn_fixes.h but %d in MITIGATIONS in db/tools/make_coverage.py" % (first, cov.MITIGATIONS[mitigation][1])
     mine = {c["id"] for c in db["cves"] if mitigation in c["m"]}
@@ -111,20 +111,20 @@ for name, key, mitigation, first, cve, since, fixed in rows:
         assert mine == {cve}, here + "counts for %s, but shared/hisn_fixes.h names %s; correct the entry" % (sorted(mine), cve)
         apple = sorted(index[cve]["fix"].values(), key=b.vkey)
         assert set(fixed.split()) == set(apple), here + "Apple changed the fixed versions of %s; update shared/hisn_fixes.h from \"%s\" to \"%s\"" % (cve, fixed, " ".join(apple))
-        # `since` is the first release after the last one that is known not to have the faulty code
+        # `since` is the first release after the last one that is known not to have the vulnerable code
         last = index[cve].get("absent")
         if not last:
-            assert not since, here + "shared/hisn_fixes.h starts at %s; add `absent`, the last version without the faulty code, to the entry of %s" % (since, cve)
+            assert not since, here + "shared/hisn_fixes.h starts at %s; add `absent`, the last version without the vulnerable code, to the entry of %s" % (since, cve)
         else:
             between = [s["ver"] for s in db["sources"] if re.fullmatch(r"[\d.]+", s["ver"]) and since and b.vkey(last) < b.vkey(s["ver"]) < b.vkey(since)]
-            assert since and b.vkey(last) < b.vkey(since) and not between, here + "%s has the faulty code only after iOS %s; shared/hisn_fixes.h must start at the next release, not at \"%s\" %s" % (cve, last, since, between)
+            assert since and b.vkey(last) < b.vkey(since) and not between, here + "%s has the vulnerable code only after iOS %s; shared/hisn_fixes.h must start at the next release, not at \"%s\" %s" % (cve, last, since, between)
         assert index[cve]["s"][first] in ("blocked", "repaired", "reduced"), here + "%s is %s at level %s; correct `s` in its entry" % (cve, index[cve]["s"][first], first)
-        assert index[cve].get("conf") == "high", here + "a repair needs `conf` high in the entry of %s" % cve
-# "repaired" is only for the CVE of a repair, with evidence behind it, and a repair does not depend on the level
+        assert index[cve].get("conf") == "high", here + "a patch needs `conf` high in the entry of %s" % cve
+# "repaired" is only for the CVE of a patch, with evidence, and a patch does not depend on the level
 corrected = {r[4]: r[2] for r in rows if r[4]}
 for c in db["cves"]:
     if "repaired" in c["s"].values():
-        assert corrected.get(c["id"]) in c["m"], "%s: repaired is only for the CVE of a repair in shared/hisn_fixes.h; use reduced or add the repair to `m`" % c["id"]
+        assert corrected.get(c["id"]) in c["m"], "%s: repaired is only for the CVE of a patch in shared/hisn_fixes.h; use reduced or add the patch to `m`" % c["id"]
         assert c["conf"] == "high" and "none" not in c["s"].values() and "reduced" not in c["s"].values(), "%s: repaired needs `conf` high, and no level may be none or reduced" % c["id"]
     assert isinstance(c.get("aka", ""), str), "%s: `aka` must be text" % c["id"]
 undescribed = {m for m in b.MITS if not m.startswith("SCAN_")} - set(cov.MITIGATIONS) - {"JB_PERMS", "JB_SSH"}

@@ -18,8 +18,8 @@ BOOL HisnWritePlist(NSString *path, NSDictionary *plist, mode_t mode);
 - (BOOL)setLevel:(NSInteger)level;                     // also restores the values of the level
 - (BOOL)setValue:(NSString *)value forKey:(NSString *)key; // stored only if it differs from the level
 - (BOOL)restoreLevelValues;
-- (BOOL)usePolicy:(NSDictionary<NSString *, NSString *> *)policy; // the answers of Personal Setup, in one write
-@property (nonatomic, readonly) BOOL knowsSetup;       // Personal Setup was finished or closed once
+- (BOOL)usePolicy:(NSDictionary<NSString *, NSString *> *)policy; // the answers of Quick Setup, in one write
+@property (nonatomic, readonly) BOOL knowsSetup;       // Quick Setup was finished or closed once
 @property (nonatomic, readonly) BOOL usedSetup;        // its answers were confirmed
 - (BOOL)rememberSetup;
 @end

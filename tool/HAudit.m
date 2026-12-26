@@ -40,7 +40,7 @@ int HCmdAudit(BOOL json, BOOL all) {
                       [NSSortDescriptor sortDescriptorWithKey:@"id" ascending:NO selector:@selector(localizedStandardCompare:)]];
     NSMutableDictionary *counts = [NSMutableDictionary dictionary];
     for (NSString *s in order) { [groups[s] sortUsingDescriptors:sort]; counts[s] = @(groups[s].count); }
-    NSString *note = @"Hisn lowers risk; it does not fix iOS and cannot make this device fully protected. Updating iOS is the only complete fix.";
+    NSString *note = @"Only an iOS update fixes all of them.";
     if (json) {
         HPrintJSON(@{@"model": HModel(), @"ios": os, @"level": @([p[@"level"] integerValue]), @"enabled": eff[@"enabled"],
                      @"kill_switch": @(killed), @"safe_mode": @(safe), @"database_entries": @(cves.count), @"open": @(open), @"presumed_open": @(presumed),
@@ -48,18 +48,18 @@ int HCmdAudit(BOOL json, BOOL all) {
         return H_OK;
     }
     HOut(@"%@, iOS %@ - level %@%@", HModel(), os, p[@"level"], [eff[@"enabled"] isEqual:@"1"] ? @"" : @" (Hisn is turned off)");
-    if (safe) HOut(@"Safe mode is on: Hisn's libraries are not loaded.");
+    if (safe) HOut(@"Safe mode is on: Hisn is not loaded.");
     NSArray *noFunction = [states allKeysForObject:@"symbols"];
-    if (noFunction.count) HOut(@"Not possible on this iOS build, so not counted: %@.", [[noFunction sortedArrayUsingSelector:@selector(compare:)] componentsJoinedByString:@", "]);
-    if ([states[@"WEB_LDM_NATIVE"] isEqual:@"preference"]) HOut(@"Lockdown Mode for web pages is not set, so it is not counted. Run as root: hisnctl apply");
-    HOut(@"%lu known CVEs have no fix installed. %lu more are fixed only in a newer major iOS, so they may concern this version too.", (unsigned long)open, (unsigned long)presumed);
-    HOut(@"%lu of these were reported as exploited in real attacks.", (unsigned long)exploited);
-    if (absent) HOut(@"%lu more concern code that is not present in this iOS version; they are not counted.", (unsigned long)absent);
-    if (unknown) HOut(@"%lu more cannot be judged from Apple's published data.", (unsigned long)unknown);
+    if (noFunction.count) HOut(@"Not available on this iOS build and not counted: %@.", [[noFunction sortedArrayUsingSelector:@selector(compare:)] componentsJoinedByString:@", "]);
+    if ([states[@"WEB_LDM_NATIVE"] isEqual:@"preference"]) HOut(@"Lockdown Mode for web pages is not set and not counted. Run as root: hisnctl apply");
+    HOut(@"%lu known CVEs are not fixed in this iOS version. %lu more were only fixed in a newer major version and may affect this one too.", (unsigned long)open, (unsigned long)presumed);
+    HOut(@"%lu of these were reported as exploited in the wild.", (unsigned long)exploited);
+    if (absent) HOut(@"%lu more affect code that is not present in this iOS version; they are not counted.", (unsigned long)absent);
+    if (unknown) HOut(@"%lu more have an unknown status in Apple's published data.", (unsigned long)unknown);
     if (missing) HOut(@"The database is incomplete: %lu Apple advisories are missing.", (unsigned long)missing);
-    NSDictionary *title = @{@"none": @"Not addressed (update iOS)", @"detect": @"Only traces can be detected",
-                            @"reduced": @"Harder to exploit, not fixed",
-                            @"repaired": @"Repaired by Hisn where strangers' data arrives; some system services keep the flaw", @"blocked": @"Known path blocked by the current policy"};
+    NSDictionary *title = @{@"none": @"Not covered (needs an iOS update)", @"detect": @"Detection only",
+                            @"reduced": @"Mitigated (harder to exploit, not fixed)",
+                            @"repaired": @"Patched (services that do not load tweaks stay vulnerable)", @"blocked": @"Blocked by the current settings"};
     for (NSString *s in order) {
         NSArray *g = groups[s];
         HOut(@"\n%@: %lu", title[s], (unsigned long)g.count);
@@ -73,6 +73,6 @@ int HCmdAudit(BOOL json, BOOL all) {
         }
         if (shown < g.count) HOut(@"  ... and %lu more (use --all)", (unsigned long)(g.count - shown));
     }
-    HOut(@"\n! = reported as exploited. %@", note);
+    HOut(@"\n! = exploited in the wild. %@", note);
     return H_OK;
 }

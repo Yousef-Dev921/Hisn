@@ -20,7 +20,7 @@ static CFDataRef load(const char *path) {
     CHECK(n > 16 && n < sizeof b);
     return CFDataCreate(NULL, b, (CFIndex)n);
 }
-static bool empty(CGImageSourceRef s) { bool e = s && !CGImageSourceGetType(s); if (s) CFRelease(s); return e; }   // what apps get instead of a refused picture
+static bool empty(CGImageSourceRef s) { bool e = s && !CGImageSourceGetType(s); if (s) CFRelease(s); return e; }   // what apps get instead of a refused image
 
 static CFArrayRef list;   // the types that ImageIO was asked to accept
 static OSStatus list_answer;

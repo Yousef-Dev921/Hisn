@@ -83,7 +83,7 @@ bool hisn_policy_load(hisn_policy *p) {
     if (fd < 0) return true;
     struct stat st;
     char buf[8192];
-    // Trust only a root-owned file that nobody else can write.
+    // Trust only a root-owned file that no other user can write.
     if (fstat(fd, &st) == 0 && S_ISREG(st.st_mode) && st.st_uid == 0 && !(st.st_mode & (S_IWGRP | S_IWOTH))) {
         ssize_t n = read(fd, buf, sizeof buf);
         if (n > 0) { hisn_policy_parse(p, buf, (size_t)n); p->from_file = true; }

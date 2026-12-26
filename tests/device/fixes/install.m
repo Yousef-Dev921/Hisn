@@ -31,7 +31,7 @@ int main(int c, char **v) { @autoreleasepool {
         NSMutableArray *a = [NSMutableArray array];
         for (NSString *k in @[@"allowCamera", @"allowUSBRestrictedMode"])
             [[MCProfileServicer new] setParametersForSettingsByType:@{@"restrictedBool": @{k: @{}}} configurationUUID:nil toSystem:NO user:YES passcode:nil credentialSet:nil completion:^(NSError *e) { [a addObject:e ? @"refused" : @"allowed"]; }];
-        said = [[NSString stringWithFormat:@"camera setting %@, USB setting %@ (only refused while the iPhone is locked)", a[0], a[1]] UTF8String];
+        said = [[NSString stringWithFormat:@"camera setting %@, USB setting %@ (only blocked while the device is locked)", a[0], a[1]] UTF8String];
     }
     if (!strcmp(me, "ASVAssetThumbnail")) [[Thumbnail new] provideThumbnailForFileRequest:@"file" completionHandler:^(id x, NSError *e) { said = x || !e ? "thumbnail made" : "thumbnail refused"; }];
     if (!strcmp(me, "ASVAssetViewer")) {

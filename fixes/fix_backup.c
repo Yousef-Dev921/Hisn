@@ -1,11 +1,11 @@
 // CVE-2026-145459: a database file made by an attacker could run code in the program that makes backups.
 //
 // During a backup, iOS opens every file that looks like an SQLite database, copies it with SQLite and makes it smaller.
-// That includes files that somebody sent. Apple's fix in iOS 27.3.1 limits the folders whose files are opened this way.
-// This fix does it in the same place, where the backup asks "is this file a database?":
+// That includes received files. Apple's fix in iOS 27.3.1 limits the folders whose files are opened this way.
+// This patch does it in the same place, where the backup asks "is this file a database?":
 //  1. Files in folders for received files are never opened as databases. The backup copies them like a photo.
-//  2. All other databases are opened with the settings that SQLite recommends for files one does not trust: nothing that
-//     is written in the file itself (triggers, views, unusual functions) runs.
+//  2. All other databases are opened with the settings that SQLite recommends for untrusted files: nothing from the
+//     file itself (triggers, views, unusual functions) runs.
 // Databases of apps are not copied like a photo, although some apps keep received files next to them: Apple's way also
 // leaves out what the user has deleted, and a plain copy would bring that into the backup.
 #include "fix.h"
@@ -26,7 +26,7 @@ static compact_fn orig_compact;
 static int (*orig_open)(const char *, sqlite3 **, int, const char *);
 static int (*config)(sqlite3 *, int, ...);
 static int (*run)(sqlite3 *, const char *, void *, void *, void *);
-static __thread int foreign;   // above 0: this thread is copying a database that belongs to somebody else
+static __thread int foreign;   // above 0: this thread is copying a database of another app
 
 static bool received(const char *path) {
     static const char *const folders[] = { "/Library/SMS/Attachments/", "/Library/SMS/StickerCache/", "/Documents/Inbox/", "/File Provider Storage/", "/Media/Downloads/" };

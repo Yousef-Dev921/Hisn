@@ -85,7 +85,7 @@ static void test_usb(void) {
     device_locked = NO; passed_on = 0;
     CHECK(!change(usb) && !change(other) && !change(@{}) && passed_on == 3 && !refused[HISN_FIX_USB]);
     device_locked = YES;
-    CHECK(!change(other) && !change(@{@"restrictedBool": @"text"}) && !change(@[]) && passed_on == 6 && !refused[HISN_FIX_USB]); // the locked phone may still change the rest
+    CHECK(!change(other) && !change(@{@"restrictedBool": @"text"}) && !change(@[]) && passed_on == 6 && !refused[HISN_FIX_USB]); // the locked device may still change the rest
     NSError *e = change(usb);
     CHECK(e.code == 28006 && [e.domain isEqual:@"MCSettingsErrorDomain"] && passed_on == 6 && refused[HISN_FIX_USB] == 1);
     [[MCProfileServicer new] setParametersForSettingsByType:usb configurationUUID:@"uuid" toSystem:YES user:NO passcode:@"code" credentialSet:@"set" completion:nil];

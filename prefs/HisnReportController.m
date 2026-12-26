@@ -121,7 +121,7 @@
         total++;
         exploited += e.exploited;
         BOOL inScope = _all || e.exploited;
-        if (!inScope && !_query.length) continue; // a search looks at all flaws
+        if (!inScope && !_query.length) continue; // a search covers all CVEs
         HisnStatus status = [self statusOf:e];
         if (inScope) count[status]++;
         if ((_status >= 0 && status != _status) || ![self matches:e]) continue;

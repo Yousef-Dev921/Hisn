@@ -4,7 +4,7 @@
 #import <sys/stat.h>
 #import <unistd.h>
 
-// Facts about the phone that `scan` shows next to its findings. All read-only, and none of them proves an attack.
+// Facts about the device that `scan` shows next to its findings. All read-only, and none of them proves an attack.
 #define PROFILES  @"/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles"
 #define USERCONF  @"/var/mobile/Library/UserConfigurationProfiles"
 #define TRUST     @"/private/var/protected/trustd/private/TrustStore.sqlite3"
@@ -24,7 +24,7 @@ static BOOL hasPayload(id profile, NSString *type) {
     return NO;
 }
 
-// Installed configuration profiles. Whoever installs one can read traffic (root certificate) or manage the phone (mdm).
+// Installed configuration profiles. Whoever installs one can read traffic (root certificate) or manage the device (mdm).
 static NSArray *profiles(NSMutableArray *notes) {
     NSArray *names = [NSFileManager.defaultManager contentsOfDirectoryAtPath:PROFILES error:NULL];
     if (!names) HNote(notes, @"profiles_unreadable", @"", @"The list of installed profiles could not be read.");
@@ -83,7 +83,7 @@ static NSDictionary *shutdownLog(void) {
     return @{@"checked": ok ? @YES : @NO, @"entries": @(entries), @"developer": @(developer), @"suspicious": odd.array};
 }
 
-// What can be used while the phone is locked. nil when iOS keeps the settings elsewhere.
+// What can be used while the device is locked. nil when iOS keeps the settings elsewhere.
 static NSDictionary *lockScreen(void) {
     NSDictionary *keys = @{@"siri": @"allowAssistantWhileLocked", @"today": @"allowLockScreenTodayView",
                            @"notifications": @"allowLockScreenNotificationsView", @"control_center": @"allowLockScreenControlCenter"};

@@ -1,4 +1,4 @@
-// fixes/HisnFix.c with stand-ins for the repairs: when each one is installed, and that hisn_fix_state says what happened.
+// fixes/HisnFix.c with mock patches: when each one is installed, and that hisn_fix_state reports it.
 #include "phone.h"
 #include "../../fixes/fix.h"
 #include <mach-o/dyld.h>
@@ -24,7 +24,7 @@ static const char *version = "16.5";   // of iOS
 #define HISN_TEST_OS version
 #include "../../fixes/HisnFix.c"
 
-static void loaded(const char *name) {   // a library appears; nobody is told unless hisn_fix_init() asked for it
+static void loaded(const char *name) {   // a library is loaded; only reported if hisn_fix_init() asked for it
     for (uint32_t i = 0; i < _dyld_image_count(); i++) if (ends_with(_dyld_get_image_name(i), name)) { if (added) added(_dyld_get_image_header(i), 0); return; }
     CHECK(!"the library is there");
 }
@@ -36,7 +36,7 @@ static const char *said(void) {   // the state text without the time at its end
     if (us) *us = 0;
     return t + 9;
 }
-static void start(int level) {   // a new process: only four repairs concern it, to keep the texts short
+static void start(int level) {   // a new process that needs only four patches, to keep the texts short
     for (int i = 0; i < HISN_FIX_COUNT; i++) { plan[i].no = 0; plan[i].tries = 0; plan[i].elsewhere = i != HISN_FIX_TLS && i != HISN_FIX_BROTLI && i != HISN_FIX_GLYPH && i != HISN_FIX_USB; refused[i] = 0; }
     hisn_policy_defaults(&given, level);
     version = "16.5"; added = NULL;
@@ -75,5 +75,5 @@ int main(void) {
     for (int i = 0; i < HISN_FIX_COUNT; i++) refused[i] = 4294967294u;
     hisn_fix_refused(0); CHECK(strstr(said(), "tls=-1,4294967295;") && strstr(said(), "restore=-1,4294967294;"));
     CHECK(hisn_fix_symbol(0) && !hisn_fix_symbol(1) && !hisn_fix_in_bundle());
-    return finish("repairs in a process");
+    return finish("patches in a process");
 }

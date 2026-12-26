@@ -38,13 +38,13 @@ static void scanPaths(NSDictionary *ioc, NSMutableArray *found) {
         if (![p hasPrefix:@"/"]) continue;
         struct stat st;
         if ([p rangeOfCharacterFromSet:[NSCharacterSet characterSetWithCharactersInString:@"*?["]].location == NSNotFound) {
-            if (!lstat(p.fileSystemRepresentation, &st)) add(found, @"path", p, @"This path is on the list of published attack traces.");
+            if (!lstat(p.fileSystemRepresentation, &st)) add(found, @"path", p, @"This path is a published trace of spyware.");
             continue;
         }
         glob_t g = {0};
         if (!glob(p.fileSystemRepresentation, GLOB_NOSORT, NULL, &g))
             for (size_t i = 0; i < (size_t)g.gl_pathc && i < 50; i++)
-                add(found, @"path", @(g.gl_pathv[i]) ?: p, [NSString stringWithFormat:@"Matches the published attack trace %@.", p]);
+                add(found, @"path", @(g.gl_pathv[i]) ?: p, [NSString stringWithFormat:@"Matches the published trace %@.", p]);
         globfree(&g);
     }
 }
@@ -133,7 +133,7 @@ NSDictionary *HScan(NSString **error) {
         if ([badNames containsObject:name] && !sys && !ours)
             add(found, @"process_name", subject, @"A running process has the name of a published malicious process and is not part of iOS.");
         if (HPathInside(path, @"/private/var") && !HPathInside(path, @"/private/var/containers/Bundle") && !ours)
-            add(found, @"process_path", subject, @"A program is running from a data folder where iOS does not keep programs. Some developer tools do this too.");
+            add(found, @"process_path", subject, @"A process is running from a data folder where iOS does not keep executables. Some developer tools do this too.");
         if (!sys || ![targets containsObject:name]) continue;
         NSUInteger unreadable = 0;
         task_t task = HRemoteOpen(pid.intValue);
@@ -153,7 +153,7 @@ NSDictionary *HScan(NSString **error) {
     }
     for (NSString *t in targets) if (!checked[t] && procs.count && ![[procs.allValues valueForKey:@"lastPathComponent"] containsObject:t]) HNote(notes, @"not_running", t, [t stringByAppendingString:@" is not running now, so it was not inspected."]);
     if (strings(ioc, @"domains").count || strings(ioc, @"strings").count)
-        HNote(notes, @"markers_not_searched", @"", @"Published domains and text markers are not searched for by this scan.");
+        HNote(notes, @"markers_not_searched", @"", @"This scan does not search for published domains and text markers.");
     NSDictionary *device = HDeviceFacts(notes);
     id sha = ioc[@"sha256"];
     return @{@"clean": found.count ? @NO : @YES, @"findings": found, @"notes": [notes valueForKey:@"text"], @"note_items": HNoteItems(notes), @"files": hashes,
@@ -163,17 +163,17 @@ NSDictionary *HScan(NSString **error) {
 
 static void printDevice(NSDictionary *d) {
     NSDictionary *log = d[@"shutdown_log"], *lock = d[@"lock_screen"];
-    HOut(@"\nAbout this phone:\n  Running for %@ day(s) without a restart. Some spyware does not survive a restart.", d[@"uptime_days"]);
+    HOut(@"\nDevice:\n  Up for %@ day(s). Some spyware does not survive a reboot.", d[@"uptime_days"]);
     for (NSDictionary *p in d[@"profiles"])
-        HOut(@"  Profile \"%@\"%@", p[@"name"], [p[@"kind"] isEqual:@"mdm"] ? @": can manage this phone from afar" : [p[@"kind"] isEqual:@"root_certificate"] ? @": adds a root certificate" : @"");
-    if ([d[@"root_certificates"] integerValue]) HOut(@"  %@ root certificate(s) were added to those of iOS. Their owners could read encrypted traffic.", d[@"root_certificates"]);
+        HOut(@"  Profile \"%@\"%@", p[@"name"], [p[@"kind"] isEqual:@"mdm"] ? @": MDM, can manage this device remotely" : [p[@"kind"] isEqual:@"root_certificate"] ? @": adds a root certificate" : @"");
+    if ([d[@"root_certificates"] integerValue]) HOut(@"  %@ added root certificate(s). Their owners could read encrypted traffic.", d[@"root_certificates"]);
     if ([log[@"checked"] boolValue]) HOut(@"  Shutdown log: %@ entries, %lu suspicious.", log[@"entries"], (unsigned long)[log[@"suspicious"] count]);
-    if ([log[@"developer"] integerValue]) HOut(@"    %@ from Apple's developer tools (Xcode); normal if this phone was used for development.", log[@"developer"]);
+    if ([log[@"developer"] integerValue]) HOut(@"    %@ from Apple's developer tools (Xcode); normal if this device was used for development.", log[@"developer"]);
     for (NSString *p in log[@"suspicious"]) HOut(@"    suspicious: %@", p);
     NSMutableArray *reach = [NSMutableArray array];
     for (NSArray *k in @[@[@"siri", @"Siri"], @[@"today", @"Today View"], @[@"notifications", @"notifications"], @[@"control_center", @"Control Center"]])
         if ([lock[k[0]] boolValue]) [reach addObject:k[1]];
-    if (lock) HOut(@"  Usable while locked: %@.", reach.count ? [reach componentsJoinedByString:@", "] : @"nothing of Siri, Today View, notifications and Control Center");
+    if (lock) HOut(@"  Usable while locked: %@.", reach.count ? [reach componentsJoinedByString:@", "] : @"none of Siri, Today View, notifications and Control Center");
 }
 
 int HCmdScan(BOOL json) {
@@ -185,10 +185,10 @@ int HCmdScan(BOOL json) {
     // "clean" is about published traces only; the shutdown log has its own list.
     int rc = found.count || [r[@"device"][@"shutdown_log"][@"suspicious"] count] ? H_FINDINGS : H_OK;
     if (json) { HPrintJSON(r); return rc; }
-    HOut(@"Checked %@ known paths, %@ files, %@ processes, and loaded code in %lu system processes.",
+    HOut(@"Checked %@ known paths, %@ files, %@ processes, and the loaded libraries of %lu system processes.",
          r[@"checks"][@"paths"], r[@"files"][@"files_hashed"], r[@"processes_checked"], (unsigned long)[r[@"images_checked"] count]);
-    if (!found.count) HOut(@"No known traces were found. This does not prove that the device was never attacked.");
-    else HOut(@"%lu item(s) deserve a look. A match is a reason to check, not proof of an attack:", (unsigned long)found.count);
+    if (!found.count) HOut(@"No known traces found. This does not prove that the device was never compromised.");
+    else HOut(@"%lu match(es). Check them; a match alone does not prove an attack:", (unsigned long)found.count);
     for (NSDictionary *f in found) HOut(@"\n- %@\n  %@", HPlain(f[@"subject"]), f[@"reason"]);
     printDevice(r[@"device"]);
     if ([r[@"notes"] count]) HOut(@"\nNotes:");

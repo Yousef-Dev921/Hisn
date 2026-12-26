@@ -1,8 +1,8 @@
 // CVE-2026-111497: a malformed brotli stream makes the decoder write outside its buffer.
 //
 // Brotli is an open-source format for compressed web pages and web fonts. iOS has version 1.0.9 of Google's decoder
-// inside libcompression; versions 1.0.3 to 1.2.0 have the flaw. This fix does not patch the old decoder but uses the
-// corrected one: brotli/ is the decoder of Google's release 1.2.1, unchanged. It takes over the system's
+// inside libcompression; versions 1.0.3 to 1.2.0 are vulnerable. Instead of patching the old decoder, this uses the
+// fixed one: brotli/ is the decoder of Google's release 1.2.1, unchanged. It takes over the system's
 // functions for this format in apps, in their extensions and services, and in the processes of web pages.
 //
 // Data in other formats is handed on after one test.
@@ -15,7 +15,7 @@
 #include <substrate.h>
 
 // Must begin like the state that libcompression makes itself: kind of work, algorithm, 8 unused bytes. Those bytes
-// hold a mark here, so a stream that was opened before the fix was in place still goes to the system.
+// hold a mark here, so a stream that was opened before the patch was installed still goes to the system.
 typedef struct { uint32_t operation, algorithm; uint64_t mark; BrotliDecoderState *decoder; } own_state;
 #define MARK(s) ((uint64_t)(uintptr_t)(s) ^ 0x4849534E42524F54ULL)
 
@@ -48,8 +48,8 @@ static compression_status process(compression_stream *s, int flags) {
         case BROTLI_DECODER_RESULT_SUCCESS: return COMPRESSION_STATUS_END;
         case BROTLI_DECODER_RESULT_NEEDS_MORE_INPUT:
         case BROTLI_DECODER_RESULT_NEEDS_MORE_OUTPUT:
-            // "That was all" and still nothing happened: the data was cut off. The system says so too, and an app that
-            // goes on until the answer is no longer OK would otherwise never stop.
+            // "That was all" and still nothing happened: the data was cut off. The system returns an error here too; an app that
+            // continues until the result is no longer OK would otherwise loop forever.
             return (flags & COMPRESSION_STREAM_FINALIZE) && s->src_size == in && s->dst_size == out ? COMPRESSION_STATUS_ERROR : COMPRESSION_STATUS_OK;
         default:
             if (BrotliDecoderGetErrorCode(o->decoder) == BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH) hisn_fix_refused(HISN_FIX_BROTLI);
@@ -73,7 +73,7 @@ static size_t decode_buffer(uint8_t *restrict out, size_t room, const uint8_t *r
 }
 
 static bool install(void) {
-    // Found at run time, not linked, so that no process loads libcompression because of this fix.
+    // Found at run time, not linked, so that no process loads libcompression because of this patch.
     void *i = dlsym(RTLD_DEFAULT, "compression_stream_init"), *p = dlsym(RTLD_DEFAULT, "compression_stream_process");
     void *d = dlsym(RTLD_DEFAULT, "compression_stream_destroy"), *b = dlsym(RTLD_DEFAULT, "compression_decode_buffer");
     if (!i || !p || !d || !b) return false;
@@ -81,7 +81,7 @@ static bool install(void) {
     MSHookFunction(p, (void *)process, (void **)&orig_process);
     if (orig_process) MSHookFunction(d, (void *)destroy, (void **)&orig_destroy);
     if (orig_destroy) MSHookFunction(i, (void *)init, (void **)&orig_init);
-    bool web = strncmp(hisn_fix_program(), "com.apple.WebKit.", 17) == 0;   // only web pages load fonts from strangers
+    bool web = strncmp(hisn_fix_program(), "com.apple.WebKit.", 17) == 0;   // only web pages load untrusted fonts
     if (orig_init && web) MSHookFunction(b, (void *)decode_buffer, (void **)&orig_buffer);
     return orig_init && (!web || orig_buffer);
 }

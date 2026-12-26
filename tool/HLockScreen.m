@@ -3,7 +3,7 @@
 #import <sys/stat.h>
 #import <unistd.h>
 
-// Siri, and Today View with Search, on the locked phone. These are Apple's own switches, the ones under "Allow Access When
+// Siri, and Today View with Search, on the locked device. These are Apple's own switches, the ones under "Allow Access When
 // Locked" in Settings > Face ID & Passcode. Hisn only turns them off, and only turns on again what it turned off itself.
 static NSString *const kOffByUs = @"lock_screen_off_by_hisn";
 static NSArray<NSString *> *settings(void) { return @[@"allowAssistantWhileLocked", @"allowLockScreenTodayView"]; }
@@ -75,7 +75,7 @@ BOOL HSyncLockScreen(BOOL want) {
             if (!HWritePlist(H_STATE, state, &e)) { HErr(@"%@", e); return NO; }
         }
     }
-    if (changed && want) HOut(@"Siri, Today View and Search: off while the phone is locked.");
-    if (changed && !want) HOut(@"Siri, Today View and Search on the lock screen: as before Hisn.");
+    if (changed && want) HOut(@"Siri, Today View and Search: off while the device is locked.");
+    if (changed && !want) HOut(@"Siri, Today View and Search on the lock screen: restored to your previous setting.");
     return ok;
 }

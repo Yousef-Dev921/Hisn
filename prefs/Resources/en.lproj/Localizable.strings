@@ -18,21 +18,21 @@
 "LEVEL_CUSTOM" = "%@, Customized";
 "ADVANCED" = "Advanced";
 "OPEN_APPS" = "Open Apps";
-/* Numbers, for example "Working: 2 of 3". */
-"OPEN_APPS_VALUE" = "Working: %1$@ of %2$@";
+/* Numbers, for example "Active: 2 of 3". */
+"OPEN_APPS_VALUE" = "Active: %1$@ of %2$@";
 "OPEN_APPS_NONE" = "None Open";
 "REPORT" = "Vulnerability Report";
-"SAFETY" = "Safety Check";
+"SAFETY" = "Security Scan";
 "SAFETY_NEVER" = "Not Run Yet";
-"SAFETY_CLEAR" = "Nothing to Review";
+"SAFETY_CLEAR" = "No Findings";
 /* %@ is a number. */
-"SAFETY_COUNT" = "To Review: %@";
+"SAFETY_COUNT" = "Findings: %@";
 "ABOUT" = "About Hisn";
-"SAVE_FAILED" = "Setting Not Saved";
-"SAVE_FAILED_BODY" = "The settings file could not be written. The previous settings are still in use.";
+"SAVE_FAILED" = "Could Not Save";
+"SAVE_FAILED_BODY" = "The settings file could not be written. Your previous settings are still active.";
 "CHECK_NOW" = "Check Now";
 "RESTART_APPS" = "Close These Apps";
-"RESTART_FOOTER" = "Only apps paused in the background are closed, as iOS does itself. They start fresh when you open them, so text you have not saved or sent may be lost.";
+"RESTART_FOOTER" = "Only apps suspended in the background are closed. They use the new settings when you open them again. Unsaved text may be lost.";
 /* %@ is a date and time. */
 "LAST_CHECK" = "Last Check: %@";
 "COPIED" = "Copied";
@@ -42,280 +42,279 @@
 "DETAILS" = "Details";
 
 /* Status at the top of the main page: title (_T) and sentence (_B) */
-"S_ON_T" = "Protection Is Working";
+"S_ON_T" = "Protection Is Active";
 "S_ON_B" = "All open apps use your current settings.";
 "S_IDLE_T" = "Protection Is On";
-"S_IDLE_B" = "No app is open to check. Open Safari, then come back.";
+"S_IDLE_B" = "No supported app is open. Open Safari, then come back to check.";
 "S_CHECKING_B" = "Checking open apps…";
-"S_CHECKFAIL_B" = "The settings are applied, but the open apps could not be checked. Try again.";
-"S_PART_T" = "Protection Is Partly Working";
-"S_REOPEN_T" = "Some Apps Need a Restart";
-"S_OLD_B" = "Still on the old settings: %@.";
+"S_CHECKFAIL_B" = "The settings are applied, but open apps could not be checked. Try again.";
+"S_PART_T" = "Protection Is Partially Active";
+"S_REOPEN_T" = "Some Apps Need to Be Reopened";
+"S_OLD_B" = "Still using the old settings: %@.";
 /* %@ is a list of app names. */
-"S_REOPEN_B" = "Close these apps and open them again: %@.";
-"S_REBOOT_T" = "One Step Left";
-"S_REBOOT_B" = "Some iOS services still run with the old settings. In your jailbreak app, tap Reboot Userspace. All open apps will close.";
+"S_REOPEN_B" = "Close and reopen: %@.";
+"S_REBOOT_T" = "Userspace Reboot Required";
+"S_REBOOT_B" = "Some iOS services still use the old settings. Tap Reboot Userspace in your jailbreak app. All open apps will close.";
 "WEB_APPS" = "Safari (and other apps with web pages)";
 /* %@ is a list of app names. */
-"S_NOTLOADED_B" = "Hisn cannot start in: %@. A tweak manager such as Choicy may be blocking it there.";
+"S_NOTLOADED_B" = "Hisn is not loaded in: %@. Check whether tweak injection is disabled there, for example in Choicy.";
 /* %1$@ is "iOS 16.5", %2$@ is a list of switch names from Advanced. */
-"S_UNSUPPORTED_B" = "Part of the protection does not work on %1$@: %2$@. The rest is working.";
+"S_UNSUPPORTED_B" = "Not working on %1$@: %2$@. Everything else is active.";
 "S_OFF_T" = "Protection Is Off";
 "S_OFF_B" = "Apps you open from now on run without Hisn.";
-"S_AUTO_T" = "Hisn Turned Itself Off";
-"S_AUTO_B" = "Apps crashed several times while Hisn was starting, so it stopped to keep them usable. There is no protection now.";
-"S_KILL_T" = "Hisn Is Fully Stopped";
+"S_AUTO_T" = "Hisn Disabled Itself";
+"S_AUTO_B" = "Apps crashed several times while Hisn was loading, so it turned itself off. Protection is off.";
+"S_KILL_T" = "Hisn Is Disabled";
 /* Do not translate "hisnctl disable". */
-"S_KILL_B" = "It was stopped with the command hisnctl disable. There is no protection now.";
+"S_KILL_B" = "It was turned off with hisnctl disable. Protection is off.";
 "S_RESUME" = "Turn Hisn Back On";
 "S_SAFE_T" = "Safe Mode Is On";
-"S_SAFE_B" = "Jailbreak tweaks, including Hisn, do not run in safe mode. Leave it to get protection back.";
-"S_MISSING_T" = "Installation Is Incomplete";
+"S_SAFE_B" = "Tweaks, including Hisn, are not loaded in safe mode. Exit safe mode to restore protection.";
+"S_MISSING_T" = "Incomplete Installation";
 /* %@ is a list of file names. */
-"S_MISSING_B" = "Some Hisn files are missing: %@. Reinstall it from your package manager.";
+"S_MISSING_B" = "Missing files: %@. Reinstall Hisn from your package manager.";
 "S_APPLYING_T" = "Applying Settings…";
 "S_APPLYING_B" = "This takes a few seconds.";
 "S_NOTAPPLIED_T" = "Settings Not Applied";
-"S_NOTAPPLIED_B" = "Your choice is saved, but it is not fully in use. Reboot userspace from your jailbreak app.";
-/* %@ is "iOS 15.4.1". "Open Apps" is the page OPEN_APPS. */
-"S_UNTESTED" = "Nobody has confirmed yet that Hisn works on %@. You can, with Help Improve Hisn.";
+"S_NOTAPPLIED_B" = "Your choice is saved but not fully applied. Reboot userspace from your jailbreak app.";
+/* %@ is "iOS 15.4.1". "Help Improve Hisn" is the page CR_TITLE. */
+"S_UNTESTED" = "Not confirmed on %@ yet. You can send a report from Help Improve Hisn.";
 
 /* Page: Open Apps */
 "OA_WEB" = "Web Pages";
-"OA_WEB_SUB" = "In Safari and in apps that show web pages";
+"OA_WEB_SUB" = "Safari and apps that show web pages";
 /* Apple's Messages app. */
 "OA_MobileSMS" = "Messages";
 /* Apple's Mail app. */
 "OA_mobilemail" = "Mail";
 "OA_IMTranscoderAgent" = "iMessage Attachments";
 /* Short status beside an app name. */
-"OA_ACTIVE" = "Working";
-"OA_OFF" = "Off, as You Chose";
-"OA_OUTDATED" = "Reopen It";
-"OA_PARTIAL" = "Partly Working";
-"OA_NOT_LOADED" = "Hisn Is Not Running Here";
-"OA_UNKNOWN" = "Could Not Be Checked";
+"OA_ACTIVE" = "Active";
+"OA_OFF" = "Off in Settings";
+"OA_OUTDATED" = "Needs Reopening";
+"OA_PARTIAL" = "Partially Active";
+"OA_NOT_LOADED" = "Not Loaded";
+"OA_UNKNOWN" = "Could Not Check";
 "OA_NATIVE" = "Apple's Lockdown Mode";
-"OA_RWX" = "JavaScript Compiler Still Running";
+"OA_RWX" = "JIT Is Still On";
 "OA_NOT_STARTED" = "Not Opened Yet";
-"OA_NOT_STARTED_SUB" = "iOS prepared it in advance, or tweaks are turned off for it.";
+"OA_NOT_STARTED_SUB" = "Preloaded by iOS, or tweak injection is disabled for it.";
 /* %@ is a number. */
-"OA_REJECTED" = "Images Refused: %@";
-"OA_FOOTER" = "Only open apps that Hisn works in are listed.";
-/* %@ is a number of running programs. */
-/* %@ is a number of running programs. */
-"FIX_FAILED" = "Fix Failed: %@";
-/* %@ is a number of running programs. */
-"FIX_OLD" = "Still on Old Settings: %@";
-/* %@ is a number of refused items. */
-"FIX_REFUSED" = "Refused: %@";
-/* Short status: the fix waits until a program needs it. */
+"OA_REJECTED" = "Images Rejected: %@";
+"OA_FOOTER" = "Only open apps that Hisn covers are listed.";
+/* %@ is a number of running processes. */
+"FIX_FAILED" = "Patch Failed: %@";
+/* %@ is a number of running processes. */
+"FIX_OLD" = "Old Settings: %@";
+/* %@ is a number of blocked items. */
+"FIX_REFUSED" = "Rejected: %@";
+/* Short status: the patch waits until a process needs it. */
 "FIX_READY" = "Ready";
 "FIX_WAITS" = "Reboot Userspace";
-/* Beside the name of a fix that is not needed. */
-"FIX_BY_APPLE" = "Not Needed in Your Version";
-/* %@ is a number of running programs. */
-"FIX_WITHOUT" = "Without the Fix: %@";
-"FIX_FOOTER" = "The numbers count running apps and system services.";
-"FIX_REBOOT" = "Services that started before Hisn was installed get the fixes after Reboot Userspace in your jailbreak app.";
-"FIX_NEVER" = "A few services load no tweaks and stay without the fixes.";
+/* Beside the name of a patch that is not needed. */
+"FIX_BY_APPLE" = "Not Needed on Your Version";
+/* %@ is a number of running processes. */
+"FIX_WITHOUT" = "Not Patched: %@";
+"FIX_FOOTER" = "Counts include running apps and system services.";
+"FIX_REBOOT" = "Services that were already running when Hisn was installed are patched after a userspace reboot from your jailbreak app.";
+"FIX_NEVER" = "A few services do not load tweaks and stay unpatched.";
 
-/* Page: Protection Level. "Flaw" is a security vulnerability. */
-/* What a person notices at each level, in a few words. */
-"LV1_SUB" = "Nothing you would notice";
-"LV2_SUB" = "Rare website features stop. No slowdown";
-"LV3_SUB" = "Web apps get slower, and a few stop working";
-"LV4_SUB" = "Websites look simpler. No Siri while locked";
-"LV4_SUB_OLD" = "No calls in the browser. No Siri while locked";
+/* Page: Protection Level */
+/* Short summary of each level. */
+"LV1_SUB" = "No noticeable change in normal use";
+"LV2_SUB" = "Rarely used web features off, no slowdown";
+"LV3_SUB" = "JIT off: web apps are slower, a few do not work";
+"LV4_SUB" = "Lockdown Mode for web pages, no Siri while locked";
+"LV4_SUB_OLD" = "No calls in the browser, no Siri while locked";
 /* Button. */
 "LV_USE" = "Use This Level";
 /* This level is the present one. */
 "LV_IN_USE" = "In Use";
-"GAINS" = "You Gain";
-"COSTS" = "You Lose";
-/* Opens a list of flaws. A number stands beside it. */
-"LV_ADDS" = "Show What This Level Adds";
-/* %@ is a number of flaws. */
-"LV_EXPLOITED" = "Used in Real Attacks: %@";
-"LV_GAIN_FIXES" = "Fixes for known flaws in iOS itself, some of them used in real attacks";
-"LV1_GAIN_1" = "Safari, messaging apps and Mail open only common image formats; WebP, TIFF and DNG images are checked first";
-"LV1_GAIN_2" = "Web pages lose direct access to the hardware";
-"LV1_GAIN_3" = "None of the 24 web features tested stopped working";
-"LV3_GAIN_1" = "The JavaScript compiler stops completely. Attacks from web pages often depend on it";
-"LV2_GAIN_1" = "Web pages can no longer use 3D graphics, which real attacks have used";
-"LV2_GAIN_2" = "Pages can no longer report your link taps in the background";
-"LV2_GAIN_3" = "3D models from messages, mail and web pages are no longer opened";
-"LV2_GAIN_4" = "A computer can no longer load a manipulated backup onto your device";
-"LV2_GAIN_5" = "AirDrop asks before every file, even if the sender looks like your own device";
-"LV4_GAIN_1" = "Apple's Lockdown Mode for web pages. The numbers do not count its full effect";
-"LV4_GAIN_2" = "Siri, Today View and Search cannot be used while the device is locked";
-"LV4_GAIN_OLD" = "Browser calls and math formulas are off. Lockdown Mode for web pages needs iOS 16 or later";
+"GAINS" = "What It Adds";
+"COSTS" = "Trade-offs";
+/* Opens a list of CVEs. A number stands beside it. */
+"LV_ADDS" = "CVEs Added at This Level";
+/* %@ is a number of CVEs. */
+"LV_EXPLOITED" = "Exploited in the Wild: %@";
+"LV_GAIN_FIXES" = "Patches for known iOS vulnerabilities, some of them exploited in the wild";
+"LV1_GAIN_1" = "Safari, Mail and messaging apps open only common image formats. WebP, TIFF and DNG images are checked first";
+"LV1_GAIN_2" = "Web pages have no direct access to hardware drivers (IOKit)";
+"LV1_GAIN_3" = "The optimizing JIT compilers are off, which blocks many WebKit vulnerabilities";
+"LV3_GAIN_1" = "JavaScript JIT is completely off. Many browser exploits depend on it";
+"LV2_GAIN_1" = "3D graphics (WebGL) are off in web pages. WebGL bugs have been exploited in the wild";
+"LV2_GAIN_2" = "Links can no longer send tracking pings in the background";
+"LV2_GAIN_3" = "3D models from messages, mail and web pages are not opened";
+"LV2_GAIN_4" = "Backups cannot be restored from a computer, so a modified backup cannot be loaded onto your device";
+"LV2_GAIN_5" = "AirDrop asks before every file, even if the sender appears to be your own device";
+"LV4_GAIN_1" = "Apple's Lockdown Mode for web pages. It restricts more than the CVE counts show";
+"LV4_GAIN_2" = "Siri, Today View and Search are off while the device is locked";
+"LV4_GAIN_OLD" = "Browser calls (WebRTC) and math formulas (MathML) are off. Lockdown Mode for web pages needs iOS 16 or later";
 /* %@ is the name of the level below. */
 "LV_GAIN_BELOW" = "Everything in %@";
-"LV1_COST_1" = "Heavy calculations in web pages are 2 to 10 times slower. Ordinary sites feel the same";
-"LV1_COST_2" = "PDF files shown as pictures in web pages. Opening a PDF still works";
-"LV1_COST_3" = "Automatic previews of Wallet passes, watch faces and orders in iMessage";
-"LV1_COST_4" = "The styling of some old XML pages (XSLT)";
-"LV2_COST_1" = "Some 3D games and maps, and audio tools on websites";
+"LV1_COST_1" = "Heavy calculations in web pages are 2 to 10 times slower. Normal browsing is not affected";
+"LV1_COST_2" = "PDF files used as images in web pages do not show. Opening a PDF still works";
+"LV1_COST_3" = "iMessage shows no automatic previews of Wallet passes, watch faces and orders";
+"LV1_COST_4" = "Some old XML pages lose their styling (XSLT)";
+"LV2_COST_1" = "Some 3D games, maps and audio tools on websites do not work";
 "LV3_COST_1" = "Web apps are about 30% slower";
-"LV3_COST_2" = "Anything that needs WebAssembly";
-"LV2_COST_2" = "Speech input, folder upload, 3D previews (AR), suggestion lists in some forms, end-to-end encryption in some browser calls, and a few drawing and tab-sync features";
-"LV2_COST_3" = "Previews of 3D files (USDZ and Reality)";
-"LV2_COST_4" = "Restoring a backup from a computer, until you allow it in Advanced. Backing up still works";
-"LV2_COST_5" = "Files from your own devices arriving in AirDrop without a question";
+"LV3_COST_2" = "WebAssembly is off, so sites that need it do not work";
+"LV2_COST_2" = "Also off in web pages: speech input, folder upload, 3D previews (AR), suggestion lists in some forms, end-to-end encryption in some browser calls, and a few drawing and tab-sync features";
+"LV2_COST_3" = "No previews of 3D files (USDZ and Reality)";
+"LV2_COST_4" = "Restoring a backup from a computer is blocked until you allow it in Advanced. Backing up still works";
+"LV2_COST_5" = "AirDrop files from your own devices have to be accepted";
 /* %@ is the name of the level below. */
-"LV_COST_BELOW" = "Everything that stops at %@";
-"LV4_COST_1" = "Calls in the browser";
-"LV4_COST_2" = "Offline storage of web apps, and sites that read files you choose or drag in";
-"LV4_COST_3" = "Custom web fonts. Some icons may show as squares";
-"LV4_COST_4" = "Less common video and image formats";
+"LV_COST_BELOW" = "All trade-offs of %@";
+"LV4_COST_1" = "No calls in the browser";
+"LV4_COST_2" = "No offline storage for web apps, and sites cannot read files you choose or drag in";
+"LV4_COST_3" = "No custom web fonts. Some icons may show as squares";
+"LV4_COST_4" = "Less common video and image formats do not load";
 "LV4_COST_5" = "Some modern sites may look incomplete, and math formulas show as plain text";
-"LV4_COST_6" = "Siri while the device is locked, and Today View and Search on the lock screen";
+"LV4_COST_6" = "No Siri while the device is locked, and no Today View or Search on the lock screen";
 "LV4_COST_OLD" = "Math formulas on websites show as plain text";
-/* Use the same words as ST_BLOCKED and ST_REDUCED. */
-"LV_NOTE" = "Closed: an attack cannot reach the flaw. Repaired: Hisn corrects the flaw itself, but not in every system service. Made Harder: an attack loses something it needs, but may find another way.";
+/* Use the same words as ST_BLOCKED, ST_REPAIRED and ST_REDUCED. */
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: the bug is harder to exploit, but exploitation may still be possible.";
 /* %1$@ is "iOS 16.5", %2$@ is a date. */
-"LV_SOURCE" = "The numbers are for %1$@, from the database of %2$@.";
+"LV_SOURCE" = "Counts for %1$@ from the CVE database of %2$@.";
 "LV_MEASURED" = "Measured on an iPhone 14 with iOS 16.5.";
-"CLEAR_TITLE" = "Change the Level?";
+"CLEAR_TITLE" = "Change Level?";
 /* %@ is a number. */
-"CLEAR_BODY" = "Your changes in Advanced will be removed and the values of the new level used. Changes: %@";
+"CLEAR_BODY" = "Your changes in Advanced will be replaced by the defaults of the new level. Changes: %@";
 "CHANGE_LEVEL" = "Change Level";
 
-/* Pages: Personal Setup. A few questions choose the settings. Speak to a person who knows nothing about security. */
-"SU_TITLE" = "Personal Setup";
-"SU_ROW_SUB" = "Answer a few questions, and Hisn chooses";
-"SU_WELCOME" = "Protection That Fits You";
-"SU_WELCOME_SUB" = "Tell Hisn what you use. It closes the rest.";
-"SU_POINT_1" = "One minute, 10 questions at most";
-"SU_POINT_2" = "Nothing changes before you confirm";
-"SU_POINT_3" = "You can change every answer later";
+/* Pages: Quick Setup */
+"SU_TITLE" = "Quick Setup";
+"SU_ROW_SUB" = "Answer a few questions to choose your settings";
+"SU_WELCOME" = "Set Up Hisn";
+"SU_WELCOME_SUB" = "Answer a few questions about how you use your device, and Hisn chooses the settings.";
+"SU_POINT_1" = "Up to 10 questions, about a minute";
+"SU_POINT_2" = "Nothing is applied until you confirm";
+"SU_POINT_3" = "You can change your answers later";
 "SU_START" = "Start";
 "SU_SKIP" = "Not Now";
 /* %@ is the name of a level. */
-"SU_SKIP_NOTE" = "If you skip this, your level stays: %@.";
+"SU_SKIP_NOTE" = "If you skip this, your level stays at %@.";
 "SU_CLOSE" = "Close";
 /* %@ is a number. */
 "SU_STEP" = "Question %@";
-/* Marks the answer for people who do not know. */
+/* Below the suggested answer. */
 "SU_UNSURE" = "Not sure? Choose this.";
-/* Title of a list: the flaws that an answer closes or makes harder to use. */
-"SU_FLAWS" = "Flaws Covered";
-"SU_MORE" = "Additional Flaws Covered: %@";
-/* Each question has a short explanation (_SUB) and says what happens after Yes (_YES) and No (_NO). */
-"SU_RISK" = "Might someone try to hack you in particular?";
-"SU_RISK_SUB" = "For example, if you are a journalist, an activist or well known.";
-"SU_RISK_YES" = "Hisn suggests the safest answers.";
-"SU_RISK_NO" = "Hisn suggests the answers that keep everything working.";
-"SU_SPEED" = "Is it OK if some websites are slower, to keep you safer?";
-"SU_SPEED_SUB" = "Many attacks from websites need the part of iOS that makes pages fast. Hisn can turn it off.";
+/* Title of a list: the CVEs that an answer adds. */
+"SU_FLAWS" = "CVEs Covered";
+"SU_MORE" = "More CVEs Covered: %@";
+/* Each question has a short explanation (_SUB) and a line for each answer (_YES, _NO). */
+"SU_RISK" = "Could you be a target for spyware?";
+"SU_RISK_SUB" = "For example as a journalist, an activist or a public figure.";
+"SU_RISK_YES" = "Hisn suggests the strictest answers.";
+"SU_RISK_NO" = "Hisn suggests answers that keep everything working.";
+"SU_SPEED" = "Is it OK if web apps are slower in return for stronger protection?";
+"SU_SPEED_SUB" = "Many browser exploits depend on JavaScript JIT, the part of iOS that makes pages fast. Hisn can turn it off.";
 "SU_SPEED_YES" = "News, shopping and search feel the same. Large web apps are about 30% slower, and a few do not work.";
-"SU_SPEED_NO" = "Websites stay fast. Only heavy calculations inside a page take longer.";
-"SU_SIMPLE" = "Is it OK if websites look plainer too?";
+"SU_SPEED_NO" = "Browsing stays fast. Only heavy calculations in web pages are slower.";
+"SU_SIMPLE" = "Is it OK if websites look simpler too?";
 /* Use Apple's name for Lockdown Mode. */
 "SU_SIMPLE_SUB" = "This turns on Apple's Lockdown Mode, but only for web pages.";
-"SU_SIMPLE_YES" = "Some icons and fonts are missing, and some modern sites look incomplete. Calls, 3D games and some uploads on websites stop.";
-"SU_SIMPLE_NO" = "Websites look normal. The next questions ask about single features.";
+"SU_SIMPLE_YES" = "Some icons and fonts are missing, and some modern sites look incomplete. Calls, 3D games and some uploads on websites do not work.";
+"SU_SIMPLE_NO" = "Websites look normal. The next questions are about single features.";
 "SU_GAMES" = "Do you play 3D games on websites?";
-"SU_GAMES_SUB" = "Or use maps there that you can tilt. The Maps app and most installed games are not affected.";
+"SU_GAMES_SUB" = "Or 3D maps in the browser. The Maps app and most installed games are not affected.";
 "SU_GAMES_YES" = "3D graphics and audio tools on websites keep working.";
 "SU_GAMES_NO" = "3D graphics and audio tools on websites are turned off. Videos still play.";
 "SU_CALLS" = "Do you join video calls in the browser?";
-"SU_CALLS_SUB" = "For example, a meeting that opens in Safari. Phone calls, FaceTime and WhatsApp always work.";
+"SU_CALLS_SUB" = "For example, a meeting that opens in Safari. Phone calls, FaceTime and WhatsApp are not affected.";
 "SU_CALLS_YES" = "Calls on websites keep working.";
 "SU_CALLS_NO" = "Calls on websites are turned off.";
 "SU_RARE" = "Do you use voice input on websites, or upload whole folders to them?";
-"SU_RARE_SUB" = "Or view products in your room in 3D, or pick from lists of suggestions in forms.";
-"SU_RARE_YES" = "All of this keeps working.";
-"SU_RARE_NO" = "All of this is turned off. Most websites never use it, and dictation with the keyboard still works.";
+"SU_RARE_SUB" = "Or view products in AR, or choose from suggestion lists in forms.";
+"SU_RARE_YES" = "These features keep working.";
+"SU_RARE_NO" = "These features are turned off. Most websites do not use them, and dictation with the keyboard still works.";
 "SU_MODELS" = "Do you open 3D files from messages or mail?";
-"SU_MODELS_SUB" = "For example, a piece of furniture that you place in your room (USDZ).";
+"SU_MODELS_SUB" = "For example, furniture that you place in your room with AR (USDZ).";
 "SU_MODELS_YES" = "3D files keep opening.";
 "SU_MODELS_NO" = "3D files from messages, mail and web pages are not opened.";
-"SU_AIRDROP" = "Do you often send files to this device from your own Mac, iPhone or iPad?";
-"SU_AIRDROP_SUB" = "With AirDrop. iOS accepts files from your own devices without asking.";
-"SU_AIRDROP_YES" = "They keep arriving without a question.";
-"SU_AIRDROP_NO" = "AirDrop asks before every file. One tap accepts it.";
+"SU_AIRDROP" = "Do you often AirDrop files to this device from your own Mac, iPhone or iPad?";
+"SU_AIRDROP_SUB" = "iOS accepts files from your own devices without asking.";
+"SU_AIRDROP_YES" = "They keep arriving without a prompt.";
+"SU_AIRDROP_NO" = "AirDrop asks before every file.";
 "SU_RESTORE" = "Do you restore backups from a computer?";
 "SU_RESTORE_SUB" = "With Finder, iTunes or a similar program. Backing up is not affected.";
 "SU_RESTORE_YES" = "Restoring keeps working.";
-"SU_RESTORE_NO" = "Restoring from a computer is blocked, because a manipulated backup can carry an attack. You can allow it again at any time.";
+"SU_RESTORE_NO" = "Restoring from a computer is blocked, because a modified backup can be used in an attack. You can allow it again at any time.";
 "SU_LOCK" = "Do you use Siri or Search while the device is locked?";
 /* Use Apple's names, as in Settings > Face ID & Passcode. */
-"SU_LOCK_SUB" = "Or the page of widgets beside the lock screen. The clock and notifications stay.";
+"SU_LOCK_SUB" = "Or the widgets in Today View. The clock and notifications are not affected.";
 "SU_LOCK_YES" = "They stay available.";
-"SU_LOCK_NO" = "They work only after you unlock, so nobody else can use them.";
+"SU_LOCK_NO" = "They work only after you unlock the device.";
 /* %@ is the name of a level, for example "Strong, Customized". */
-"SU_RESULT" = "Your Protection: %@";
-"SU_RESULT_SUB" = "Nothing has changed yet. Confirm below, or change an answer.";
+"SU_RESULT" = "Suggested Level: %@";
+"SU_RESULT_SUB" = "Nothing has changed yet. Apply the settings below, or change an answer.";
 /* %@ is a number: before the change. */
 "SU_NOW" = "Before: %@";
 "SU_ANSWERS" = "Your Answers";
 /* Button that saves the settings. */
-"SU_USE" = "Use This Protection";
+"SU_USE" = "Apply Settings";
 
 /* Page: Vulnerability Report */
-/* Status of a flaw. Also a table row with a number. */
-"ST_BLOCKED" = "Closed";
-/* Status: Hisn corrects the fault itself. */
-"ST_REPAIRED" = "Repaired";
-/* Status: an attack is harder but may still be possible. */
-"ST_REDUCED" = "Made Harder";
-/* Status: only traces of an attack can be found afterwards. */
+/* Status of a CVE. Also a table row with a number. */
+"ST_BLOCKED" = "Blocked";
+/* Status: Hisn patches the bug in memory. */
+"ST_REPAIRED" = "Patched";
+/* Status: harder to exploit, but still possible. */
+"ST_REDUCED" = "Mitigated";
+/* Status: only traces of an attack can be found. */
 "ST_DETECT" = "Detection Only";
-/* Status: Hisn does nothing about this flaw. */
-"ST_NONE" = "Not Addressed";
-"RP_EXPLOITED" = "Used in Real Attacks";
+/* Status: Hisn does nothing about this CVE. */
+"ST_NONE" = "Not Covered";
+"RP_EXPLOITED" = "Exploited in the Wild";
 /* A number stands beside it. */
-"RP_ALL" = "All Flaws in Your iOS Version";
+"RP_ALL" = "All CVEs in Your iOS Version";
 /* A range of years stands beside it. */
 "RP_YEARS" = "By Year";
 /* %@ is a year. */
 "RP_YEARS_BEFORE" = "Before %@";
 /* %@ is "iOS 16.5". */
-"RP_YEARS_NOTE" = "Flaws that %@ has no fix for, by the year in which they were registered.";
+"RP_YEARS_NOTE" = "CVEs that %@ has no fix for, by CVE year.";
 /* %@ is a level name. A number stands beside it. */
 "RP_ADDED" = "Added by %@";
 /* %1$@ is a level name, %2$@ is "iOS 16.5". */
-"RP_ADDED_NOTE" = "Status at the level %1$@ on %2$@, without changes in Advanced.";
+"RP_ADDED_NOTE" = "Status at level %1$@ on %2$@, without changes in Advanced.";
 /* %@ is "iOS 16.5". */
-"RP_NOTE" = "These are flaws in %@ itself, not attacks on your device. Only an iOS update fixes them all.";
+"RP_NOTE" = "These are vulnerabilities in %@, not attacks on your device. Only an iOS update fixes all of them.";
 /* %@ is a number of list rows. */
 "RP_SHOWN" = "Shown: %@";
 /* Search field. */
 "RP_SEARCH" = "CVE number or component";
-/* Where the flaw is. Filter menu and table row. */
+/* Part of iOS. Filter menu and table row. */
 "RP_AREA" = "Area";
 "RP_AREA_ALL" = "All Areas";
-"RP_EMPTY" = "No results. Try another search or remove the filter.";
-"RP_FIXED" = "Flaws that Apple fixed in your iOS version are not listed.";
-"RP_OFF" = "Protection is not working now, so no flaw is closed.";
+"RP_EMPTY" = "No results. Change the search or remove the filter.";
+"RP_FIXED" = "CVEs that Apple has fixed in your iOS version are not listed.";
+"RP_OFF" = "Protection is not active, so no CVE is covered.";
 "RP_LOADING" = "Loading…";
-"RP_DB_MISSING" = "The vulnerability database could not be read. Reinstall Hisn to restore it.";
+"RP_DB_MISSING" = "The CVE database could not be read. Reinstall Hisn.";
 /* %@ is "iOS 27.4". */
-"RP_DB_OLD" = "The database is older than %@, so the numbers cannot be worked out. Update Hisn.";
+"RP_DB_OLD" = "The database is older than %@, so counts are not available. Update Hisn.";
 /* %@ is a date. */
-"RP_DB_AGE" = "Database date: %@. There may be newer flaws.";
+"RP_DB_AGE" = "Database date: %@. Newer CVEs may be missing.";
 
-/* Page of one flaw */
+/* Page of one CVE */
 "VD_STATUS" = "Status on Your Device";
-/* Row that names the Hisn setting that closes the flaw. */
-"VD_BY" = "Because Of";
+/* Row that names the Hisn setting that covers the CVE. */
+"VD_BY" = "Covered By";
 /* %@ is the name of a web feature, for example "3D Graphics". */
 "VD_BY_OFF" = "Turned Off: %@";
-"VD_LEVELS" = "Status at Each Level";
-/* Part of iOS that has the flaw. */
+"VD_LEVELS" = "Status by Level";
+/* Vulnerable part of iOS. */
 "VD_COMPONENT" = "Component";
 "VD_IMPACT" = "Impact";
 /* iOS versions stand beside it. */
 "VD_FIXED" = "Fixed In";
-"VD_REPAIRED" = "Hisn corrects the flaw itself in your apps and in iOS services. Parts of iOS that load no tweaks keep it.";
-"VD_EXPLOITED" = "Used in real attacks according to Apple or CISA. This does not mean that your device was attacked.";
+"VD_REPAIRED" = "Hisn corrects this bug in memory, in your apps and in iOS services. Services that do not load tweaks stay vulnerable.";
+"VD_EXPLOITED" = "Exploited in the wild according to Apple or CISA. This does not mean that your device was attacked.";
 /* %@ is a list of names of attack tools. */
-"VD_CAMPAIGN" = "Named in reports about: %@.";
-"VD_PRESUMED" = "A fix is listed only for a newer major version, so your version is presumed to be affected. This is not confirmed.";
-"VD_UPDATE" = "Hisn cannot address this flaw. The solution is to update iOS.";
-"VD_COPY" = "Copy Number";
+"VD_CAMPAIGN" = "Named in reports about %@.";
+"VD_PRESUMED" = "A fix is listed only for a newer major version. Your version is presumed vulnerable, but this is not confirmed.";
+"VD_UPDATE" = "Not covered by Hisn. Update iOS to fix it.";
+"VD_COPY" = "Copy CVE Number";
 "VD_CORRECT" = "Suggest a Correction";
 
 /* Impact words from the database */
@@ -353,86 +352,86 @@
 "area.other" = "Other";
 "area.font" = "Fonts";
 
-/* Page: Safety Check */
-"SC_INTRO" = "Looks for traces of known attack tools, default passwords and unsafe files. It changes nothing and sends nothing.";
-"SC_RUN" = "Start Check";
-"SC_RERUN" = "Check Again";
-"SC_RUNNING" = "Checking… This may take a minute.";
-"SC_FAILED" = "The check did not finish. Try again.";
-"SC_NOSERVICE" = "The Hisn service did not respond. Reboot userspace from your jailbreak app, then try again.";
-"SC_TRACES" = "Traces of Attacks";
+/* Page: Security Scan */
+"SC_INTRO" = "Looks for traces of the Coruna and DarkSword exploit kits, default passwords, risky SSH settings and unsafe file permissions. Nothing is changed or sent.";
+"SC_RUN" = "Start Scan";
+"SC_RERUN" = "Scan Again";
+"SC_RUNNING" = "Scanning… This may take a minute.";
+"SC_FAILED" = "Could not finish. Try again.";
+"SC_NOSERVICE" = "Hisn did not respond. Reboot userspace from your jailbreak app, then try again.";
+"SC_TRACES" = "Spyware Traces";
 "SC_TRACES_OK" = "No Known Traces Found";
 /* Both are numbers. */
-"SC_TRACES_OK_SUB" = "Compared: %1$@ paths, %2$@ file fingerprints. This is no proof that the device was never attacked.";
-"SC_FIND_path" = "A File Named in Attack Reports";
-"SC_FIND_file_hash" = "A File Identical to a Known Malicious Sample";
-"SC_FIND_process_name" = "A Running Program With the Name of Known Malware";
-"SC_FIND_process_path" = "A Program Running From a Data Folder";
-"SC_FIND_loaded_image" = "Foreign Code Inside a System Process";
-"SC_FIND_shutdown" = "The Shutdown Log Names a Program in a Data Folder";
-"SC_FIND_other" = "Something That Needs a Closer Look";
-"SC_NEXT" = "This is a reason to look closer, not proof of an attack. If you do not know where it came from, do not delete it, and take a screenshot of this page. The surest solution is to restore the device from a computer to the latest iOS, which removes the jailbreak.";
-"SC_NEXT_SOFT" = "Some developer tools do this too. If you do not know the program, take a screenshot of this page and ask about it.";
+"SC_TRACES_OK_SUB" = "Checked: %1$@ paths and %2$@ file hashes. A clean result does not prove that the device was never compromised.";
+"SC_FIND_path" = "File Named in Spyware Reports";
+"SC_FIND_file_hash" = "File Matches a Known Malware Sample";
+"SC_FIND_process_name" = "Process With the Name of Known Malware";
+"SC_FIND_process_path" = "Process Running From a Data Folder";
+"SC_FIND_loaded_image" = "Unknown Code in a System Process";
+"SC_FIND_shutdown" = "Shutdown Log Lists a Process in a Data Folder";
+"SC_FIND_other" = "Needs Review";
+"SC_NEXT" = "This is an indicator, not proof of an attack. If you do not know where it came from, do not delete it and take a screenshot of this page. The safest option is to restore the device from a computer to the latest iOS, which removes the jailbreak.";
+"SC_NEXT_SOFT" = "Some developer tools do this too. If you do not know the process, take a screenshot of this page and ask about it.";
 "SC_SHUTDOWN_OK" = "Nothing Suspicious in the Shutdown Log";
 /* %@ is a number. */
-"SC_SHUTDOWN_SUB" = "Entries Read: %@";
-"SC_ACCESS" = "Access to the Device";
-"SC_ACCESS_OK" = "No Default Passwords, No SSH Risks Found";
-"SC_PW_root" = "The root Password Is Still the Default";
-"SC_PW_mobile" = "The mobile Password Is Still the Default";
+"SC_SHUTDOWN_SUB" = "Entries: %@";
+"SC_ACCESS" = "Passwords and SSH";
+"SC_ACCESS_OK" = "No Default Passwords or Risky SSH Settings";
+"SC_PW_root" = "root Still Has the Default Password";
+"SC_PW_mobile" = "mobile Still Has the Default Password";
 /* A command follows on the next line. */
-"SC_PW_SUB" = "Everyone knows it. Change it in a terminal app with this command:";
+"SC_PW_SUB" = "The default password is public. Change it in a terminal app with this command:";
 "SC_SSH_PW" = "SSH Accepts Passwords";
-"SC_SSH_PW_SUB" = "Use a key instead, or remove OpenSSH if you do not need it.";
-"SC_SSH_ROOT" = "SSH Lets root Log In Directly";
-"SC_SSH_ROOT_SUB" = "Turn off PermitRootLogin in the SSH settings.";
-"SC_DEBUG" = "A Debugging Tool Is Running";
-"SC_DEBUG_SUB" = "It can control other apps. Stop it if you are not using it.";
+"SC_SSH_PW_SUB" = "Use SSH keys instead, or remove OpenSSH if you do not need it.";
+"SC_SSH_ROOT" = "SSH Allows root Login";
+"SC_SSH_ROOT_SUB" = "Disable PermitRootLogin in the SSH settings.";
+"SC_DEBUG" = "A Debugger Is Running";
+"SC_DEBUG_SUB" = "It can control other processes. Stop it if you are not using it.";
 "SC_FILES" = "Jailbreak Files";
-"SC_FILES_OK" = "File Permissions Are Fine";
+"SC_FILES_OK" = "File Permissions Are OK";
 /* %@ is a number. */
-"SC_FILES_FIX" = "Files That Others Than root Can Change: %@";
+"SC_FILES_FIX" = "Files Writable Without root: %@";
 /* A command follows on the next line. Do not translate "hisnctl harden --undo". */
-"SC_FILES_FIX_SUB" = "This command corrects them. To undo it, use hisnctl harden --undo.";
+"SC_FILES_FIX_SUB" = "This command fixes the permissions. To undo it, use hisnctl harden --undo.";
 /* %@ is a number. */
-"SC_FILES_SKIP" = "Files That Need Your Review: %@";
-"SC_FILES_SKIP_SUB" = "They are not from an installed package or are a special case, so Hisn does not change them.";
+"SC_FILES_SKIP" = "Files to Review: %@";
+"SC_FILES_SKIP_SUB" = "Not part of an installed package, or a special case. Hisn does not change them.";
 /* Configuration profiles in iOS Settings. */
 "SC_PROFILES" = "Profiles";
 "SC_PROFILES_OK" = "No Profiles Installed";
 /* Use Apple's names for these pages. */
-"SC_PROFILES_NOTE" = "Do you know these? A profile can change settings, and a root certificate can let its owner read encrypted connections. If you do not know one, remove it in Settings > General > VPN & Device Management.";
+"SC_PROFILES_NOTE" = "Remove profiles that you do not recognize in Settings > General > VPN & Device Management. A profile can change settings, and a root certificate can let its owner read encrypted connections.";
 "SC_PROFILE_profile" = "Configuration Profile";
 "SC_PROFILE_mdm" = "Device Management (MDM)";
 "SC_PROFILE_root_certificate" = "Trusted Root Certificate";
 "SC_RESTART" = "Restart";
 /* %@ is a number. */
-"SC_RESTART_DAYS" = "Days Since the Last Restart: %@";
-"SC_RESTART_SUB" = "Some spyware lives only in memory and ends with a restart. Turn the jailbreak on again afterwards.";
+"SC_RESTART_DAYS" = "Days Since Last Restart: %@";
+"SC_RESTART_SUB" = "Some spyware lives only in memory and is gone after a restart. You have to jailbreak again afterwards.";
 "SC_UNCHECKED" = "Not Checked";
 /* %@ is a list of program names. */
-"SC_N_not_running" = "Not Running Now: %@";
+"SC_N_not_running" = "Not Running: %@";
 /* %@ is a list of program names. */
-"SC_N_not_inspected" = "Could Not Be Inspected: %@";
-"SC_N_limit" = "The folder check stopped at its limit, so some files were not checked.";
-"SC_N_markers_not_searched" = "This check does not search for published domains and text markers.";
+"SC_N_not_inspected" = "Could Not Inspect: %@";
+"SC_N_limit" = "The folder scan stopped at its limit, so some files were not checked.";
+"SC_N_markers_not_searched" = "Published domains and text markers are not part of this scan.";
 "SC_N_shutdown" = "The shutdown log could not be read.";
-"SC_N_other" = "Part of the check could not run.";
+"SC_N_other" = "Part of the scan could not run.";
 "SC_COPY" = "Copy Command";
 
 /* Page: Advanced. _SUB is the small line under a switch. */
-"WEB_JIT" = "JavaScript Speed";
+"WEB_JIT" = "JavaScript JIT";
 "JIT_FULL" = "Full";
-"JIT_FULL_SUB" = "No protection here";
-"JIT_BASELINE" = "Medium";
+"JIT_FULL_SUB" = "iOS default, no protection";
+"JIT_BASELINE" = "Baseline Only";
 "JIT_BASELINE_SUB" = "Heavy calculations are 2 to 10 times slower";
-"JIT_OFF" = "Slow";
-"JIT_OFF_SUB" = "Heavy calculations are 4 to 50 times slower, and WebAssembly stops";
+"JIT_OFF" = "Off";
+"JIT_OFF_SUB" = "Heavy calculations are 4 to 50 times slower, no WebAssembly";
 "ADV_ALLOWED" = "Allowed Features";
-"ADV_ALLOWED_FOOTER" = "Turning a feature off closes a path that attacks can use. What depends on it may stop working.";
+"ADV_ALLOWED_FOOTER" = "Turning a feature off removes attack surface. Sites and apps that need it may stop working.";
 "ADV_EXTRA" = "Extra Protection";
 "ADV_IMAGES" = "Images";
-"ADV_CHANGED" = "Changed From the Level";
+"ADV_CHANGED" = "Changed From Level Default";
 "WEB_WEBGL" = "3D Graphics";
 "WEB_WEBGL_SUB" = "WebGL: games and some maps";
 "WEB_WEBAUDIO" = "Audio Processing";
@@ -447,100 +446,100 @@
 "WEB_EXTRAS_SUB" = "Speech input, folder upload, 3D previews (AR), suggestion lists in forms and link tracking";
 "MSG_RARE_PREVIEWS" = "Previews of Passes in iMessage";
 "MSG_RARE_PREVIEWS_SUB" = "Wallet passes, watch faces and orders";
-"WEB_SANDBOX" = "Block Direct Hardware Access";
-"WEB_SANDBOX_SUB" = "For web pages. No effect on pages was found in testing";
+"WEB_SANDBOX" = "Block IOKit for Web Pages";
+"WEB_SANDBOX_SUB" = "No direct access to hardware drivers. No side effects found in testing";
 "WEB_NATIVE_LOCKDOWN" = "Lockdown Mode for Web Pages";
-"WEB_NATIVE_LOCKDOWN_SUB" = "Apple's strictest mode. The rest of iOS is not included";
+"WEB_NATIVE_LOCKDOWN_SUB" = "Apple's strictest mode, limited to web pages";
 /* Use Apple's names, as in Settings > Face ID & Passcode. */
-"LOCK_SCREEN" = "Siri and Today View Off When Locked";
-"LOCK_SCREEN_SUB" = "Search too. Uses Apple's own setting";
+"LOCK_SCREEN" = "No Siri or Today View While Locked";
+"LOCK_SCREEN_SUB" = "Search too. Uses Apple's own settings";
 /* Name of a switch. */
 "AIRDROP_ASK" = "AirDrop Always Asks";
 "AIRDROP_ASK_SUB" = "Also for files from your own devices. Uses Apple's own setting";
-"MEDIA_TYPES" = "Accept Common Formats Only";
-"MEDIA_TYPES_SUB" = "In Safari, messaging apps and Mail";
-"MEDIA_TYPES_SUB_17" = "On your iOS version, it only blocks PDF files shown as pictures in web pages";
+"MEDIA_TYPES" = "Common Image Formats Only";
+"MEDIA_TYPES_SUB" = "In Safari, Mail and messaging apps";
+"MEDIA_TYPES_SUB_17" = "On your iOS version, this only blocks PDF files used as images in web pages";
 "MEDIA_VERIFY" = "Check Images Before Opening";
-"MEDIA_VERIFY_SUB" = "WebP, TIFF and DNG. A damaged image may be refused";
-"ADV_FIXES" = "Fixes for iOS Flaws";
-"ADV_FIXES_FOOTER" = "While an app or service is running, each one corrects a published flaw. No iOS file is changed.";
-"NET_TLS_LEAF" = "Encrypted Connections";
-"NET_TLS_LEAF_SUB" = "Refuses a connection whose certificate cannot be read, also in AirDrop (CVE-2026-114015)";
-"NET_BROTLI" = "Compressed Web Data";
-"NET_BROTLI_SUB" = "Unpacks Brotli data with a corrected version (CVE-2026-111497)";
-"TEXT_GLYPHS" = "Drawing Text";
-"TEXT_GLYPHS_SUB" = "Skips font characters with impossible outlines (CVE-2026-86950)";
-"MSG_RESEND" = "Resending Messages";
-"MSG_RESEND_SUB" = "iMessage resends only messages that you sent (CVE-2025-43200)";
-"LOCK_USB" = "USB Lock";
-"LOCK_USB_SUB" = "USB access cannot be allowed while the device is locked (CVE-2025-24200)";
-"WEB_ANIMATION" = "Animations on Web Pages";
-"WEB_ANIMATION_SUB" = "Keeps an element while its animation is being saved (CVE-2023-32373)";
-"WEB_HISTORY" = "Back and Forward on Web Pages";
-"WEB_HISTORY_SUB" = "Keeps what a page saved while you go back and forward (CVE-2022-22620)";
-"WEB_COLOR" = "Colors in 3D Graphics";
-"WEB_COLOR_SUB" = "Web pages cannot switch the color space of 3D graphics (CVE-2024-23214)";
-"BACKUP_FILES" = "Databases in Backups";
-"BACKUP_FILES_SUB" = "Files you received are backed up without being opened as databases (CVE-2026-145459)";
+"MEDIA_VERIFY_SUB" = "WebP, TIFF and DNG. A damaged image may be rejected";
+"ADV_FIXES" = "Patches";
+"ADV_FIXES_FOOTER" = "Each patch corrects a published vulnerability in memory while an app or service is running. No iOS files are changed.";
+"NET_TLS_LEAF" = "TLS Certificates";
+"NET_TLS_LEAF_SUB" = "Rejects unreadable certificates, also in AirDrop (CVE-2026-114015)";
+"NET_BROTLI" = "Brotli Decompression";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data (CVE-2026-111497)";
+"TEXT_GLYPHS" = "Font Rendering";
+"TEXT_GLYPHS_SUB" = "Skips glyphs with invalid outlines (CVE-2026-86950)";
+"MSG_RESEND" = "iMessage Resend";
+"MSG_RESEND_SUB" = "Resends only messages that you sent (CVE-2025-43200)";
+"LOCK_USB" = "USB Restricted Mode";
+"LOCK_USB_SUB" = "Cannot be turned off while the device is locked (CVE-2025-24200)";
+"WEB_ANIMATION" = "WebKit Animations";
+"WEB_ANIMATION_SUB" = "Keeps an element in memory while its animation styles are saved (CVE-2023-32373)";
+"WEB_HISTORY" = "WebKit History";
+"WEB_HISTORY_SUB" = "Keeps the saved page state in memory while going back and forward (CVE-2022-22620)";
+"WEB_COLOR" = "WebGL Color Space";
+"WEB_COLOR_SUB" = "Web pages cannot change it (CVE-2024-23214)";
+"BACKUP_FILES" = "Backup Databases";
+"BACKUP_FILES_SUB" = "Received files are backed up without being opened as databases (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Block Restoring Backups From a Computer";
-"BACKUP_RESTORE_SUB" = "Backing up still works. Turn this off before you restore with Finder or iTunes";
+"BACKUP_RESTORE_SUB" = "Backing up still works. Turn this off before restoring with Finder or iTunes";
 "MEDIA_MODELS" = "Block 3D Model Previews";
-"MEDIA_MODELS_SUB" = "USDZ and Reality files from messages, mail and web pages. Apps that open them on their own are not covered";
-"RESET" = "Restore Level Values";
+"MEDIA_MODELS_SUB" = "USDZ and Reality files from messages, mail and web pages. Apps with their own 3D viewer are not covered";
+"RESET" = "Reset to Level Defaults";
 
-/* Page: Help Improve Hisn. A short technical text about this iOS version that a person can send to the project. */
+/* Page: Help Improve Hisn. A report about this iOS version that can be sent to the project. */
 "CR_TITLE" = "Help Improve Hisn";
-"CR_HEAD" = "Show What Works on Your iOS";
+"CR_HEAD" = "Compatibility Report";
 /* %@ is "iOS 16.5". */
-"CR_NEW" = "Hisn uses parts of iOS that change with every version. Nobody has confirmed yet that it works on %@ with your kind of processor.";
+"CR_NEW" = "Hisn depends on iOS internals that change between versions. It is not confirmed on %@ with your processor type yet.";
 /* %@ is "iOS 16.5". */
-"CR_KNOWN" = "Hisn is already confirmed on %@ with your kind of processor. A report still helps if something does not work.";
+"CR_KNOWN" = "Hisn is confirmed on %@ with your processor type. A report still helps if something does not work.";
 "CR_WAIT" = "Preparing the Report…";
 /* Header of two rows: what the report contains so far. */
-"CR_PARTS" = "The Report Includes";
+"CR_PARTS" = "Report Contents";
 "CR_WEB" = "Web Pages";
-"CR_WEB_HINT" = "The test page gave no answer";
+"CR_WEB_HINT" = "The test page did not respond";
 "CR_MESSAGES" = "Messages";
-"CR_MESSAGES_HINT" = "Close Messages, open it again, then come back";
+"CR_MESSAGES_HINT" = "Close and reopen Messages, then come back";
 /* VoiceOver reads these for the symbol before a row. */
 "CR_INCLUDED" = "Included";
 "CR_NOT_YET" = "Not Included Yet";
 /* Buttons. */
 "CR_GITHUB" = "Continue on GitHub";
-"CR_GITHUB_NOTE" = "Opens GitHub with the text filled in. Your post will be public.";
+"CR_GITHUB_NOTE" = "Opens a GitHub issue with the text filled in. Issues are public.";
 "CR_SHARE" = "Copy or Share";
 "CR_TEXT" = "Full Text";
-"CR_NOTE" = "Hisn sends nothing by itself. The text names your device model, iOS version and Hisn's settings, but no apps, accounts or files.";
+"CR_NOTE" = "Nothing is sent automatically. The report contains your device model, iOS version and Hisn settings, but no apps, accounts or files.";
 "CR_MORE" = "More Ways to Help";
 "CR_VERSIONS" = "Confirmed iOS Versions";
-"CR_WANTED" = "Report Wanted";
-"CR_VERSIONS_NOTE" = "A version counts as confirmed after two reports from different people, separately for each kind of processor.";
+"CR_WANTED" = "Needs Testing";
+"CR_VERSIONS_NOTE" = "A version is confirmed after two reports from different people, separately for each processor type.";
 "CR_PROBLEM" = "Report a Problem";
-"CR_FLAW" = "Correct or Add a Flaw";
+"CR_FLAW" = "Correct or Add a CVE";
 /* The name of the developer follows, for example @name. */
 "CR_NO_ACCOUNT" = "No GitHub account? Copy the text and send it to %@ on X.";
 
 /* Page: About */
 "AB_NAME" = "Hisn";
 /* Under the name. */
-"AB_TAGLINE" = "Guards against many known iOS flaws";
+"AB_TAGLINE" = "Patches and mitigations for known iOS vulnerabilities";
 /* The number of the version follows, for example "Version 1.0.0". */
 "AB_VERSION" = "Version";
 /* "15.0–26.0.1" stands beside it. */
 "AB_SUPPORTED" = "Supported iOS Versions";
 /* A number stands beside it. */
-"AB_FLAWS" = "Known Flaws";
+"AB_FLAWS" = "CVEs in the Database";
 /* %@ is a date. */
 "AB_UPDATED" = "Updated: %@";
 /* "2021–2026" stands beside it. */
 "AB_YEARS" = "Years Covered";
 /* "iPhone 14, iOS 16.5" stands under it. */
 "AB_TESTED" = "Tested On";
-"AB_DETAILS" = "Limits and Sources";
-"AB_LIMITS_BODY" = "It does not fix flaws in the kernel and most system services, does not hold against an attacker who has root, and does not replace iOS updates.";
+"AB_DETAILS" = "Limitations and Sources";
+"AB_LIMITS_BODY" = "Vulnerabilities in the kernel and most bugs in system services are not covered. Hisn does not protect against an attacker who already has root, and it does not replace iOS updates.";
 "AB_DATA" = "Data Sources";
-"AB_DATA_BODY" = "Apple security advisories, WebKit changes, the CISA KEV list and Google Threat Intelligence reports.";
-/* The account of the person who made Hisn stands beside it. */
+"AB_DATA_BODY" = "Apple security advisories, WebKit commits, the CISA KEV list and Google Threat Intelligence reports.";
+/* The account of the developer stands beside it. */
 "AB_DEVELOPER" = "Developer";
 "AB_SOURCE" = "Source Code";
 "AB_LICENSE" = "License";

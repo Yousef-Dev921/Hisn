@@ -1,14 +1,14 @@
-// CVE-2026-86950: a letter with extremely distant points makes CoreGraphics write outside its picture buffer.
+// CVE-2026-86950: a glyph with extremely distant points makes CoreGraphics write outside its bitmap buffer.
 //
-// CoreGraphics converts every point of a letter to a 32-bit number, 4096 steps per pixel. Two functions do this in
+// CoreGraphics converts every point of a glyph to a 32-bit number, 4096 steps per pixel. Two functions do this in
 // different ways: for a point more than 524288 pixels away one keeps the largest number and the other wraps around.
-// The size of the letter then comes out too small and drawing goes past the end of the buffer. Apple's fix limits
+// The size of the glyph then comes out too small and drawing goes past the end of the buffer. Apple's fix limits
 // every point to about 262143 pixels. iOS 16.5 has the same two conversions (checked in its CoreGraphics).
 //
-// This fix looks at the outline before CoreGraphics does. A real letter that is kept as a picture is at most a few
+// This patch checks the outline before CoreGraphics does. A real glyph that is cached as a bitmap is at most a few
 // hundred pixels wide, so an outline with a point beyond 65536 pixels, or with one that is not a number, is replaced
-// by an empty outline. CoreGraphics then makes an empty picture on its normal path, as it does for a space.
-// The cause was published by Calif ("The Great Glyph Grift"); this is an independent fix.
+// by an empty outline. CoreGraphics then creates an empty bitmap on its normal path, as it does for a space.
+// The cause was published by Calif ("The Great Glyph Grift"); this is an independent patch.
 #include "fix.h"
 #include <CoreGraphics/CoreGraphics.h>
 #include <dlfcn.h>
@@ -58,4 +58,4 @@ static bool install(void) {
     return orig != NULL;
 }
 
-const hisn_fix hisn_fix_GLYPH = {"/CoreGraphics.framework/CoreGraphics", hisn_fix_in_bundle, install, false};   // plain system services draw no text from strangers
+const hisn_fix hisn_fix_GLYPH = {"/CoreGraphics.framework/CoreGraphics", hisn_fix_in_bundle, install, false};   // system services do not draw untrusted text

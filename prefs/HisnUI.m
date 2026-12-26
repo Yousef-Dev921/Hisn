@@ -14,7 +14,7 @@ static NSString *lookup(NSString *key) {
 NSString *HisnL(NSString *key) { return lookup(key) ?: key; }
 NSString *HisnWord(NSString *kind, NSString *text) { return lookup([NSString stringWithFormat:@"%@.%@", kind, text]) ?: HisnLatin(text); }
 
-// The phone's own formats, unless Hisn has no translation for its language: a list or a date in another language than the
+// The device's own formats, unless Hisn has no translation for its language: a list or a date in another language than the
 // text around it is hard to read.
 static NSLocale *locale(void) {
     NSString *mine = bundle().preferredLocalizations.firstObject ?: @"en";
@@ -145,7 +145,7 @@ NSArray<NSNumber *> *HisnBarOf(const NSInteger count[HisnStatusCount]) {
 }
 @end
 
-// One line divided by status. The shades differ in brightness too, not only in colour.
+// One line divided by status. The shades differ in brightness too, not only in color.
 @interface HisnBar : UIView
 @property (nonatomic, copy) NSArray<NSNumber *> *parts;
 @end

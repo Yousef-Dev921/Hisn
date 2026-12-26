@@ -83,7 +83,7 @@ static NSString *wording(NSString *code) {
              @"launch_file_writable": @"others could have changed this launch file; check it first",
              @"hard_links": @"has several hard links",
              @"special_file": @"not a regular file or folder",
-             @"setuid_other_owner": @"setuid/setgid file with another owner; making it root's would give it more power",
+             @"setuid_other_owner": @"setuid/setgid file with another owner; changing the owner to root would raise its privileges",
              @"private_to_owner": @"private to its owner; changing the owner could break the tweak",
              @"modified": kModified,
              @"not_packaged": @"not part of an installed package"}[code ?: @""] ?: @"";
@@ -163,7 +163,7 @@ static NSString *setOwner(NSString *path, NSDictionary *item, uid_t u, gid_t g, 
     int fd = openSame(path, link, [item[@"born"] longLongValue], [item[@"ino"] unsignedLongLongValue], &why);
     if (fd < 0) return why;
     if (fchown(fd, u, g) || (!link && fchmod(fd, mode))) why = @(strerror(errno)); // mode last: chown clears setuid bits
-    else if (!hasSum(fd, item[@"sum"])) { // looked at again now that nobody else can open it for writing
+    else if (!hasSum(fd, item[@"sum"])) { // checked again now that no other user can open it for writing
         why = kModified;
         if (fchown(fd, [item[@"uid"] unsignedIntValue], [item[@"gid"] unsignedIntValue]) || fchmod(fd, (mode_t)[item[@"mode"] unsignedIntValue])) why = @(strerror(errno));
     }
@@ -265,7 +265,7 @@ static NSArray *accessRisks(void) {
         BOOL pam = [all[@"usepam"] isEqual:@"yes"];
         NSString *how = !pw ? @"the default" : ![pw isEqual:@"no"] ? @"set to yes" : pam && ![asked isEqual:@"no"] ? @"KbdInteractiveAuthentication with UsePAM"
             : [some containsObject:@"passwordauthentication yes"] || (pam && [some containsObject:@"kbdinteractiveauthentication yes"]) ? @"for some users, in a Match block" : nil;
-        if (how) [r addObject:@{@"id": @"ssh_password", @"detail": [NSString stringWithFormat:@"SSH accepts passwords (%@). Keys are safer.", how]}];
+        if (how) [r addObject:@{@"id": @"ssh_password", @"detail": [NSString stringWithFormat:@"SSH accepts passwords (%@). Use keys instead.", how]}];
         if ([all[@"permitrootlogin"] isEqual:@"yes"] || [some containsObject:@"permitrootlogin yes"]) [r addObject:@{@"id": @"ssh_root_login", @"detail": @"SSH allows root to log in directly."}];
     }
     NSData *d = HReadFile(@"/var/jb/etc/master.passwd", 1 << 20, NULL);
@@ -316,11 +316,11 @@ int HCmdHarden(NSString *mode, BOOL json) {
     NSUInteger left = fixing ? weak.count - changed.count : weak.count;
     if (!rc && (left || risks.count)) rc = H_FINDINGS;
     if (json) { HPrintJSON(report(weak, risks, notes, changed, failed)); return rc; }
-    HOut(weak.count ? @"%lu item(s) could be changed by something other than root:" : @"%lu weak file permissions in the checked folders.", (unsigned long)weak.count);
+    HOut(weak.count ? @"%lu item(s) are writable by users other than root:" : @"%lu insecure file permissions in the checked folders.", (unsigned long)weak.count);
     for (NSDictionary *w in weak) HOut(@"  /var/jb/%@ - %@%@", HPlain(w[@"path"]), wording(w[@"reason"]), w[@"skip"] ? [@"; left alone: " stringByAppendingString:wording(w[@"skip"])] : @"");
     if (fixing && weak.count) HOut(@"Changed %lu item(s). Restore them with: hisnctl harden --undo", (unsigned long)changed.count);
     for (NSString *f in failed) HErr(@"not changed: %@", HPlain(f));
-    if (risks.count) HOut(@"\nAccess risks (reported only, never changed):");
+    if (risks.count) HOut(@"\nAccess risks (reported only):");
     for (NSDictionary *k in risks) HOut(@"  %@", k[@"detail"]);
     for (NSDictionary *n in notes) HOut(@"  note: %@", HPlain(n[@"text"]));
     return rc;

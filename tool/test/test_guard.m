@@ -20,7 +20,7 @@ int main(void) { @autoreleasepool {
     T(HCrashIsOurStartup(rep(@[@[@"HisnWeb.dylib", @""], init])), YES);
     T(HCrashIsOurStartup(rep(@[@[@"WebCore", @"x"], @[@"HisnMedia.dylib", @""], init])), YES);
     T(HCrashIsOurStartup(rep(@[@[@"WebCore", @"decode"], @[@"HisnWeb.dylib", @"h_upd"], @[@"WebCore", @"load"]])), NO); // a page's image
-    T(HCrashIsOurStartup(rep(@[@[@"WebCore", @"x"], init])), NO);                     // somebody else's initializer
+    T(HCrashIsOurStartup(rep(@[@[@"WebCore", @"x"], init])), NO);                     // initializer of another library
     T(HCrashIsOurStartup(rep(@[@[@"HisnWeb.dylib", @""], @[@"libdyld.dylib", @"x"], init])), YES);
     T(HCrashIsOurStartup(rep(@[@[@"app/HisnWeb.dylib", @""], init])), NO);
     T(HCrashIsOurStartup(rep(@[@[@"HisnWeb.dylib", @"h_data"], @[@"Other.dylib", @"load"], init])), NO); // our hook, used by another tweak

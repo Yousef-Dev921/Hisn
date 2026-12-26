@@ -53,7 +53,7 @@ SCANNED = scanned()
 
 WEBP = {"CVE-2023-4863", "CVE-2023-41064"}
 DNG = {"CVE-2025-43300"}
-# Formats that the image allow-list refuses in the covered apps (measured on iOS 16.5).
+# Formats that the image allow-list rejects in the covered apps (measured on iOS 16.5).
 BLOCKED_FORMATS = re.compile(r"\b(open)?exr\b|jpeg ?2000|\bjp2\b|\bpsd\b|photoshop|\bicns\b|\btga\b|targa|\bktx\b|"
                              r"\bastc\b|\bpvr\b|\bpict\b|\bsgi\b|radiance|\bpbm\b", re.I)
 
@@ -224,7 +224,7 @@ def classify(cid, comp, impact, desc, surface, imp):
                             "Web sandbox escape", "Sandbox escape", "Other")
         engine = re.search(r"webkit|javascriptcore|libxslt", comp, re.I)
         if comp.lower() == "libxslt":
-            # Web pages reach libxslt only with a compiled stylesheet, and Hisn refuses all three ways to compile one.
+            # Web pages reach libxslt only with a compiled stylesheet, and Hisn blocks all three ways to compile one.
             m.append("WEB_XSLT_OFF"); up(1, "blocked")
         elif re.search(r"webrtc", text + comp, re.I):
             m.append("WEB_WEBRTC_OFF"); up(4, "reduced")
@@ -244,13 +244,13 @@ def classify(cid, comp, impact, desc, surface, imp):
     elif cid in DNG:
         m += ["IMG_VERIFY_DNG"]; up(1, "reduced")
     elif re.fullmatch(r"imageio|libwebp|rawcamera", comp, re.I):
-        # Apple rarely names the image format. Without it nobody can say whether the allow-list helps, so no status
+        # Apple rarely names the image format. Without it, it is unknown whether the allow-list helps, so no status
         # is claimed; build() marks these records `maybe`.
         m.append("IMG_TYPE_ALLOWLIST")
         if comp.lower() == "rawcamera" or BLOCKED_FORMATS.search(text):
             up(1, "reduced")
     elif re.fullmatch(r"model i/o|realitykit|arkit", comp, re.I) and not impact.startswith("An app"):
-        # iOS opens 3D models from others in Quick Look only; Hisn refuses them there. Apps that read them stay exposed.
+        # iOS opens 3D models from others in Quick Look only; Hisn blocks them there. Apps that read them stay exposed.
         m.append("MODEL_PREVIEW_OFF"); up(2, "reduced")
     elif re.search(r"physical access|lock ?screen|locked device", text, re.I) and (
             re.search(r"\bsiri\b", impact, re.I) or comp.lower() in ("siri", "spotlight")):
@@ -273,7 +273,7 @@ def load_overrides():
 
 
 def fix_generic(rec):
-    """No writable and executable memory helps against code execution, not against a plain crash. Where the faulty code
+    """No writable and executable memory helps against code execution, not against a plain crash. Where the vulnerable code
     itself does not run without the JIT, the evidence says `blocked`, and that stays. Traces of a campaign in
     ioc.json can be found whatever else is known about the CVE."""
     if [x for x in rec["m"] if not x.startswith("SCAN_")] == ["WEB_JIT_OFF"] and rec["imp"].startswith("Crash") and "blocked" not in rec["s"].values():
@@ -285,7 +285,7 @@ def fix_generic(rec):
 
 def apply_override(rec, o, name):
     """Evidence entries are always used, but low confidence or no fix commit caps them at
-    `reduced`. `repaired` is only for a flaw whose fault a file in fixes/ corrects (test_db.py checks that). Manual overrides need high or medium confidence."""
+    `reduced`. `repaired` is only for a CVE that a file in fixes/ corrects (test_db.py checks that). Manual overrides need high or medium confidence."""
     if not isinstance(o, dict) or o.get("conf") not in ("high", "medium", "low"):
         return False
     evidence = name == "webkit-evidence.json"

@@ -1,9 +1,9 @@
 // CVE-2025-24200: a USB accessory could switch off USB Restricted Mode while the iPhone is locked.
 //
 // USB Restricted Mode ("Accessories" in Settings > Face ID & Passcode) cuts the data lines of the port on a locked
-// iPhone, which stops boxes that guess the passcode. The settings daemon `profiled` changed it for any caller with
+// iPhone, which blocks passcode-guessing devices. The settings daemon `profiled` changed it for any caller with
 // the right to change settings, without asking whether the iPhone is locked. Apple's fix in iOS 18.3.1, described by
-// Quarkslab, refuses the change in the same method while the iPhone is locked. This fix does the same. Changing the
+// Quarkslab, rejects the change in the same method while the iPhone is locked. This patch does the same. Changing the
 // setting in the Settings app is not affected, because the iPhone is unlocked then.
 #include "fix.h"
 #include <CoreFoundation/CoreFoundation.h>
@@ -43,7 +43,7 @@ static bool here(void) { return strcmp(hisn_fix_program(), "profiled") == 0; }
 
 static bool install(void) {
     Method m = hisn_fix_method("MCProfileServicer", false, "setParametersForSettingsByType:configurationUUID:toSystem:user:passcode:credentialSet:completion:", "v64@0:8@16@24B32B36@40@48@?56");
-    // Without these two nobody can tell whether the device is locked.
+    // Both are needed to find out whether the device is locked.
     if (!m || !hisn_fix_method("MCPasscodeManager", true, "sharedManager", "@16@0:8") || !hisn_fix_method("MCPasscodeManager", false, "isDeviceLocked", "B16@0:8")) return false;
     orig = (set_fn)method_getImplementation(m);
     method_setImplementation(m, (IMP)set_parameters);

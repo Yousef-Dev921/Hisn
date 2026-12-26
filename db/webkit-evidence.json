@@ -59,7 +59,7 @@
    "3": "none",
    "4": "blocked"
   },
-  "why": "fault in the sender of an RTCPeerConnection, which web pages cannot create at level 4 [Update debug assertion in RtpSenderBase::SetSsrc]",
+  "why": "Bug in the sender of an RTCPeerConnection, which web pages cannot create at level 4 [Update debug assertion in RtpSenderBase::SetSsrc]",
   "conf": "medium"
  },
  "CVE-2022-22610": {
@@ -78,7 +78,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "The fault was in the tap recognizer of the app that shows the page, not in the process of the web page, so turning the JavaScript compiler off does not help",
+  "why": "The bug was in the tap recognizer of the app that shows the page, not in the web process, so turning off JIT does not help",
   "conf": "high"
  },
  "CVE-2022-22628": {
@@ -123,7 +123,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebGL checked the start of a list of drawings without the number of drawings. No WebGL context can be created from level 2 on",
+  "why": "WebGL checked the start of a list of drawings without the number of drawings. WebGL is off from level 2",
   "conf": "high"
  },
  "CVE-2022-22637": {
@@ -166,7 +166,7 @@
    "3": "none",
    "4": "reduced"
   },
-  "why": "The camera was handled wrongly when a phone call interrupted the microphone during a WebRTC call. At level 4 web pages cannot make such calls",
+  "why": "The camera state was wrong after a phone call interrupted the microphone during a WebRTC call. WebRTC is off at level 4",
   "conf": "high"
  },
  "CVE-2022-26700": {
@@ -208,7 +208,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "The fault was in the IndexedDB server, which runs in the network process and not in the process of the web page, so turning the JavaScript compiler off does not help",
+  "why": "The bug was in the IndexedDB server, which runs in the network process and not in the web process, so turning off JIT does not help",
   "conf": "high"
  },
  "CVE-2022-26710": {
@@ -271,7 +271,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "The fix is an update of the whole ANGLE library, which carries out WebGL, so the exact fault is not named. No WebGL context can be created from level 2 on",
+  "why": "The fix is an update of the whole ANGLE library, which carries out WebGL, so the exact bug is not named. WebGL is off from level 2",
   "conf": "medium"
  },
  "CVE-2022-26719": {
@@ -386,7 +386,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "The fix changes how the WebAssembly compilers handle exceptions and does not name the exact fault. WebAssembly still runs at levels 1 and 2 and does not exist from level 3 on",
+  "why": "The fix changes how the WebAssembly compilers handle exceptions and does not name the exact bug. WebAssembly still runs at levels 1 and 2 and is off from level 3",
   "conf": "medium"
  },
  "CVE-2022-32888": {
@@ -408,7 +408,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "The fix is in the exception handling of WebAssembly, but it only removes a debug check, so the exact fault is not visible. WebAssembly does not exist from level 3 on",
+  "why": "The fix is in the exception handling of WebAssembly, but it only removes a debug check, so the exact bug is not visible. WebAssembly is off from level 3",
   "conf": "medium"
  },
  "CVE-2022-32891": {
@@ -477,7 +477,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "The fix rebuilds how Map and Set objects are created, in shared JavaScript code and not only in the compilers, and does not name the exact fault. From level 3 on only general hardening applies",
+  "why": "The fix rebuilds how Map and Set objects are created, in shared JavaScript code and not only in the compilers, and does not name the exact bug. From level 3 on only general hardening applies",
   "conf": "medium"
  },
  "CVE-2022-32912": {
@@ -500,7 +500,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebGL read past the end of the index buffer when it prepared triangle fans. No WebGL context can be created from level 2 on",
+  "why": "WebGL read past the end of the index buffer when it prepared triangle fans. WebGL is off from level 2",
   "conf": "high"
  },
  "CVE-2022-32919": {
@@ -538,7 +538,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "PDF plug-in, which the WebKit sources build only for macOS; no setting changes it",
+  "why": "PDF plug-in, which WebKit only builds for macOS; no setting changes it",
   "conf": "medium"
  },
  "CVE-2022-32923": {
@@ -675,7 +675,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "An image of another site could be passed on without the mark that protects it from being read. No setting changes this",
+  "why": "A cross-origin image could be passed on without its taint flag. No setting changes this",
   "conf": "high"
  },
  "CVE-2022-46696": {
@@ -696,7 +696,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "The fix with this bug number is in the array push of the DFG compiler, but the published WebKit sources of iOS 16.2 and earlier do not have that code. So only general hardening is counted, from level 3 on",
+  "why": "The fix with this bug number is in the array push of the DFG compiler, but the published WebKit sources of iOS 16.2 and earlier do not have that code, so only general hardening is counted, from level 3 on",
   "conf": "low"
  },
  "CVE-2022-46700": {
@@ -1035,7 +1035,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [AX: Don't include password input value in aria-labelledby description]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [AX: Don't include password input value in aria-labelledby description]",
   "conf": "high"
  },
  "CVE-2023-32370": {
@@ -1054,7 +1054,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "A site rule (Content Security Policy) with * as the host was read too widely. No setting changes this",
+  "why": "A Content Security Policy rule with * as the host matched too much. No setting changes this",
   "conf": "high"
  },
  "CVE-2023-32402": {
@@ -1092,7 +1092,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "WebGPU RemoteBuffer bounds check in the GPU process, reached from a web process that is already taken over; already fixed in iOS 16.5 [[WebGPU] RemoteBuffer unmap should check the input vector]",
+  "why": "WebGPU RemoteBuffer bounds check in the GPU process, reached from an already compromised web process; already fixed in iOS 16.5 [[WebGPU] RemoteBuffer unmap should check the input vector]",
   "conf": "high"
  },
  "CVE-2023-32423": {
@@ -1159,7 +1159,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [EnumeratorNextUpdateIndexAndMode and HasIndexedProperty should have different heap location kinds]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [EnumeratorNextUpdateIndexAndMode and HasIndexedProperty should have different heap location kinds]",
   "conf": "high"
  },
  "CVE-2023-32445": {
@@ -1179,7 +1179,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [[ios] Prioritize text/plain MIME type over file extension for XML file types]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [[ios] Prioritize text/plain MIME type over file extension for XML file types]",
   "conf": "high"
  },
  "CVE-2023-35074": {
@@ -1225,7 +1225,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [CallVarargs should identify that it can read inline call frame arguments.]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [CallVarargs should identify that it can read inline call frame arguments.]",
   "conf": "high"
  },
  "CVE-2023-38133": {
@@ -1245,7 +1245,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "console message lifetime bug in the inspector code of JavaScriptCore; a leak that no setting changes",
+  "why": "Console message lifetime bug in the inspector code of JavaScriptCore; a leak that no setting changes",
   "conf": "high"
  },
  "CVE-2023-38572": {
@@ -1272,7 +1272,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [Restrict further top-frame navigations by a third-party iframe]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [Restrict further top-frame navigations by a third-party iframe]",
   "conf": "high"
  },
  "CVE-2023-38592": {
@@ -1298,7 +1298,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [Framed pages have ability to bypass Mixed Content restrictions]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [Framed pages have ability to bypass Mixed Content restrictions]",
   "conf": "high"
  },
  "CVE-2023-38594": {
@@ -1319,7 +1319,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] GetTypedArrayByteOffset should do speculation check for all bits in DFG]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] GetTypedArrayByteOffset should do speculation check for all bits in DFG]",
   "conf": "high"
  },
  "CVE-2023-38595": {
@@ -1362,7 +1362,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [Disable link preload when sanitizing web content]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [Disable link preload when sanitizing web content]",
   "conf": "high"
  },
  "CVE-2023-38599": {
@@ -1387,7 +1387,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in css/layout; no setting changes it [Prevent SVG filters from leaking visited hyperlinks]",
+  "why": "Logic/policy/privacy fix in css/layout; no setting changes it [Prevent SVG filters from leaking visited hyperlinks]",
   "conf": "high"
  },
  "CVE-2023-38600": {
@@ -1408,7 +1408,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] Recompute length properly when resize happens during TypedArray#copyWithin]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Recompute length properly when resize happens during TypedArray#copyWithin]",
   "conf": "high"
  },
  "CVE-2023-38611": {
@@ -1461,7 +1461,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Thread-safety fix for several clients of the GPU process; level 3+ only removes the JIT region [Make GPUProcessConnection::Client thread safe]",
+  "why": "Thread-safety fix for several clients of the GPU process; level 3+ only removes the RWX JIT region [Make GPUProcessConnection::Client thread safe]",
   "conf": "high"
  },
  "CVE-2023-40385": {
@@ -1488,7 +1488,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webrtc; no setting changes it [Remove duplicate DNS lookup implementation]",
+  "why": "Logic/policy/privacy fix in webrtc; no setting changes it [Remove duplicate DNS lookup implementation]",
   "conf": "high"
  },
  "CVE-2023-40397": {
@@ -1512,7 +1512,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [Block sandboxed frames from navigating to javascript URLs without allow-scripts sandbox flag.]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [Block sandboxed frames from navigating to javascript URLs without allow-scripts sandbox flag.]",
   "conf": "high"
  },
  "CVE-2023-40414": {
@@ -1542,7 +1542,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in other; vulnerable code stays reachable, level 3+ only removes the JIT region [Crash under SVGImageChromeClient::invalidateContentsAndRootView()]",
+  "why": "Memory bug in other; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Crash under SVGImageChromeClient::invalidateContentsAndRootView()]",
   "conf": "high"
  },
  "CVE-2023-40447": {
@@ -1561,7 +1561,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "nothing that Hisn turns off touches it: the faulty code runs in the browser, not in the web page process [heap-use-after-free in WebKit::AudioSessionRoutingArbitratorProxy::logger]",
+  "why": "No setting changes this: the vulnerable code runs in the browser, not in the web process [heap-use-after-free in WebKit::AudioSessionRoutingArbitratorProxy::logger]",
   "conf": "high"
  },
  "CVE-2023-41074": {
@@ -1583,7 +1583,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] Refine Object.create modeling in DFG after mayBePrototype bit is mored to Structure]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] Refine Object.create modeling in DFG after mayBePrototype bit is mored to Structure]",
   "conf": "high"
  },
  "CVE-2023-41976": {
@@ -1604,7 +1604,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in other; vulnerable code stays reachable, level 3+ only removes the JIT region [Use-after-free under WebCore::Scrollbar::supportsUpdateOnSecondaryThread]",
+  "why": "Memory bug in other; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Use-after-free under WebCore::Scrollbar::supportsUpdateOnSecondaryThread]",
   "conf": "high"
  },
  "CVE-2023-41983": {
@@ -1624,7 +1624,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in other; no setting changes it [WebContent may get killed due to invalid RemoteLayerTreeDrawingAreaProxy_CommitLayerTree IPC message]",
+  "why": "Logic/policy/privacy fix in other; no setting changes it [WebContent may get killed due to invalid RemoteLayerTreeDrawingAreaProxy_CommitLayerTree IPC message]",
   "conf": "high"
  },
  "CVE-2023-41993": {
@@ -1647,7 +1647,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [clobberize needs to be more precise with the *ByOffset nodes]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [clobberize needs to be more precise with the *ByOffset nodes]",
   "conf": "high"
  },
  "CVE-2023-42833": {
@@ -1668,7 +1668,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] isNaN should insert Check instead of fixup edge when converting it to constant]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] isNaN should insert Check instead of fixup edge when converting it to constant]",
   "conf": "high"
  },
  "CVE-2023-42843": {
@@ -1688,7 +1688,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Main frame URL is wrong after server-side redirect to a page serving the COOP header]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Main frame URL is wrong after server-side redirect to a page serving the COOP header]",
   "conf": "high"
  },
  "CVE-2023-42852": {
@@ -1709,7 +1709,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "shared Yarr parser/interpreter code, still used when JIT is off [CrashOnOverflow in CharacterClassConstructor::compareUTF32Strings]",
+  "why": "Shared Yarr parser/interpreter code, still used when JIT is off [CrashOnOverflow in CharacterClassConstructor::compareUTF32Strings]",
   "conf": "high"
  },
  "CVE-2023-42866": {
@@ -1733,7 +1733,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in other; vulnerable code stays reachable, level 3+ only removes the JIT region [Crash in GraphicsLayerCA::computeVisibleAndCoverageRect() caused by data detector highlights]",
+  "why": "Memory bug in other; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Crash in GraphicsLayerCA::computeVisibleAndCoverageRect() caused by data detector highlights]",
   "conf": "high"
  },
  "CVE-2023-42875": {
@@ -1758,7 +1758,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [AX: Finish converting all WebCore/accessibility member variables to use smart pointers]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [AX: Finish converting all WebCore/accessibility member variables to use smart pointers]",
   "conf": "high"
  },
  "CVE-2023-42883": {
@@ -1783,7 +1783,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in svg; no setting changes it [Deeply nested SVG patterns can take log time to invalidate the target element]",
+  "why": "Logic/policy/privacy fix in svg; no setting changes it [Deeply nested SVG patterns can take log time to invalidate the target element]",
   "conf": "high"
  },
  "CVE-2023-42890": {
@@ -1802,7 +1802,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "nothing that Hisn turns off touches it: the faulty code runs in the network process, not in the web page process [Better handling of NetworkLoad lifecycle inside willPerformHTTPRedirection]",
+  "why": "No setting changes this: the vulnerable code runs in the network process, not in the web process [Better handling of NetworkLoad lifecycle inside willPerformHTTPRedirection]",
   "conf": "high"
  },
  "CVE-2023-42916": {
@@ -1819,7 +1819,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "fix commit not found; an out-of-bounds read that discloses memory, and no setting is known to stop it",
+  "why": "Fix commit not found; an out-of-bounds read that discloses memory, and no setting is known to stop it",
   "conf": "low"
  },
  "CVE-2023-42917": {
@@ -1840,7 +1840,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "race between flattenDictionaryStructure and the threads of the optimizing compiler; on 16.5 only those threads read this data in parallel (callers read in the source), and they are off at every level",
+  "why": "Race between flattenDictionaryStructure and the threads of the optimizing compiler; on 16.5 only those threads read this data in parallel (callers read in the source), and they are off at every level",
   "conf": "medium"
  },
  "CVE-2023-42939": {
@@ -1857,7 +1857,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2023-42950": {
@@ -1878,7 +1878,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in other; vulnerable code stays reachable, level 3+ only removes the JIT region [[cf9aab29ad0894e2] heap-use-after-free | WTF::URLParser::parse; WTF::URLParser::URLParser; WTF::URL::URL]",
+  "why": "Memory bug in other; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[cf9aab29ad0894e2] heap-use-after-free | WTF::URLParser::parse; WTF::URLParser::URLParser; WTF::URL::URL]",
   "conf": "high"
  },
  "CVE-2023-42956": {
@@ -1898,7 +1898,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in css/layout; no setting changes it [Applying wavy underline text decoration on <del> text will hang if the font size is zero]",
+  "why": "Logic/policy/privacy fix in css/layout; no setting changes it [Applying wavy underline text decoration on <del> text will hang if the font size is zero]",
   "conf": "high"
  },
  "CVE-2023-42970": {
@@ -1922,7 +1922,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [AX: AXObjectCache platform post notification methods should keep alive target objects.]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [AX: AXObjectCache platform post notification methods should keep alive target objects.]",
   "conf": "high"
  },
  "CVE-2023-43000": {
@@ -1945,7 +1945,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in llint/interpreter; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] MarkedVector::fill should register itself as a root]",
+  "why": "Memory bug in llint/interpreter; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] MarkedVector::fill should register itself as a root]",
   "conf": "high"
  },
  "CVE-2023-43010": {
@@ -2010,7 +2010,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Restrict access to Version.plist in the WebContent process on iOS]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Restrict access to Version.plist in the WebContent process on iOS]",
   "conf": "high"
  },
  "CVE-2024-23213": {
@@ -2039,7 +2039,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in media; vulnerable code stays reachable, level 3+ only removes the JIT region [REGRESSION (233845@main): Crash in MediaKeySystemRequest::~MediaKeySystemRequest]",
+  "why": "Memory bug in media; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [REGRESSION (233845@main): Crash in MediaKeySystemRequest::~MediaKeySystemRequest]",
   "conf": "high"
  },
  "CVE-2024-23214": {
@@ -2061,7 +2061,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "Web pages can no longer ask WebGL for another colour space, which led to the faulty code in the graphics process; from level 2 on there is no WebGL at all [GraphicsContextGLCocoa::setDrawingBufferColorSpace is missing makeContextCurrent()]",
+  "why": "Web pages can no longer change the color space of WebGL, which led to the vulnerable code in the GPU process. WebGL is off from level 2 [GraphicsContextGLCocoa::setDrawingBufferColorSpace is missing makeContextCurrent()]",
   "conf": "high",
   "absent": "16.3.1",
   "absent_why": "no setDrawingBufferColorSpace"
@@ -2088,7 +2088,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG code was fixed, and DFG/FTL are off [[JSC] DFG constant property load should check the validity at the main thread]",
+  "why": "Only DFG code was fixed, and DFG/FTL are off [[JSC] DFG constant property load should check the validity at the main thread]",
   "conf": "high"
  },
  "CVE-2024-23226": {
@@ -2128,7 +2128,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2024-23263": {
@@ -2149,7 +2149,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [Content-Type x-mixed-replace can be abused to bypass CSP]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [Content-Type x-mixed-replace can be abused to bypass CSP]",
   "conf": "high"
  },
  "CVE-2024-23271": {
@@ -2170,7 +2170,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [Cross-origin <embed> elements can request media permission, and prompts show main-frame URL]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [Cross-origin <embed> elements can request media permission, and prompts show main-frame URL]",
   "conf": "high"
  },
  "CVE-2024-23280": {
@@ -2190,7 +2190,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Folder upload is off from level 2, but pages reach the same code through DataTransferItem.webkitGetAsEntry(), which stays on (tried on iOS 16.5)",
+  "why": "Folder upload is off from level 2, but pages reach the same code through DataTransferItem.webkitGetAsEntry(), which stays on (tested on iOS 16.5)",
   "conf": "high"
  },
  "CVE-2024-23284": {
@@ -2210,7 +2210,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [Bug in the HTML parser makes it possible to bypass `nonce` attribute hiding]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [Bug in the HTML parser makes it possible to bypass `nonce` attribute hiding]",
   "conf": "high"
  },
  "CVE-2024-27808": {
@@ -2237,7 +2237,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "the faulty records belong to compiled code; without the JavaScript compiler there are none [[JSC] AccessCase should not hold CallLinkInfo*]",
+  "why": "The affected records belong to JIT code, which does not exist without JIT [[JSC] AccessCase should not hold CallLinkInfo*]",
   "conf": "high"
  },
  "CVE-2024-27820": {
@@ -2258,7 +2258,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [Web Inspector: Crash in Inspector::InspectorDebuggerAgent::didScheduleAsyncCall on knowyourmeme.com]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Web Inspector: Crash in Inspector::InspectorDebuggerAgent::didScheduleAsyncCall on knowyourmeme.com]",
   "conf": "high"
  },
  "CVE-2024-27830": {
@@ -2343,7 +2343,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Part of the corrected code belongs to the first JavaScript compiler, which still runs at levels 1 and 2. From level 3 on no script is compiled, so fewer places for this trick remain",
+  "why": "Part of the fixed code belongs to the baseline JIT, which still runs at levels 1 and 2. JIT is off from level 3, which leaves fewer ways to reach the bug",
   "conf": "high"
  },
  "CVE-2024-27838": {
@@ -2363,7 +2363,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in css/layout; no setting changes it [Prevent SVG filters from leaking the background of visited hyperlinks]",
+  "why": "Logic/policy/privacy fix in css/layout; no setting changes it [Prevent SVG filters from leaking the background of visited hyperlinks]",
   "conf": "high"
  },
  "CVE-2024-27850": {
@@ -2389,7 +2389,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "fingerprinting through AudioBuffer; WebAudio is off [AudioBuffer noise injection in Private Browsing can be negated using a looping audio buffer source]",
+  "why": "Fingerprinting through AudioBuffer; WebAudio is off [AudioBuffer noise injection in Private Browsing can be negated using a looping audio buffer source]",
   "conf": "high",
   "absent": "16.7.2",
   "absent_why": "no noise injection"
@@ -2440,7 +2440,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [Use RefPtr local variable for nextChild in insertChildrenBeforeWithoutPreInsertionValidityCheck]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Use RefPtr local variable for nextChild in insertChildrenBeforeWithoutPreInsertionValidityCheck]",
   "conf": "high"
  },
  "CVE-2024-27859": {
@@ -2548,7 +2548,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [Nullptr crash due to `display:block ruby` and continuations]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Nullptr crash due to `display:block ruby` and continuations]",
   "conf": "high"
  },
  "CVE-2024-40785": {
@@ -2568,7 +2568,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [[ios] Prioritize text/plain content type over suggested xhtml MIME type]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [[ios] Prioritize text/plain content type over suggested xhtml MIME type]",
   "conf": "high"
  },
  "CVE-2024-40789": {
@@ -2587,7 +2587,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2024-40794": {
@@ -2612,7 +2612,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [Resign Now Playing status when WKWebView suspends all media playback]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [Resign Now Playing status when WKWebView suspends all media playback]",
   "conf": "high"
  },
  "CVE-2024-40857": {
@@ -2639,7 +2639,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Load WebArchives with non-persistent datastore]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Load WebArchives with non-persistent datastore]",
   "conf": "high"
  },
  "CVE-2024-44185": {
@@ -2678,7 +2678,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2024-44192": {
@@ -2699,7 +2699,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [Nullptr crash due to `display:block ruby` and continuations]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Nullptr crash due to `display:block ruby` and continuations]",
   "conf": "high"
  },
  "CVE-2024-44206": {
@@ -2716,7 +2716,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2024-44212": {
@@ -2736,7 +2736,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Improve matching webarchive file extension when loading in ephemeral datastore]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Improve matching webarchive file extension when loading in ephemeral datastore]",
   "conf": "high"
  },
  "CVE-2024-44244": {
@@ -2757,7 +2757,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "shared Yarr parser/interpreter code, still used when JIT is off [Perform a second sort on characters in case-insensitive disjunction]",
+  "why": "Shared Yarr parser/interpreter code, still used when JIT is off [Perform a second sort on characters in case-insensitive disjunction]",
   "conf": "high"
  },
  "CVE-2024-44296": {
@@ -2800,7 +2800,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [Don't allocate DFG register after a slow path]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [Don't allocate DFG register after a slow path]",
   "conf": "high",
   "absent": "16.3.1",
   "absent_why": "no resizable-array scratch register in compilePutByValForIntTypedArray"
@@ -2827,7 +2827,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [Data Isolation bypass via attacker controlled firstPartyForCookies]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [Data Isolation bypass via attacker controlled firstPartyForCookies]",
   "conf": "high"
  },
  "CVE-2024-54467": {
@@ -2844,7 +2844,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2024-54479": {
@@ -2887,7 +2887,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [DocumentFontLoader::fontLoadingTimerFired() must keep a Ref of Document on the stack]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [DocumentFontLoader::fontLoadingTimerFired() must keep a Ref of Document on the stack]",
   "conf": "high"
  },
  "CVE-2024-54505": {
@@ -2908,7 +2908,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [DFG ToString should only care about Other uses when it can be Other]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [DFG ToString should only care about Other uses when it can be Other]",
   "conf": "high"
  },
  "CVE-2024-54508": {
@@ -2957,7 +2957,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [Use a WeakHashCountedSet for EventTargetSet]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Use a WeakHashCountedSet for EventTargetSet]",
   "conf": "high"
  },
  "CVE-2024-54543": {
@@ -2982,7 +2982,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [TypedArray OutOfBounds gets ArrayModes need to report this to `def`]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [TypedArray OutOfBounds gets ArrayModes need to report this to `def`]",
   "conf": "high"
  },
  "CVE-2024-54551": {
@@ -3004,7 +3004,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in media; no setting changes it [Add support for CancellableTasks to PlatformMediaSessionManager]",
+  "why": "Logic/policy/privacy fix in media; no setting changes it [Add support for CancellableTasks to PlatformMediaSessionManager]",
   "conf": "high"
  },
  "CVE-2024-54658": {
@@ -3021,7 +3021,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2025-6558": {
@@ -3040,7 +3040,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "public CVE record names ANGLE/GPU input validation; WebKit commit not found",
+  "why": "Public CVE record names ANGLE/GPU input validation; WebKit commit not found",
   "conf": "medium"
  },
  "CVE-2025-14174": {
@@ -3059,7 +3059,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "public CVE record names ANGLE Metal out-of-bounds access; WebKit commit not found",
+  "why": "Public CVE record names ANGLE Metal out-of-bounds access; WebKit commit not found",
   "conf": "medium",
   "absent": "17.3.1",
   "absent_why": "the temporary buffer that is too small came with the ANGLE of iOS 17.4 (official fix: google/angle 95a32cb37edb)"
@@ -3081,7 +3081,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Folder upload is off from level 2, but pages reach the same code through DataTransferItem.webkitGetAsEntry(), which stays on (tried on iOS 16.5)",
+  "why": "Folder upload is off from level 2, but pages reach the same code through DataTransferItem.webkitGetAsEntry(), which stays on (tested on iOS 16.5)",
   "conf": "high"
  },
  "CVE-2025-24150": {
@@ -3101,7 +3101,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in other; no setting changes it [Web Inspector: Use safer flag when copying request as cURL in Network tab]",
+  "why": "Logic/policy/privacy fix in other; no setting changes it [Web Inspector: Use safer flag when copying request as cURL in Network tab]",
   "conf": "high"
  },
  "CVE-2025-24158": {
@@ -3199,7 +3199,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "WebGL primitive-restart state reachable from WebContent; no WebGL context, no path (a compromised WebContent could still send the IPC)",
+  "why": "WebGL primitive-restart state reachable from WebContent; not reachable without a WebGL context (a compromised WebContent could still send the IPC)",
   "conf": "high"
  },
  "CVE-2025-24208": {
@@ -3220,7 +3220,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Some clients decide to unconditionally load window.open requests in the main frame]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Some clients decide to unconditionally load window.open requests in the main frame]",
   "conf": "high"
  },
  "CVE-2025-24209": {
@@ -3241,7 +3241,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [Crash in transform fast-path parsing]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Crash in transform fast-path parsing]",
   "conf": "high"
  },
  "CVE-2025-24213": {
@@ -3291,7 +3291,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [REGRESSION: Crashes in SelectorChecker::checkOne]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [REGRESSION: Crashes in SelectorChecker::checkOne]",
   "conf": "high"
  },
  "CVE-2025-24223": {
@@ -3310,7 +3310,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2025-24264": {
@@ -3331,7 +3331,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "baseline JIT / inline-cache code; no JIT code exists at level 3+ [[JSC] Eval call operations should update VM::topCallFrame]",
+  "why": "Baseline JIT / inline-cache code; no JIT code exists at level 3+ [[JSC] Eval call operations should update VM::topCallFrame]",
   "conf": "high"
  },
  "CVE-2025-30425": {
@@ -3352,7 +3352,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in other; no setting changes it [ClearKey session identifiers persist across MediaKeySystem instances]",
+  "why": "Logic/policy/privacy fix in other; no setting changes it [ClearKey session identifiers persist across MediaKeySystem instances]",
   "conf": "high"
  },
  "CVE-2025-30427": {
@@ -3373,7 +3373,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "baseline JIT / inline-cache code; no JIT code exists at level 3+ [[JSC] Puts to private fields shouldn't generate property conditions]",
+  "why": "Baseline JIT / inline-cache code; no JIT code exists at level 3+ [[JSC] Puts to private fields shouldn't generate property conditions]",
   "conf": "high"
  },
  "CVE-2025-31204": {
@@ -3422,7 +3422,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in css/layout; no setting changes it [Tighten up cross-site access to CSSStyleSheet]",
+  "why": "Logic/policy/privacy fix in css/layout; no setting changes it [Tighten up cross-site access to CSSStyleSheet]",
   "conf": "high"
  },
  "CVE-2025-31206": {
@@ -3446,7 +3446,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC]ASSERTION FAILED: cell->isObject() in DFG when AbstractInterpreter handles GetGlobalObject]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC]ASSERTION FAILED: cell->isObject() in DFG when AbstractInterpreter handles GetGlobalObject]",
   "conf": "high"
  },
  "CVE-2025-31215": {
@@ -3470,7 +3470,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "the fault is in the constant folding of the optimizing compiler [Null pointer dereference in JavaScriptCore llint_op_call.]",
+  "why": "The bug is in the constant folding of the optimizing compiler [Null pointer dereference in JavaScriptCore llint_op_call.]",
   "conf": "medium"
  },
  "CVE-2025-31217": {
@@ -3512,7 +3512,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] Check overflow of escaped string length in FastStringifier]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Check overflow of escaped string length in FastStringifier]",
   "conf": "high"
  },
  "CVE-2025-31238": {
@@ -3534,7 +3534,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [Apple Safari Scrollbar Animation Use-After-Free Remote Code Execution Vulnerability]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Apple Safari Scrollbar Animation Use-After-Free Remote Code Execution Vulnerability]",
   "conf": "high"
  },
  "CVE-2025-31257": {
@@ -3556,7 +3556,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [Use-after-free in `LocalFrameView::setContentsSize`]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Use-after-free in `LocalFrameView::setContentsSize`]",
   "conf": "high"
  },
  "CVE-2025-31273": {
@@ -3577,7 +3577,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [OrderedHashTable addImpl should only increment the alive entry count if no exception takes place]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [OrderedHashTable addImpl should only increment the alive entry count if no exception takes place]",
   "conf": "high",
   "absent": "17.6.1",
   "absent_why": "no OrderedHashTable"
@@ -3600,7 +3600,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC]ASSERTION FAILED: !needsSlowPutIndexing() at ensureArrayStorageSlow]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC]ASSERTION FAILED: !needsSlowPutIndexing() at ensureArrayStorageSlow]",
   "conf": "high",
   "absent": "18.4",
   "absent_why": "no tryCreateContiguousArrayWithPattern"
@@ -3629,7 +3629,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC]ASSERTION FAILED: from.isCell() at jsCast]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC]ASSERTION FAILED: from.isCell() at jsCast]",
   "conf": "high"
  },
  "CVE-2025-43211": {
@@ -3651,7 +3651,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [DFG ASSERTION FAILED: Edge verification error: Node was expected to have type String but has type Cell]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [DFG ASSERTION FAILED: Edge verification error: Node was expected to have type String but has type Cell]",
   "conf": "high"
  },
  "CVE-2025-43212": {
@@ -3768,7 +3768,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in other; no setting changes it [Block connections to port 0]",
+  "why": "Logic/policy/privacy fix in other; no setting changes it [Block connections to port 0]",
   "conf": "high"
  },
  "CVE-2025-43228": {
@@ -3791,7 +3791,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [File picker dialog can create confusion about which page got the file]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [File picker dialog can create confusion about which page got the file]",
   "conf": "high"
  },
  "CVE-2025-43265": {
@@ -3812,7 +3812,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only YarrJIT was fixed; the regexp interpreter is used when JIT is off [[YARR] Remove sentinel-based tracking in Unicode read path]",
+  "why": "Only YarrJIT was fixed; the regexp interpreter is used when JIT is off [[YARR] Remove sentinel-based tracking in Unicode read path]",
   "conf": "high",
   "absent": "17.6.1",
   "absent_why": "no firstCharacterAdditionalReadSize in yarr/"
@@ -3835,7 +3835,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [Validate escape character in URLPattern]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Validate escape character in URLPattern]",
   "conf": "high",
   "absent": "18.7.1",
   "absent_why": "URLPatternAPIEnabled is false by default in the sources of 18.5; 18.6 and 18.7 come from the same branch"
@@ -3865,7 +3865,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "the faulty step is only reached when code of the optimizing compiler is left [ASSERTION FAILED: constructor.isObject() when OSR from an inlined function]",
+  "why": "The bug is only reached on exit from code of the optimizing compiler [ASSERTION FAILED: constructor.isObject() when OSR from an inlined function]",
   "conf": "high",
   "absent": "18.3.2",
   "absent_why": "the steps of op_instanceof that the fault concerns are not in 18.3 and are in 18.5"
@@ -3938,7 +3938,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in webkit-ipc/gpu-process; vulnerable code stays reachable, level 3+ only removes the JIT region [Crash under WTF::Detail::CallableWrapper<IPC::Connection::dispatchDidCloseAndInvalidate()::$_0, void>::call]",
+  "why": "Memory bug in webkit-ipc/gpu-process; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Crash under WTF::Detail::CallableWrapper<IPC::Connection::dispatchDidCloseAndInvalidate()::$_0, void>::call]",
   "conf": "high"
  },
  "CVE-2025-43376": {
@@ -3960,7 +3960,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in other; no setting changes it [[cocoa] Add path evaluator when performing DNS lookup]",
+  "why": "Logic/policy/privacy fix in other; no setting changes it [[cocoa] Add path evaluator when performing DNS lookup]",
   "conf": "high"
  },
  "CVE-2025-43392": {
@@ -4033,7 +4033,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "bug lives in DFG/FTL allocation sinking/OSR even though the changed file is shared [Disable array allocation sinking]",
+  "why": "Bug lives in DFG/FTL allocation sinking/OSR even though the changed file is shared [Disable array allocation sinking]",
   "conf": "medium",
   "absent": "18.5",
   "absent_why": "no NewArrayWithButterfly/NewArrayWithConstantSize sinking in dfg/"
@@ -4057,7 +4057,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] Fix DFG node cloning to properly copy mutable data structures]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] Fix DFG node cloning to properly copy mutable data structures]",
   "conf": "high",
   "absent": "18.4",
   "absent_why": "no DFG loop unrolling"
@@ -4085,7 +4085,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] Have m_isList flag separately in UnlinkedSimpleJumpTable]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Have m_isList flag separately in UnlinkedSimpleJumpTable]",
   "conf": "high"
  },
  "CVE-2025-43429": {
@@ -4108,7 +4108,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [Limit JSString length during Unicode operations to 1G characters]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Limit JSString length during Unicode operations to 1G characters]",
   "conf": "high"
  },
  "CVE-2025-43430": {
@@ -4202,7 +4202,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2025-43434": {
@@ -4251,7 +4251,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in other; vulnerable code stays reachable, level 3+ only removes the JIT region [CRASH in WebAVPlayerLayerView_dealloc()]",
+  "why": "Memory bug in other; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [CRASH in WebAVPlayerLayerView_dealloc()]",
   "conf": "high"
  },
  "CVE-2025-43438": {
@@ -4280,7 +4280,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "wrong type classes in the optimizing compilers; the changed shared files only hold the classes that these read [[JSC] JSMapIterator and JSSetIterator need to have distinct SpeculatedTypes for Use edge filtering]",
+  "why": "Wrong type classes in the optimizing compilers; the changed shared files only hold the classes that these read [[JSC] JSMapIterator and JSSetIterator need to have distinct SpeculatedTypes for Use edge filtering]",
   "conf": "high"
  },
  "CVE-2025-43440": {
@@ -4301,7 +4301,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [DFG Constant Folding should ignore results of blocks which CFA has marked unreachable]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [DFG Constant Folding should ignore results of blocks which CFA has marked unreachable]",
   "conf": "high"
  },
  "CVE-2025-43441": {
@@ -4346,7 +4346,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2025-43457": {
@@ -4375,7 +4375,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "the fault is in a phase of the optimizing compiler (allocation sinking) [Array allocation sinking should split allocations into two, an Array allocation and a Butterfly allocation]",
+  "why": "The bug is in a phase of the optimizing compiler (allocation sinking) [Array allocation sinking should split allocations into two, an Array allocation and a Butterfly allocation]",
   "conf": "high",
   "absent": "18.5",
   "absent_why": "no NewArrayWithButterfly/NewArrayWithConstantSize sinking in dfg/"
@@ -4396,7 +4396,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2025-43480": {
@@ -4417,7 +4417,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in media; no setting changes it [Restrict performance entries from no-cors cross-origin media requests]",
+  "why": "Logic/policy/privacy fix in media; no setting changes it [Restrict performance entries from no-cors cross-origin media requests]",
   "conf": "high"
  },
  "CVE-2025-43495": {
@@ -4444,7 +4444,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in other; no setting changes it [The Networking process sandbox should inherit network access from the UI process]",
+  "why": "Logic/policy/privacy fix in other; no setting changes it [The Networking process sandbox should inherit network access from the UI process]",
   "conf": "high"
  },
  "CVE-2025-43501": {
@@ -4465,7 +4465,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in other; vulnerable code stays reachable, level 3+ only removes the JIT region [[WTF] Check size in WTF::HashTable::expand]",
+  "why": "Memory bug in other; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[WTF] Check size in WTF::HashTable::expand]",
   "conf": "high"
  },
  "CVE-2025-43511": {
@@ -4487,7 +4487,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [Web Inspector: adopt more smart pointers in InspectorAnimationAgent (part 2)]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Web Inspector: adopt more smart pointers in InspectorAnimationAgent (part 2)]",
   "conf": "high"
  },
  "CVE-2025-43529": {
@@ -4508,7 +4508,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] StoreBarrierInsertionPhase's escape should mark all transitively incoming values to phi]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] StoreBarrierInsertionPhase's escape should mark all transitively incoming values to phi]",
   "conf": "high"
  },
  "CVE-2025-43531": {
@@ -4531,7 +4531,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in other; vulnerable code stays reachable, level 3+ only removes the JIT region [[libpas] fix lock-free reads of the medium directory tuple table]",
+  "why": "Memory bug in other; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[libpas] fix lock-free reads of the medium directory tuple table]",
   "conf": "high"
  },
  "CVE-2025-43535": {
@@ -4576,7 +4576,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "the faulty records belong to compiled code; without the JavaScript compiler there are none [CodeBlock jettison should deref, rather than reset, StructureStubInfo]",
+  "why": "The affected records belong to JIT code, which does not exist without JIT [CodeBlock jettison should deref, rather than reset, StructureStubInfo]",
   "conf": "high"
  },
  "CVE-2025-43541": {
@@ -4597,7 +4597,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] DataViewGetByteLength resizable-array path is not setting OSR exit correctly]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] DataViewGetByteLength resizable-array path is not setting OSR exit correctly]",
   "conf": "high",
   "absent": "18.4",
   "absent_why": "no DataViewGetByteLength DFG node"
@@ -4620,7 +4620,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [Array Allocation Sinking Should Track Initialized Indicies]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [Array Allocation Sinking Should Track Initialized Indicies]",
   "conf": "high",
   "absent": "18.5",
   "absent_why": "no NewArrayWithButterfly/NewArrayWithConstantSize sinking in dfg/"
@@ -4639,7 +4639,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "fix commit not found; a leak that no setting is known to stop",
+  "why": "Fix commit not found; a leak that no setting is known to stop",
   "conf": "low"
  },
  "CVE-2026-20608": {
@@ -4660,7 +4660,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] Don't set attributes on private fields when sealing/freezing]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Don't set attributes on private fields when sealing/freezing]",
   "conf": "high"
  },
  "CVE-2026-20635": {
@@ -4679,7 +4679,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-20636": {
@@ -4698,7 +4698,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-20643": {
@@ -4718,7 +4718,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [[Navigation API] intercept() wrongly succeeds for cross-subdomain navigations]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [[Navigation API] intercept() wrongly succeeds for cross-subdomain navigations]",
   "conf": "high",
   "absent": "17.3.1",
   "absent_why": "no Navigation.cpp; later off by default, but Apple listed a fix in 18.7.7"
@@ -4791,7 +4791,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "shared ArrayBuffer code, but the bug needs a WebAssembly memory, which is unavailable at 3+",
+  "why": "Shared ArrayBuffer code, but the bug needs a WebAssembly memory, which is unavailable at 3+",
   "conf": "medium",
   "absent": "26.0.1",
   "absent_why": "no refreshAfterMemoryGrow (checked in 26.0; 26.0.1 comes from the same branch)"
@@ -4813,7 +4813,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [Fix CSP bypass in sandboxed srcdoc iframes]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [Fix CSP bypass in sandboxed srcdoc iframes]",
   "conf": "high"
  },
  "CVE-2026-20676": {
@@ -4833,7 +4833,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [XMLSerializer.serializeToString leaks URLs used by web extensions]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [XMLSerializer.serializeToString leaks URLs used by web extensions]",
   "conf": "high"
  },
  "CVE-2026-20691": {
@@ -4856,7 +4856,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [The WebContent process should not start local files loads for files it cannot access]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [The WebContent process should not start local files loads for files it cannot access]",
   "conf": "high"
  },
  "CVE-2026-28847": {
@@ -4877,7 +4877,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "shared Yarr parser/interpreter code, still used when JIT is off [[JSC] YARR RegularExpression heap overflow - duplicate named capture groups]",
+  "why": "Shared Yarr parser/interpreter code, still used when JIT is off [[JSC] YARR RegularExpression heap overflow - duplicate named capture groups]",
   "conf": "high"
  },
  "CVE-2026-28857": {
@@ -4898,7 +4898,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] Snapshot span of TypedArrays in toSorted, toReversed, and with]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Snapshot span of TypedArrays in toSorted, toReversed, and with]",
   "conf": "high"
  },
  "CVE-2026-28859": {
@@ -4917,7 +4917,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "nothing that Hisn turns off touches it: the faulty code runs in the graphics process, not in the web page process",
+  "why": "No setting changes this: the vulnerable code runs in the graphics process, not in the web process",
   "conf": "high"
  },
  "CVE-2026-28861": {
@@ -4940,7 +4940,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [UserMessageHandler.postMessage should fail if called from another frame]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [UserMessageHandler.postMessage should fail if called from another frame]",
   "conf": "high"
  },
  "CVE-2026-28871": {
@@ -4964,7 +4964,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [Content served as video/mp2t can be loaded as html]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [Content served as video/mp2t can be loaded as html]",
   "conf": "high"
  },
  "CVE-2026-28883": {
@@ -4983,7 +4983,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-28901": {
@@ -5028,7 +5028,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] Use span's length in genericTypedArrayViewProtoFuncSortImpl]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Use span's length in genericTypedArrayViewProtoFuncSortImpl]",
   "conf": "high"
  },
  "CVE-2026-28903": {
@@ -5046,12 +5046,12 @@
    "WEB_WASM_OFF"
   ],
   "s": {
-   "1": "reduced",
-   "2": "reduced",
+   "1": "blocked",
+   "2": "blocked",
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "B3/Air optimizer; FTL and OMG are off at level 1, but the first WebAssembly compiler still uses Air [[JSC] Fix AirFixObviousSpills modeling of early defs]",
+  "why": "A step of the Air optimizer ignored registers that an instruction writes early. Only FTL and OMG run this step, and both are off at every level; the first WebAssembly compiler skips it (checked in the source of iOS 15.5 to 26.0)",
   "conf": "high"
  },
  "CVE-2026-28904": {
@@ -5078,7 +5078,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "shared Yarr parser/interpreter code, still used when JIT is off [[JSC] Make RegExp tolerant against excessive stress]",
+  "why": "Shared Yarr parser/interpreter code, still used when JIT is off [[JSC] Make RegExp tolerant against excessive stress]",
   "conf": "high"
  },
  "CVE-2026-28905": {
@@ -5099,7 +5099,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "bug lives in DFG/FTL allocation sinking/OSR even though the changed file is shared [[JSC] Fix incorrect handling of unwritten slots in operationPopulateObjectInOSR for PhantomNewArrayWithButterf]",
+  "why": "Bug lives in DFG/FTL allocation sinking/OSR even though the changed file is shared [[JSC] Fix incorrect handling of unwritten slots in operationPopulateObjectInOSR for PhantomNewArrayWithButterf]",
   "conf": "medium",
   "absent": "18.5",
   "absent_why": "no NewArrayWithButterfly/NewArrayWithConstantSize sinking in dfg/"
@@ -5121,7 +5121,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in policy; no setting changes it [Align ContentSecurityPolicySource::pathMatches() with CSP3 spec path matching algorithm]",
+  "why": "Logic/policy/privacy fix in policy; no setting changes it [Align ContentSecurityPolicySource::pathMatches() with CSP3 spec path matching algorithm]",
   "conf": "high"
  },
  "CVE-2026-28913": {
@@ -5184,7 +5184,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [Use-after-free in HTMLDialogElement::close]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Use-after-free in HTMLDialogElement::close]",
   "conf": "high"
  },
  "CVE-2026-28944": {
@@ -5257,7 +5257,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "commit adds only the test; bug is the WebAssembly IPInt stack check [[JSC] Add a test of WebAssembly IPInt stack check]",
+  "why": "Commit adds only the test; bug is the WebAssembly IPInt stack check [[JSC] Add a test of WebAssembly IPInt stack check]",
   "conf": "medium",
   "absent": "17.1",
   "absent_why": "no IPInt code; later tags have it switched off, but Apple fixed this in 18.7.9"
@@ -5281,7 +5281,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "two different fixes cite this bug id (style/inspector and DtlsTransport), so the component is ambiguous [Style resolver crash with Inspector attach]",
+  "why": "Two different fixes cite this bug id (style/inspector and DtlsTransport), so the component is ambiguous [Style resolver crash with Inspector attach]",
   "conf": "low"
  },
  "CVE-2026-28958": {
@@ -5300,7 +5300,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in policy; no setting changes it [Initiator-omitted samesite classification can lead to SameSite=Strict cookie cross-site leakage]",
+  "why": "Logic/policy/privacy fix in policy; no setting changes it [Initiator-omitted samesite classification can lead to SameSite=Strict cookie cross-site leakage]",
   "conf": "high"
  },
  "CVE-2026-28962": {
@@ -5323,7 +5323,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Missing validation for incoming file paths from web content process when attachment elements are enabled]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Missing validation for incoming file paths from web content process when attachment elements are enabled]",
   "conf": "high"
  },
  "CVE-2026-28971": {
@@ -5346,7 +5346,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [We should wait until we get a safe browsing response before proceeding with downloads]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [We should wait until we get a safe browsing response before proceeding with downloads]",
   "conf": "high"
  },
  "CVE-2026-28979": {
@@ -5365,7 +5365,7 @@
    "3": "none",
    "4": "reduced"
   },
-  "why": "fix commit not found; Apple names WebRTC, which is off at level 4",
+  "why": "Fix commit not found; Apple names WebRTC, which is off at level 4",
   "conf": "low"
  },
  "CVE-2026-28984": {
@@ -5386,7 +5386,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] Array rematerialization should know how to have a bad time]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] Array rematerialization should know how to have a bad time]",
   "conf": "high",
   "absent": "17.6.1",
   "absent_why": "no NewArrayWithButterfly/NewArrayWithConstantSize sinking in dfg/; still missing in 18.5, but Apple fixed it in 18.7.10"
@@ -5456,7 +5456,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in policy; no setting changes it [Fix CSP policy loss in blob: URL inheritance when page sends multiple CSP headers]",
+  "why": "Logic/policy/privacy fix in policy; no setting changes it [Fix CSP policy loss in blob: URL inheritance when page sends multiple CSP headers]",
   "conf": "high"
  },
  "CVE-2026-43663": {
@@ -5477,7 +5477,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] Use-after-free after Wasm memory grow via stale pointer folded by DFGConstantFoldingPhase]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] Use-after-free after Wasm memory grow via stale pointer folded by DFGConstantFoldingPhase]",
   "conf": "high"
  },
  "CVE-2026-43670": {
@@ -5526,7 +5526,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-43699": {
@@ -5545,7 +5545,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-43700": {
@@ -5593,7 +5593,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Compromised Web Content can use a navigation-response Download policy on a data: URL to write attacker-control]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Compromised Web Content can use a navigation-response Download policy on a data: URL to write attacker-control]",
   "conf": "high"
  },
  "CVE-2026-43704": {
@@ -5615,7 +5615,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in webkit-ipc/gpu-process; vulnerable code stays reachable, level 3+ only removes the JIT region [Extension WebContent process UAF via WebExtension port listener iterator invalidation.]",
+  "why": "Memory bug in webkit-ipc/gpu-process; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Extension WebContent process UAF via WebExtension port listener iterator invalidation.]",
   "conf": "high",
   "absent": "17.6.1",
   "absent_why": "no WebExtensionAPIDevToolsExtensionPanelCocoa.mm"
@@ -5638,7 +5638,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [[WebCore] TransformStream type confusion when Array.prototype[Symbol.iterator] is overridden]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[WebCore] TransformStream type confusion when Array.prototype[Symbol.iterator] is overridden]",
   "conf": "high",
   "absent": "16.5",
   "absent_why": "no TransformStream.cpp (it is in 16.6)"
@@ -5659,7 +5659,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-43708": {
@@ -5679,7 +5679,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [[cocoa] _setAllowOnlyPartitionedCookies may not be set on WebSocket requests]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [[cocoa] _setAllowOnlyPartitionedCookies may not be set on WebSocket requests]",
   "conf": "high"
  },
  "CVE-2026-43709": {
@@ -5751,7 +5751,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [Cross-Origin Iframe Can Read Clipboard via Top-Level User Interaction in Safari]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [Cross-Origin Iframe Can Read Clipboard via Top-Level User Interaction in Safari]",
   "conf": "high"
  },
  "CVE-2026-43715": {
@@ -5772,7 +5772,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [Use-after-free in CSSFontFace::setStatus via CSSFontFace::load]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Use-after-free in CSSFontFace::setStatus via CSSFontFace::load]",
   "conf": "high"
  },
  "CVE-2026-43716": {
@@ -5821,7 +5821,7 @@
    "3": "none",
    "4": "reduced"
   },
-  "why": "fix commit not found; Apple names WebRTC, which is off at level 4",
+  "why": "Fix commit not found; Apple names WebRTC, which is off at level 4",
   "conf": "low"
  },
  "CVE-2026-43718": {
@@ -5840,7 +5840,7 @@
    "3": "none",
    "4": "reduced"
   },
-  "why": "fix commit not found; Apple names WebRTC, which is off at level 4",
+  "why": "Fix commit not found; Apple names WebRTC, which is off at level 4",
   "conf": "low"
  },
  "CVE-2026-43720": {
@@ -5863,7 +5863,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [Crash in CanvasRenderingContext::deref after reentrant getContext()]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Crash in CanvasRenderingContext::deref after reentrant getContext()]",
   "conf": "high"
  },
  "CVE-2026-43721": {
@@ -5890,7 +5890,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Reject requestStorageAccess() without gesture should not synthesize user activation]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Reject requestStorageAccess() without gesture should not synthesize user activation]",
   "conf": "high"
  },
  "CVE-2026-43725": {
@@ -5912,7 +5912,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [Add scheme and cookie access validation to LoadImageForDecoding]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [Add scheme and cookie access validation to LoadImageForDecoding]",
   "conf": "high"
  },
  "CVE-2026-43726": {
@@ -5956,7 +5956,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [Heap use-after-free in ClipboardItemBindingsDataSource::clearItemTypeLoaders()]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Heap use-after-free in ClipboardItemBindingsDataSource::clearItemTypeLoaders()]",
   "conf": "high"
  },
  "CVE-2026-43731": {
@@ -5975,7 +5975,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "nothing that Hisn turns off touches it: the faulty code runs in the graphics process and is reached from a web page process that is already taken over [[CoreIPC][GPUProcess] UserMediaCaptureManagerProxy::startProducingData races prepareAudioDescription() against]",
+  "why": "No setting changes this: the vulnerable code runs in the graphics process and is reached from an already compromised web process [[CoreIPC][GPUProcess] UserMediaCaptureManagerProxy::startProducingData races prepareAudioDescription() against]",
   "conf": "high"
  },
  "CVE-2026-43732": {
@@ -6000,7 +6000,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [Remove blanket storage-root file path allow from blob access enforcement]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [Remove blanket storage-root file path allow from blob access enforcement]",
   "conf": "high"
  },
  "CVE-2026-43734": {
@@ -6023,7 +6023,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in media; vulnerable code stays reachable, level 3+ only removes the JIT region [MediaEngineSupportParameters is passed across a thread boundary without making an isolatedCopy().]",
+  "why": "Memory bug in media; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [MediaEngineSupportParameters is passed across a thread boundary without making an isolatedCopy().]",
   "conf": "high"
  },
  "CVE-2026-43735": {
@@ -6069,7 +6069,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only YarrJIT was fixed; the regexp interpreter is used when JIT is off [[YARR] Fix incorrect offset when reading pattern character for Unicode backreference in JIT]",
+  "why": "Only YarrJIT was fixed; the regexp interpreter is used when JIT is off [[YARR] Fix incorrect offset when reading pattern character for Unicode backreference in JIT]",
   "conf": "high",
   "absent": "17.6.1",
   "absent_why": "faulty readCharacter offset line missing"
@@ -6140,7 +6140,7 @@
    "3": "none",
    "4": "reduced"
   },
-  "why": "fix commit not found; Apple names WebRTC, which is off at level 4",
+  "why": "Fix commit not found; Apple names WebRTC, which is off at level 4",
   "conf": "low"
  },
  "CVE-2026-43794": {
@@ -6189,7 +6189,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug outside the switchable features; level 3+ only removes the JIT region [[WebCore] cross-container iterator dereference in AuthenticationExtensionsClientOutputs::fromCBOR]",
+  "why": "Memory bug outside the switchable features; level 3+ only removes the RWX JIT region [[WebCore] cross-container iterator dereference in AuthenticationExtensionsClientOutputs::fromCBOR]",
   "conf": "medium"
  },
  "CVE-2026-43804": {
@@ -6208,7 +6208,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in policy; no setting changes it [Popunder bypass via overlappping transient activations]",
+  "why": "Logic/policy/privacy fix in policy; no setting changes it [Popunder bypass via overlappping transient activations]",
   "conf": "high"
  },
  "CVE-2026-43821": {
@@ -6228,7 +6228,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [Restrict ability for Network process to load files from temp directory]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [Restrict ability for Network process to load files from temp directory]",
   "conf": "high"
  },
  "CVE-2026-64713": {
@@ -6248,7 +6248,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [LCP `renderTime` should have 4ms granularity]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [LCP `renderTime` should have 4ms granularity]",
   "conf": "high",
   "absent": "26.0.1",
   "absent_why": "no LargestContentfulPaintData.cpp (checked in 26.0; 26.0.1 comes from the same branch)"
@@ -6299,7 +6299,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "Only isPointInStroke of the 2D canvas gets there, and the fault needs a second thread. Without OffscreenCanvas in workers (off from level 2 on) there is none [PathCG::strokeContains() is not thread safe]",
+  "why": "Only isPointInStroke of the 2D canvas reaches the bug, and it needs a second thread, which requires OffscreenCanvas in workers (off from level 2) [PathCG::strokeContains() is not thread safe]",
   "conf": "high"
  },
  "CVE-2026-64719": {
@@ -6318,7 +6318,7 @@
    "3": "none",
    "4": "reduced"
   },
-  "why": "fix commit not found; Apple names WebRTC, which is off at level 4",
+  "why": "Fix commit not found; Apple names WebRTC, which is off at level 4",
   "conf": "low"
  },
  "CVE-2026-64728": {
@@ -6337,7 +6337,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in policy; no setting changes it [Srcdoc iframes bypass SameSite Strict and Lax cookies]",
+  "why": "Logic/policy/privacy fix in policy; no setting changes it [Srcdoc iframes bypass SameSite Strict and Lax cookies]",
   "conf": "high"
  },
  "CVE-2026-64730": {
@@ -6357,7 +6357,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in other; no setting changes it [Escape key no longer guarantees cancelling fullscreen (with keyboard lock) (311660)]",
+  "why": "Logic/policy/privacy fix in other; no setting changes it [Escape key no longer guarantees cancelling fullscreen (with keyboard lock) (311660)]",
   "conf": "high"
  },
  "CVE-2026-64753": {
@@ -6385,7 +6385,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in networking; no setting changes it [Remove ResourceRequest.m_cachePartition]",
+  "why": "Logic/policy/privacy fix in networking; no setting changes it [Remove ResourceRequest.m_cachePartition]",
   "conf": "high"
  },
  "CVE-2026-64757": {
@@ -6410,7 +6410,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] ScopedArgumentsTable ScopeOffset buffer should allocate from fastMalloc]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] ScopedArgumentsTable ScopeOffset buffer should allocate from fastMalloc]",
   "conf": "high"
  },
  "CVE-2026-64778": {
@@ -6427,7 +6427,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit History)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit History)",
   "conf": "low"
  },
  "CVE-2026-64779": {
@@ -6446,7 +6446,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit Storage)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit Storage)",
   "conf": "low"
  },
  "CVE-2026-64780": {
@@ -6491,7 +6491,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-64782": {
@@ -6511,7 +6511,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "race on RemoteVideoDecoderCallbacks timestamps (WebCodecs decode); known only from test PR 73433, fix commit not found",
+  "why": "Race on RemoteVideoDecoderCallbacks timestamps (WebCodecs decode); known only from test PR 73433, fix commit not found",
   "conf": "medium"
  },
  "CVE-2026-64783": {
@@ -6560,7 +6560,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [Handle overflows in UnlinkedMetadataTable::finalize().]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Handle overflows in UnlinkedMetadataTable::finalize().]",
   "conf": "high"
  },
  "CVE-2026-64787": {
@@ -6581,7 +6581,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [Use-after-free of Document in trustedTypeCompliantString]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Use-after-free of Document in trustedTypeCompliantString]",
   "conf": "high",
   "absent": "17.6.1",
   "absent_why": "no trustedTypeCompliantString; 18.x has it switched off, but Apple fixed this in 18.7.10"
@@ -6604,7 +6604,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] Pin upstream checks that DFG IRO range proofs rely on]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] Pin upstream checks that DFG IRO range proofs rely on]",
   "conf": "high"
  },
  "CVE-2026-65332": {
@@ -6707,7 +6707,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix touches optimizing-JIT and shared files [[JSC] Validate RegExps in DFG strength reduction phase]",
+  "why": "Fix touches optimizing-JIT and shared files [[JSC] Validate RegExps in DFG strength reduction phase]",
   "conf": "medium"
  },
  "CVE-2026-65336": {
@@ -6757,7 +6757,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in baseline; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] Do not attempt to link a CallLinkInfo after handleHostCall]",
+  "why": "Memory bug in baseline; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Do not attempt to link a CallLinkInfo after handleHostCall]",
   "conf": "high"
  },
  "CVE-2026-65338": {
@@ -6782,7 +6782,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [OSR Availability Fails to Invalidate Local Recoveries Across LoadVarargs]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [OSR Availability Fails to Invalidate Local Recoveries Across LoadVarargs]",
   "conf": "high"
  },
  "CVE-2026-65340": {
@@ -6803,7 +6803,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "bug is in YarrJIT code generation, which only runs with the JIT on [[JSC] YarrJIT non-BMP backtrack trampoline (L>F branch) does not add firstCharacterAdditionalReadSize to index]",
+  "why": "Bug is in YarrJIT code generation, which only runs with the JIT on [[JSC] YarrJIT non-BMP backtrack trampoline (L>F branch) does not add firstCharacterAdditionalReadSize to index]",
   "conf": "medium",
   "absent": "17.6.1",
   "absent_why": "no firstCharacterAdditionalReadSize in yarr/"
@@ -6826,7 +6826,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in svg; vulnerable code stays reachable, level 3+ only removes the JIT region [Clamp repeat count for SVG animation.]",
+  "why": "Memory bug in svg; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Clamp repeat count for SVG animation.]",
   "conf": "high"
  },
  "CVE-2026-65351": {
@@ -6845,7 +6845,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-65352": {
@@ -6868,7 +6868,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webrtc; no setting changes it [[cocoa] WebTransport is not marking connections]",
+  "why": "Logic/policy/privacy fix in webrtc; no setting changes it [[cocoa] WebTransport is not marking connections]",
   "conf": "high",
   "absent": "18.7.1",
   "absent_why": "WebTransportEnabled is false by default in 18.0, 18.4 and 18.5"
@@ -6919,7 +6919,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] TypedArray `[[Set]]` should check receiver before writing to typed array]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] TypedArray `[[Set]]` should check receiver before writing to typed array]",
   "conf": "high"
  },
  "CVE-2026-86898": {
@@ -6941,7 +6941,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [isQuarantinedAndNotUserApproved() should use the parsed file URL instead of re-parsing the path]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [isQuarantinedAndNotUserApproved() should use the parsed file URL instead of re-parsing the path]",
   "conf": "high"
  },
  "CVE-2026-86922": {
@@ -7058,7 +7058,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] UAF of JIT code: DFG/FTL DirectTailCall to a host function leaves the caller's CodeBlock unrooted during]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] UAF of JIT code: DFG/FTL DirectTailCall to a host function leaves the caller's CodeBlock unrooted during]",
   "conf": "high",
   "absent": "17.3.1",
   "absent_why": "no nativeFunction in direct calls"
@@ -7079,7 +7079,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-112615": {
@@ -7101,7 +7101,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [UAF in Style::Scope::createOrFindSharedShadowTreeResolver: then-getter rehash frees the pinned ensure bucket]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [UAF in Style::Scope::createOrFindSharedShadowTreeResolver: then-getter rehash frees the pinned ensure bucket]",
   "conf": "high"
  },
  "CVE-2026-112623": {
@@ -7149,7 +7149,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit JavaScript Bindings)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit JavaScript Bindings)",
   "conf": "low"
  },
  "CVE-2026-112637": {
@@ -7173,7 +7173,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in canvas; vulnerable code stays reachable, level 3+ only removes the JIT region [Make CanvasRenderingContext2DBase::FontProxy ref-counted]",
+  "why": "Memory bug in canvas; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Make CanvasRenderingContext2DBase::FontProxy ref-counted]",
   "conf": "high"
  },
  "CVE-2026-112639": {
@@ -7225,7 +7225,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [Ensure validity of FontRanges/GlyphPage references]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Ensure validity of FontRanges/GlyphPage references]",
   "conf": "high"
  },
  "CVE-2026-112651": {
@@ -7249,7 +7249,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [RuleSet::m_pageRules must own its StyleRulePage rules]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [RuleSet::m_pageRules must own its StyleRulePage rules]",
   "conf": "high"
  },
  "CVE-2026-112653": {
@@ -7273,7 +7273,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "the optimizing compiler leaves out a memory barrier; the interpreter and the first compiler never do [[JSC] Defer GC while operationNewArrayBuffer switches to slow-put array storage]",
+  "why": "The optimizing compiler omits a memory barrier; the interpreter and the baseline JIT do not [[JSC] Defer GC while operationNewArrayBuffer switches to slow-put array storage]",
   "conf": "high"
  },
  "CVE-2026-112654": {
@@ -7294,7 +7294,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [XMLDocumentParser::startElementNs() reads libxml2's input buffer after a microtask checkpoint can free it]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [XMLDocumentParser::startElementNs() reads libxml2's input buffer after a microtask checkpoint can free it]",
   "conf": "high"
  },
  "CVE-2026-112655": {
@@ -7316,7 +7316,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [[web-animations] ASan crash under `KeyframeEffect::getKeyframes()`]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[web-animations] ASan crash under `KeyframeEffect::getKeyframes()`]",
   "conf": "high"
  },
  "CVE-2026-112659": {
@@ -7342,7 +7342,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] Reallocate cloned tuple nodes' slots in DFG]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] Reallocate cloned tuple nodes' slots in DFG]",
   "conf": "high",
   "absent": "18.4",
   "absent_why": "no DFG loop unrolling"
@@ -7366,7 +7366,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [Use-after-free when recreating option::checkmark drops an anonymous block]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Use-after-free when recreating option::checkmark drops an anonymous block]",
   "conf": "high"
  },
  "CVE-2026-112669": {
@@ -7387,7 +7387,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in media; vulnerable code stays reachable, level 3+ only removes the JIT region [TOCTOU Race Condition in RemoteImageDecoderAVFProxy]",
+  "why": "Memory bug in media; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [TOCTOU Race Condition in RemoteImageDecoderAVFProxy]",
   "conf": "high"
  },
  "CVE-2026-112673": {
@@ -7415,7 +7415,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix touches both optimizing-JIT and shared JSC files [[JSC] GetByStatus::computeFor's prototype walk must not skip a base structure's non-reified static properties]",
+  "why": "Fix touches both optimizing-JIT and shared JSC files [[JSC] GetByStatus::computeFor's prototype walk must not skip a base structure's non-reified static properties]",
   "conf": "high"
  },
  "CVE-2026-112680": {
@@ -7459,7 +7459,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-112686": {
@@ -7480,7 +7480,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [Make Style::Calculation::ValueMap thread-safe]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Make Style::Calculation::ValueMap thread-safe]",
   "conf": "high"
  },
  "CVE-2026-112693": {
@@ -7499,7 +7499,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-112695": {
@@ -7543,7 +7543,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [CSSStyleSheet::forEachStyleScope: iterate through a copy of m_adoptingTreeScopes]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [CSSStyleSheet::forEachStyleScope: iterate through a copy of m_adoptingTreeScopes]",
   "conf": "high"
  },
  "CVE-2026-112699": {
@@ -7593,7 +7593,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [WebContent memory-safety failure in ReadableStream.tee()]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [WebContent memory-safety failure in ReadableStream.tee()]",
   "conf": "high",
   "absent": "16.5",
   "absent_why": "no TransformStream.cpp (it is in 16.6)"
@@ -7612,7 +7612,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit Process Model)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit Process Model)",
   "conf": "low"
  },
  "CVE-2026-113901": {
@@ -7687,7 +7687,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-113949": {
@@ -7713,7 +7713,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [ReadableStreamInternals.js exposes internal object, leading to type confusion]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [ReadableStreamInternals.js exposes internal object, leading to type confusion]",
   "conf": "high"
  },
  "CVE-2026-113952": {
@@ -7733,7 +7733,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in media; no setting changes it [WebM Playback should not be allowed in lockdown mode]",
+  "why": "Logic/policy/privacy fix in media; no setting changes it [WebM Playback should not be allowed in lockdown mode]",
   "conf": "high"
  },
  "CVE-2026-113955": {
@@ -7757,7 +7757,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in other; no setting changes it [[WebM player] Implement CORS checking]",
+  "why": "Logic/policy/privacy fix in other; no setting changes it [[WebM player] Implement CORS checking]",
   "conf": "high"
  },
  "CVE-2026-125350": {
@@ -7776,7 +7776,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (libxslt)",
+  "why": "Double free in libxslt. Web pages compile stylesheets through three libxslt functions, which Hisn blocks",
   "conf": "low"
  },
  "CVE-2026-132406": {
@@ -7797,7 +7797,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only YarrJIT was fixed; the regexp interpreter is used when JIT is off [[YARR] Fix off-by-one indexing after backtracking past a fixed width {n} character class]",
+  "why": "Only YarrJIT was fixed; the regexp interpreter is used when JIT is off [[YARR] Fix off-by-one indexing after backtracking past a fixed width {n} character class]",
   "conf": "high"
  },
  "CVE-2026-132408": {
@@ -7816,7 +7816,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-132411": {
@@ -7837,7 +7837,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] DFG inlined Array#sort should keep its pivot boxed]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] DFG inlined Array#sort should keep its pivot boxed]",
   "conf": "high",
   "absent": "26.0.1",
   "absent_why": "no handleArraySort (checked in 26.0; 26.0.1 comes from the same branch)"
@@ -7858,7 +7858,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-132452": {
@@ -7881,7 +7881,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [The WebContent process can obtain read access to images via the TranscodeChosenFiles message]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [The WebContent process can obtain read access to images via the TranscodeChosenFiles message]",
   "conf": "high"
  },
  "CVE-2026-132509": {
@@ -7903,7 +7903,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in svg; vulnerable code stays reachable, level 3+ only removes the JIT region [SMILTimeContainer::unschedule dereferences the result of HashMap::find() without checking for the end iterator]",
+  "why": "Memory bug in svg; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [SMILTimeContainer::unschedule dereferences the result of HashMap::find() without checking for the end iterator]",
   "conf": "high"
  },
  "CVE-2026-132512": {
@@ -7925,7 +7925,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [UserActionElementSet::hasFlag returns true even when the flag was never set]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [UserActionElementSet::hasFlag returns true even when the flag was never set]",
   "conf": "high"
  },
  "CVE-2026-132513": {
@@ -7965,7 +7965,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-132515": {
@@ -7987,7 +7987,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] Add missing isValid check in CloneDeserializerBase::readTerminalImpl]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Add missing isValid check in CloneDeserializerBase::readTerminalImpl]",
   "conf": "high"
  },
  "CVE-2026-132517": {
@@ -8009,7 +8009,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] Pre-invalidate captured-variable WatchpointSets in async module bodies]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Pre-invalidate captured-variable WatchpointSets in async module bodies]",
   "conf": "high"
  },
  "CVE-2026-132518": {
@@ -8060,7 +8060,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] Fix FTL for-in by-val on dictionaries that gain out-of-line properties]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] Fix FTL for-in by-val on dictionaries that gain out-of-line properties]",
   "conf": "high",
   "absent": "15.0",
   "absent_why": "hasNoOutOfLineProperties missing (it is in 15.1)"
@@ -8108,7 +8108,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit Storage)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit Storage)",
   "conf": "low"
  },
  "CVE-2026-132522": {
@@ -8131,7 +8131,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "a size limit for regular expressions was not enforced where DFG and FTL inline them (commit message); both compilers are off at every level [Remove an incomplete size quota enforcement.]",
+  "why": "A size limit for regular expressions was not enforced where DFG and FTL inline them (commit message); both compilers are off at every level [Remove an incomplete size quota enforcement.]",
   "conf": "high",
   "absent": "26.0.1",
   "absent_why": "no hasExceededCodeSizeLimit (checked in 26.0; 26.0.1 comes from the same branch)"
@@ -8154,7 +8154,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [[JSC] Keep HasOwnProperty's checks when reducing to EnumeratorHasOwnProperty]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] Keep HasOwnProperty's checks when reducing to EnumeratorHasOwnProperty]",
   "conf": "high",
   "absent": "26.0.1",
   "absent_why": "no EnumeratorHasOwnProperty in DFGStrengthReductionPhase.cpp (checked in 26.0; 26.0.1 comes from the same branch)"
@@ -8179,7 +8179,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "a race with the threads of the optimizing compilers DFG and FTL, which do not start [[JSC] Race between Structure::pin() and concurrent GetByStatus structure walk]",
+  "why": "A race with the threads of the optimizing compilers DFG and FTL, which do not start [[JSC] Race between Structure::pin() and concurrent GetByStatus structure walk]",
   "conf": "high"
  },
  "CVE-2026-145377": {
@@ -8201,7 +8201,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in css/layout; vulnerable code stays reachable, level 3+ only removes the JIT region [RenderLayer negative-z paint list re-entrancy UAF]",
+  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [RenderLayer negative-z paint list re-entrancy UAF]",
   "conf": "high"
  },
  "CVE-2026-145397": {
@@ -8245,7 +8245,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "only DFG/FTL code was fixed, and both tiers are off [Keep object check when constant folding Object.keys/Reflect.ownKeys]",
+  "why": "Only DFG/FTL code was fixed, and both tiers are off [Keep object check when constant folding Object.keys/Reflect.ownKeys]",
   "conf": "high"
  },
  "CVE-2026-145405": {
@@ -8293,7 +8293,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Web Archives may bypass TCC of some geolocation permission]",
+  "why": "Logic/policy/privacy fix in webkit-ipc/gpu-process; no setting changes it [Web Archives may bypass TCC of some geolocation permission]",
   "conf": "high"
  },
  "CVE-2026-145407": {
@@ -8315,7 +8315,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in jsc-runtime; vulnerable code stays reachable, level 3+ only removes the JIT region [[JSC] Reject bytecode streams too large for BytecodeIndex to address]",
+  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Reject bytecode streams too large for BytecodeIndex to address]",
   "conf": "high"
  },
  "CVE-2026-145409": {
@@ -8334,7 +8334,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2026-145410": {
@@ -8356,7 +8356,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "memory bug in dom; vulnerable code stays reachable, level 3+ only removes the JIT region [[web-animations] ASan crash under `WebAnimation::commitStyles()`]",
+  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[web-animations] ASan crash under `WebAnimation::commitStyles()`]",
   "conf": "high"
  },
  "CVE-2026-145416": {
@@ -8376,7 +8376,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [Preserve inherited embedder sandbox flags when an iframe's sandbox attribute is mutated]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [Preserve inherited embedder sandbox flags when an iframe's sandbox attribute is mutated]",
   "conf": "high"
  },
  "CVE-2026-145424": {
@@ -8401,7 +8401,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "logic/policy/privacy fix in dom; no setting changes it [Dynamic import()'s should fetch with crossorigin=anonymous by default]",
+  "why": "Logic/policy/privacy fix in dom; no setting changes it [Dynamic import()'s should fetch with crossorigin=anonymous by default]",
   "conf": "high"
  },
  "CVE-2026-145443": {
@@ -8418,7 +8418,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "fix commit not found; status is a conservative default from the advisory text (WebKit)",
+  "why": "Fix commit not found; status is a conservative default from the advisory text (WebKit)",
   "conf": "low"
  },
  "CVE-2023-32373": {
@@ -8438,7 +8438,7 @@
    "3": "repaired",
    "4": "repaired"
   },
-  "why": "Hisn keeps the animated element alive while WebKit writes the result into it, like Apple's fix. The cause is public and the effect is the same; it could not be tried against an attack",
+  "why": "Hisn retains the animated element while WebKit writes the result into it, like Apple's fix. The cause is public and the effect is the same; the bug itself was not triggered",
   "conf": "high"
  }
 }
