@@ -143,7 +143,7 @@ static NSString *lines(NSString *first, NSString *format) {
     list.opens = YES;
     list.tap = ^{ [weakSelf open:[[HisnReportController alloc] initWithAddedLevel:level]]; };
     NSString *source = [NSString stringWithFormat:HisnL(@"LV_SOURCE"), HisnIOS(m.version), _loaded ? HisnDay(_report.generated) : @"…"];
-    [sections addObject:[HisnSection header:HisnL(@"REPORT") footer:[@[HisnL(@"LV_NOTE"), source] componentsJoinedByString:@"\n\n"] rows:@[[self count:HisnStatusBlocked], [self count:HisnStatusRepaired], [self count:HisnStatusReduced], list]]];
+    [sections addObject:[HisnSection header:HisnL(@"REPORT") footer:[@[HisnL(@"LV_NOTE"), source] componentsJoinedByString:@"\n\n"] rows:@[[self count:HisnStatusBlocked], [self count:HisnStatusRepaired], [self count:HisnStatusReduced], [self count:HisnStatusGeneral], list]]];
     return sections;
 }
 @end

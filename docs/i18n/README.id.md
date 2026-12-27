@@ -20,11 +20,13 @@ Jumlah CVE yang dicakup Hisn di seluruh versi iOS yang didukung dan semua tingka
 
 | CVE yang dicakup | Diblokir atau di-patch | Dicakup dan pernah dieksploitasi |
 |:---:|:---:|:---:|
-| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
 CVE yang dicakup tetapi tidak diblokir atau di-patch akan dimitigasi.
+
+Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
 
 > [!IMPORTANT]
 > Hisn tidak menggantikan pembaruan iOS. Kerentanan kernel dan sebagian besar bug di layanan sistem tidak dapat diperbaiki lewat tweak.
@@ -88,8 +90,9 @@ Hapus Hisn di Sileo atau Zebra, lalu lakukan reboot userspace. Menghapusnya juga
 | Perubahan yang terasa | Tidak ada di situs biasa | Grafis 3D dan alat audio di situs web mati, AirDrop selalu bertanya, tanpa pemulihan dari komputer | App web sekitar 30% lebih lambat | Situs web tampak lebih sederhana |
 | CVE diblokir | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
 | CVE di-patch | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| CVE dimitigasi | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->62<!----> | <!--16.5:3:reduced-->100<!----> | <!--16.5:4:reduced-->144<!----> |
-| Dieksploitasi dalam serangan nyata: diblokir + di-patch + dimitigasi | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->6<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->8<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->8<!----> |
+| CVE dimitigasi | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
+| Dieksploitasi dalam serangan nyata: diblokir + di-patch + dimitigasi | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
 | Fitur web yang berfungsi, dari 24 yang diuji | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (15.4 tanpa Hisn)¹ | 15.4 | JIT sama dengan tingkat 1 | 10.5 | 8.8 |
 
@@ -114,7 +117,8 @@ Jumlah ini untuk iOS 16.5, yang tidak memiliki perbaikan Apple untuk <!--16.5:op
 |---|---|
 | Diblokir | Kode yang rentan tidak dapat dijangkau lewat jalur serangan yang dicakup Hisn, atau data yang cacat ditolak sebelum sampai ke sana |
 | Di-patch | Hisn memperbaiki bug di memori, di app, halaman web, dan sebagian besar layanan sistem. Layanan yang tidak memuat tweak tetap rentan |
-| Dimitigasi | Bug lebih sulit dieksploitasi, tetapi eksploitasi mungkin masih bisa terjadi. Di tingkat 3 dan 4, <!--16.5:3:general-->37<!----> di antaranya hanya dicakup oleh hardening umum (tanpa JIT, tanpa memori RWX) |
+| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
+| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 CVE-2024-23214 di-patch di tingkat 1 dan diblokir mulai tingkat 2.
 
@@ -142,7 +146,7 @@ Di versi yang didukung. **Laporan Kerentanan** di Pengaturan menampilkan CVE yan
 - Pemeriksaan gambar tidak berjalan di ekstensi app, misalnya ekstensi notifikasi dan berbagi milik WhatsApp, Telegram, dan Signal.
 - App yang masih memakai UIWebView atau membawa dekoder gambarnya sendiri tidak dicakup di bagian itu.
 - AirDrop: Hisn mem-patch bug sertifikat (CVE-2026-114015), tetapi tidak menambal metode kedua yang bisa dipakai pengirim tak dikenal, yang pada Desember 2026 belum ada perbaikannya dari Apple, dan Hisn tidak bisa membantu jika kunci AirDrop Anda sudah dicuri. Atur AirDrop ke Penerimaan Mati saat tidak Anda gunakan ([detail](../DESIGN.md#airdrop)).
-- CVE-2023-43000, yang dipakai Coruna di iOS 16.2 hingga 16.5.1, hanya dimitigasi, mulai tingkat 3.
+- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
 - Pemindaian hanya mencari jejak yang telah dipublikasikan. Hasil bersih tidak membuktikan bahwa perangkat tidak pernah disusupi.
 
 Hisn diuji dengan file biasa dan file cacat, bukan dengan eksploit sungguhan. Sebuah CVE dihitung sebagai belum diperbaiki jika versi iOS Anda tidak memiliki perbaikan Apple; Apple tidak memublikasikan sejak kapan suatu bug ada. Lihat [cara Hisn diuji](../TESTING.md).

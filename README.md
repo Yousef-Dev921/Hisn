@@ -20,11 +20,13 @@ How many CVEs Hisn covers across the supported iOS versions and protection level
 
 | CVEs covered | Blocked or patched | Covered and exploited in the wild |
 |:---:|:---:|:---:|
-| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
 The covered CVEs that are not blocked or patched are mitigated.
+
+Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
 
 > [!IMPORTANT]
 > Hisn does not replace iOS updates. Kernel vulnerabilities and most bugs in system services cannot be fixed from a tweak.
@@ -88,8 +90,9 @@ Remove Hisn in Sileo or Zebra, then reboot userspace. Removing it also switches 
 | Noticeable change | None on normal sites | 3D and audio tools on websites off, AirDrop always asks, no restoring from a computer | Web apps about 30% slower | Websites look simpler |
 | Blocked CVEs | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
 | Patched CVEs | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| Mitigated CVEs | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->62<!----> | <!--16.5:3:reduced-->100<!----> | <!--16.5:4:reduced-->144<!----> |
-| Exploited in the wild: blocked + patched + mitigated | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->6<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->8<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->8<!----> |
+| Mitigated CVEs | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
+| Exploited in the wild: blocked + patched + mitigated | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
 | Working web features, of 24 tested | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (15.4 without Hisn)¹ | 15.4 | same JIT as level 1 | 10.5 | 8.8 |
 
@@ -114,7 +117,8 @@ The counts are for iOS 16.5, which lacks Apple's fix for <!--16.5:open-->1639<!-
 |---|---|
 | Blocked | The vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected before it gets there |
 | Patched | Hisn corrects the bug in memory, in apps, web pages and most system services. Services that do not load tweaks stay vulnerable |
-| Mitigated | The bug is harder to exploit, but exploitation may still be possible. At levels 3 and 4, <!--16.5:3:general-->37<!----> of these are covered only by general hardening (no JIT, no RWX memory) |
+| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
+| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 CVE-2024-23214 is patched at level 1 and blocked from level 2.
 
@@ -142,7 +146,7 @@ On supported versions. **Vulnerability Report** in Settings shows the ones that 
 - The image checks do not run in app extensions, such as the notification and share extensions of WhatsApp, Telegram and Signal.
 - Apps that still use UIWebView or bring their own image decoders are not covered in those parts.
 - AirDrop: Hisn patches the certificate bug (CVE-2026-114015), but not a second method for unknown senders that had no fix from Apple in December 2026, and it cannot help if your AirDrop keys were already stolen. Set AirDrop to Receiving Off when you do not use it ([details](docs/DESIGN.md#airdrop)).
-- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is only mitigated, from level 3.
+- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
 - The scan looks for published traces only. A clean result does not prove that a device was never compromised.
 
 Hisn was tested with ordinary and malformed files, not with real exploits. A CVE counts as not fixed if your iOS version lacks Apple's fix; Apple does not publish when a bug was introduced. See [how Hisn was tested](docs/TESTING.md).

@@ -18,7 +18,7 @@ int HCmdAudit(BOOL json, BOOL all) {
     HLib libs = HInstalledLibs() & (safe ? HLibSettings : ~0ul); // those are settings of iOS
     NSSet *active = HActiveMitigations(eff, libs, os);
     NSDictionary *states = HMitigationStates(eff, libs, os);
-    NSArray *order = @[@"none", @"detect", @"reduced", @"repaired", @"blocked"];
+    NSArray *order = @[@"none", @"detect", @"general", @"reduced", @"repaired", @"blocked"];
     NSMutableDictionary<NSString *, NSMutableArray *> *groups = [NSMutableDictionary dictionary];
     for (NSString *s in order) groups[s] = [NSMutableArray array];
     NSUInteger open = 0, presumed = 0, fixed = 0, unknown = 0, absent = 0, exploited = 0;
@@ -58,6 +58,7 @@ int HCmdAudit(BOOL json, BOOL all) {
     if (unknown) HOut(@"%lu more have an unknown status in Apple's published data.", (unsigned long)unknown);
     if (missing) HOut(@"The database is incomplete: %lu Apple advisories are missing.", (unsigned long)missing);
     NSDictionary *title = @{@"none": @"Not covered (needs an iOS update)", @"detect": @"Detection only",
+                            @"general": @"General hardening only (not counted: nothing shows that it affects these)",
                             @"reduced": @"Mitigated (harder to exploit, not fixed)",
                             @"repaired": @"Patched (services that do not load tweaks stay vulnerable)", @"blocked": @"Blocked by the current settings"};
     for (NSString *s in order) {

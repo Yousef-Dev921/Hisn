@@ -20,11 +20,13 @@
 
 | 대응하는 CVE | 차단 또는 패치 | 대응하며 실제 악용된 CVE |
 |:---:|:---:|:---:|
-| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
 대응하는 CVE 중 차단하거나 패치하지 않는 것은 완화합니다.
+
+Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
 
 > [!IMPORTANT]
 > Hisn은 iOS 업데이트를 대신하지 않습니다. 커널 취약점과 대부분의 시스템 서비스 버그는 트윅으로 수정할 수 없습니다.
@@ -88,8 +90,9 @@ Sileo 또는 Zebra에서 Hisn을 제거한 다음 Userspace를 재시작합니�
 | 눈에 띄는 변화 | 일반 사이트에서는 없음 | 웹 사이트의 3D 및 오디오 도구 꺼짐, AirDrop이 항상 물음, 컴퓨터에서 복원 불가 | 웹 앱이 약 30% 느려짐 | 웹 사이트가 더 단순하게 보임 |
 | 차단된 CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
 | 패치된 CVE | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| 완화된 CVE | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->62<!----> | <!--16.5:3:reduced-->100<!----> | <!--16.5:4:reduced-->144<!----> |
-| 실제 공격에 악용됨: 차단됨 + 패치됨 + 완화됨 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->6<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->8<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->8<!----> |
+| 완화된 CVE | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
+| 실제 공격에 악용됨: 차단됨 + 패치됨 + 완화됨 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
 | 테스트한 웹 기능 24개 중 작동하는 수 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0(Hisn 없이 15.4)¹ | 15.4 | 수준 1과 같은 JIT | 10.5 | 8.8 |
 
@@ -114,7 +117,8 @@ Sileo 또는 Zebra에서 Hisn을 제거한 다음 Userspace를 재시작합니�
 |---|---|
 | 차단됨 | Hisn이 대응하는 공격 경로로는 취약한 코드에 도달할 수 없거나, 형식이 잘못된 데이터가 도달하기 전에 거부됩니다 |
 | 패치됨 | Hisn이 앱, 웹 페이지, 대부분의 시스템 서비스의 메모리에서 버그를 바로잡습니다. 트윅을 로드하지 않는 서비스는 여전히 취약합니다 |
-| 완화됨 | 버그를 악용하기 더 어려워지지만, 여전히 악용될 수 있습니다. 수준 3과 4에서 이 중 <!--16.5:3:general-->37<!---->개는 일반적인 강화 조치(JIT 없음, RWX 메모리 없음)로만 대응합니다 |
+| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
+| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 CVE-2024-23214는 수준 1에서는 패치되고 수준 2부터는 차단됩니다.
 
@@ -142,7 +146,7 @@ CVE-2024-23214는 수준 1에서는 패치되고 수준 2부터는 차단됩니�
 - 이미지 검사는 WhatsApp, Telegram, Signal의 알림 및 공유 확장 프로그램 같은 앱 확장 프로그램에서는 실행되지 않습니다.
 - 아직 UIWebView를 사용하거나 자체 이미지 디코더를 포함한 앱에서는 해당 부분에 대응하지 않습니다.
 - AirDrop: Hisn은 인증서 버그(CVE-2026-114015)를 패치하지만, 알 수 없는 발신자도 사용할 수 있는 두 번째 방법(2026년 12월 기준 Apple의 수정 없음)에는 대응하지 않으며, AirDrop 키를 이미 도난당한 경우에는 도움이 되지 않습니다. 사용하지 않을 때는 AirDrop을 ‘수신 끔’으로 설정하십시오([자세한 내용](../DESIGN.md#airdrop)).
-- Coruna가 iOS 16.2~16.5.1에서 사용한 CVE-2023-43000은 수준 3부터 완화만 됩니다.
+- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
 - 검사는 공개된 흔적만 찾습니다. 발견된 항목이 없더라도 기기가 한 번도 침해되지 않았다는 증거는 아닙니다.
 
 Hisn은 일반 파일과 형식이 잘못된 파일로 테스트했으며, 실제 익스플로잇으로는 테스트하지 않았습니다. 사용 중인 iOS 버전에 Apple의 수정이 없으면 해당 CVE는 수정되지 않은 것으로 계산합니다. Apple은 버그가 언제 생겼는지 공개하지 않습니다. [Hisn의 테스트 방법](../TESTING.md)을 참고하십시오.

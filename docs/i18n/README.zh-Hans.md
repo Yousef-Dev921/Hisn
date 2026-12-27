@@ -20,11 +20,13 @@
 
 | 覆盖的CVE | 已阻断或已修补 | 覆盖且已遭在野利用 |
 |:---:|:---:|:---:|
-| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
 覆盖的CVE中未被阻断或修补的，均已缓解。
+
+Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
 
 > [!IMPORTANT]
 > Hisn不能代替iOS更新。内核漏洞和系统服务中的大多数漏洞无法通过插件修复。
@@ -88,8 +90,9 @@ Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。
 | 可察觉的变化 | 普通网站无变化 | 网站上的3D和音频工具停用，隔空投送始终询问，无法通过电脑恢复备份 | 网页应用慢约30% | 网站外观更简单 |
 | 已阻断的CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
 | 已修补的CVE | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| 已缓解的CVE | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->62<!----> | <!--16.5:3:reduced-->100<!----> | <!--16.5:4:reduced-->144<!----> |
-| 已遭在野利用：已阻断 + 已修补 + 已缓解 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->6<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->8<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->8<!----> |
+| 已缓解的CVE | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
+| 已遭在野利用：已阻断 + 已修补 + 已缓解 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
 | 测试的24项网页功能中可用的项数 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0（未安装Hisn时为15.4）¹ | 15.4 | JIT与级别1相同 | 10.5 | 8.8 |
 
@@ -114,7 +117,8 @@ Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。
 |---|---|
 | 已阻断 | 无法通过Hisn覆盖的攻击路径触及存在漏洞的代码，或格式异常的数据在到达该代码之前就被拒绝 |
 | 已修补 | Hisn在App、网页和大多数系统服务的内存中修正错误。不加载插件的服务仍存在漏洞 |
-| 已缓解 | 漏洞更难被利用，但仍有可能被利用。在级别3和4，其中<!--16.5:3:general-->37<!---->个仅由通用加固覆盖（无JIT，无RWX内存） |
+| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
+| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 CVE-2024-23214在级别1为已修补，从级别2起为已阻断。
 
@@ -142,7 +146,7 @@ CVE-2024-23214在级别1为已修补，从级别2起为已阻断。
 - 图像检查不在App扩展中运行，例如WhatsApp、Telegram和Signal的通知扩展和共享扩展。
 - 仍在使用UIWebView或自带图像解码器的App，其相应部分不在覆盖范围内。
 - 隔空投送：Hisn修补了证书漏洞 (CVE-2026-114015)，但没有应对另一种陌生发送者也能使用的攻击手法（截至2026年12月Apple尚未修复）；如果你的隔空投送密钥已经被窃取，Hisn也无能为力。不使用隔空投送时，请将其设为“接收关闭”（[详情](../DESIGN.md#airdrop)）。
-- Coruna在iOS 16.2至16.5.1上使用的CVE-2023-43000仅能缓解，且从级别3起才有效。
+- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
 - 扫描仅查找已公开的痕迹。未发现痕迹并不能证明设备从未被入侵。
 
 Hisn使用正常文件和格式异常的文件进行了测试，未使用真实的漏洞利用程序。如果你的iOS版本缺少Apple的修复，相应的CVE即计为未修复；Apple不会公布漏洞是何时引入的。参见[Hisn是如何测试的](../TESTING.md)。

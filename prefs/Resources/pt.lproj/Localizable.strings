@@ -137,7 +137,7 @@
 "LV4_COST_5" = "Alguns sites modernos podem parecer incompletos, e fórmulas aparecem como texto simples";
 "LV4_COST_6" = "Sem Siri com o dispositivo bloqueado, e sem Visualização Hoje nem Busca na Tela Bloqueada";
 "LV4_COST_OLD" = "Fórmulas matemáticas em sites aparecem como texto simples";
-"LV_NOTE" = "Bloqueada: não é possível alcançar o código vulnerável pelo caminho de ataque que o Hisn cobre, ou os dados malformados são rejeitados antes. Com Patch: o Hisn corrige o bug na memória, exceto em alguns poucos serviços que não carregam tweaks. Mitigada: o bug é mais difícil de explorar, mas a exploração ainda pode ser possível.";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 "LV_SOURCE" = "Contagens para o %1$@ segundo o banco de dados de CVEs de %2$@.";
 "LV_MEASURED" = "Medido em um iPhone 14 com iOS 16.5.";
 "CLEAR_TITLE" = "Mudar de Nível?";
@@ -207,6 +207,7 @@
 "ST_BLOCKED" = "Bloqueada";
 "ST_REPAIRED" = "Com Patch";
 "ST_REDUCED" = "Mitigada";
+"ST_GENERAL" = "General Hardening";
 "ST_DETECT" = "Apenas Detecção";
 "ST_NONE" = "Não Coberta";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -239,6 +240,7 @@
 "VD_IMPACT" = "Impacto";
 "VD_FIXED" = "Corrigida no";
 "VD_REPAIRED" = "O Hisn corrige este bug na memória, nos seus apps e em serviços do iOS. Serviços que não carregam tweaks continuam vulneráveis.";
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "Explorada ativamente, segundo a Apple, a CISA ou relatórios publicados. Isso não significa que seu dispositivo foi atacado.";
 "VD_CAMPAIGN" = "Citada em relatórios sobre %@.";
 "VD_PRESUMED" = "Há correção listada apenas para uma versão principal mais nova. Presume-se que sua versão seja vulnerável, mas isso não está confirmado.";

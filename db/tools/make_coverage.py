@@ -29,7 +29,7 @@ REPORT = REPO + "/issues/new?template=version.yml"   # the form for a compatibil
 TESTED = "16.5"
 LEVELS = range(1, len(b.LEVELS) + 1)
 VERSIONS = ("15.4.1", "15.8.6", "16.5", "16.6.1", "17.0", "17.3.1", "18.7.1", "26.0.1")
-WORD = {"blocked": "Blocked", "repaired": "Patched", "reduced": "Mitigated", "detect": "Detection Only", "none": "–"}
+WORD = {"blocked": "Blocked", "repaired": "Patched", "reduced": "Mitigated", "general": "General hardening", "detect": "Detection Only", "none": "–"}
 RANK = {s: i for i, s in enumerate(b.STATUS)}
 # The pages linked at the top of each documentation page; the pages that are written by hand repeat that line.
 PAGES = (("CVE list", "COVERAGE.md"), ("Supported versions", "VERSIONS.md"), ("Design", "DESIGN.md"), ("Testing", "TESTING.md"), ("Adding a patch", "ADDING_A_FIX.md"), ("CVE database", "../db/README.md"))
@@ -62,7 +62,7 @@ MITIGATIONS = collections.OrderedDict([
     ("AIRDROP_ASK", ("AirDrop asks before every file", 2, "Apple's own setting is on, and the iPhone asked before accepting an image from a Mac with the same Apple Account. Not counted for any CVE")),
     ("LOCK_SCREEN_OFF", ("No Siri, Today View or Search on the Lock Screen", 4, "Apple's own two settings are off, the same as turning them off in Settings")),
     ("WEB_REGEX_JIT_OFF", ("JIT off: bugs in JIT code only", 3, "The web process has no RWX memory, so no JIT runs. Each of these bugs is in code that only a JIT runs or creates; the interpreter used instead does not have it")),
-    ("WEB_JIT_OFF", ("General hardening: no JIT and no RWX memory", 3, "The web process has no RWX memory. Exploits commonly use it, but it is not confirmed that each of these CVEs needs it")),
+    ("WEB_JIT_OFF", ("No JIT and no RWX memory", 3, "The web process has no RWX memory. Exploits commonly use it, but that shows nothing about a particular bug: unless there is evidence about the CVE, this counts only as general hardening")),
     ("SCAN_IOC", ("Traces only (`hisnctl scan`)", 1, "Not tested on a device with planted traces; the search for file paths and file hashes is tested on a Mac. Published domains and text markers are not searched")),
 ])
 
@@ -126,15 +126,10 @@ def three(n, x):
     return "%d / %d / %d (⚠️ %d / %d / %d)" % tuple(k[s] for k in (n, x) for s in ("blocked", "repaired", "reduced"))
 
 
-def general(c):
-    """Only the general hardening of level 3 applies, nothing specific to this CVE."""
-    return only_jit(c) and best(c) != "blocked"
-
-
 def proof(c, fix_known):
     if c["id"] in TESTED_CVES:
         return "Tested"
-    if best(c) == "detect" or general(c):
+    if best(c) in ("detect", "general"):
         return ""
     here = b.affected(c, TESTED) in ("open", "presumed-open")
     return "Patch active" if here and "repaired" in c["s"].values() else "Feature off" if here and best(c) == "blocked" else "Source" if c["id"] in fix_known else "Advisory"
@@ -144,7 +139,7 @@ _covered = {}
 
 
 def covered(db):
-    """CVEs with a status of their own on at least one supported version, mapped to the best one. Traces do not count."""
+    """CVEs with a status of their own on at least one supported version, mapped to the best one. Traces and general hardening do not count."""
     if not _covered:
         order = ("reduced", "repaired", "blocked")
         for c in db["cves"]:
@@ -155,9 +150,15 @@ def covered(db):
     return _covered
 
 
+def hardened(db):
+    """CVEs that have only general hardening, on at least one supported version and level. They are not covered."""
+    return {c["id"] for c in db["cves"] if c["id"] not in covered(db) and "general" in c["s"].values()
+            and any(status(c, l, v) == "general" for v in releases_of(db) if b.affected(c, v) in ("open", "presumed-open") for l in LEVELS)}
+
+
 def render(db):
-    cves, cover = db["cves"], covered(db)
-    handled = [c for c in cves if c["id"] in cover or best(c) == "detect"]
+    cves, cover, general = db["cves"], covered(db), hardened(db)
+    handled = [c for c in cves if c["id"] in cover or c["id"] in general or best(c) == "detect"]
     with open(os.path.join(b.DB, "webkit-evidence.json"), encoding="utf8") as f:
         fix_known = {cid for cid, e in json.load(f).items() if e["commit"]}   # the CVEs with a public WebKit fix commit
     w = []
@@ -165,11 +166,12 @@ def render(db):
     p(navigation("COVERAGE.md"))
     p("# CVE coverage\n")
     p("Generated from [`db/hisn-db.json`](../db/hisn-db.json) (%s) with `db/tools/make_coverage.py`. Do not edit manually.\n" % db["generated"])
-    p("The database has %d CVEs from %d Apple security advisories. Hisn covers %d of them on at least one supported iOS version and level: %d are blocked or patched, %d are mitigated (%d of these only by the general hardening of level 3). For %d more, only published traces can be detected. All others need an iOS update.\n" % (len(cves), len(db["sources"]), len(cover), sum(s != "reduced" for s in cover.values()), sum(s == "reduced" for s in cover.values()), sum(general(c) for c in cves if c["id"] in cover), sum(best(c) == "detect" for c in handled)))
+    p("The database has %d CVEs from %d Apple security advisories. Hisn covers %d of them on at least one supported iOS version and level: %d are blocked or patched, %d are mitigated. For %d more there is only general hardening, which is not counted: nothing shows that it affects them. For %d more, only published traces can be detected. All others need an iOS update.\n" % (len(cves), len(db["sources"]), len(cover), sum(s != "reduced" for s in cover.values()), sum(s == "reduced" for s in cover.values()), len(general), sum(best(c) == "detect" for c in handled)))
     p("| Status | Meaning |\n|---|---|")
     p("| Blocked | The vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected before it gets there |")
     p("| Patched | Hisn corrects the bug in memory in the apps and services that load tweaks. Other services stay vulnerable |")
-    p("| Mitigated | The bug is still there. Some attack paths are closed, or a technique that exploits commonly use is not available |")
+    p("| Mitigated | The bug is still there. Something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it |")
+    p("| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. Not counted as mitigated or covered |")
     p("| Detection Only | No protection. `hisnctl scan` looks for published traces of the exploit chains that used the CVE |")
     p("| ⚠️ | Exploited in the wild according to Apple, CISA or the published reports on Coruna, DarkSword and Triangulation |\n")
     p("| Evidence | Meaning |\n|---|---|")
@@ -178,7 +180,7 @@ def render(db):
     p("| Patch active | iOS %s is affected, and the patch was active on that iPhone. Valid data gave the same results as before. The bug itself was not triggered |" % TESTED)
     p("| Source | This CVE was not tested on a device. Based on Apple's advisory and WebKit's public fix commit |")
     p("| Advisory | This CVE was not tested on a device. Based on Apple's advisory; no fix commit is recorded |\n")
-    p("An empty cell means detection only, or only the general hardening: there is no evidence specific to this CVE.\n")
+    p("An empty cell means detection only, or only general hardening: there is no evidence that Hisn affects the bug.\n")
     p("No real exploit was used. For WebKit CVEs whose fix commit was found, the published source of iOS %s was searched for the vulnerable code; a CVE whose code is missing or disabled in this version is not counted for it.\n" % TESTED)
     p("## Totals by iOS version\n")
     p("| iOS | Not fixed by Apple | Exploited in the wild | Level 1: blocked / patched / mitigated | Level 2 | Level 3 | Level 4 |\n|---|---|---|---|---|---|---|")
@@ -188,15 +190,15 @@ def render(db):
         for l in LEVELS:
             n = collections.Counter(status(c, l, v) for c in on)
             x = collections.Counter(status(c, l, v) for c in on if c["exp"])
-            g = sum(general(c) and status(c, l, v) == "reduced" for c in on)
+            g = n["general"]
             cell.append(three(n, x) + (", %d general" % g if g else ""))
         p("| %s | %d | %d | %s |" % (v, len(on), sum(c["exp"] for c in on), " | ".join(cell)))
-    p("\n\"General\" is the part of the mitigated CVEs that only the general hardening of level 3 applies to.")
+    p("\n\"General\" counts the CVEs with general hardening only. They are not part of the mitigated count.")
     p("\nA CVE counts as not fixed if the version lacks Apple's fix. Apple does not publish when a bug was introduced, so an older version may not have it. Only iOS %s was tested on a device.\n" % TESTED)
     p("## CVEs by level\n")
     for l in LEVELS:
         p("### Level %d%s\n" % (l, "" if l == 1 else " adds"))
-        for want, name in (("blocked", "Blocked"), ("repaired", "Patched"), ("reduced", "Mitigated")):
+        for want, name in (("blocked", "Blocked"), ("repaired", "Patched"), ("reduced", "Mitigated"), ("general", "General hardening, not counted")):
             new = [c for c in handled if c["s"][str(l)] == want and (l == 1 or c["s"][str(l - 1)] != want)]
             if new:
                 p("**%s (%d):** %s\n" % (name, len(new), ", ".join(("⚠️ " if c["exp"] else "") + c["id"] for c in new)))
@@ -213,9 +215,9 @@ def render(db):
         for c in sorted(groups[m], key=lambda c: (not c["exp"], c["id"].split("-")[1], int(c["id"].split("-")[2]))):
             p("| %s | %s | %s | %s | %s | %s |" % (link(c), component(c), c["imp"], fixed(c), " | ".join(WORD[c["s"][l]] for l in b.LEVELS), proof(c, fix_known)))
         p("")
-    left = [c for c in cves if c["exp"] and best(c) in ("none", "detect") and b.affected(c, TESTED) in ("open", "presumed-open")]
+    left = [c for c in cves if c["exp"] and best(c) in ("none", "detect", "general") and b.affected(c, TESTED) in ("open", "presumed-open")]
     p("## Exploited in the wild and not covered on iOS %s\n" % TESTED)
-    p("Only an iOS update fixes these.\n")
+    p("Only an iOS update fixes these. General hardening, where there is some, is not counted.\n")
     p("| CVE | Component | Impact | Fixed in iOS |\n|---|---|---|---|")
     for c in left:
         p("| %s | %s | %s | %s |" % (link(c), c["c"], c["imp"], fixed(c)))
@@ -335,7 +337,7 @@ def render_versions(db):
         last = row
     p("\nReleases with the same counts as the one before are left out. `python3 db/tools/make_coverage.py --version 17.0` prints every CVE of a version; on a device, use `hisnctl audit --all`.\n")
     p("## CVEs exploited in the wild, by version\n")
-    p("fixed: fixed by Apple. **1** to **4**: blocked from this level. **P**: patched at every level. 1+ to 4+: mitigated from this level. no: not covered, needs an iOS update. ?: not stated by Apple. n/a: the vulnerable code is not in this version.\n")
+    p("fixed: fixed by Apple. **1** to **4**: blocked from this level. **P**: patched at every level. 1+ to 4+: mitigated from this level. general: only general hardening, not counted. no: not covered, needs an iOS update. ?: not stated by Apple. n/a: the vulnerable code is not in this version.\n")
     p("| CVE | Component | %s |\n|---|---|%s" % (" | ".join(VERSIONS), "---|" * len(VERSIONS)))
     for c in sorted((c for c in cves if c["exp"]), key=lambda c: (c["id"].split("-")[1], int(c["id"].split("-")[2]))):
         cells = []
@@ -343,7 +345,7 @@ def render_versions(db):
             a = b.affected(c, v)
             if a in ("open", "presumed-open"):
                 s = [status(c, l, v) for l in LEVELS]
-                cells.append("**%d**" % (s.index("blocked") + 1) if "blocked" in s else "**P**" if "repaired" in s else "%d+" % (s.index("reduced") + 1) if "reduced" in s else "no")
+                cells.append("**%d**" % (s.index("blocked") + 1) if "blocked" in s else "**P**" if "repaired" in s else "%d+" % (s.index("reduced") + 1) if "reduced" in s else "general" if "general" in s else "no")
             else:
                 cells.append({"fixed": "fixed", "absent": "n/a"}.get(a, "?"))
         if set(cells) != {"fixed"}:
@@ -388,7 +390,7 @@ def readme(text, db):
         else:
             v, level, want = m.group(1).split(":")
             only, want = want[0] == "x", want.removeprefix("x")  # "xblocked": only those exploited in the wild
-            n = sum((c["exp"] or not only) and general(c) and status(c, int(level), v) == "reduced" if want == "general" else bool(c["exp"] or not only) and status(c, int(level), v) == want for c in db["cves"] if b.affected(c, v) in ("open", "presumed-open"))
+            n = sum(bool(c["exp"] or not only) and status(c, int(level), v) == want for c in db["cves"] if b.affected(c, v) in ("open", "presumed-open"))
         return "<!--%s-->%d<!---->" % (m.group(1), n)
     return re.sub(r"<!--(total|x?covered|x?stopped|used:[1-4]:\w+|[\d.]+:x?open|[\d.]+:[1-4]:\w+)-->[^<]*<!---->", number, text)
 

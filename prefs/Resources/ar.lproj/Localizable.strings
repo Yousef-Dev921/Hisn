@@ -140,7 +140,7 @@
 "LV4_COST_5" = "قد تظهر بعض المواقع الحديثة ناقصة، وتظهر المعادلات كنص عادي";
 "LV4_COST_6" = "لا Siri عندما يكون الجهاز مقفلًا، ولا عرض اليوم أو البحث في شاشة القفل";
 "LV4_COST_OLD" = "تظهر المعادلات الرياضية في المواقع كنص عادي";
-"LV_NOTE" = "«محجوبة»: لا يمكن الوصول إلى الكود الذي فيه الثغرة عبر مسار الهجوم الذي يشمله حصن، أو تُرفض البيانات المشوّهة قبل أن تصل إليه. «مُصلحة»: يصحح حصن الخطأ في الذاكرة، إلا في خدمات قليلة لا تحمّل التويكات. «أصعب استغلالًا»: صار استغلالها أصعب، لكنه قد يبقى ممكنًا.";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 "LV_SOURCE" = "حُسبت الأعداد لنظام %1$@ من قاعدة بيانات الثغرات المؤرخة في %2$@.";
 "LV_MEASURED" = "أُجري القياس على iPhone 14 بنظام iOS 16.5.";
 "CLEAR_TITLE" = "هل تريد تغيير المستوى؟";
@@ -213,6 +213,7 @@
 "ST_BLOCKED" = "محجوبة";
 "ST_REPAIRED" = "مُصلحة";
 "ST_REDUCED" = "أصعب استغلالًا";
+"ST_GENERAL" = "General Hardening";
 "ST_DETECT" = "كشف فقط";
 "ST_NONE" = "غير مشمولة";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -246,6 +247,7 @@
 "VD_IMPACT" = "التأثير";
 "VD_FIXED" = "أُصلحت في";
 "VD_REPAIRED" = "يصحح حصن هذا الخطأ في الذاكرة، في تطبيقاتك وخدمات iOS. تبقى الثغرة في الخدمات التي لا تحمّل التويكات.";
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "استُغلت في هجمات حقيقية حسب Apple أو CISA أو تقارير منشورة. لا يعني هذا أن جهازك تعرّض لهجوم.";
 "VD_CAMPAIGN" = "مذكورة في تقارير عن: %@.";
 "VD_PRESUMED" = "الإصلاح مدرج لإصدار رئيسي أحدث فقط. يُفترض أن الثغرة موجودة في إصدارك، لكن هذا غير مؤكد.";

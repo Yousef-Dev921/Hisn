@@ -167,6 +167,7 @@
    "4": "reduced"
   },
   "why": "The camera state was wrong after a phone call interrupted the microphone during a WebRTC call. WebRTC is off at level 4",
+  "specific": "The fix commit changes how WebKit handles the camera when a WebRTC call is interrupted; WebRTC is off at level 4",
   "conf": "high"
  },
  "CVE-2022-26700": {
@@ -2344,6 +2345,7 @@
    "4": "reduced"
   },
   "why": "Part of the fixed code belongs to the baseline JIT, which still runs at levels 1 and 2. JIT is off from level 3, which leaves fewer ways to reach the bug",
+  "specific": "The fix commit changes code of the JavaScript compilers; JIT off removes it",
   "conf": "high"
  },
  "CVE-2024-27838": {
@@ -3041,6 +3043,7 @@
    "4": "blocked"
   },
   "why": "Public CVE record names ANGLE/GPU input validation; WebKit commit not found",
+  "specific": "The public CVE record names ANGLE, the engine behind WebGL, which is off in web pages from level 2",
   "conf": "medium"
  },
  "CVE-2025-14174": {
@@ -3060,6 +3063,7 @@
    "4": "blocked"
   },
   "why": "Public CVE record names ANGLE Metal out-of-bounds access; WebKit commit not found",
+  "specific": "The public CVE record names ANGLE Metal, the engine behind WebGL. From level 2 a page cannot use WebGL directly",
   "conf": "medium",
   "absent": "17.3.1",
   "absent_why": "the temporary buffer that is too small came with the ANGLE of iOS 17.4 (official fix: google/angle 95a32cb37edb)"
@@ -6708,6 +6712,7 @@
    "4": "reduced"
   },
   "why": "Fix touches optimizing-JIT and shared files [[JSC] Validate RegExps in DFG strength reduction phase]",
+  "specific": "The fix commit changes a DFG compiler phase; DFG is off at every level",
   "conf": "medium"
  },
  "CVE-2026-65336": {
@@ -7416,6 +7421,7 @@
    "4": "reduced"
   },
   "why": "Fix touches both optimizing-JIT and shared JSC files [[JSC] GetByStatus::computeFor's prototype walk must not skip a base structure's non-reified static properties]",
+  "specific": "The fix commit changes DFG compiler files; DFG is off at every level",
   "conf": "high"
  },
  "CVE-2026-112680": {

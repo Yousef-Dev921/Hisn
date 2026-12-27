@@ -137,7 +137,7 @@
 "LV4_COST_5" = "Некоторые современные сайты могут отображаться не полностью, а формулы показываются обычным текстом";
 "LV4_COST_6" = "Нет Siri на заблокированном устройстве, нет экрана «Сегодня» и поиска на экране блокировки";
 "LV4_COST_OLD" = "Математические формулы на сайтах показываются обычным текстом";
-"LV_NOTE" = "Заблокировано: до уязвимого кода нельзя добраться по тому пути атаки, который охватывает Hisn, либо некорректные данные отклоняются раньше. Пропатчено: Hisn исправляет ошибку в памяти везде, кроме нескольких служб, которые не загружают твики. Затруднено: использовать ошибку для атаки сложнее, но это всё еще может быть возможно.";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 "LV_SOURCE" = "Подсчет CVE по базе от %2$@ для %1$@.";
 "LV_MEASURED" = "Измерено на iPhone 14 с iOS 16.5.";
 "CLEAR_TITLE" = "Изменить уровень?";
@@ -207,6 +207,7 @@
 "ST_BLOCKED" = "Заблокировано";
 "ST_REPAIRED" = "Пропатчено";
 "ST_REDUCED" = "Затруднено";
+"ST_GENERAL" = "General Hardening";
 "ST_DETECT" = "Только обнаружение";
 "ST_NONE" = "Не охвачено";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -239,6 +240,7 @@
 "VD_IMPACT" = "Последствия";
 "VD_FIXED" = "Исправлено в";
 "VD_REPAIRED" = "Hisn исправляет эту ошибку в памяти, в ваших приложениях и в службах iOS. Службы, которые не загружают твики, остаются уязвимыми.";
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "По данным Apple, CISA или опубликованных отчетов, эта уязвимость использовалась в реальных атаках. Это не означает, что ваше устройство атаковали.";
 "VD_CAMPAIGN" = "Упоминается в отчетах по теме: %@.";
 "VD_PRESUMED" = "Исправление указано только для более новой основной версии. Предполагается, что ваша версия уязвима, но это не подтверждено.";

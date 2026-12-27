@@ -20,11 +20,13 @@ So viele CVEs deckt Hisn über alle unterstützten iOS-Versionen und Schutzstufe
 
 | Abgedeckte CVEs | Blockiert oder gepatcht | Abgedeckt und aktiv ausgenutzt |
 |:---:|:---:|:---:|
-| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
 Die abgedeckten CVEs, die weder blockiert noch gepatcht sind, sind abgeschwächt.
+
+Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
 
 > [!IMPORTANT]
 > Hisn ersetzt keine iOS-Updates. Schwachstellen im Kernel und die meisten Fehler in Systemdiensten lassen sich mit einem Tweak nicht beheben.
@@ -88,8 +90,9 @@ Entferne Hisn in Sileo oder Zebra und führe dann einen Userspace-Neustart durch
 | Spürbare Änderung | Keine auf normalen Websites | 3D- und Audio-Tools auf Websites aus, AirDrop fragt immer, kein Wiederherstellen von einem Computer | Web-Apps etwa 30 % langsamer | Websites sehen einfacher aus |
 | Blockierte CVEs | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
 | Gepatchte CVEs | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| Abgeschwächte CVEs | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->62<!----> | <!--16.5:3:reduced-->100<!----> | <!--16.5:4:reduced-->144<!----> |
-| Aktiv ausgenutzt: blockiert + gepatcht + abgeschwächt | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->6<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->8<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->8<!----> |
+| Abgeschwächte CVEs | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
+| Aktiv ausgenutzt: blockiert + gepatcht + abgeschwächt | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
 | Funktionierende Webfunktionen, von 24 getesteten | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (ohne Hisn: 15,4)¹ | 15,4 | gleicher JIT wie Stufe 1 | 10,5 | 8,8 |
 
@@ -114,7 +117,8 @@ Die Zahlen gelten für iOS 16.5. Dieser Version fehlt Apples Fix für <!--16.5:o
 |---|---|
 | Blockiert | Der anfällige Code ist über den Angriffsweg, den Hisn abdeckt, nicht erreichbar, oder fehlerhaft aufgebaute Daten werden vorher abgelehnt |
 | Gepatcht | Hisn korrigiert den Fehler im Arbeitsspeicher, in Apps, Webseiten und den meisten Systemdiensten. Dienste, die keine Tweaks laden, bleiben anfällig |
-| Abgeschwächt | Der Fehler ist schwerer auszunutzen, eine Ausnutzung ist aber eventuell weiterhin möglich. Auf den Stufen 3 und 4 sind <!--16.5:3:general-->37<!----> davon nur durch allgemeine Härtung abgedeckt (kein JIT, kein RWX-Speicher) |
+| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
+| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 CVE-2024-23214 ist auf Stufe 1 gepatcht und ab Stufe 2 blockiert.
 
@@ -142,7 +146,7 @@ Auf den unterstützten Versionen. Der **Schwachstellenbericht** in den Einstellu
 - Die Bildprüfungen laufen nicht in App-Erweiterungen, etwa in den Mitteilungs- und Teilen-Erweiterungen von WhatsApp, Telegram und Signal.
 - Apps, die noch UIWebView verwenden oder eigene Bilddecoder mitbringen, sind in diesen Teilen nicht abgedeckt.
 - AirDrop: Hisn patcht den Zertifikatfehler (CVE-2026-114015), aber nicht eine zweite Methode für unbekannte Absender, für die es von Apple im Dezember 2026 keinen Fix gab, und es kann nicht helfen, wenn deine AirDrop-Schlüssel bereits gestohlen wurden. Stelle AirDrop auf „Empfangen aus“, wenn du es nicht nutzt ([Details](../DESIGN.md#airdrop)).
-- CVE-2023-43000, von Coruna unter iOS 16.2 bis 16.5.1 genutzt, ist nur abgeschwächt, und zwar ab Stufe 3.
+- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
 - Der Scan sucht nur nach veröffentlichten Spuren. Ein Ergebnis ohne Funde beweist nicht, dass ein Gerät nie kompromittiert wurde.
 
 Hisn wurde mit normalen und fehlerhaft aufgebauten Dateien getestet, nicht mit echten Exploits. Eine CVE gilt als nicht behoben, wenn deiner iOS-Version Apples Fix fehlt. Apple veröffentlicht nicht, seit wann es einen Fehler gibt. Siehe [wie Hisn getestet wurde](../TESTING.md).

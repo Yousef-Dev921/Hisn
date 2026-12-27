@@ -137,7 +137,7 @@
 "LV4_COST_5" = "部分新式網站可能顯示不完整，數學公式會以純文字顯示";
 "LV4_COST_6" = "裝置鎖定時無法使用 Siri，鎖定畫面上無法使用「今天概覽」和搜尋";
 "LV4_COST_OLD" = "網站上的數學公式會以純文字顯示";
-"LV_NOTE" = "已阻擋：無法透過 Hisn 涵蓋的攻擊路徑觸及含有漏洞的程式碼，或格式異常的資料事先遭到拒絕。已修補：Hisn 在記憶體中修正錯誤，少數不載入插件的服務除外。已緩解：漏洞較難利用，但仍有可能遭到利用。";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 "LV_SOURCE" = "計數適用於 %1$@，依據 %2$@ 的 CVE 資料庫。";
 "LV_MEASURED" = "在搭載 iOS 16.5 的 iPhone 14 上測得。";
 "CLEAR_TITLE" = "要更改等級嗎？";
@@ -207,6 +207,7 @@
 "ST_BLOCKED" = "已阻擋";
 "ST_REPAIRED" = "已修補";
 "ST_REDUCED" = "已緩解";
+"ST_GENERAL" = "General Hardening";
 "ST_DETECT" = "僅能偵測";
 "ST_NONE" = "未涵蓋";
 "COUNT_ITEM" = "%1$@：%2$@";
@@ -239,6 +240,7 @@
 "VD_IMPACT" = "影響";
 "VD_FIXED" = "修正版本";
 "VD_REPAIRED" = "Hisn 在你的 App 和 iOS 服務的記憶體中修正此錯誤。不載入插件的服務仍有此漏洞。";
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "據 Apple、CISA 或公開報告指出，此漏洞已遭實際利用。這不代表你的裝置曾遭受攻擊。";
 "VD_CAMPAIGN" = "有關 %@ 的報告中曾提及此漏洞。";
 "VD_PRESUMED" = "僅在較新的主要版本中列有修正。推定你的版本含有此漏洞，但尚未獲得確認。";

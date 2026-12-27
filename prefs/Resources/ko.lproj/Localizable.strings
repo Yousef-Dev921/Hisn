@@ -137,7 +137,7 @@
 "LV4_COST_5" = "일부 최신 사이트가 불완전하게 보일 수 있고 수식은 일반 텍스트로 표시됩니다";
 "LV4_COST_6" = "기기가 잠긴 동안 Siri를 사용할 수 없고, 잠금 화면에서 오늘 보기와 검색을 사용할 수 없습니다";
 "LV4_COST_OLD" = "웹 사이트의 수식이 일반 텍스트로 표시됩니다";
-"LV_NOTE" = "차단됨: Hisn이 대응하는 공격 경로로는 취약한 코드에 도달할 수 없거나, 형식이 잘못된 데이터가 먼저 거부됩니다. 패치됨: Hisn이 메모리에서 버그를 바로잡습니다(트윅을 로드하지 않는 일부 서비스 제외). 완화됨: 버그를 악용하기 더 어려워지지만, 여전히 악용될 수 있습니다.";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 "LV_SOURCE" = "%1$@ 기준 개수이며, %2$@ CVE 데이터베이스에서 가져왔습니다.";
 "LV_MEASURED" = "iOS 16.5가 설치된 iPhone 14에서 측정했습니다.";
 "CLEAR_TITLE" = "수준을 변경하겠습니까?";
@@ -207,6 +207,7 @@
 "ST_BLOCKED" = "차단됨";
 "ST_REPAIRED" = "패치됨";
 "ST_REDUCED" = "완화됨";
+"ST_GENERAL" = "General Hardening";
 "ST_DETECT" = "탐지만 가능";
 "ST_NONE" = "미대응";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -239,6 +240,7 @@
 "VD_IMPACT" = "영향";
 "VD_FIXED" = "수정된 버전";
 "VD_REPAIRED" = "Hisn이 사용자의 앱과 iOS 서비스의 메모리에서 이 버그를 바로잡습니다. 트윅을 로드하지 않는 서비스는 여전히 취약합니다.";
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "Apple, CISA 또는 공개된 보고서에 따르면 실제 공격에 악용되었습니다. 사용자의 기기가 공격받았다는 의미는 아닙니다.";
 "VD_CAMPAIGN" = "%@에 관한 보고서에서 언급되었습니다.";
 "VD_PRESUMED" = "수정 사항이 더 새로운 메이저 버전에만 명시되어 있습니다. 사용 중인 버전도 취약한 것으로 추정되지만, 확인된 사실은 아닙니다.";

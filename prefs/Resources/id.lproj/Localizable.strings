@@ -137,7 +137,7 @@
 "LV4_COST_5" = "Beberapa situs modern mungkin tampak tidak lengkap, dan rumus matematika tampil sebagai teks biasa";
 "LV4_COST_6" = "Tanpa Siri saat perangkat terkunci, serta tanpa Tampilan Hari Ini dan Pencarian di Layar Terkunci";
 "LV4_COST_OLD" = "Rumus matematika di situs web tampil sebagai teks biasa";
-"LV_NOTE" = "Diblokir: kode yang rentan tidak dapat dijangkau lewat jalur serangan yang dicakup Hisn, atau data yang cacat ditolak lebih dulu. Di-patch: Hisn memperbaiki bug di memori, kecuali di beberapa layanan yang tidak memuat tweak. Dimitigasi: bug lebih sulit dieksploitasi, tetapi eksploitasi mungkin masih bisa terjadi.";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 "LV_SOURCE" = "Jumlah untuk %1$@ dari database CVE tanggal %2$@.";
 "LV_MEASURED" = "Diukur pada iPhone 14 dengan iOS 16.5.";
 "CLEAR_TITLE" = "Ubah Tingkat?";
@@ -207,6 +207,7 @@
 "ST_BLOCKED" = "Diblokir";
 "ST_REPAIRED" = "Di-patch";
 "ST_REDUCED" = "Dimitigasi";
+"ST_GENERAL" = "General Hardening";
 "ST_DETECT" = "Hanya Deteksi";
 "ST_NONE" = "Tidak Dicakup";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -239,6 +240,7 @@
 "VD_IMPACT" = "Dampak";
 "VD_FIXED" = "Diperbaiki di";
 "VD_REPAIRED" = "Hisn memperbaiki bug ini di memori, di app Anda dan di layanan iOS. Layanan yang tidak memuat tweak tetap rentan.";
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "Pernah dieksploitasi dalam serangan nyata menurut Apple, CISA, atau laporan yang sudah dipublikasikan. Ini tidak berarti perangkat Anda telah diserang.";
 "VD_CAMPAIGN" = "Disebut dalam laporan tentang %@.";
 "VD_PRESUMED" = "Perbaikan hanya tercantum untuk versi utama yang lebih baru. Versi Anda diduga rentan, tetapi ini belum dikonfirmasi.";

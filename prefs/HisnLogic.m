@@ -75,7 +75,7 @@ static NSArray<NSString *> *texts(NSArray *a) {
 }
 
 static HisnStatus parse(NSString *s) {
-    NSUInteger i = [@[@"blocked", @"repaired", @"reduced", @"detect"] indexOfObject:s];
+    NSUInteger i = [@[@"blocked", @"repaired", @"reduced", @"general", @"detect"] indexOfObject:s];
     return i == NSNotFound ? HisnStatusNone : (HisnStatus)i;
 }
 

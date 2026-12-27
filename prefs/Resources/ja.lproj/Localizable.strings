@@ -137,7 +137,7 @@
 "LV4_COST_5" = "最新の技術を使う一部のサイトは表示が不完全になることがあり、数式はプレーンテキストで表示されます";
 "LV4_COST_6" = "デバイスのロック中はSiriを使えず、ロック画面では今日の表示と検索も使えません";
 "LV4_COST_OLD" = "Webサイトの数式はプレーンテキストで表示されます";
-"LV_NOTE" = "ブロック済み：Hisnが対応する攻撃経路からは脆弱なコードに到達できないか、不正な形式のデータが事前に拒否されます。パッチ適用済み：Hisnがメモリ上でバグを修正します（Tweakを読み込まない一部のサービスを除く）。緩和済み：バグの悪用は難しくなりますが、悪用される可能性は残ります。";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 "LV_SOURCE" = "%1$@での件数です。%2$@付のCVEデータベースに基づきます。";
 "LV_MEASURED" = "iOS 16.5を搭載したiPhone 14で測定しました。";
 "CLEAR_TITLE" = "レベルを変更しますか？";
@@ -207,6 +207,7 @@
 "ST_BLOCKED" = "ブロック済み";
 "ST_REPAIRED" = "パッチ適用済み";
 "ST_REDUCED" = "緩和済み";
+"ST_GENERAL" = "General Hardening";
 "ST_DETECT" = "検出のみ";
 "ST_NONE" = "対象外";
 "COUNT_ITEM" = "%1$@：%2$@";
@@ -239,6 +240,7 @@
 "VD_IMPACT" = "影響";
 "VD_FIXED" = "修正バージョン";
 "VD_REPAIRED" = "Hisnは、お使いのAppとiOSサービスのメモリ上でこのバグを修正します。Tweakを読み込まないサービスは脆弱なままです。";
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "Apple、CISA、または公開されているレポートによると、実際に悪用されています。お使いのデバイスが攻撃されたことを意味するものではありません。";
 "VD_CAMPAIGN" = "%@に関するレポートで言及されています。";
 "VD_PRESUMED" = "修正は、より新しいメジャーバージョンにのみ記載されています。お使いのバージョンは脆弱であると推定されますが、確認されてはいません。";

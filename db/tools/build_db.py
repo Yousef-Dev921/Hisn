@@ -19,7 +19,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.dirname(HERE)
 LEVELS = "1234"  # HISN_LEVELS in shared/hisn_policy.h
-STATUS = ("none", "detect", "reduced", "repaired", "blocked")
+# `general`: a part or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated.
+STATUS = ("none", "detect", "general", "reduced", "repaired", "blocked")
 SURFACES = ("web", "image", "media", "font", "message", "kernel", "driver", "sandbox",
             "service", "app", "wireless", "physical", "other")
 MITS = ("WEB_JIT_OPT_OFF", "WEB_JIT_OFF", "WEB_WASM_OFF", "WEB_WEBGL_OFF", "WEB_WEBAUDIO_OFF",
@@ -234,16 +235,16 @@ def classify(cid, comp, impact, desc, surface, imp):
             # Web pages reach libxslt only with a compiled stylesheet, and Hisn blocks all three ways to compile one.
             m.append("WEB_XSLT_OFF"); up(1, "blocked")
         elif re.search(r"webrtc", text + comp, re.I):
-            m.append("WEB_WEBRTC_OFF"); up(4, "reduced")
+            m.append("WEB_WEBRTC_OFF"); up(4, "general")
         elif re.search(r"webgl|angle\b", text + " " + comp, re.I):
-            m.append("WEB_WEBGL_OFF"); up(2, "reduced")
+            m.append("WEB_WEBGL_OFF"); up(2, "general")
         elif re.search(r"web audio", text + comp, re.I):
-            m.append("WEB_WEBAUDIO_OFF"); up(2, "reduced")
+            m.append("WEB_WEBAUDIO_OFF"); up(2, "general")
         elif engine and not leak_only and (imp in ("Code execution", "Memory corruption") or MEM.search(desc)):
-            # JIT off removes the RWX region a memory bug needs; it does not remove the bug.
-            m.append("WEB_JIT_OFF"); up(3, "reduced")
+            # JIT off removes the RWX region that exploits commonly use; nothing here says that this bug needs it.
+            m.append("WEB_JIT_OFF"); up(3, "general")
             if re.search(r"\bjit\b|type confusion|javascriptcore", text + " " + comp, re.I):
-                m.insert(0, "WEB_JIT_OPT_OFF"); up(1, "reduced")
+                m.insert(0, "WEB_JIT_OPT_OFF"); up(1, "general")
             if re.search(r"webassembly|wasm", text, re.I):
                 m.append("WEB_WASM_OFF")
     elif cid in WEBP:
@@ -258,10 +259,11 @@ def classify(cid, comp, impact, desc, surface, imp):
             up(1, "reduced")
     elif re.fullmatch(r"model i/o|realitykit|arkit", comp, re.I) and not impact.startswith("An app"):
         # iOS opens 3D models from others in Quick Look only; Hisn blocks them there. Apps that read them stay exposed.
-        m.append("MODEL_PREVIEW_OFF"); up(2, "reduced")
+        m.append("MODEL_PREVIEW_OFF"); up(2, "general")   # Apple does not say that a preview reaches the bug
     elif re.search(r"physical access|lock ?screen|locked device", text, re.I) and (
             re.search(r"\bsiri\b", impact, re.I) or comp.lower() in ("siri", "spotlight")):
-        m.append("LOCK_SCREEN_OFF"); up(4, "reduced")
+        # Specific only where Apple names Siri, which is off then, as the way in.
+        m.append("LOCK_SCREEN_OFF"); up(4, "reduced" if re.search(r"\bsiri\b", impact, re.I) else "general")
     if SCANNED & set(CAMPAIGNS.get(cid, ())):
         m += ["SCAN_IOC", "SCAN_PROC"]
         up(1, "detect")
@@ -292,7 +294,9 @@ def fix_generic(rec):
 
 def apply_override(rec, o, name):
     """Evidence entries are always used, but low confidence or no fix commit caps them at
-    `reduced`. `repaired` is only for a CVE that a file in fixes/ corrects (test_db.py checks that). Manual overrides need high or medium confidence."""
+    `reduced`. `reduced` needs `specific`, a note on what shows that the closed path or removed technique affects this
+    bug; without it the status is `general`. `repaired` is only for a CVE that a file in fixes/ corrects (test_db.py
+    checks that). Manual overrides need high or medium confidence."""
     if not isinstance(o, dict) or o.get("conf") not in ("high", "medium", "low"):
         return False
     evidence = name == "webkit-evidence.json"
@@ -309,7 +313,11 @@ def apply_override(rec, o, name):
     if m is not None:
         rec["m"] = list(dict.fromkeys(m + [x for x in rec["m"] if x.startswith("SCAN_")]))
     if s:
-        rec["s"].update({k: "reduced" if cap and s[k] in ("blocked", "repaired") else s[k] for k in sorted(s)})
+        new = {k: "reduced" if cap and s[k] in ("blocked", "repaired") else s[k] for k in sorted(s)}
+        specific = o.get("specific")
+        if not (isinstance(specific, str) and specific.strip()):
+            new = {k: "general" if v == "reduced" else v for k, v in new.items()}
+        rec["s"].update(new)
     if o.get("surface") in SURFACES:
         rec["surface"] = o["surface"]
     fix_generic(rec)

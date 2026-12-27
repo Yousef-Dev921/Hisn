@@ -166,7 +166,7 @@
     // Tapping a status shows only that one; tapping it again shows all.
     NSMutableArray *statuses = [NSMutableArray array];
     for (HisnStatus s = 0; s < HisnStatusCount; s++) {
-        if (part && s >= HisnStatusDetect && !count[s]) continue;
+        if (part && s >= HisnStatusGeneral && !count[s]) continue;
         HisnRow *r = [HisnRow title:HisnStatusName(s) sub:nil value:HisnNumber(count[s])];
         r.symbol = HisnStatusSymbol(s);
         r.color = HisnStatusColor(s);
@@ -221,7 +221,7 @@
         NSString *name = HisnLatin([NSString stringWithFormat:@"%ld", (long)(y.year ?: HISN_FIRST_YEAR)]);
         if (!y.year) name = [NSString stringWithFormat:HisnL(@"RP_YEARS_BEFORE"), name];
         HisnRow *r = [HisnRow title:name sub:HisnCounts(count) value:HisnNumber((NSInteger)y.entries.count)];
-        count[HisnStatusNone] += count[HisnStatusDetect]; count[HisnStatusDetect] = 0; // the text names only what helps
+        count[HisnStatusNone] += count[HisnStatusGeneral] + count[HisnStatusDetect]; count[HisnStatusGeneral] = count[HisnStatusDetect] = 0; // the text names only what helps
         r.bar = HisnBarOf(count);
         r.opens = YES;
         r.tap = ^{ [weakSelf open:[[HisnReportController alloc] initWithEntries:y.entries title:name]]; };
@@ -266,13 +266,15 @@
     NSMutableArray *first = [NSMutableArray arrayWithObject:[self status:e.status title:HisnL(@"VD_STATUS")]];
     if (_planned) [first removeAllObjects];
     else if (causes.count) [first addObject:[HisnRow title:HisnL(@"VD_BY") sub:nil value:[causes componentsJoinedByString:@"\n"]]];
-    BOOL covered = NO;
+    BOOL covered = NO, general = e.status == HisnStatusGeneral;
     for (NSInteger l = 1; l <= HISN_LEVELS; l++) {
         HisnStatus s = [e statusAtLevel:l];
         covered |= s <= HisnStatusReduced;
+        general |= s == HisnStatusGeneral;
         [levels addObject:[self status:s title:HisnLevelName(l)]];
     }
     if (e.status == HisnStatusRepaired) [notes addObject:HisnL(@"VD_REPAIRED")];
+    if (general) [notes addObject:HisnL(@"VD_GENERAL")];
     if (e.exploited) [notes addObject:HisnL(@"VD_EXPLOITED")];
     NSMutableArray *names = [NSMutableArray array];
     for (NSString *c in e.campaigns) [names addObject:HisnLatin(@{@"coruna": @"Coruna", @"darksword": @"DarkSword", @"triangulation": @"Operation Triangulation"}[c] ?: c)];

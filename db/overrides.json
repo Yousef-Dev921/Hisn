@@ -10,6 +10,7 @@
    "4": "reduced"
   },
   "why": "BLASTPASS used Wallet pass attachments that iMessage processed by itself. Hisn stops the preview service from sending passes to BlastDoor (tested on iOS 16.5). A pass you open yourself is not covered",
+  "specific": "Citizen Lab and Project Zero describe passes that iMessage processed by itself; that preview is blocked",
   "aka": "BLASTPASS",
   "conf": "high"
  },
@@ -177,6 +178,7 @@
    "4": "reduced"
   },
   "why": "Web pages can no longer open PDF files as images. A PDF that the user opens is not covered",
+  "specific": "Apple names a crafted PDF file; web pages can no longer load a PDF as an image (iOS 16 and later)",
   "conf": "high"
  },
  "CVE-2026-112611": {
@@ -190,6 +192,7 @@
    "4": "reduced"
   },
   "why": "Web pages can no longer open PDF files as images. A PDF that the user opens is not covered",
+  "specific": "Apple names a crafted PDF file; web pages can no longer load a PDF as an image (iOS 16 and later)",
   "conf": "high"
  },
  "CVE-2026-112642": {
@@ -360,6 +363,7 @@
    "4": "reduced"
   },
   "why": "Received files are copied into the backup without being opened as databases, and triggers and views in other databases do not run. Apple's fix also limits which files are opened",
+  "specific": "Apple's fix limits the folders whose databases the backup opens; the patch does that for the folders of received files",
   "conf": "high"
  },
  "CVE-2024-44252": {
@@ -373,6 +377,7 @@
    "4": "reduced"
   },
   "why": "With the restore block on, a computer cannot restore a backup to the device. iCloud backups are not covered",
+  "specific": "Apple names restoring a backup as the way in; the restore block rejects a restore from a computer",
   "conf": "high"
  },
  "CVE-2024-44258": {
@@ -386,6 +391,7 @@
    "4": "reduced"
   },
   "why": "With the restore block on, a computer cannot restore a backup to the device. iCloud backups are not covered",
+  "specific": "Apple names restoring a backup as the way in; the restore block rejects a restore from a computer",
   "conf": "high"
  },
  "CVE-2024-54525": {
@@ -399,6 +405,7 @@
    "4": "reduced"
   },
   "why": "With the restore block on, a computer cannot restore a backup to the device. iCloud backups are not covered",
+  "specific": "Apple names restoring a backup as the way in; the restore block rejects a restore from a computer",
   "conf": "high"
  },
  "CVE-2025-24104": {
@@ -412,6 +419,7 @@
    "4": "reduced"
   },
   "why": "With the restore block on, a computer cannot restore a backup to the device. iCloud backups are not covered",
+  "specific": "Apple names restoring a backup as the way in; the restore block rejects a restore from a computer",
   "conf": "high"
  },
  "CVE-2025-43537": {
@@ -425,6 +433,7 @@
    "4": "reduced"
   },
   "why": "With the restore block on, a computer cannot restore a backup to the device. iCloud backups are not covered",
+  "specific": "Apple names restoring a backup as the way in; the restore block rejects a restore from a computer",
   "conf": "high"
  },
  "CVE-2023-32366": {
@@ -452,5 +461,49 @@
   },
   "why": "Hisn retains the history state for the duration of the call, like Apple's fix. Not tested on a device, because iOS 16.5 no longer has the vulnerable function",
   "conf": "high"
+ },
+ "CVE-2026-28940": {
+  "s": {
+   "1": "none",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "The reporter's advisory places this bug in the USD library. From level 2 iOS shows no preview of 3D files; apps that read them are not covered",
+  "specific": "ZDI-26-314 (the reporter) places the flaw in the USD library, which the blocked Quick Look previews use for USD files. ZDI describes macOS; the path was not tested on iOS",
+  "conf": "medium"
+ },
+ "CVE-2026-28941": {
+  "s": {
+   "1": "none",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "The reporter's advisory places this bug in the USD library. From level 2 iOS shows no preview of 3D files; apps that read them are not covered",
+  "specific": "ZDI-26-315 (the reporter) places the flaw in the USD library, which the blocked Quick Look previews use for USD files. ZDI describes macOS; the path was not tested on iOS",
+  "conf": "medium"
+ },
+ "CVE-2026-43729": {
+  "s": {
+   "1": "none",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "The reporter's advisory places this bug in the USD library. From level 2 iOS shows no preview of 3D files; apps that read them are not covered",
+  "specific": "ZDI-26-494 (the reporter) places the flaw in the USD library, which the blocked Quick Look previews use for USD files. ZDI describes macOS; the path was not tested on iOS",
+  "conf": "medium"
+ },
+ "CVE-2026-43733": {
+  "s": {
+   "1": "none",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
+  },
+  "why": "The reporter's advisory places this bug in the USD library. From level 2 iOS shows no preview of 3D files; apps that read them are not covered",
+  "specific": "ZDI-26-493 (the reporter) places the flaw in the USD library, which the blocked Quick Look previews use for USD files. ZDI describes macOS; the path was not tested on iOS",
+  "conf": "medium"
  }
 }

@@ -1,7 +1,7 @@
 # Contributing
 
 - Defensive work only. No exploit code, proofs of concept or links to them, also not in tests. Use test files that you made yourself and that are only malformed.
-- Do not claim more than the evidence shows. `blocked` needs evidence that the vulnerable code cannot be reached; if in doubt, use `reduced` or `none`. [docs/DESIGN.md](docs/DESIGN.md#status-of-a-cve) defines the terms.
+- Do not claim more than the evidence shows. `blocked` needs evidence that the vulnerable code cannot be reached, and `reduced` evidence that the closed path or removed technique affects this bug; if in doubt, use `general` or `none`. [docs/DESIGN.md](docs/DESIGN.md#status-of-a-cve) defines the terms.
 - A new protection needs a switch, a measured cost, a test that fails without it, a state that `hisnctl verify` can read, and a line in [docs/TESTING.md](docs/TESTING.md) with the device and iOS version it was tested on.
 - Prefer Apple's own switch over a hook, and a public function over a private one. If a symbol is missing, do nothing and report it.
 - No always-running daemons.

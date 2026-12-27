@@ -61,6 +61,7 @@ for c in db["cves"]:
         assert b.vkey(c["absent"]) and c.get("conf") in ("high", "medium"), "%s: `absent` needs `conf` high or medium in its entry" % cid
     if "conf" not in c and c["m"] != ["WEB_XSLT_OFF"]:
         assert "blocked" not in c["s"].values(), "%s: blocked needs an entry in webkit-evidence.json or overrides.json" % cid
+    assert "specific" not in c, "%s: `specific` stays in the evidence files; rebuild hisn-db.json" % cid
     traces = any(m.startswith("SCAN_") for m in c["m"])
     assert traces == bool(scanned & set(c.get("camp", ()))), "%s: traces count only for campaigns with entries in ioc.json, which has %s; rebuild hisn-db.json" % (cid, sorted(scanned))
     assert traces or "detect" not in c["s"].values(), "%s: detect without SCAN_IOC; correct its entry" % cid
@@ -90,11 +91,18 @@ if os.path.exists(ev_path):
         assert not e.get("bz") or index[cid].get("bz") in (None, e["bz"]), here + "Apple lists Bugzilla number %s, the entry has %s; correct `bz`" % (index[cid].get("bz"), e["bz"])
         weak = e["conf"] == "low" or not e.get("commit")
         want = {k: "reduced" if weak and v == "blocked" else v for k, v in e["s"].items()}
+        if not e.get("specific", "").strip():
+            want = {k: "general" if v == "reduced" else v for k, v in want.items()}
         if e["m"] == ["WEB_JIT_OFF"] and index[cid]["imp"].startswith("Crash") and "blocked" not in e["s"].values():
             want = {k: "none" for k in want}
         if "SCAN_IOC" in index[cid]["m"]:
             want = {k: "detect" if v == "none" else v for k, v in want.items()}
         assert index[cid]["s"] == want, here + "the entry means %s, but hisn-db.json has %s; rebuild it with build_db.py" % (want, index[cid]["s"])
+# "Mitigated" needs something about the CVE itself: a `specific` note, or one of the rules in classify() that has it
+notes = {cid for name, data in b.load_overrides() for cid, e in data.items() if str(e.get("specific") or "").strip()}
+for c in db["cves"]:
+    ruled = set(c["m"]) & {"IMG_VERIFY_WEBP", "IMG_VERIFY_DNG", "IMG_TYPE_ALLOWLIST", "LOCK_SCREEN_OFF"}
+    assert "reduced" not in c["s"].values() or c["id"] in notes or ruled, "%s: reduced without a `specific` note in its entry; use general" % c["id"]
 assert "presumed open" in db["note"], "NOTE in build_db.py must say that an earlier version is presumed open"
 
 # fixes/ in the library and in the database: same CVE, same first fixed versions, same first level

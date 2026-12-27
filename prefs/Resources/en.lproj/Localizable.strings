@@ -176,8 +176,8 @@
 "LV4_COST_5" = "Some modern sites may look incomplete, and math formulas show as plain text";
 "LV4_COST_6" = "No Siri while the device is locked, and no Today View or Search on the Lock Screen";
 "LV4_COST_OLD" = "Math formulas on websites show as plain text";
-/* Use the same words as ST_BLOCKED, ST_REPAIRED and ST_REDUCED. */
-"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: the bug is harder to exploit, but exploitation may still be possible.";
+/* Use the same words as ST_BLOCKED, ST_REPAIRED, ST_REDUCED and ST_GENERAL. */
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 /* %1$@ is "iOS 16.5", %2$@ is a date. */
 "LV_SOURCE" = "Counts for %1$@ from the CVE database dated %2$@.";
 "LV_MEASURED" = "Measured on an iPhone 14 with iOS 16.5.";
@@ -265,6 +265,8 @@
 "ST_REPAIRED" = "Patched";
 /* Status: harder to exploit, but still possible. */
 "ST_REDUCED" = "Mitigated";
+/* Status: a feature or a compiler is off, but nothing shows that this affects the CVE. Not protection. */
+"ST_GENERAL" = "General Hardening";
 /* Status: only traces of an attack can be found. */
 "ST_DETECT" = "Detection Only";
 /* Status: Hisn does nothing about this CVE. */
@@ -318,6 +320,8 @@
 /* iOS versions stand beside it. */
 "VD_FIXED" = "Fixed In";
 "VD_REPAIRED" = "Hisn corrects this bug in memory, in your apps and in iOS services. Services that do not load tweaks stay vulnerable.";
+/* Shown with the status General Hardening. */
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "Exploited in the wild according to Apple, CISA or published reports. This does not mean that your device was attacked.";
 /* %@ is a list of names of attack tools. */
 "VD_CAMPAIGN" = "Named in reports about %@.";

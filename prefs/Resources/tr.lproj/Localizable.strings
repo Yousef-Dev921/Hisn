@@ -137,7 +137,7 @@
 "LV4_COST_5" = "Bazı modern siteler eksik görünebilir ve matematik formülleri düz metin olarak gösterilir";
 "LV4_COST_6" = "Aygıt kilitliyken Siri yok, Kilitli Ekran'da Bugün Görüntüsü ve Arama yok";
 "LV4_COST_OLD" = "Sitelerdeki matematik formülleri düz metin olarak gösterilir";
-"LV_NOTE" = "Engellendi: güvenlik açığı bulunan koda Hisn'in kapsadığı saldırı yolundan ulaşılamaz veya bozuk biçimli veriler önceden reddedilir. Yamalandı: Hisn hatayı bellekte düzeltir; tweak yüklemeyen birkaç hizmet hariç. Zorlaştırıldı: hatanın istismar edilmesi daha zordur ancak yine de mümkün olabilir.";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 "LV_SOURCE" = "Sayılar %1$@ içindir ve %2$@ tarihli CVE veritabanından alınmıştır.";
 "LV_MEASURED" = "iOS 16.5 yüklü bir iPhone 14'te ölçüldü.";
 "CLEAR_TITLE" = "Düzey Değiştirilsin mi?";
@@ -207,6 +207,7 @@
 "ST_BLOCKED" = "Engellendi";
 "ST_REPAIRED" = "Yamalandı";
 "ST_REDUCED" = "Zorlaştırıldı";
+"ST_GENERAL" = "General Hardening";
 "ST_DETECT" = "Yalnızca Tespit";
 "ST_NONE" = "Kapsanmıyor";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -239,6 +240,7 @@
 "VD_IMPACT" = "Etki";
 "VD_FIXED" = "Düzeltildiği Sürüm";
 "VD_REPAIRED" = "Hisn bu hatayı uygulamalarınızda ve iOS hizmetlerinde bellekte düzeltir. Tweak yüklemeyen hizmetler savunmasız kalır.";
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "Apple'a, CISA'ya veya yayımlanmış raporlara göre gerçek saldırılarda kullanıldı. Bu, aygıtınıza saldırıldığı anlamına gelmez.";
 "VD_CAMPAIGN" = "%@ ile ilgili raporlarda adı geçiyor.";
 "VD_PRESUMED" = "Düzeltme yalnızca daha yeni bir ana sürüm için listelenmiş. Sürümünüzde de bu açığın olduğu varsayılıyor ancak bu doğrulanmadı.";

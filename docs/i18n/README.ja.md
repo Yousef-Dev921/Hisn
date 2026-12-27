@@ -20,11 +20,13 @@
 
 | 対象のCVE | ブロックまたはパッチ適用 | 対象のうち悪用確認済み |
 |:---:|:---:|:---:|
-| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
 対象のCVEのうち、ブロックもパッチ適用もされないものは緩和されます。
+
+Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
 
 > [!IMPORTANT]
 > HisnはiOSアップデートの代わりにはなりません。カーネルの脆弱性と、システムサービスのほとんどのバグは、Tweakでは修正できません。
@@ -88,8 +90,9 @@ SileoまたはZebraでHisnを削除してから、Userspaceを再起動します
 | 目立った変化 | 通常のサイトではなし | Webサイトの3Dとオーディオツールがオフ、AirDropは常に確認、コンピュータから復元不可 | Web Appが約30%遅くなる | Webサイトの見た目がシンプルになる |
 | ブロック済みのCVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
 | パッチ適用済みのCVE | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| 緩和済みのCVE | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->62<!----> | <!--16.5:3:reduced-->100<!----> | <!--16.5:4:reduced-->144<!----> |
-| 悪用確認済み：ブロック済み + パッチ適用済み + 緩和済み | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->6<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->8<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->8<!----> |
+| 緩和済みのCVE | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
+| 悪用確認済み：ブロック済み + パッチ適用済み + 緩和済み | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
 | テストした24のWeb機能のうち動作する数 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0（Hisnなしで15.4）¹ | 15.4 | JITはレベル1と同じ | 10.5 | 8.8 |
 
@@ -114,7 +117,8 @@ SileoまたはZebraでHisnを削除してから、Userspaceを再起動します
 |---|---|
 | ブロック済み | Hisnが対応する攻撃経路からは脆弱なコードに到達できないか、不正な形式のデータが到達前に拒否されます |
 | パッチ適用済み | App、Webページ、ほとんどのシステムサービスで、Hisnがメモリ上でバグを修正します。Tweakを読み込まないサービスは脆弱なままです |
-| 緩和済み | バグの悪用は難しくなりますが、悪用される可能性は残ります。レベル3と4では、このうち<!--16.5:3:general-->37<!---->件は全般的な強化（JITなし、RWXメモリなし）だけで対応しています |
+| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
+| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 CVE-2024-23214はレベル1ではパッチ適用済み、レベル2以上ではブロック済みです。
 
@@ -142,7 +146,7 @@ CVE-2024-23214はレベル1ではパッチ適用済み、レベル2以上では�
 - 画像の検査は、WhatsApp、Telegram、Signalの通知や共有の機能拡張など、Appの機能拡張の中では動作しません。
 - 今もUIWebViewを使っているAppや、独自の画像デコーダを持つAppでは、その部分は対象外です。
 - AirDrop：Hisnは証明書のバグ（CVE-2026-114015）にはパッチを適用しますが、見知らぬ送信者でも使える2つ目の手法（2026年12月の時点でAppleの修正なし）には対応していません。また、AirDropの鍵がすでに盗まれている場合は、防ぐことができません。使わないときは、AirDropを「受信しない」に設定してください（[詳細](../DESIGN.md#airdrop)）。
-- CorunaがiOS 16.2〜16.5.1で使用したCVE-2023-43000は、レベル3から緩和されるだけです。
+- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
 - スキャンが探すのは、公開されている痕跡だけです。何も検出されなくても、デバイスが一度も侵害されていないという証明にはなりません。
 
 Hisnのテストには通常のファイルと不正な形式のファイルを使い、実際のエクスプロイトは使っていません。お使いのiOSバージョンにAppleの修正がないCVEは、未修正として数えます。Appleは、バグがいつ生じたかを公表していません。詳しくは[Hisnのテスト方法](../TESTING.md)をご覧ください。

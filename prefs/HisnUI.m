@@ -95,8 +95,8 @@ void HisnOpenIssue(NSString *form, NSDictionary<NSString *, NSString *> *fields)
 
 NSString *HisnLevelName(NSInteger level) { return HisnL([NSString stringWithFormat:@"LEVEL_%ld", (long)level]); }
 
-NSString *HisnStatusName(HisnStatus s) { return HisnL(@[@"ST_BLOCKED", @"ST_REPAIRED", @"ST_REDUCED", @"ST_DETECT", @"ST_NONE"][(NSUInteger)s]); }
-NSString *HisnStatusSymbol(HisnStatus s) { return @[@"checkmark.circle.fill", @"wrench.fill", @"circle.lefthalf.filled", @"eye.fill", @"circle"][(NSUInteger)s]; }
+NSString *HisnStatusName(HisnStatus s) { return HisnL(@[@"ST_BLOCKED", @"ST_REPAIRED", @"ST_REDUCED", @"ST_GENERAL", @"ST_DETECT", @"ST_NONE"][(NSUInteger)s]); }
+NSString *HisnStatusSymbol(HisnStatus s) { return @[@"checkmark.circle.fill", @"wrench.fill", @"circle.lefthalf.filled", @"circle.dashed", @"eye.fill", @"circle"][(NSUInteger)s]; }
 UIColor *HisnStatusColor(HisnStatus s) { return s <= HisnStatusReduced ? UIColor.systemGreenColor : UIColor.secondaryLabelColor; }
 
 NSString *HisnAppName(NSString *name) {
@@ -169,7 +169,7 @@ NSArray<NSNumber *> *HisnBarOf(const NSInteger count[HisnStatusCount]) {
 - (CGSize)intrinsicContentSize { return CGSizeMake(UIViewNoIntrinsicMetric, 8); }
 - (void)setParts:(NSArray<NSNumber *> *)parts { _parts = [parts copy]; [self setNeedsDisplay]; }
 - (void)drawRect:(CGRect)__unused dirty {
-    NSArray *colors = @[UIColor.systemGreenColor, [UIColor.systemGreenColor colorWithAlphaComponent:0.7], [UIColor.systemGreenColor colorWithAlphaComponent:0.4], UIColor.systemGray2Color, UIColor.systemFillColor];
+    NSArray *colors = @[UIColor.systemGreenColor, [UIColor.systemGreenColor colorWithAlphaComponent:0.7], [UIColor.systemGreenColor colorWithAlphaComponent:0.4], UIColor.systemGray3Color, UIColor.systemGray2Color, UIColor.systemFillColor];
     CGFloat width = self.bounds.size.width, height = self.bounds.size.height, gap = 2, x = 0;
     double total = 0;
     NSUInteger used = 0;

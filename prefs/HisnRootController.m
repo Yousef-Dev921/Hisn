@@ -112,7 +112,7 @@
     for (HisnEntry *e in _report.entries) if (e.exploited) { count[e.status]++; total++; }
     if (!total) return row;
     row.sub = [NSString stringWithFormat:@"%@\n%@", [NSString stringWithFormat:HisnL(@"LV_EXPLOITED"), HisnNumber(total)], HisnCounts(count)];
-    count[HisnStatusNone] += count[HisnStatusDetect]; count[HisnStatusDetect] = 0; // the text names only what helps
+    count[HisnStatusNone] += count[HisnStatusGeneral] + count[HisnStatusDetect]; count[HisnStatusGeneral] = count[HisnStatusDetect] = 0; // the text names only what helps
     row.bar = HisnBarOf(count);
     return row;
 }

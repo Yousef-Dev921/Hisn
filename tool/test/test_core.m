@@ -73,6 +73,11 @@ int main(void) { @autoreleasepool {
     T([ST(jit, weaker, HLibAll, @"16.5") isEqual:@"reduced"] && [ST(jit, off, HLibAll, @"16.5") isEqual:@"none"] && [ST(jit, stronger, HLibAll, @"16.5") isEqual:@"blocked"]);
     NSDictionary *scan = @{@"m": @[@"SCAN_IOC"], @"s": @{@"1": @"detect", @"2": @"detect", @"3": @"detect", @"4": @"blocked"}};
     T([ST(scan, l1, HLibAll, @"16.5") isEqual:@"detect"] && [ST(scan, off, 0, @"16.5") isEqual:@"detect"]);
+    // general hardening is said only while the part it names is really off, and traces stay where nothing is
+    NSDictionary *hard = @{@"m": @[@"WEB_JIT_OFF", @"SCAN_IOC"], @"s": @{@"1": @"detect", @"2": @"detect", @"3": @"general", @"4": @"general"}};
+    NSDictionary *plain = @{@"m": @[@"WEB_JIT_OFF"], @"s": @{@"1": @"none", @"2": @"none", @"3": @"general", @"4": @"general"}};
+    T([ST(hard, l1, HLibAll, @"16.5") isEqual:@"detect"] && [ST(hard, l3, HLibAll, @"16.5") isEqual:@"general"] && [ST(hard, l3, HLibMedia, @"16.5") isEqual:@"detect"]);
+    T([ST(plain, l1, HLibAll, @"16.5") isEqual:@"none"] && [ST(plain, l3, HLibAll, @"16.5") isEqual:@"general"] && [ST(plain, l3, HLibMedia, @"16.5") isEqual:@"none"] && [ST(plain, off, HLibAll, @"16.5") isEqual:@"none"]);
     // ids without an implementation must never look like protection
     T([ST((@{@"m": @[@"FONT_VERIFY_TTF"], @"s": @{@"1": @"reduced"}}), l1, HLibAll, @"16.5") isEqual:@"none"]);
     T([ST((@{@"m": @[@"MSG_ATTACH_GUARD", @"SCAN_IOC"], @"s": @{@"1": @"blocked"}}), l1, HLibAll, @"16.5") isEqual:@"detect"]);

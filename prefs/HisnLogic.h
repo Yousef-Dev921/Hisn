@@ -27,7 +27,8 @@ NSArray *HisnArray(id v);                              // empty, never nil
 NSString *HisnText(id v);                              // nil when empty
 NSInteger HisnInt(id v);                               // 0 when it is no number
 
-typedef NS_ENUM(NSInteger, HisnStatus) { HisnStatusBlocked, HisnStatusRepaired, HisnStatusReduced, HisnStatusDetect, HisnStatusNone, HisnStatusCount };
+// Only the statuses up to Reduced are counted as protection. General: a part or a compiler is off, but nothing shows that this affects the CVE.
+typedef NS_ENUM(NSInteger, HisnStatus) { HisnStatusBlocked, HisnStatusRepaired, HisnStatusReduced, HisnStatusGeneral, HisnStatusDetect, HisnStatusNone, HisnStatusCount };
 
 @interface HisnEntry : NSObject
 @property (nonatomic, copy) NSString *cveID, *component, *impact, *area, *fixedIn;

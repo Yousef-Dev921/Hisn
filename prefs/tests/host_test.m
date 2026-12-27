@@ -91,6 +91,12 @@ static void testVersionsAndReport(void) {
     e = [HisnReport reportWithDatabase:fix version:@"16.5" policy:HLevelDefaults(1) installed:HLibAll].entries[0];
     CHECK(e.status == HisnStatusRepaired && [e.component isEqual:@"boringssl (AirDrop)"] && [e.causes isEqual:@[@"net.tls_leaf"]] && [e isAddedByLevel:1] && ![e isAddedByLevel:2]);
     CHECK(HisnStatusBlocked < HisnStatusRepaired && HisnStatusRepaired < HisnStatusReduced);
+    CHECK(HisnStatusReduced < HisnStatusGeneral && HisnStatusGeneral < HisnStatusDetect);
+    // General hardening is shown under its own name and never counts as covered.
+    NSDictionary *hard = @{@"cves": @[@{@"id": @"CVE-2026-2", @"fix": @{@"17": @"17.7"}, @"m": @[@"WEB_JIT_OFF"], @"s": @{@"1": @"none", @"2": @"none", @"3": @"general", @"4": @"general"}}]};
+    e = [HisnReport reportWithDatabase:hard version:@"16.5" policy:HLevelDefaults(3) installed:HLibAll].entries[0];
+    CHECK(e.status == HisnStatusGeneral && !e.causes.count && [e statusAtLevel:2] == HisnStatusNone && [e statusAtLevel:3] == HisnStatusGeneral);
+    CHECK(![e isAddedByLevel:3] && ![e isAddedByLevel:4]);
     // Without a library, or while nothing runs, nothing is closed.
     CHECK(find(report(HLevelDefaults(2), HLibAll & ~HLibMedia), @"CVE-2023-9").status == HisnStatusNone);
     CHECK(find(report(HLevelDefaults(3), HLibAll & ~HLibMedia), @"CVE-2023-2").status == HisnStatusBlocked);

@@ -20,11 +20,13 @@
 
 | 涵蓋的 CVE | 已阻擋或已修補 | 涵蓋且已遭實際利用 |
 |:---:|:---:|:---:|
-| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
 涵蓋的 CVE 中未被阻擋或修補的，均已緩解。
+
+Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
 
 > [!IMPORTANT]
 > Hisn 無法取代 iOS 更新。核心漏洞和系統服務中的大多數漏洞無法透過插件修正。
@@ -88,8 +90,9 @@ Hisn 需要具備 ElleKit 和 PreferenceLoader 的 rootless 越獄。
 | 可察覺的變化 | 一般網站沒有變化 | 網站上的 3D 和音訊工具停用，AirDrop 一律詢問，無法透過電腦回復備份 | 網頁 App 約慢 30% | 網站外觀較簡單 |
 | 已阻擋的 CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
 | 已修補的 CVE | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| 已緩解的 CVE | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->62<!----> | <!--16.5:3:reduced-->100<!----> | <!--16.5:4:reduced-->144<!----> |
-| 已遭實際利用：已阻擋 + 已修補 + 已緩解 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->6<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->8<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->8<!----> |
+| 已緩解的 CVE | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
+| 已遭實際利用：已阻擋 + 已修補 + 已緩解 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
 | 測試的 24 項網頁功能中可用的項數 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0（未安裝 Hisn 時為 15.4）¹ | 15.4 | JIT 與等級 1 相同 | 10.5 | 8.8 |
 
@@ -114,7 +117,8 @@ Hisn 需要具備 ElleKit 和 PreferenceLoader 的 rootless 越獄。
 |---|---|
 | 已阻擋 | 無法透過 Hisn 涵蓋的攻擊路徑觸及含有漏洞的程式碼，或格式異常的資料在到達該程式碼之前就遭到拒絕 |
 | 已修補 | Hisn 在 App、網頁和多數系統服務的記憶體中修正錯誤。不載入插件的服務仍有漏洞 |
-| 已緩解 | 漏洞較難利用，但仍有可能遭到利用。在等級 3 和 4，其中 <!--16.5:3:general-->37<!----> 個僅由通用強化措施涵蓋（無 JIT，無 RWX 記憶體） |
+| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
+| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 CVE-2024-23214 在等級 1 為已修補，從等級 2 起為已阻擋。
 
@@ -142,7 +146,7 @@ CVE-2024-23214 在等級 1 為已修補，從等級 2 起為已阻擋。
 - 影像檢查不會在 App 延伸功能中執行，例如 WhatsApp、Telegram 和 Signal 的通知與分享延伸功能。
 - 仍在使用 UIWebView 或自帶影像解碼器的 App，其相應部分不在涵蓋範圍內。
 - AirDrop：Hisn 修補了憑證漏洞（CVE-2026-114015），但沒有處理另一種陌生傳送者也能使用的攻擊手法（截至 2026 年 12 月 Apple 尚未修正）；如果你的 AirDrop 金鑰已經遭竊，Hisn 也無能為力。不使用 AirDrop 時，請設為「關閉接收」（[詳細資訊](../DESIGN.md#airdrop)）。
-- Coruna 在 iOS 16.2 至 16.5.1 上使用的 CVE-2023-43000 僅能緩解，且從等級 3 起才有效。
+- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
 - 掃描只會尋找已公開的跡象。未發現跡象並不能證明裝置從未遭到入侵。
 
 Hisn 使用正常檔案和格式異常的檔案進行了測試，未使用真實的漏洞攻擊程式。如果你的 iOS 版本缺少 Apple 的修正，相應的 CVE 即計為未修正；Apple 不會公布漏洞是何時引入的。請參閱 [Hisn 的測試方式](../TESTING.md)。

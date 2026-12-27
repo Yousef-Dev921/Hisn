@@ -137,7 +137,7 @@
 "LV4_COST_5" = "Manche modernen Websites erscheinen eventuell unvollständig, und mathematische Formeln werden als reiner Text angezeigt";
 "LV4_COST_6" = "Kein Siri bei gesperrtem Gerät sowie keine Ansicht „Heute“ und keine Suche auf dem Sperrbildschirm";
 "LV4_COST_OLD" = "Mathematische Formeln auf Websites erscheinen als reiner Text";
-"LV_NOTE" = "Blockiert: Der anfällige Code ist über den Angriffsweg, den Hisn abdeckt, nicht erreichbar, oder fehlerhaft aufgebaute Daten werden vorher abgelehnt. Gepatcht: Hisn korrigiert den Fehler im Arbeitsspeicher, außer in einigen wenigen Diensten, die keine Tweaks laden. Abgeschwächt: Der Fehler ist schwerer auszunutzen, eine Ausnutzung ist aber eventuell weiterhin möglich.";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 "LV_SOURCE" = "Zahlen für %1$@ aus der CVE-Datenbank vom %2$@.";
 "LV_MEASURED" = "Gemessen auf einem iPhone 14 mit iOS 16.5.";
 "CLEAR_TITLE" = "Stufe ändern?";
@@ -207,6 +207,7 @@
 "ST_BLOCKED" = "Blockiert";
 "ST_REPAIRED" = "Gepatcht";
 "ST_REDUCED" = "Abgeschwächt";
+"ST_GENERAL" = "General Hardening";
 "ST_DETECT" = "Nur Erkennung";
 "ST_NONE" = "Nicht abgedeckt";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -239,6 +240,7 @@
 "VD_IMPACT" = "Auswirkung";
 "VD_FIXED" = "Behoben in";
 "VD_REPAIRED" = "Hisn korrigiert diesen Fehler im Arbeitsspeicher, in deinen Apps und in iOS-Diensten. Dienste, die keine Tweaks laden, bleiben anfällig.";
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "Laut Apple, CISA oder veröffentlichten Berichten aktiv ausgenutzt. Das bedeutet nicht, dass dein Gerät angegriffen wurde.";
 "VD_CAMPAIGN" = "Genannt in Berichten über %@.";
 "VD_PRESUMED" = "Ein Fix ist nur für eine neuere Hauptversion aufgeführt. Es wird angenommen, dass deine Version anfällig ist, das ist aber nicht bestätigt.";

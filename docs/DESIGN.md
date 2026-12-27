@@ -68,7 +68,8 @@ An app that is already open keeps the settings it started with. `hisnctl restart
 |---|---|---|
 | `blocked` | Blocked | The vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected before it gets there |
 | `repaired` | Patched | Hisn corrects the bug in memory in every app and service that loads the patch. Services that do not load tweaks stay vulnerable |
-| `reduced` | Mitigated | Only some attack paths are covered, or a technique that exploits commonly use is not available. Where that is only the missing RWX memory of level 3, [COVERAGE.md](COVERAGE.md) counts it separately as general hardening |
+| `reduced` | Mitigated | Only some attack paths are covered, or a technique that the bug uses is not available. Something about the CVE has to show that this affects it |
+| `general` | General Hardening | A feature or a compiler is off, but nothing shows that this affects the bug, such as the missing RWX memory of level 3 for most WebKit bugs. Not counted as mitigated or covered |
 | `detect` | Detection Only | Only traces can be found |
 | `none` | Not Covered | Needs an iOS update |
 
@@ -114,7 +115,7 @@ Apple's sandbox profile for WebContent has more switches than the one that denie
 | CVE-2022-22620, history | The saved state is retained until the page has navigated | Web pages, up to iOS 15.3 |
 | CVE-2024-23214, WebGL | A change of the color space is ignored, so the drawing keeps the default colors | Web pages, iOS 16.4 to 17.2 |
 | CVE-2026-145459, backups | Files in folders for received files are copied like photos, and triggers and views in other databases do not run while they are copied | The backup service |
-| 3D models, dozens of CVEs | Quick Look returns "not supported" before it opens the file (from level 2; counted as mitigated) | Quick Look's two extensions for 3D files |
+| 3D models, dozens of CVEs | Quick Look returns "not supported" before it opens the file (from level 2; counted as general hardening, and as mitigated only where a source places the bug in the 3D file parsers) | Quick Look's two extensions for 3D files |
 
 All patches together take about 0.4 ms and 390 KB in an app, and 0.1 ms and 190 KB in a system service.
 

@@ -272,8 +272,9 @@ NSString *HEffectiveStatus(NSDictionary *cve, NSDictionary *policy, NSSet *activ
         if (l > level && [need isEqualToSet:neededAt(m, level)]) continue;
         id v = s[[NSString stringWithFormat:@"%ld", (long)l]];
         if ([v isEqual:@"detect"]) return v;
-        // Something that works on this iOS version must stand behind a claim of protection.
-        if (![@[@"blocked", @"repaired", @"reduced"] containsObject:v ?: @""] || [need isSubsetOfSet:alwaysAvailable()]) break;
+        // Something that works on this iOS version must stand behind a claim of protection. "general" claims none for
+        // the CVE, only that a part or a compiler is off, and that has to be true as well.
+        if (![@[@"blocked", @"repaired", @"reduced", @"general"] containsObject:v ?: @""] || [need isSubsetOfSet:alwaysAvailable()]) break;
         return v;
     }
     return [m intersectsSet:[NSSet setWithArray:@[@"SCAN_IOC", @"SCAN_PROC"]]] ? @"detect" : @"none";

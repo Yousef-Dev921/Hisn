@@ -137,7 +137,7 @@
 "LV4_COST_5" = "कुछ आधुनिक साइटें अधूरी दिख सकती हैं, और गणितीय सूत्र सादे टेक्स्ट में दिखते हैं";
 "LV4_COST_6" = "डिवाइस लॉक होने पर Siri नहीं, और लॉक स्क्रीन पर “आज” दृश्य या खोज नहीं";
 "LV4_COST_OLD" = "वेबसाइटों पर गणितीय सूत्र सादे टेक्स्ट में दिखते हैं";
-"LV_NOTE" = "ब्लॉक: Hisn जिस हमले के रास्ते को कवर करता है, उससे ख़ामी वाले कोड तक पहुँचा नहीं जा सकता, या ग़लत बनावट वाला डेटा पहले ही अस्वीकार हो जाता है। पैच: Hisn ख़ामी को मेमोरी में ठीक करता है, उन कुछ सेवाओं को छोड़कर जिनमें ट्वीक लोड नहीं होते। जोखिम घटा: ख़ामी का फ़ायदा उठाना कठिन हो जाता है, पर फिर भी मुमकिन हो सकता है।";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 "LV_SOURCE" = "यह गिनती %1$@ के लिए है और %2$@ के CVE डेटाबेस पर आधारित है।";
 "LV_MEASURED" = "iOS 16.5 वाले iPhone 14 पर मापा गया।";
 "CLEAR_TITLE" = "स्तर बदलें?";
@@ -207,6 +207,7 @@
 "ST_BLOCKED" = "ब्लॉक";
 "ST_REPAIRED" = "पैच";
 "ST_REDUCED" = "जोखिम घटा";
+"ST_GENERAL" = "General Hardening";
 "ST_DETECT" = "केवल पहचान";
 "ST_NONE" = "कवर नहीं";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -239,6 +240,7 @@
 "VD_IMPACT" = "प्रभाव";
 "VD_FIXED" = "सुधार वाला वर्शन";
 "VD_REPAIRED" = "Hisn आपके ऐप और iOS की सेवाओं में इस ख़ामी को मेमोरी में ठीक करता है। जिन सेवाओं में ट्वीक लोड नहीं होते, उनमें यह बनी रहती है।";
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "Apple, CISA या प्रकाशित रिपोर्टों के अनुसार असली हमलों में इस्तेमाल हुई। इसका मतलब यह नहीं कि आपके डिवाइस पर हमला हुआ है।";
 "VD_CAMPAIGN" = "%@ से जुड़ी रिपोर्टों में इसका ज़िक्र है।";
 "VD_PRESUMED" = "सुधार केवल किसी नए मुख्य वर्शन के लिए सूचीबद्ध है। माना जाता है कि यह ख़ामी आपके वर्शन में भी है, पर इसकी पुष्टि नहीं हुई है।";

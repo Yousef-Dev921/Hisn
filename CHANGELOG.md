@@ -10,6 +10,7 @@ Initial release for rootless jailbreaks on iOS 15.0 to 18.7.1 and 26.0 to 26.0.1
 - Patches for TLS certificates (CVE-2026-114015), Brotli (CVE-2026-111497), font rendering (CVE-2026-86950), iMessage (CVE-2025-43200) and USB Restricted Mode (CVE-2025-24200); on older versions also for WebKit animations (CVE-2023-32373), WebKit history (CVE-2022-22620) and the WebGL color space (CVE-2024-23214); and a partial patch for backups (CVE-2026-145459, mitigated).
 - From level 2: AirDrop asks before every file, 3D model previews are off, and restoring a backup from a computer is blocked until it is allowed. At level 4: no Siri, Today View or Search while the device is locked.
 - Vulnerability report with the status of each CVE from Apple's security advisories that the installed iOS version does not fix ([what Hisn covers](docs/COVERAGE.md)).
+- A CVE counts as mitigated only with evidence about that bug. Where a feature or a compiler is off but nothing shows that this affects it, it is shown as General hardening and not counted.
 - Security scan for published traces of the Coruna exploit kit and the DarkSword exploit chain, default passwords, SSH settings and file permissions.
 - Compatibility report to share what works on a device.
 - `hisnctl` command line tool, and settings in 16 languages.

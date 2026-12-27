@@ -299,10 +299,10 @@ libs
 grep -E '^\| [0-9.]+ \| [0-9]+ \| [0-9]+ \|' "$src/../docs/COVERAGE.md" >"$T/rows"; ok "audit: the table was found" '[ "$(wc -l <"$T/rows")" -ge 4 ]'
 while read -r _ v _ open _ exp _ rest; do for l in 1 2 3 4; do
   export HISN_OS="$v"; h level $l; symbols; hj audit
-  want="$(echo "$rest" | cut -d'|' -f$l | tr -dc '0-9 /' | awk '{print $1, $3, $5, $6, $8, $10}')"
+  want="$(echo "$rest" | cut -d'|' -f$l | tr -dc '0-9 /' | awk '{print $1, $3, $5, $6, $8, $10, $11+0}')"
   got="$(python3 -I -c 'import json, sys
 d = json.load(open(sys.argv[1])); g = d["groups"]; w = ("blocked", "repaired", "reduced")
-print(d["open"] + d["presumed_open"], d["exploited_and_not_fixed"], *(len(g[s]) for s in w), *(sum(c["exploited"] for c in g[s]) for s in w))' "$T/out")"
+print(d["open"] + d["presumed_open"], d["exploited_and_not_fixed"], *(len(g[s]) for s in w), *(sum(c["exploited"] for c in g[s]) for s in w), len(g["general"]))' "$T/out")"
   ok "audit: iOS $v level $l: the tool says $got, docs/COVERAGE.md $open $exp $want" '[ "$got" = "$open $exp $want" ]'
 done; done <"$T/rows"
 export HISN_OS=17.4; hj audit; ok "audit: every mitigation has its word" 'js "$T/out" "d[\"mitigations\"][\"WEB_WEBGL_OFF\"] == \"active\" and d[\"mitigations\"][\"IMG_TYPE_ALLOWLIST\"] == \"ios\""'
@@ -314,10 +314,11 @@ rm "$T/ldm"; hj audit; ok "audit: lockdown preference not set" 'js "$T/out" "d[\
 rm "$L/HisnFix.plist"; hj audit; ok "audit: a library without its filter is not loaded" 'js "$T/out" "d[\"mitigations\"][\"NET_TLS_LEAF\"] == \"library\""'
 symbols; export HISN_OS=17.0; sed -i '' /webGL2/d "$E/symbols.conf"; hj audit; ok "audit: from 17.0 one switch covers both WebGL versions, and iOS denies IOKit itself" 'js "$T/out" "d[\"mitigations\"][\"WEB_WEBGL_OFF\"] == d[\"mitigations\"][\"WEB_SANDBOX_IOKIT\"] == \"active\""'
 export HISN_OS=15.8.3; hj audit; ok "audit: iOS 15 has no IOKit switch, and WebGL has two" 'js "$T/out" "d[\"mitigations\"][\"WEB_WEBGL_OFF\"] == \"symbols\" and d[\"mitigations\"][\"WEB_SANDBOX_IOKIT\"] == \"ios\""'
-export HISN_OS=16.5; symbols; h audit; ok "audit: wording" 'grep -q "are not fixed in this iOS version" "$T/out" && ! grep -qi "are open" "$T/out" && grep -q "not present in this iOS version" "$T/out"'
+export HISN_OS=16.5; symbols; h level 3; h audit; ok "audit: general hardening has its own group and is not called mitigated" 'grep -q "^General hardening only (not counted" "$T/out" && grep -q "^Mitigated (harder to exploit, not fixed):" "$T/out"'
+h audit; ok "audit: wording" 'grep -q "are not fixed in this iOS version" "$T/out" && ! grep -qi "are open" "$T/out" && grep -q "not present in this iOS version" "$T/out"'
 h level 2; hj audit; ok "audit: AirDrop asks" 'js "$T/out" "d[\"mitigations\"][\"AIRDROP_ASK\"] == \"active\""'
 echo other >"$T/sharingd"; h level 2; hj audit; ok "audit: AirDrop has no such switch, so nothing is claimed" '[ $rc = 0 ] && js "$T/out" "d[\"mitigations\"][\"AIRDROP_ASK\"] != \"active\" and not [c for s in (\"blocked\", \"repaired\", \"reduced\") for c in d[\"groups\"][s] if c[\"mitigations\"] == [\"AIRDROP_ASK\"]]"'
-rm "$L"/*.dylib; h level 2; hj audit; ok "audit: nothing without the libraries" 'js "$T/out" "d[\"counts\"][\"blocked\"] == d[\"counts\"][\"repaired\"] == d[\"counts\"][\"reduced\"] == 0"'
+rm "$L"/*.dylib; h level 2; hj audit; ok "audit: nothing without the libraries" 'js "$T/out" "d[\"counts\"][\"blocked\"] == d[\"counts\"][\"repaired\"] == d[\"counts\"][\"reduced\"] == d[\"counts\"][\"general\"] == 0"'
 for t in '{"cves": []}' '{"cves": 5}' '{}' '{"cves": ['; do echo "$t" >"$db"; h audit; ok "audit: a database without entries is an error: $t" '[ $rc = 1 ] && grep -q "cannot load the database" "$T/out"'; done
 }
 

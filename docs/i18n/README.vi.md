@@ -20,11 +20,13 @@ Số CVE mà Hisn xử lý, tính trên mọi phiên bản iOS được hỗ tr�
 
 | CVE được xử lý | Được chặn hoặc vá | Được xử lý và đã bị khai thác |
 |:---:|:---:|:---:|
-| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
 Các CVE được xử lý mà không được chặn hoặc vá thì được giảm thiểu.
+
+Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
 
 > [!IMPORTANT]
 > Hisn không thay thế bản cập nhật iOS. Các lỗ hổng kernel và hầu hết lỗi trong dịch vụ hệ thống không thể sửa được bằng một tweak.
@@ -88,8 +90,9 @@ Gỡ Hisn trong Sileo hoặc Zebra, rồi khởi động lại userspace. Khi g�
 | Thay đổi rõ rệt | Không có trên các trang thông thường | Tắt đồ họa 3D và công cụ âm thanh trên trang web, AirDrop luôn hỏi, không khôi phục từ máy tính | Ứng dụng web chậm hơn khoảng 30% | Trang web trông đơn giản hơn |
 | CVE đã chặn | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
 | CVE đã vá | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| CVE đã giảm thiểu | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->62<!----> | <!--16.5:3:reduced-->100<!----> | <!--16.5:4:reduced-->144<!----> |
-| Đã bị khai thác trong thực tế: đã chặn + đã vá + đã giảm thiểu | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->6<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->8<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->8<!----> |
+| CVE đã giảm thiểu | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
+| Đã bị khai thác trong thực tế: đã chặn + đã vá + đã giảm thiểu | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
 | Tính năng web hoạt động, trong 24 tính năng đã thử nghiệm | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (15.4 khi không có Hisn)¹ | 15.4 | cùng JIT như mức 1 | 10.5 | 8.8 |
 
@@ -114,7 +117,8 @@ Số liệu áp dụng cho iOS 16.5, phiên bản chưa có bản sửa lỗi c�
 |---|---|
 | Đã chặn | Không thể tiếp cận mã có lỗ hổng qua đường tấn công mà Hisn xử lý, hoặc dữ liệu sai định dạng bị từ chối trước khi đến được đó |
 | Đã vá | Hisn sửa lỗi trong bộ nhớ, ở ứng dụng, trang web và hầu hết dịch vụ hệ thống. Các dịch vụ không nạp tweak vẫn có lỗ hổng |
-| Đã giảm thiểu | Lỗi khó bị khai thác hơn, nhưng vẫn có thể bị khai thác. Ở mức 3 và 4, <!--16.5:3:general-->37<!----> CVE trong số này chỉ được xử lý bằng biện pháp gia cố chung (không có JIT, không có bộ nhớ RWX) |
+| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
+| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 CVE-2024-23214 được vá ở mức 1 và bị chặn từ mức 2.
 
@@ -142,7 +146,7 @@ Trên các phiên bản được hỗ trợ. **Báo cáo lỗ hổng** trong Cà
 - Việc kiểm tra hình ảnh không chạy trong tiện ích mở rộng của ứng dụng, chẳng hạn tiện ích thông báo và chia sẻ của WhatsApp, Telegram và Signal.
 - Các ứng dụng vẫn dùng UIWebView hoặc mang theo bộ giải mã hình ảnh riêng không được bảo vệ ở những phần đó.
 - AirDrop: Hisn vá lỗi chứng chỉ (CVE-2026-114015), nhưng không vá cách thứ hai mà người gửi lạ có thể dùng, cách này đến tháng 12 năm 2026 vẫn chưa được Apple sửa, và Hisn không giúp được nếu khóa AirDrop của bạn đã bị đánh cắp. Hãy đặt AirDrop thành Không nhận khi bạn không dùng ([chi tiết](../DESIGN.md#airdrop)).
-- CVE-2023-43000, được Coruna dùng trên iOS 16.2 đến 16.5.1, chỉ được giảm thiểu, từ mức 3.
+- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
 - Tính năng quét chỉ tìm các dấu vết đã công bố. Kết quả sạch không chứng minh rằng thiết bị chưa từng bị xâm nhập.
 
 Hisn được thử nghiệm với các tệp thông thường và tệp sai định dạng, không phải với mã khai thác thật. Một CVE được tính là chưa sửa nếu phiên bản iOS của bạn chưa có bản sửa lỗi của Apple; Apple không công bố lỗi xuất hiện từ khi nào. Xem [Hisn được thử nghiệm thế nào](../TESTING.md).

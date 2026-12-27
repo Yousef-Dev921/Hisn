@@ -137,7 +137,7 @@
 "LV4_COST_5" = "Một số trang web hiện đại có thể hiển thị thiếu, và công thức toán hiện dưới dạng văn bản thuần";
 "LV4_COST_6" = "Không có Siri khi thiết bị đang khóa, không có chế độ xem Hôm nay và Tìm kiếm trên Màn hình khóa";
 "LV4_COST_OLD" = "Công thức toán trên trang web hiện dưới dạng văn bản thuần";
-"LV_NOTE" = "Đã chặn: không thể tiếp cận mã có lỗ hổng qua đường tấn công mà Hisn xử lý, hoặc dữ liệu sai định dạng bị từ chối trước. Đã vá: Hisn sửa lỗi trong bộ nhớ, trừ ở một vài dịch vụ không nạp tweak. Đã giảm thiểu: lỗi khó bị khai thác hơn, nhưng vẫn có thể bị khai thác.";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 "LV_SOURCE" = "Số liệu cho %1$@, theo cơ sở dữ liệu CVE ngày %2$@.";
 "LV_MEASURED" = "Được đo trên iPhone 14 chạy iOS 16.5.";
 "CLEAR_TITLE" = "Đổi mức bảo vệ?";
@@ -207,6 +207,7 @@
 "ST_BLOCKED" = "Đã chặn";
 "ST_REPAIRED" = "Đã vá";
 "ST_REDUCED" = "Đã giảm thiểu";
+"ST_GENERAL" = "General Hardening";
 "ST_DETECT" = "Chỉ phát hiện";
 "ST_NONE" = "Không xử lý";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -239,6 +240,7 @@
 "VD_IMPACT" = "Tác động";
 "VD_FIXED" = "Đã sửa trong";
 "VD_REPAIRED" = "Hisn sửa lỗi này trong bộ nhớ, ở các ứng dụng của bạn và các dịch vụ của iOS. Những dịch vụ không nạp tweak vẫn có lỗ hổng.";
+"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
 "VD_EXPLOITED" = "Đã bị khai thác trong thực tế theo Apple, CISA hoặc các báo cáo đã công bố. Điều này không có nghĩa là thiết bị của bạn đã bị tấn công.";
 "VD_CAMPAIGN" = "Được nêu trong các báo cáo về %@.";
 "VD_PRESUMED" = "Bản sửa lỗi chỉ được liệt kê cho một phiên bản chính mới hơn. Phiên bản của bạn được cho là có lỗ hổng, nhưng điều này chưa được xác nhận.";
