@@ -17,7 +17,7 @@ typedef enum {
     HISN_OK = 0,
     HISN_REJECT_WEBP_HUFFMAN,    // CVE-2023-4863: over-subscribed / incomplete VP8L prefix code
     HISN_REJECT_DNG_COMPONENTS,  // CVE-2025-43300: SamplesPerPixel > lossless-JPEG component count
-    HISN_REJECT_TTF_ADJUST,      // CVE-2023-41990: undocumented ADJUST opcodes 0x8F / 0x90
+    HISN_REJECT_TTF_ADJUST,      // CVE-2023-41990: Apple-only ADJUST (Kaspersky); opcodes 0x8F / 0x90 not confirmed from a source
     HISN_REJECT_LIMITS           // work budget exhausted: could not be fully checked
 } hisn_verdict;
 

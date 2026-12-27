@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "JIT của JavaScript bị tắt hoàn toàn. Nhiều mã khai thác trình duyệt phụ thuộc vào JIT";
 "LV2_GAIN_1" = "Đồ họa 3D (WebGL) bị tắt trong trang web. Các lỗi của WebGL từng bị khai thác trong thực tế";
 "LV2_GAIN_2" = "Liên kết không còn gửi được ping theo dõi trong nền";
-"LV2_GAIN_3" = "Không mở mô hình 3D từ tin nhắn, thư và trang web";
+"LV2_GAIN_3" = "Không mở mô hình 3D từ tin nhắn, thư và trang web (USDZ, Reality)";
 "LV2_GAIN_4" = "Không thể khôi phục bản sao lưu từ máy tính, nên không thể đưa bản sao lưu đã bị chỉnh sửa vào thiết bị của bạn";
 "LV2_GAIN_5" = "AirDrop hỏi trước mỗi tệp, kể cả khi bên gửi có vẻ là thiết bị của chính bạn";
 "LV4_GAIN_1" = "Chế độ phong tỏa của Apple cho trang web. Chế độ này hạn chế nhiều hơn những gì số lượng CVE thể hiện";
@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "Mọi đánh đổi của mức %@";
 "LV4_COST_1" = "Không gọi được trong trình duyệt";
 "LV4_COST_2" = "Ứng dụng web không có lưu trữ ngoại tuyến, và trang web không đọc được tệp bạn chọn hoặc kéo thả vào";
-"LV4_COST_3" = "Không có phông chữ web tùy chỉnh. Một số biểu tượng có thể hiện thành ô vuông";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "Các định dạng video và hình ảnh ít phổ biến không tải được";
 "LV4_COST_5" = "Một số trang web hiện đại có thể hiển thị thiếu, và công thức toán hiện dưới dạng văn bản thuần";
 "LV4_COST_6" = "Không có Siri khi thiết bị đang khóa, không có chế độ xem Hôm nay và Tìm kiếm trên Màn hình khóa";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "Bạn có mở tệp 3D từ tin nhắn hoặc thư không?";
 "SU_MODELS_SUB" = "Ví dụ đồ nội thất mà bạn đặt thử trong phòng bằng AR (USDZ).";
 "SU_MODELS_YES" = "Tệp 3D vẫn mở được.";
-"SU_MODELS_NO" = "Tệp 3D từ tin nhắn, thư và trang web không được mở.";
+"SU_MODELS_NO" = "Tệp 3D từ tin nhắn, thư và trang web không được mở (USDZ, Reality).";
 "SU_AIRDROP" = "Bạn có hay gửi tệp qua AirDrop đến thiết bị này từ máy Mac, iPhone hoặc iPad của chính bạn không?";
 "SU_AIRDROP_SUB" = "iOS nhận tệp từ thiết bị của chính bạn mà không hỏi.";
 "SU_AIRDROP_YES" = "Tệp vẫn đến mà không hỏi.";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "Bản vá";
 "ADV_FIXES_FOOTER" = "Bản vá có số CVE sửa lỗ hổng đó, hoặc làm cho nó khó bị khai thác hơn, trong bộ nhớ khi ứng dụng hoặc dịch vụ đang chạy. Các bản vá còn lại chặn một tính năng rủi ro. Không tệp iOS nào bị thay đổi.";
 "NET_TLS_LEAF" = "Chứng chỉ TLS";
-"NET_TLS_LEAF_SUB" = "Từ chối chứng chỉ không đọc được, cả trong AirDrop (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "Giải nén Brotli";
-"NET_BROTLI_SUB" = "Dùng bộ giải mã đã sửa lỗi của Google cho dữ liệu web nén (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Hiển thị phông chữ";
-"TEXT_GLYPHS_SUB" = "Bỏ qua các glyph có đường viền không hợp lệ (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "Gửi lại iMessage";
 "MSG_RESEND_SUB" = "Chỉ gửi lại những tin nhắn do bạn gửi (CVE-2025-43200)";
 "LOCK_USB" = "Chế độ hạn chế USB";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "Không gian màu WebGL";
 "WEB_COLOR_SUB" = "Trang web không thể đổi không gian màu (CVE-2024-23214)";
 "BACKUP_FILES" = "Cơ sở dữ liệu trong bản sao lưu";
-"BACKUP_FILES_SUB" = "Tệp trong các thư mục chứa tệp nhận được, như tệp đính kèm của Tin nhắn và Mail và tệp tải về, được sao lưu mà không bị mở như cơ sở dữ liệu (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Chặn khôi phục bản sao lưu từ máy tính";
 "BACKUP_RESTORE_SUB" = "Việc sao lưu vẫn hoạt động. Hãy tắt mục này trước khi khôi phục bằng Finder hoặc iTunes";
 "MEDIA_MODELS" = "Chặn xem trước mô hình 3D";

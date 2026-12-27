@@ -6,6 +6,8 @@
 //  1. Files in folders for received files are never opened as databases. The backup copies them like a photo.
 //  2. All other databases are opened with the settings that SQLite recommends for untrusted files: nothing from the
 //     file itself (triggers, views, unusual functions) runs.
+// The list of folders below is Hisn's own, not Apple's. An analysis of iOS 27.3.1 (iCrazeiOS/MobileBackupFix) also names
+// SMS/Parts, SMS/Recents and MessagesMetaData, which are not in it: their databases are still opened, as in 2.
 // Databases of apps are not copied like a photo, although some apps keep received files next to them: Apple's way also
 // leaves out what the user has deleted, and a plain copy would bring that into the backup.
 #include "fix.h"

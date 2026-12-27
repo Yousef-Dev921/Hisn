@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "JavaScript JIT tamamen kapalıdır. Birçok tarayıcı exploit'i ona dayanır";
 "LV2_GAIN_1" = "Web sayfalarında 3D grafikler (WebGL) kapalıdır. WebGL hataları gerçek saldırılarda kullanıldı";
 "LV2_GAIN_2" = "Bağlantılar artık arka planda izleme ping'leri gönderemez";
-"LV2_GAIN_3" = "Mesajlardan, e-postalardan ve web sayfalarından gelen 3D modeller açılmaz";
+"LV2_GAIN_3" = "Mesajlardan, e-postalardan ve web sayfalarından gelen 3D modeller açılmaz (USDZ, Reality)";
 "LV2_GAIN_4" = "Yedekler bilgisayardan geri yüklenemez, bu yüzden değiştirilmiş bir yedek aygıtınıza yüklenemez";
 "LV2_GAIN_5" = "AirDrop, gönderen kendi aygıtınız gibi görünse bile her dosyadan önce sorar";
 "LV4_GAIN_1" = "Web sayfaları için Apple Kilit Modu. CVE sayılarının gösterdiğinden fazlasını kısıtlar";
@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "%@ düzeyinin tüm dezavantajları";
 "LV4_COST_1" = "Tarayıcıda görüşme yok";
 "LV4_COST_2" = "Web uygulamaları için çevrimdışı depolama yok ve siteler seçtiğiniz ya da sürüklediğiniz dosyaları okuyamaz";
-"LV4_COST_3" = "Sitelere özel web yazı tipleri yok. Bazı simgeler kare olarak görünebilir";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "Daha az kullanılan video ve görüntü biçimleri yüklenmez";
 "LV4_COST_5" = "Bazı modern siteler eksik görünebilir ve matematik formülleri düz metin olarak gösterilir";
 "LV4_COST_6" = "Aygıt kilitliyken Siri yok, Kilitli Ekran'da Bugün Görüntüsü ve Arama yok";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "Mesajlardan veya e-postalardan 3D dosyalar açıyor musunuz?";
 "SU_MODELS_SUB" = "Örneğin AR ile odanıza yerleştirdiğiniz bir mobilya (USDZ).";
 "SU_MODELS_YES" = "3D dosyalar açılmaya devam eder.";
-"SU_MODELS_NO" = "Mesajlardan, e-postalardan ve web sayfalarından gelen 3D dosyalar açılmaz.";
+"SU_MODELS_NO" = "Mesajlardan, e-postalardan ve web sayfalarından gelen 3D dosyalar açılmaz (USDZ, Reality).";
 "SU_AIRDROP" = "Kendi Mac, iPhone veya iPad'inizden bu aygıta sık sık AirDrop ile dosya gönderir misiniz?";
 "SU_AIRDROP_SUB" = "iOS kendi aygıtlarınızdan gelen dosyaları sormadan kabul eder.";
 "SU_AIRDROP_YES" = "Sorulmadan gelmeye devam ederler.";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "Yamalar";
 "ADV_FIXES_FOOTER" = "CVE numarası olan bir yama, uygulama veya hizmet çalışırken o güvenlik açığını bellekte düzeltir veya istismarını zorlaştırır. Diğerleri riskli bir özelliği engeller. Hiçbir iOS dosyası değiştirilmez.";
 "NET_TLS_LEAF" = "TLS Sertifikaları";
-"NET_TLS_LEAF_SUB" = "Okunamayan sertifikaları reddeder, AirDrop dahil (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli Çözücü";
-"NET_BROTLI_SUB" = "Sıkıştırılmış web verileri için Google'ın düzeltilmiş çözücüsünü kullanır (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Yazı Tipi İşleme";
-"TEXT_GLYPHS_SUB" = "Geçersiz ana hatları olan glifleri atlar (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "iMessage Yeniden Gönderme";
 "MSG_RESEND_SUB" = "Yalnızca sizin gönderdiğiniz mesajları yeniden gönderir (CVE-2025-43200)";
 "LOCK_USB" = "USB Sınırlı Mod";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "WebGL Renk Uzayı";
 "WEB_COLOR_SUB" = "Web sayfaları bunu değiştiremez (CVE-2024-23214)";
 "BACKUP_FILES" = "Yedeklerdeki Veritabanları";
-"BACKUP_FILES_SUB" = "Mesajlar ve Mail ekleri ile indirilenler gibi, alınan dosyaların klasörlerindeki dosyalar veritabanı olarak açılmadan yedeklenir (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Bilgisayardan Yedek Geri Yüklemeyi Engelle";
 "BACKUP_RESTORE_SUB" = "Yedekleme yine çalışır. Finder veya iTunes ile geri yüklemeden önce bunu kapatın";
 "MEDIA_MODELS" = "3D Model Önizlemelerini Engelle";

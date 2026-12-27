@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "JavaScript JIT 完全關閉。許多瀏覽器漏洞攻擊都仰賴它";
 "LV2_GAIN_1" = "網頁中的 3D 繪圖（WebGL）關閉。WebGL 漏洞曾遭實際利用";
 "LV2_GAIN_2" = "連結無法再於背景傳送追蹤要求";
-"LV2_GAIN_3" = "不會打開來自訊息、郵件和網頁的 3D 模型";
+"LV2_GAIN_3" = "不會打開來自訊息、郵件和網頁的 3D 模型（USDZ、Reality）";
 "LV2_GAIN_4" = "無法透過電腦回復備份，因此經過修改的備份無法載入你的裝置";
 "LV2_GAIN_5" = "AirDrop 會在接收每個檔案前詢問，即使傳送方看起來是你自己的裝置";
 "LV4_GAIN_1" = "網頁啟用 Apple 封閉模式。它限制的功能比 CVE 計數所呈現的更多";
@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "「%@」的所有代價";
 "LV4_COST_1" = "無法在瀏覽器中通話";
 "LV4_COST_2" = "網頁 App 無法離線儲存，網站無法讀取你選擇或拖入的檔案";
-"LV4_COST_3" = "不支援自訂網頁字體。部分圖示可能顯示為方塊";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "較少見的影片和影像格式無法載入";
 "LV4_COST_5" = "部分新式網站可能顯示不完整，數學公式會以純文字顯示";
 "LV4_COST_6" = "裝置鎖定時無法使用 Siri，鎖定畫面上無法使用「今天概覽」和搜尋";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "你會打開訊息或郵件中的 3D 檔案嗎？";
 "SU_MODELS_SUB" = "例如，可以透過 AR 擺在你房間裡的家具（USDZ）。";
 "SU_MODELS_YES" = "3D 檔案仍可打開。";
-"SU_MODELS_NO" = "不會打開來自訊息、郵件和網頁的 3D 檔案。";
+"SU_MODELS_NO" = "不會打開來自訊息、郵件和網頁的 3D 檔案（USDZ、Reality）。";
 "SU_AIRDROP" = "你經常用 AirDrop 從自己的 Mac、iPhone 或 iPad 傳送檔案到此裝置嗎？";
 "SU_AIRDROP_SUB" = "iOS 會直接接受來自你自己裝置的檔案，不會詢問。";
 "SU_AIRDROP_YES" = "仍會直接接收，不會詢問。";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "修補程式";
 "ADV_FIXES_FOOTER" = "附有 CVE 編號的修補程式會在 App 或服務執行時，於記憶體中修正對應的漏洞，或使其更難被利用。其他修補程式則阻擋某項有風險的功能。不會更改任何 iOS 檔案。";
 "NET_TLS_LEAF" = "TLS 憑證";
-"NET_TLS_LEAF_SUB" = "拒絕無法讀取的憑證，AirDrop 也包括在內（CVE-2026-114015）";
+"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli 解壓縮";
-"NET_BROTLI_SUB" = "使用 Google 已修正的解碼器處理壓縮的網頁資料（CVE-2026-111497）";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "字體渲染";
-"TEXT_GLYPHS_SUB" = "略過輪廓無效的字形（CVE-2026-86950）";
+"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "iMessage 重新傳送";
 "MSG_RESEND_SUB" = "只會重新傳送由你傳送的訊息（CVE-2025-43200）";
 "LOCK_USB" = "USB 限制模式";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "WebGL 色彩空間";
 "WEB_COLOR_SUB" = "網頁無法更改它（CVE-2024-23214）";
 "BACKUP_FILES" = "備份中的資料庫";
-"BACKUP_FILES_SUB" = "備份接收檔案所在檔案夾中的檔案（例如訊息和郵件的附件及下載項目）時，不會將其當作資料庫打開（CVE-2026-145459）";
+"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
 "BACKUP_RESTORE" = "阻擋透過電腦回復備份";
 "BACKUP_RESTORE_SUB" = "仍可照常備份。使用 Finder 或 iTunes 回復前，請關閉此項";
 "MEDIA_MODELS" = "阻擋 3D 模型預覽";

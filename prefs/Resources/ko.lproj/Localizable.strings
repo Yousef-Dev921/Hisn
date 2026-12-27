@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "JavaScript JIT가 완전히 꺼집니다. 많은 브라우저 익스플로잇이 JIT에 의존합니다";
 "LV2_GAIN_1" = "웹 페이지에서 3D 그래픽(WebGL)이 꺼집니다. WebGL 버그는 실제 공격에 악용된 적이 있습니다";
 "LV2_GAIN_2" = "링크가 더 이상 백그라운드에서 추적용 핑을 보낼 수 없습니다";
-"LV2_GAIN_3" = "메시지, 메일, 웹 페이지의 3D 모델을 열지 않습니다";
+"LV2_GAIN_3" = "메시지, 메일, 웹 페이지의 3D 모델을 열지 않습니다 (USDZ, Reality)";
 "LV2_GAIN_4" = "컴퓨터에서 백업을 복원할 수 없으므로, 변조된 백업을 기기에 불러올 수 없습니다";
 "LV2_GAIN_5" = "보낸 쪽이 내 기기처럼 보여도 AirDrop이 파일마다 물어봅니다";
 "LV4_GAIN_1" = "웹 페이지에 Apple의 차단 모드를 적용합니다. CVE 수에 나타나는 것보다 더 많은 기능을 제한합니다";
@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "‘%@’의 모든 단점";
 "LV4_COST_1" = "브라우저에서 통화할 수 없습니다";
 "LV4_COST_2" = "웹 앱이 오프라인 저장 공간을 사용할 수 없고, 사용자가 선택하거나 끌어다 놓은 파일을 사이트가 읽을 수 없습니다";
-"LV4_COST_3" = "웹 서체를 사용할 수 없습니다. 일부 아이콘이 네모로 표시될 수 있습니다";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "흔하지 않은 비디오 및 이미지 포맷은 로드되지 않습니다";
 "LV4_COST_5" = "일부 최신 사이트가 불완전하게 보일 수 있고 수식은 일반 텍스트로 표시됩니다";
 "LV4_COST_6" = "기기가 잠긴 동안 Siri를 사용할 수 없고, 잠금 화면에서 오늘 보기와 검색을 사용할 수 없습니다";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "메시지나 메일로 받은 3D 파일을 엽니까?";
 "SU_MODELS_SUB" = "예를 들어 AR로 내 방에 놓아 보는 가구 파일(USDZ)입니다.";
 "SU_MODELS_YES" = "3D 파일을 계속 열 수 있습니다.";
-"SU_MODELS_NO" = "메시지, 메일, 웹 페이지의 3D 파일이 열리지 않습니다.";
+"SU_MODELS_NO" = "메시지, 메일, 웹 페이지의 3D 파일이 열리지 않습니다 (USDZ, Reality).";
 "SU_AIRDROP" = "본인의 Mac, iPhone 또는 iPad에서 이 기기로 AirDrop 파일을 자주 보냅니까?";
 "SU_AIRDROP_SUB" = "iOS는 내 기기에서 보낸 파일을 묻지 않고 받습니다.";
 "SU_AIRDROP_YES" = "지금처럼 묻지 않고 도착합니다.";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "패치";
 "ADV_FIXES_FOOTER" = "CVE 번호가 있는 패치는 앱이나 서비스가 실행되는 동안 메모리에서 해당 취약점을 바로잡거나 악용하기 더 어렵게 만듭니다. 나머지 패치는 위험한 기능을 차단합니다. iOS 파일은 변경하지 않습니다.";
 "NET_TLS_LEAF" = "TLS 인증서";
-"NET_TLS_LEAF_SUB" = "읽을 수 없는 인증서를 거부함, AirDrop 포함(CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli 압축 해제";
-"NET_BROTLI_SUB" = "압축된 웹 데이터에 Google의 수정된 디코더를 사용함(CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "서체 렌더링";
-"TEXT_GLYPHS_SUB" = "윤곽선이 잘못된 글리프를 건너뜀(CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "iMessage 다시 보내기";
 "MSG_RESEND_SUB" = "사용자가 보낸 메시지만 다시 보냄(CVE-2025-43200)";
 "LOCK_USB" = "USB 제한 모드";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "WebGL 색 공간";
 "WEB_COLOR_SUB" = "웹 페이지가 변경할 수 없음(CVE-2024-23214)";
 "BACKUP_FILES" = "백업 데이터베이스";
-"BACKUP_FILES_SUB" = "메시지와 Mail의 첨부 파일, 다운로드 항목 등 받은 파일 폴더의 파일은 데이터베이스로 열지 않고 백업함(CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
 "BACKUP_RESTORE" = "컴퓨터에서 백업 복원 차단";
 "BACKUP_RESTORE_SUB" = "백업은 계속 가능함. Finder나 iTunes로 복원하기 전에 이 설정을 끄십시오";
 "MEDIA_MODELS" = "3D 모델 미리보기 차단";

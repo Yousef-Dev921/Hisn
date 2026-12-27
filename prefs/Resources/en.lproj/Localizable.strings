@@ -147,7 +147,7 @@
 "LV3_GAIN_1" = "JavaScript JIT is completely off. Many browser exploits depend on it";
 "LV2_GAIN_1" = "3D graphics (WebGL) are off in web pages. WebGL bugs have been exploited in the wild";
 "LV2_GAIN_2" = "Links can no longer send tracking pings in the background";
-"LV2_GAIN_3" = "3D models from messages, mail and web pages are not opened";
+"LV2_GAIN_3" = "USDZ and Reality 3D models from messages, mail and web pages are not opened";
 "LV2_GAIN_4" = "Backups cannot be restored from a computer, so a modified backup cannot be loaded onto your device";
 "LV2_GAIN_5" = "AirDrop asks before every file, even if the sender appears to be your own device";
 "LV4_GAIN_1" = "Apple's Lockdown Mode for web pages. It restricts more than the CVE counts show";
@@ -171,7 +171,7 @@
 "LV_COST_BELOW" = "All trade-offs of %@";
 "LV4_COST_1" = "No calls in the browser";
 "LV4_COST_2" = "No offline storage for web apps, and sites cannot read files you choose or drag in";
-"LV4_COST_3" = "No custom web fonts. Some icons may show as squares";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "Less common video and image formats do not load";
 "LV4_COST_5" = "Some modern sites may look incomplete, and math formulas show as plain text";
 "LV4_COST_6" = "No Siri while the device is locked, and no Today View or Search on the Lock Screen";
@@ -235,7 +235,7 @@
 "SU_MODELS" = "Do you open 3D files from messages or mail?";
 "SU_MODELS_SUB" = "For example, furniture that you place in your room with AR (USDZ).";
 "SU_MODELS_YES" = "3D files keep opening.";
-"SU_MODELS_NO" = "3D files from messages, mail and web pages are not opened.";
+"SU_MODELS_NO" = "USDZ and Reality 3D files from messages, mail and web pages are not opened.";
 "SU_AIRDROP" = "Do you often AirDrop files to this device from your own Mac, iPhone or iPad?";
 "SU_AIRDROP_SUB" = "iOS accepts files from your own devices without asking.";
 "SU_AIRDROP_YES" = "They keep arriving without a prompt.";
@@ -477,11 +477,11 @@
 "ADV_FIXES" = "Patches";
 "ADV_FIXES_FOOTER" = "A patch with a CVE number corrects that vulnerability, or makes it harder to exploit, in memory while an app or service is running. The others block a risky feature. No iOS files are changed.";
 "NET_TLS_LEAF" = "TLS Certificates";
-"NET_TLS_LEAF_SUB" = "Rejects unreadable certificates, also in AirDrop (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli Decompression";
-"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Font Rendering";
-"TEXT_GLYPHS_SUB" = "Skips glyphs with invalid outlines (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "iMessage Resend";
 "MSG_RESEND_SUB" = "Resends only messages that you sent (CVE-2025-43200)";
 "LOCK_USB" = "USB Restricted Mode";
@@ -493,7 +493,7 @@
 "WEB_COLOR" = "WebGL Color Space";
 "WEB_COLOR_SUB" = "Web pages cannot change it (CVE-2024-23214)";
 "BACKUP_FILES" = "Backup Databases";
-"BACKUP_FILES_SUB" = "Files in folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Block Restoring Backups from a Computer";
 "BACKUP_RESTORE_SUB" = "Backing up still works. Turn this off before restoring with Finder or iTunes";
 "MEDIA_MODELS" = "Block 3D Model Previews";

@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "JavaScript JIT完全关闭。许多浏览器漏洞利用都依赖它";
 "LV2_GAIN_1" = "网页中的3D图形 (WebGL) 关闭。WebGL漏洞曾遭在野利用";
 "LV2_GAIN_2" = "链接无法再在后台发送跟踪请求";
-"LV2_GAIN_3" = "不会打开来自信息、邮件和网页的3D模型";
+"LV2_GAIN_3" = "不会打开来自信息、邮件和网页的3D模型（USDZ、Reality）";
 "LV2_GAIN_4" = "无法通过电脑恢复备份，因此经过修改的备份无法载入你的设备";
 "LV2_GAIN_5" = "隔空投送会在接收每个文件前询问，即使发送方看起来是你自己的设备";
 "LV4_GAIN_1" = "网页启用Apple锁定模式。它限制的功能比CVE计数所体现的更多";
@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "“%@”的所有代价";
 "LV4_COST_1" = "无法在浏览器中通话";
 "LV4_COST_2" = "网页应用无法离线存储，网站无法读取你选取或拖入的文件";
-"LV4_COST_3" = "不支持自定义网页字体。部分图标可能显示为方块";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "不太常见的视频和图像格式无法载入";
 "LV4_COST_5" = "部分新式网站可能显示不完整，数学公式显示为纯文本";
 "LV4_COST_6" = "设备锁定时无法使用Siri，锁定屏幕上无法使用“今天”视图和搜索";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "你会打开信息或邮件中的3D文件吗？";
 "SU_MODELS_SUB" = "例如，可以通过AR摆放在你房间里的家具 (USDZ)。";
 "SU_MODELS_YES" = "3D文件仍可打开。";
-"SU_MODELS_NO" = "不会打开来自信息、邮件和网页的3D文件。";
+"SU_MODELS_NO" = "不会打开来自信息、邮件和网页的3D文件（USDZ、Reality）。";
 "SU_AIRDROP" = "你经常用隔空投送从自己的Mac、iPhone或iPad向此设备发送文件吗？";
 "SU_AIRDROP_SUB" = "iOS会直接接受来自你自己设备的文件，不会询问。";
 "SU_AIRDROP_YES" = "仍会直接接收，不会询问。";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "补丁";
 "ADV_FIXES_FOOTER" = "带CVE编号的补丁会在App或服务运行时，在内存中修正对应的漏洞，或使其更难被利用。其他补丁则阻止某项有风险的功能。不会更改任何iOS文件。";
 "NET_TLS_LEAF" = "TLS证书";
-"NET_TLS_LEAF_SUB" = "拒绝无法读取的证书，隔空投送也包括在内 (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli解压缩";
-"NET_BROTLI_SUB" = "使用Google已修复的解码器处理压缩的网页数据 (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "字体渲染";
-"TEXT_GLYPHS_SUB" = "跳过轮廓无效的字形 (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "iMessage重新发送";
 "MSG_RESEND_SUB" = "仅重新发送由你发送的信息 (CVE-2025-43200)";
 "LOCK_USB" = "USB限制模式";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "WebGL色彩空间";
 "WEB_COLOR_SUB" = "网页无法更改它 (CVE-2024-23214)";
 "BACKUP_FILES" = "备份中的数据库";
-"BACKUP_FILES_SUB" = "备份接收文件所在文件夹中的文件（例如信息和邮件的附件以及下载项）时，不会将其作为数据库打开 (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
 "BACKUP_RESTORE" = "阻止通过电脑恢复备份";
 "BACKUP_RESTORE_SUB" = "仍可照常备份。使用访达 (Finder) 或iTunes恢复前，请关闭此项";
 "MEDIA_MODELS" = "阻止3D模型预览";

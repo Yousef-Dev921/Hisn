@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "JIT JavaScript mati sepenuhnya. Banyak eksploit browser bergantung padanya";
 "LV2_GAIN_1" = "Grafis 3D (WebGL) mati di halaman web. Bug WebGL pernah dieksploitasi dalam serangan nyata";
 "LV2_GAIN_2" = "Tautan tidak dapat lagi mengirim ping pelacakan di latar belakang";
-"LV2_GAIN_3" = "Model 3D dari pesan, email, dan halaman web tidak dibuka";
+"LV2_GAIN_3" = "Model 3D dari pesan, email, dan halaman web tidak dibuka (USDZ, Reality)";
 "LV2_GAIN_4" = "Cadangan tidak dapat dipulihkan dari komputer, sehingga cadangan yang dimodifikasi tidak dapat dimuat ke perangkat Anda";
 "LV2_GAIN_5" = "AirDrop meminta persetujuan untuk setiap file, meskipun pengirimnya tampak seperti perangkat Anda sendiri";
 "LV4_GAIN_1" = "Mode Kuncitara Apple untuk halaman web. Pembatasannya lebih luas daripada yang terlihat dari jumlah CVE";
@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "Semua konsekuensi tingkat %@";
 "LV4_COST_1" = "Tanpa panggilan di browser";
 "LV4_COST_2" = "Tanpa penyimpanan offline untuk app web, dan situs tidak dapat membaca file yang Anda pilih atau seret";
-"LV4_COST_3" = "Tanpa font web khusus. Sebagian ikon mungkin tampil sebagai kotak";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "Format video dan gambar yang kurang umum tidak dimuat";
 "LV4_COST_5" = "Beberapa situs modern mungkin tampak tidak lengkap, dan rumus matematika tampil sebagai teks biasa";
 "LV4_COST_6" = "Tanpa Siri saat perangkat terkunci, serta tanpa Tampilan Hari Ini dan Pencarian di Layar Terkunci";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "Apakah Anda membuka file 3D dari pesan atau email?";
 "SU_MODELS_SUB" = "Misalnya furnitur yang Anda tempatkan di ruangan Anda dengan AR (USDZ).";
 "SU_MODELS_YES" = "File 3D tetap dapat dibuka.";
-"SU_MODELS_NO" = "File 3D dari pesan, email, dan halaman web tidak dibuka.";
+"SU_MODELS_NO" = "File 3D dari pesan, email, dan halaman web tidak dibuka (USDZ, Reality).";
 "SU_AIRDROP" = "Apakah Anda sering mengirim file lewat AirDrop ke perangkat ini dari Mac, iPhone, atau iPad Anda sendiri?";
 "SU_AIRDROP_SUB" = "iOS menerima file dari perangkat Anda sendiri tanpa bertanya.";
 "SU_AIRDROP_YES" = "File tetap masuk tanpa konfirmasi.";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "Patch";
 "ADV_FIXES_FOOTER" = "Patch dengan nomor CVE memperbaiki kerentanan itu, atau membuatnya lebih sulit dieksploitasi, di memori saat app atau layanan berjalan. Patch lainnya memblokir fitur yang berisiko. Tidak ada file iOS yang diubah.";
 "NET_TLS_LEAF" = "Sertifikat TLS";
-"NET_TLS_LEAF_SUB" = "Menolak sertifikat yang tidak dapat dibaca, juga di AirDrop (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "Dekompresi Brotli";
-"NET_BROTLI_SUB" = "Memakai dekoder Google yang sudah diperbaiki untuk data web terkompresi (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Rendering Font";
-"TEXT_GLYPHS_SUB" = "Melewati glif dengan garis bentuk yang tidak valid (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "Kirim Ulang iMessage";
 "MSG_RESEND_SUB" = "Hanya mengirim ulang pesan yang Anda kirim (CVE-2025-43200)";
 "LOCK_USB" = "Mode Terbatas USB";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "Ruang Warna WebGL";
 "WEB_COLOR_SUB" = "Halaman web tidak dapat mengubahnya (CVE-2024-23214)";
 "BACKUP_FILES" = "Database di Cadangan";
-"BACKUP_FILES_SUB" = "File di folder untuk file yang diterima, seperti lampiran Pesan dan Mail serta unduhan, dicadangkan tanpa dibuka sebagai database (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Blokir Pemulihan Cadangan dari Komputer";
 "BACKUP_RESTORE_SUB" = "Pencadangan tetap berfungsi. Matikan ini sebelum memulihkan dengan Finder atau iTunes";
 "MEDIA_MODELS" = "Blokir Pratinjau Model 3D";

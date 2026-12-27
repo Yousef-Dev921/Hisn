@@ -1,9 +1,10 @@
 // CVE-2025-43200: iMessage could resend a message that was not sent from this device.
 //
-// When a device cannot decrypt an iMessage, it asks the sender to send it again. The iPhone looked the message up by
-// the number in the request and sent it, without checking that the message was sent from this device. That was used in the
-// attacks with Paragon's Graphite in 2025. Apple's fix in iOS 18.3.1, described by jaybird1291, adds one condition to
-// the same method: only a message from this account is sent again. This patch adds the same condition in front of it.
+// When a device cannot decrypt an iMessage, it asks the sender to send it again. According to jaybird1291's analysis of
+// iOS 18.3.1, the iPhone looked the message up by the number in the request and sent it without checking who it was
+// from, and Apple's fix adds one condition to the same method: only a message from this account is sent again. This
+// patch adds that condition in front of it. Citizen Lab reports that Paragon's Graphite used this CVE in 2025; it does
+// not describe the mechanism.
 #include "fix.h"
 #include <objc/message.h>
 #include <objc/runtime.h>

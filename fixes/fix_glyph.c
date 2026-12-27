@@ -3,7 +3,8 @@
 // CoreGraphics converts every point of a glyph to a 32-bit number, 4096 steps per pixel. Two functions do this in
 // different ways: for a point more than 524288 pixels away one keeps the largest number and the other wraps around.
 // The size of the glyph then comes out too small and drawing goes past the end of the buffer. Apple's fix limits
-// every point to about 262143 pixels. iOS 16.5 has the same two conversions (checked in its CoreGraphics).
+// every point to about 262143 pixels. The author found the same two conversions in the CoreGraphics of iOS 16.5;
+// no record of that check is in the repository.
 //
 // This patch checks the outline before CoreGraphics does. A real glyph that is cached as a bitmap is at most a few
 // hundred pixels wide, so an outline with a point beyond 65536 pixels, or with one that is not a number, is replaced

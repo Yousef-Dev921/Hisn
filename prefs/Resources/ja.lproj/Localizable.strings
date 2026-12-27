@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "JavaScriptのJITが完全にオフになります。多くのブラウザエクスプロイトはJITに依存しています";
 "LV2_GAIN_1" = "Webページで3Dグラフィックス（WebGL）がオフになります。WebGLのバグは実際に悪用されたことがあります";
 "LV2_GAIN_2" = "リンクからバックグラウンドで追跡用のpingを送信できなくなります";
-"LV2_GAIN_3" = "メッセージ、メール、Webページの3Dモデルは開かれません";
+"LV2_GAIN_3" = "メッセージ、メール、Webページの3Dモデルは開かれません（USDZ、Reality）";
 "LV2_GAIN_4" = "コンピュータからバックアップを復元できないため、改変されたバックアップがデバイスに読み込まれることはありません";
 "LV2_GAIN_5" = "送信元が自分のデバイスに見える場合でも、AirDropはファイルごとに受け入れの確認を求めます";
 "LV4_GAIN_1" = "WebページにAppleのロックダウンモードを適用します。CVEの数に表れる以上に多くの機能を制限します";
@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "「%@」のすべてのデメリット";
 "LV4_COST_1" = "ブラウザで通話できません";
 "LV4_COST_2" = "Web Appはオフラインストレージを使用できず、ファイルを選択またはドラッグしても、サイトはその内容を読み取れません";
-"LV4_COST_3" = "カスタムWebフォントは使用できません。一部のアイコンが四角で表示される場合があります";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "あまり一般的でないビデオと画像の形式は読み込まれません";
 "LV4_COST_5" = "最新の技術を使う一部のサイトは表示が不完全になることがあり、数式はプレーンテキストで表示されます";
 "LV4_COST_6" = "デバイスのロック中はSiriを使えず、ロック画面では今日の表示と検索も使えません";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "メッセージやメールで届いた3Dファイルを開きますか？";
 "SU_MODELS_SUB" = "例えば、ARで自分の部屋に置いて見る家具のファイル（USDZ）です。";
 "SU_MODELS_YES" = "3Dファイルは引き続き開けます。";
-"SU_MODELS_NO" = "メッセージ、メール、Webページの3Dファイルは開かれません。";
+"SU_MODELS_NO" = "メッセージ、メール、Webページの3Dファイルは開かれません（USDZ、Reality）。";
 "SU_AIRDROP" = "自分のMac、iPhone、iPadからこのデバイスへ、AirDropでよくファイルを送りますか？";
 "SU_AIRDROP_SUB" = "iOSは自分のデバイスからのファイルを確認なしに受け入れます。";
 "SU_AIRDROP_YES" = "これまでどおり確認なしに届きます。";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "パッチ";
 "ADV_FIXES_FOOTER" = "CVE番号のあるパッチは、Appやサービスの実行中にメモリ上で、その脆弱性を修正するか、悪用を難しくします。それ以外のパッチは、危険な機能をブロックします。iOSのファイルは変更しません。";
 "NET_TLS_LEAF" = "TLS証明書";
-"NET_TLS_LEAF_SUB" = "読み取れない証明書を拒否します。AirDropも対象です（CVE-2026-114015）";
+"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "Brotliの展開";
-"NET_BROTLI_SUB" = "圧縮されたWebデータに、Googleの修正済みデコーダを使用します（CVE-2026-111497）";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "フォントのレンダリング";
-"TEXT_GLYPHS_SUB" = "輪郭が不正なグリフをスキップします（CVE-2026-86950）";
+"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "iMessageの再送信";
 "MSG_RESEND_SUB" = "自分が送信したメッセージだけを再送信します（CVE-2025-43200）";
 "LOCK_USB" = "USB制限モード";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "WebGLの色空間";
 "WEB_COLOR_SUB" = "Webページからは変更できません（CVE-2024-23214）";
 "BACKUP_FILES" = "バックアップのデータベース";
-"BACKUP_FILES_SUB" = "「メッセージ」と「メール」の添付ファイルやダウンロードなど、受信ファイル用フォルダ内のファイルを、データベースとして開かずにバックアップします（CVE-2026-145459）";
+"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
 "BACKUP_RESTORE" = "コンピュータからのバックアップ復元をブロック";
 "BACKUP_RESTORE_SUB" = "バックアップの作成は引き続きできます。FinderやiTunesで復元する前にオフにしてください";
 "MEDIA_MODELS" = "3Dモデルのプレビューをブロック";

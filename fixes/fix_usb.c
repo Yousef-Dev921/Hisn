@@ -3,8 +3,9 @@
 // USB Restricted Mode ("Accessories" in Settings > Face ID & Passcode) cuts the data lines of the port on a locked
 // iPhone, which blocks passcode-guessing devices. The settings daemon `profiled` changed it for any caller with
 // the right to change settings, without asking whether the iPhone is locked. Apple's fix in iOS 18.3.1, described by
-// Quarkslab, rejects the change in the same method while the iPhone is locked. This patch does the same. Changing the
-// setting in the Settings app is not affected, because the iPhone is unlocked then.
+// Quarkslab, rejects the change in the same method while the iPhone is locked. This patch does the same; what Apple's
+// fix changes in Accessibility is not mirrored. Changing the setting in the Settings app is not affected, because the
+// iPhone is unlocked then.
 #include "fix.h"
 #include <CoreFoundation/CoreFoundation.h>
 #include <Block.h>

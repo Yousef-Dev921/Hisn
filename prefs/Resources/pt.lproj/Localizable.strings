@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "O JIT do JavaScript fica totalmente desativado. Muitos exploits de navegador dependem dele";
 "LV2_GAIN_1" = "Gráficos 3D (WebGL) ficam desativados em páginas web. Há bugs do WebGL que foram explorados ativamente";
 "LV2_GAIN_2" = "Links não podem mais enviar pings de rastreamento em segundo plano";
-"LV2_GAIN_3" = "Modelos 3D de mensagens, e-mails e páginas web não são abertos";
+"LV2_GAIN_3" = "Modelos 3D de mensagens, e-mails e páginas web não são abertos (USDZ, Reality)";
 "LV2_GAIN_4" = "Não é possível restaurar backups pelo computador, então um backup modificado não pode ser carregado no seu dispositivo";
 "LV2_GAIN_5" = "O AirDrop pergunta antes de cada arquivo, mesmo que o remetente pareça ser um dispositivo seu";
 "LV4_GAIN_1" = "Modo de Isolamento da Apple para páginas web. Ele restringe mais do que as contagens de CVEs mostram";
@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "Todas as desvantagens do nível %@";
 "LV4_COST_1" = "Sem chamadas no navegador";
 "LV4_COST_2" = "Sem armazenamento offline para apps web, e os sites não conseguem ler arquivos que você escolhe ou arrasta";
-"LV4_COST_3" = "Sem fontes web personalizadas. Alguns ícones podem aparecer como quadrados";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "Formatos de vídeo e imagem menos comuns não carregam";
 "LV4_COST_5" = "Alguns sites modernos podem parecer incompletos, e fórmulas aparecem como texto simples";
 "LV4_COST_6" = "Sem Siri com o dispositivo bloqueado, e sem Visualização Hoje nem Busca na Tela Bloqueada";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "Você abre arquivos 3D de mensagens ou e-mails?";
 "SU_MODELS_SUB" = "Por exemplo, um móvel que você posiciona no seu ambiente com RA (USDZ).";
 "SU_MODELS_YES" = "Os arquivos 3D continuam abrindo.";
-"SU_MODELS_NO" = "Arquivos 3D de mensagens, e-mails e páginas web não são abertos.";
+"SU_MODELS_NO" = "Arquivos 3D de mensagens, e-mails e páginas web não são abertos (USDZ, Reality).";
 "SU_AIRDROP" = "Você costuma enviar arquivos por AirDrop para este dispositivo a partir do seu próprio Mac, iPhone ou iPad?";
 "SU_AIRDROP_SUB" = "O iOS aceita arquivos dos seus próprios dispositivos sem perguntar.";
 "SU_AIRDROP_YES" = "Eles continuam sendo aceitos sem perguntar.";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "Patches";
 "ADV_FIXES_FOOTER" = "Um patch com número de CVE corrige essa vulnerabilidade, ou dificulta sua exploração, na memória enquanto um app ou serviço está em execução. Os outros bloqueiam um recurso arriscado. Nenhum arquivo do iOS é alterado.";
 "NET_TLS_LEAF" = "Certificados TLS";
-"NET_TLS_LEAF_SUB" = "Rejeita certificados ilegíveis, também no AirDrop (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "Descompressão Brotli";
-"NET_BROTLI_SUB" = "Usa o decodificador corrigido do Google para dados da web comprimidos (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Renderização de Fontes";
-"TEXT_GLYPHS_SUB" = "Ignora glifos com contornos inválidos (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "Reenvio do iMessage";
 "MSG_RESEND_SUB" = "Reenvia apenas as mensagens que você enviou (CVE-2025-43200)";
 "LOCK_USB" = "Modo Restrito de USB";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "Espaço de Cores do WebGL";
 "WEB_COLOR_SUB" = "Páginas web não podem alterá-lo (CVE-2024-23214)";
 "BACKUP_FILES" = "Bancos de Dados em Backups";
-"BACKUP_FILES_SUB" = "Os arquivos das pastas de arquivos recebidos, como anexos do Mensagens e do Mail e downloads, entram no backup sem serem abertos como bancos de dados (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Bloquear Restauração de Backups pelo Computador";
 "BACKUP_RESTORE_SUB" = "Fazer backup continua funcionando. Desative isto antes de restaurar com o Finder ou o iTunes";
 "MEDIA_MODELS" = "Bloquear Prévias de Modelos 3D";

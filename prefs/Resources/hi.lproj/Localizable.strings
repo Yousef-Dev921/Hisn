@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "JavaScript JIT पूरी तरह बंद रहता है। कई ब्राउज़र एक्सप्लॉइट इसी पर निर्भर होते हैं";
 "LV2_GAIN_1" = "वेब पेज में 3D ग्राफ़िक्स (WebGL) बंद रहते हैं। WebGL की ख़ामियाँ असली हमलों में इस्तेमाल हो चुकी हैं";
 "LV2_GAIN_2" = "लिंक अब बैकग्राउंड में ट्रैकिंग पिंग नहीं भेज सकते";
-"LV2_GAIN_3" = "संदेश, मेल और वेब पेज के 3D मॉडल नहीं खुलते";
+"LV2_GAIN_3" = "संदेश, मेल और वेब पेज के 3D मॉडल नहीं खुलते (USDZ, Reality)";
 "LV2_GAIN_4" = "कंप्यूटर से बैकअप रीस्टोर नहीं हो सकता, इसलिए संशोधित बैकअप आपके डिवाइस पर नहीं डाला जा सकता";
 "LV2_GAIN_5" = "AirDrop हर फ़ाइल से पहले पूछता है, भले ही भेजने वाला आपका अपना डिवाइस लगे";
 "LV4_GAIN_1" = "वेब पेज के लिए Apple का लॉकडाउन मोड। इसकी पाबंदियाँ CVE की गिनती में दिखने वाले असर से ज़्यादा हैं";
@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "“%@” स्तर की सभी कमियाँ";
 "LV4_COST_1" = "ब्राउज़र में कॉल नहीं होते";
 "LV4_COST_2" = "वेब ऐप के लिए ऑफ़लाइन स्टोरेज नहीं, और साइटें आपकी चुनी या खींचकर छोड़ी गई फ़ाइलें नहीं पढ़ सकतीं";
-"LV4_COST_3" = "वेबसाइटों के अपने फ़ॉन्ट नहीं दिखते। कुछ आइकन चौकोर खानों जैसे दिख सकते हैं";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "कम प्रचलित वीडियो और इमेज फ़ॉर्मैट लोड नहीं होते";
 "LV4_COST_5" = "कुछ आधुनिक साइटें अधूरी दिख सकती हैं, और गणितीय सूत्र सादे टेक्स्ट में दिखते हैं";
 "LV4_COST_6" = "डिवाइस लॉक होने पर Siri नहीं, और लॉक स्क्रीन पर “आज” दृश्य या खोज नहीं";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "क्या आप संदेश या मेल में मिली 3D फ़ाइलें खोलते हैं?";
 "SU_MODELS_SUB" = "जैसे, कोई फ़र्नीचर जिसे आप AR से अपने कमरे में रखकर देखते हैं (USDZ)।";
 "SU_MODELS_YES" = "3D फ़ाइलें खुलती रहती हैं।";
-"SU_MODELS_NO" = "संदेश, मेल और वेब पेज की 3D फ़ाइलें नहीं खुलतीं।";
+"SU_MODELS_NO" = "संदेश, मेल और वेब पेज की 3D फ़ाइलें नहीं खुलतीं (USDZ, Reality)।";
 "SU_AIRDROP" = "क्या आप अक्सर AirDrop से अपने Mac, iPhone या iPad की फ़ाइलें इस डिवाइस पर भेजते हैं?";
 "SU_AIRDROP_SUB" = "iOS आपके अपने डिवाइस की फ़ाइलें बिना पूछे स्वीकार करता है।";
 "SU_AIRDROP_YES" = "वे पहले की तरह बिना पूछे आती रहेंगी।";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "पैच";
 "ADV_FIXES_FOOTER" = "CVE नंबर वाला पैच किसी ऐप या सेवा के चलते समय उस ख़ामी को मेमोरी में ठीक करता है या उसका फ़ायदा उठाना कठिन बनाता है। बाकी पैच किसी जोखिम भरी सुविधा को ब्लॉक करते हैं। iOS की कोई फ़ाइल नहीं बदली जाती।";
 "NET_TLS_LEAF" = "TLS सर्टिफ़िकेट";
-"NET_TLS_LEAF_SUB" = "पढ़े न जा सकने वाले सर्टिफ़िकेट अस्वीकार करता है, AirDrop में भी (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli डीकंप्रेशन";
-"NET_BROTLI_SUB" = "कंप्रेस किए गए वेब डेटा के लिए Google का सुधारा हुआ डिकोडर इस्तेमाल करता है (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "फ़ॉन्ट रेंडरिंग";
-"TEXT_GLYPHS_SUB" = "अमान्य रूपरेखा वाले ग्लिफ़ छोड़ देता है (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "iMessage दोबारा भेजना";
 "MSG_RESEND_SUB" = "केवल आपके भेजे हुए संदेश दोबारा भेजता है (CVE-2025-43200)";
 "LOCK_USB" = "USB रिस्ट्रिक्टेड मोड";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "WebGL कलर स्पेस";
 "WEB_COLOR_SUB" = "वेब पेज इसे नहीं बदल सकते (CVE-2024-23214)";
 "BACKUP_FILES" = "बैकअप में डेटाबेस";
-"BACKUP_FILES_SUB" = "मिली हुई फ़ाइलों वाले फ़ोल्डरों की फ़ाइलों, जैसे संदेश और मेल के अटैचमेंट और डाउनलोड, का बैकअप उन्हें डेटाबेस की तरह खोले बिना लिया जाता है (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
 "BACKUP_RESTORE" = "कंप्यूटर से बैकअप रीस्टोर करना ब्लॉक करें";
 "BACKUP_RESTORE_SUB" = "बैकअप लेना फिर भी काम करता है। Finder या iTunes से रीस्टोर करने से पहले इसे बंद करें";
 "MEDIA_MODELS" = "3D मॉडल के प्रीव्यू ब्लॉक करें";

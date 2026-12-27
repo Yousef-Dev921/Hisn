@@ -113,7 +113,7 @@
 "LV3_GAIN_1" = "إيقاف JavaScript JIT بالكامل، وتعتمد عليه كثير من هجمات المتصفح";
 "LV2_GAIN_1" = "إيقاف الرسومات ثلاثية الأبعاد (WebGL) في صفحات الويب، وقد استُغلت ثغراتها في هجمات حقيقية";
 "LV2_GAIN_2" = "لا ترسل الروابط إشارات تتبع في الخلفية عند الضغط عليها";
-"LV2_GAIN_3" = "لا تُفتح المجسمات ثلاثية الأبعاد القادمة من الرسائل والبريد وصفحات الويب";
+"LV2_GAIN_3" = "لا تُفتح المجسمات ثلاثية الأبعاد القادمة من الرسائل والبريد وصفحات الويب (USDZ, Reality)";
 "LV2_GAIN_4" = "حظر الاستعادة من الكمبيوتر، فلا يمكن تحميل نسخة احتياطية معدّلة على جهازك";
 "LV2_GAIN_5" = "يسأل AirDrop قبل كل ملف، حتى لو بدا المرسل أحد أجهزتك";
 "LV4_GAIN_1" = "نمط المنع من Apple لصفحات الويب، وقيوده أوسع مما تظهره الأعداد";
@@ -135,7 +135,7 @@
 "LV_COST_BELOW" = "كل ما يتأثر في مستوى «%@»";
 "LV4_COST_1" = "لا مكالمات داخل المتصفح";
 "LV4_COST_2" = "لا تخزين لتطبيقات الويب دون اتصال، ولا تستطيع المواقع قراءة ملفات تختارها أو تسحبها إليها";
-"LV4_COST_3" = "لا خطوط ويب مخصصة، وقد تظهر بعض الأيقونات كمربعات";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "لا تعمل صيغ الفيديو والصور الأقل شيوعًا";
 "LV4_COST_5" = "قد تظهر بعض المواقع الحديثة ناقصة، وتظهر المعادلات كنص عادي";
 "LV4_COST_6" = "لا Siri عندما يكون الجهاز مقفلًا، ولا عرض اليوم أو البحث في شاشة القفل";
@@ -190,7 +190,7 @@
 "SU_MODELS" = "هل تفتح ملفات ثلاثية الأبعاد من الرسائل أو البريد؟";
 "SU_MODELS_SUB" = "مثل قطعة أثاث تعرضها في غرفتك (USDZ).";
 "SU_MODELS_YES" = "تُفتح الملفات ثلاثية الأبعاد كالمعتاد.";
-"SU_MODELS_NO" = "لا تُفتح الملفات ثلاثية الأبعاد القادمة من الرسائل والبريد وصفحات الويب.";
+"SU_MODELS_NO" = "لا تُفتح الملفات ثلاثية الأبعاد القادمة من الرسائل والبريد وصفحات الويب (USDZ, Reality).";
 "SU_AIRDROP" = "هل ترسل كثيرًا ملفات عبر AirDrop إلى هذا الجهاز من جهاز Mac أو iPhone أو iPad يخصك؟";
 "SU_AIRDROP_SUB" = "يقبل iOS الملفات القادمة من أجهزتك دون سؤال.";
 "SU_AIRDROP_YES" = "تستمر في الوصول دون سؤال.";
@@ -389,11 +389,11 @@
 "ADV_FIXES" = "الإصلاحات";
 "ADV_FIXES_FOOTER" = "الإصلاح الذي يحمل رقم CVE يصحح تلك الثغرة أو يجعل استغلالها أصعب، وذلك في الذاكرة أثناء عمل التطبيق أو الخدمة. أما البقية فتحظر ميزات فيها خطر. لا تتغير ملفات iOS.";
 "NET_TLS_LEAF" = "شهادات TLS";
-"NET_TLS_LEAF_SUB" = "رفض الشهادات التي تتعذر قراءتها، وفي AirDrop أيضًا (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "فك ضغط Brotli";
-"NET_BROTLI_SUB" = "استخدام أداة Google المصححة لفك ضغط بيانات الويب (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "عرض الخطوط";
-"TEXT_GLYPHS_SUB" = "تخطّي أشكال الحروف غير الصالحة (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "إعادة الإرسال في iMessage";
 "MSG_RESEND_SUB" = "إعادة إرسال الرسائل التي أرسلتها أنت فقط (CVE-2025-43200)";
 "LOCK_USB" = "وضع تقييد USB";
@@ -405,7 +405,7 @@
 "WEB_COLOR" = "نطاق ألوان WebGL";
 "WEB_COLOR_SUB" = "لا تستطيع صفحات الويب تغييره (CVE-2024-23214)";
 "BACKUP_FILES" = "قواعد البيانات في النسخ الاحتياطي";
-"BACKUP_FILES_SUB" = "الملفات في مجلدات الملفات المستلمة، مثل مرفقات الرسائل والبريد والتنزيلات، تُنسخ احتياطيًا دون فتحها كقواعد بيانات (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
 "BACKUP_RESTORE" = "حظر استعادة النسخ الاحتياطية من الكمبيوتر";
 "BACKUP_RESTORE_SUB" = "النسخ الاحتياطي لا يتأثر. أوقف هذا الخيار قبل الاستعادة عبر Finder أو iTunes";
 "MEDIA_MODELS" = "حظر معاينة المجسمات ثلاثية الأبعاد";
