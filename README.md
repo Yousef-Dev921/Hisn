@@ -1,28 +1,50 @@
 <p align="center"><img src="docs/images/icon.png" width="104" alt=""></p>
 <h1 align="center">Hisn · حصن</h1>
-<p align="center"><b>Patches and mitigations for known iOS vulnerabilities on rootless jailbreaks.</b><br>iPhone and iPad · iOS 15.0 to 18.7.1 and 26.0 to 26.0.1</p>
-<p align="center"><b>English</b> · <a href="docs/i18n/README.ar.md">العربية</a> · <a href="docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.de.md">Deutsch</a> · <a href="docs/i18n/README.it.md">Italiano</a> · <a href="docs/i18n/README.pt-BR.md">Português</a> · <a href="docs/i18n/README.ru.md">Русский</a> · <a href="docs/i18n/README.tr.md">Türkçe</a> · <a href="docs/i18n/README.hi.md">हिन्दी</a> · <a href="docs/i18n/README.id.md">Indonesia</a> · <a href="docs/i18n/README.vi.md">Tiếng Việt</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.ko.md">한국어</a></p>
+<p align="center"><b>A security tweak for rootless jailbreaks:<br>patches and mitigations for known iOS vulnerabilities.</b><br>iPhone and iPad · iOS 15.0 to 18.7.1 and 26.0 to 26.0.1</p>
+<p align="center"><a href="#installation"><b>Install</b></a> · <a href="#features">Features</a> · <a href="#protection-levels">Protection levels</a> · <a href="#limitations">Limitations</a> · <a href="docs/COVERAGE.md">CVE list</a> · <a href="#documentation">Documentation</a></p>
+<p align="center"><sub><b>English</b> · <a href="docs/i18n/README.ar.md">العربية</a> · <a href="docs/i18n/README.zh-Hans.md">简体中文</a> · <a href="docs/i18n/README.zh-Hant.md">繁體中文</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.de.md">Deutsch</a> · <a href="docs/i18n/README.it.md">Italiano</a> · <a href="docs/i18n/README.pt-BR.md">Português (Brasil)</a> · <a href="docs/i18n/README.ru.md">Русский</a> · <a href="docs/i18n/README.tr.md">Türkçe</a> · <a href="docs/i18n/README.hi.md">हिन्दी</a> · <a href="docs/i18n/README.id.md">Bahasa Indonesia</a> · <a href="docs/i18n/README.vi.md">Tiếng Việt</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.ko.md">한국어</a></sub></p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home.png" width="200" alt="Hisn in Settings"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-dark.png"><img src="docs/images/setup.png" width="200" alt="Quick Setup"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/levels-dark.png"><img src="docs/images/levels.png" width="200" alt="Protection Level"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png"><img src="docs/images/report.png" width="200" alt="Vulnerability Report"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png"><img src="docs/images/home.png" width="23.5%" alt="Hisn in Settings, with protection active"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-dark.png"><img src="docs/images/setup.png" width="23.5%" alt="A Quick Setup question about 3D games on websites"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/levels-dark.png"><img src="docs/images/levels.png" width="23.5%" alt="The four protection levels and their CVE counts"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png"><img src="docs/images/report.png" width="23.5%" alt="The vulnerability report, with CVEs exploited in the wild"></picture>
 </p>
+<p align="center"><sub>Status · Quick Setup · Protection levels · Vulnerability report</sub></p>
 
-Jailbroken devices usually stay on an old iOS version, where vulnerabilities that Apple has since fixed remain open. Hisn covers <!--covered-->354<!----> of these CVEs across the supported iOS versions and protection levels: <!--stopped-->159<!----> are blocked or patched, and the others are mitigated. <!--xcovered-->34<!----> of the <!--covered-->354<!----> have been exploited in the wild. Hisn protects the parts of iOS that handle untrusted data: WebKit, image decoding, iMessage, TLS, AirDrop and backups.
+Jailbroken devices usually stay on an old iOS version, where vulnerabilities that Apple has since fixed remain open. Hisn protects the parts of iOS that handle untrusted data: WebKit, image decoding, iMessage, TLS, AirDrop and backups.
 
+Of those vulnerabilities, Hisn covers this many CVEs across the supported iOS versions and protection levels:
+
+<div align="center">
+
+| CVEs covered | Blocked or patched | Covered and exploited in the wild |
+|:---:|:---:|:---:|
+| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+
+</div>
+
+The covered CVEs that are not blocked or patched are mitigated.
+
+> [!IMPORTANT]
 > Hisn does not replace iOS updates. Kernel vulnerabilities and most bugs in system services cannot be fixed from a tweak.
 
 ## Features
 
-- Four protection levels, from no noticeable change in normal use to Apple's Lockdown Mode for web pages. Every protection also has its own switch.
-- WebKit hardening: optimizing JIT compilers off at every level, JIT completely off from level 3, and WebGL, Web Audio, WebRTC, XSLT and other features off depending on the level.
-- In-memory patches for vulnerabilities in Apple's libraries, such as TLS certificates (CVE-2026-114015), Brotli (CVE-2026-111497), font rendering (CVE-2026-86950) and iMessage (CVE-2025-43200).
-- In web pages, Mail, Messages, WhatsApp, Telegram and Signal, WebP, TIFF and DNG files are checked before iOS decodes them. Up to iOS 17.1, only common image formats open there.
-- A report with the status of each CVE that your iOS version does not fix, from a database of <!--total-->2205<!----> CVEs in Apple's security advisories, mostly from 2021 on.
-- A scan for published traces of the Coruna exploit kit and the DarkSword exploit chain, default passwords, SSH settings and file permissions.
-- No always-running daemon, and no iOS system files are changed. The owner and permissions of jailbreak files change only if you run `sudo hisnctl harden --fix` (`--undo` restores them). Some protections switch Apple's own iOS settings, and removing Hisn switches them back. Level 1 has the same Speedometer 3.0 score as a device without Hisn.
+Four protection levels, from no noticeable change in normal use to Apple's Lockdown Mode for web pages. Every protection also has its own switch.
+
+| Area | What Hisn does |
+|---|---|
+| **WebKit hardening** | Optimizing JIT compilers off at every level, JIT completely off from level 3, and WebGL, Web Audio, WebRTC, XSLT and other features off depending on the level |
+| **Patches** | In-memory patches for vulnerabilities in Apple's libraries, such as TLS certificates (CVE-2026-114015), Brotli (CVE-2026-111497), font rendering (CVE-2026-86950) and iMessage (CVE-2025-43200) |
+| **Images** | In web pages, Mail, Messages, WhatsApp, Telegram and Signal, WebP, TIFF and DNG files are checked before iOS decodes them. Up to iOS 17.1, only common image formats open there |
+| **Vulnerability report** | A report with the status of each CVE that your iOS version does not fix, from a database of <!--total-->2205<!----> CVEs in Apple's security advisories, mostly from 2021 on |
+| **Security scan** | A scan for published traces of the Coruna exploit kit and the DarkSword exploit chain, default passwords, SSH settings and file permissions |
+
+- No always-running daemon, and no iOS system files are changed.
+- The owner and permissions of jailbreak files change only if you run `sudo hisnctl harden --fix` (`--undo` restores them).
+- Some protections switch Apple's own iOS settings, and removing Hisn switches them back.
+- Level 1 has the same Speedometer 3.0 score as a device without Hisn.
 - Settings in 16 languages, and `hisnctl` for the command line.
 
 ## Supported versions
@@ -33,23 +55,31 @@ Jailbroken devices usually stay on an old iOS version, where vulnerabilities tha
 | 17.4 to 18.7.1 | up to A13 |
 | 26.0 to 26.0.1 | A12 and A13 |
 
-These are the versions that Dopamine 3 supports. Hisn needs a rootless jailbreak with ElleKit and PreferenceLoader. It was tested on an iPhone 14 with iOS 16.5 and Dopamine 3.0.13; other jailbreaks, such as palera1n (rootless) and RootHide, are untested. Support for the other versions is based on Apple's published WebKit source and SDKs; [VERSIONS.md](docs/VERSIONS.md) lists what is expected to work on each of them.
+These are the versions that Dopamine 3 supports. Hisn was tested on an iPhone 14 with iOS 16.5 and Dopamine 3.0.13; other jailbreaks, such as palera1n (rootless) and RootHide, are untested. Support for the other versions is based on Apple's published WebKit source and SDKs; see [what is expected to work on each version](docs/VERSIONS.md).
 
 ## Installation
 
-1. Download the `.deb` from the [Releases page](https://github.com/Yousef-Dev921/Hisn/releases) and install it with Sileo or Zebra, or run `dpkg -i` as root.
+Hisn needs a rootless jailbreak with ElleKit and PreferenceLoader.
+
+1. Download the `.deb` from the [latest release](https://github.com/Yousef-Dev921/Hisn/releases/latest) and install it with Sileo or Zebra, or run `dpkg -i` as root.
 2. Tap **Reboot Userspace** in your jailbreak app, so that running system services are patched too.
 3. Open **Settings → Hisn** and choose a level, or let **Quick Setup** choose the settings with up to 10 questions.
 
 After a change, open apps have to be reopened. Hisn can close apps that are suspended in the background for you.
 
-If a site or an app stops working, choose a lower level or turn off a single protection under **Advanced**. `hisnctl disable` turns Hisn off; apps that are already open keep it until they are reopened. Hisn turns itself off if its start-up causes three crashes within 24 hours. Crashes of App Store and sideloaded apps other than WhatsApp, Telegram and Signal do not count, so that an app cannot switch the protection off; if one of them stops opening, turn off **Protection** in **Settings → Hisn** or run `sudo hisnctl disable`.
+### Troubleshooting
 
-## Uninstalling
+- If a site or an app stops working, choose a lower level or turn off a single protection under **Advanced**.
+- `sudo hisnctl disable` turns Hisn off; apps that are already open keep it until they are reopened.
+- Hisn turns itself off if its start-up causes three crashes within 24 hours.
+- Crashes of App Store and sideloaded apps other than WhatsApp, Telegram and Signal do not count, so that an app cannot switch the protection off; if one of them stops opening, turn off **Protection** in **Settings → Hisn** or run `sudo hisnctl disable`.
+
+### Uninstalling
 
 Remove Hisn in Sileo or Zebra, then reboot userspace. Removing it also switches back the iOS settings that Hisn changed. If you ran `hisnctl harden --fix` and want the old file permissions back, run `sudo hisnctl harden --undo` before you remove Hisn.
 
-Remove Hisn before you remove the jailbreak. Otherwise level 4 leaves Lockdown Mode for web pages on and Siri and Today View off on the Lock Screen, and from level 2 AirDrop keeps asking before every file.
+> [!WARNING]
+> Remove Hisn before you remove the jailbreak. Otherwise level 4 leaves Lockdown Mode for web pages on and Siri and Today View off on the Lock Screen, and from level 2 AirDrop keeps asking before every file.
 
 ## Protection levels
 
@@ -65,22 +95,9 @@ Remove Hisn before you remove the jailbreak. Otherwise level 4 leaves Lockdown M
 
 The counts are for iOS 16.5, which lacks Apple's fix for <!--16.5:open-->1639<!----> known CVEs, <!--16.5:xopen-->37<!----> of them exploited in the wild.
 
-- Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected before it gets there.
-- Patched: Hisn corrects the bug in memory, in apps, web pages and most system services. Services that do not load tweaks stay vulnerable. CVE-2024-23214 is patched at level 1 and blocked from level 2.
-- Mitigated: the bug is harder to exploit, but exploitation may still be possible. At levels 3 and 4, <!--16.5:3:general-->37<!----> of these are covered only by general hardening (no JIT, no RWX memory).
+¹ Without the subtests that use web components, which do not run in Lockdown Mode.
 
-Turning components off can also protect against bugs in them that are not public yet. [COVERAGE.md](docs/COVERAGE.md) lists every CVE that Hisn covers or can detect, with its status at each level and the evidence, and the exploited ones that it does not cover on iOS 16.5. `hisnctl audit --all` lists every CVE that your iOS version does not fix.
-
-CVEs exploited in the wild that Hisn blocks or patches on supported versions (**Vulnerability Report** in Settings shows the ones that affect yours):
-
-| Status | CVE |
-|---|---|
-| Blocked from level 1 | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
-| Blocked from level 3 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
-| Blocked at level 4 | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
-| Patched at every level | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
-
-<details><summary>What each level changes</summary>
+<details><summary><b>What each level changes</b></summary>
 
 | Level | Protection | Trade-offs |
 |---|---|---|
@@ -91,7 +108,30 @@ CVEs exploited in the wild that Hisn blocks or patches on supported versions (**
 
 </details>
 
-¹ Without the subtests that use web components, which do not run in Lockdown Mode.
+### What the statuses mean
+
+| Status | Meaning |
+|---|---|
+| Blocked | The vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected before it gets there |
+| Patched | Hisn corrects the bug in memory, in apps, web pages and most system services. Services that do not load tweaks stay vulnerable |
+| Mitigated | The bug is harder to exploit, but exploitation may still be possible. At levels 3 and 4, <!--16.5:3:general-->37<!----> of these are covered only by general hardening (no JIT, no RWX memory) |
+
+CVE-2024-23214 is patched at level 1 and blocked from level 2.
+
+Turning components off can also protect against bugs in them that are not public yet. The [CVE list](docs/COVERAGE.md) has every CVE that Hisn covers or can detect, with its status at each level and the evidence, and the exploited ones that it does not cover on iOS 16.5. `hisnctl audit --all` lists every CVE that your iOS version does not fix.
+
+<details><summary><b>CVEs exploited in the wild that Hisn blocks or patches</b></summary>
+
+On supported versions. **Vulnerability Report** in Settings shows the ones that affect yours.
+
+| Status | CVE |
+|---|---|
+| Blocked from level 1 | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
+| Blocked from level 3 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
+| Blocked at level 4 | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
+| Patched at every level | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
+
+</details>
 
 ## Limitations
 
@@ -105,7 +145,7 @@ CVEs exploited in the wild that Hisn blocks or patches on supported versions (**
 - CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is only mitigated, from level 3.
 - The scan looks for published traces only. A clean result does not prove that a device was never compromised.
 
-Hisn was tested with ordinary and malformed files, not with real exploits. A CVE counts as not fixed if your iOS version lacks Apple's fix; Apple does not publish when a bug was introduced. See [TESTING.md](docs/TESTING.md).
+Hisn was tested with ordinary and malformed files, not with real exploits. A CVE counts as not fixed if your iOS version lacks Apple's fix; Apple does not publish when a bug was introduced. See [how Hisn was tested](docs/TESTING.md).
 
 ## Compatibility reports
 
@@ -115,22 +155,24 @@ Hisn uses private iOS functions that change between versions, so reports from ot
 2. Check the text. It contains your device model and processor, iOS and jailbreak versions, Hisn settings and what works on your device, but no app names, accounts or files. Nothing is sent automatically.
 3. Tap **Continue on GitHub**. Without a GitHub account, tap **Copy or Share** and send the text to [@yousef_dev921](https://x.com/yousef_dev921) on X.
 
-[Correct or add a CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Report a problem](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
+Forms: [Compatibility report](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) · [Wrong or missing CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Bug report](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
 
 ## Command line
 
-```
-hisnctl status            settings and installed parts
-hisnctl level 1|2|3|4     set the protection level
-hisnctl verify            check that Hisn is active in running apps
-hisnctl restart           close suspended apps that still use old settings
-hisnctl report            compatibility report for this device
-hisnctl audit             known CVEs that this iOS version does not fix
-hisnctl scan              look for traces of known exploit chains (read-only)
-hisnctl check FILE        check a WebP, TIFF or DNG image or a font
-hisnctl harden --check    find unsafe file permissions, default passwords, risky SSH settings and debug servers
-hisnctl disable | enable  turn Hisn off or on
-```
+| Command | What it does |
+|---|---|
+| `hisnctl status` | Settings and installed parts |
+| `hisnctl level 1\|2\|3\|4` | Set the protection level |
+| `hisnctl verify` | Check that Hisn is active in running apps |
+| `hisnctl restart` | Close suspended apps that still use old settings |
+| `hisnctl report` | Compatibility report for this device |
+| `hisnctl audit` | Known CVEs that this iOS version does not fix |
+| `hisnctl scan` | Look for traces of known exploit chains (read-only) |
+| `hisnctl check FILE` | Check a WebP, TIFF or DNG image or a font |
+| `hisnctl harden --check` | Find unsafe file permissions, default passwords, risky SSH settings and debug servers |
+| `hisnctl harden --fix` | Change the owner and permissions of jailbreak files |
+| `hisnctl harden --undo` | Restore their old owner and permissions |
+| `hisnctl disable \| enable` | Turn Hisn off or on |
 
 `status`, `audit` and `check` work without root; the other commands need `sudo`. Most commands support `--json`.
 
@@ -138,12 +180,25 @@ hisnctl disable | enable  turn Hisn off or on
 
 You need a Mac with Xcode, [Theos](https://theos.dev) in `~/theos`, `iPhoneOS16.5.sdk` from [theos/sdks](https://github.com/theos/sdks) in `~/theos/sdks`, and `brew install ldid xz`.
 
-```
+```sh
 make package FINALPACKAGE=1
 make test
 ```
 
-[Contributing](CONTRIBUTING.md) · [Adding a patch](docs/ADDING_A_FIX.md) · [Design](docs/DESIGN.md) · [CVE database](db/README.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md)
+## Documentation
+
+| Page | What you find there |
+|---|---|
+| [CVE list](docs/COVERAGE.md) | Every CVE that Hisn covers or can detect, with its status at each level and the evidence |
+| [Supported versions](docs/VERSIONS.md) | What is expected to work on each iOS version, and which reports are wanted |
+| [Design](docs/DESIGN.md) | How Hisn works |
+| [Testing](docs/TESTING.md) | What was tested, how, and what was not |
+| [CVE database](db/README.md) | Where the data comes from and the rules for each status |
+| [Adding a patch](docs/ADDING_A_FIX.md) | How to add a patch or a protection |
+| [Contributing](CONTRIBUTING.md) | How to help, build and test |
+| [Security policy](SECURITY.md) | How to report a vulnerability in Hisn privately |
+| [Changelog](CHANGELOG.md) | What changed in each version |
+| [License](LICENSE) | MIT |
 
 ## Credits
 

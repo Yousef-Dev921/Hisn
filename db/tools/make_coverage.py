@@ -31,6 +31,8 @@ LEVELS = range(1, len(b.LEVELS) + 1)
 VERSIONS = ("15.4.1", "15.8.6", "16.5", "16.6.1", "17.0", "17.3.1", "18.7.1", "26.0.1")
 WORD = {"blocked": "Blocked", "repaired": "Patched", "reduced": "Mitigated", "detect": "Detection Only", "none": "–"}
 RANK = {s: i for i, s in enumerate(b.STATUS)}
+# The pages linked at the top of each documentation page; the pages that are written by hand repeat that line.
+PAGES = (("CVE list", "COVERAGE.md"), ("Supported versions", "VERSIONS.md"), ("Design", "DESIGN.md"), ("Testing", "TESTING.md"), ("Adding a patch", "ADDING_A_FIX.md"), ("CVE database", "../db/README.md"))
 # id: (heading, first level, what was tested on the iPhone 14 with iOS 16.5)
 MITIGATIONS = collections.OrderedDict([
     ("NET_TLS_LEAF", ("Patch: TLS certificates", 1, "An unreadable first certificate is rejected; ten HTTPS sites work as before")),
@@ -95,6 +97,10 @@ def group(c):
     return next(m for m in MITIGATIONS if m in c["m"])
 
 
+def navigation(page):
+    return " · ".join(["[Hisn](../README.md)"] + ["**%s**" % name if f == page else "[%s](%s)" % (name, f) for name, f in PAGES]) + "\n"
+
+
 def link(c):
     return "%s[%s](https://nvd.nist.gov/vuln/detail/%s)" % ("⚠️ " if c["exp"] else "", c["id"], c["id"])
 
@@ -156,6 +162,7 @@ def render(db):
         fix_known = {cid for cid, e in json.load(f).items() if e["commit"]}   # the CVEs with a public WebKit fix commit
     w = []
     p = w.append
+    p(navigation("COVERAGE.md"))
     p("# CVE coverage\n")
     p("Generated from [`db/hisn-db.json`](../db/hisn-db.json) (%s) with `db/tools/make_coverage.py`. Do not edit manually.\n" % db["generated"])
     p("The database has %d CVEs from %d Apple security advisories. Hisn covers %d of them on at least one supported iOS version and level: %d are blocked or patched, %d are mitigated (%d of these only by the general hardening of level 3). For %d more, only published traces can be detected. All others need an iOS update.\n" % (len(cves), len(db["sources"]), len(cover), sum(s != "reduced" for s in cover.values()), sum(s == "reduced" for s in cover.values()), sum(general(c) for c in cves if c["id"] in cover), sum(best(c) == "detect" for c in handled)))
@@ -289,6 +296,7 @@ def render_versions(db):
     w, cves = [], db["cves"]
     p = w.append
     is_open = lambda c, v: b.affected(c, v) in ("open", "presumed-open")
+    p(navigation("VERSIONS.md"))
     p("# Supported iOS versions\n")
     p("Generated from [`db/hisn-db.json`](../db/hisn-db.json) (%s) with `db/tools/make_coverage.py`. Do not edit manually.\n" % db["generated"])
     p("| iOS | Processors |\n|---|---|")

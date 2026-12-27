@@ -1,3 +1,5 @@
+[Hisn](../README.md) · [CVE list](COVERAGE.md) · [Supported versions](VERSIONS.md) · **Design** · [Testing](TESTING.md) · [Adding a patch](ADDING_A_FIX.md) · [CVE database](../db/README.md)
+
 # Design
 
 Hisn consists of small dylibs that are injected into a few processes, and `hisnctl`, a root tool that only runs when it is called. The dylibs mostly use switches that Apple already built into iOS. Hisn does not touch the kernel, has no always-running daemon and contains no exploit code. Measured values are from an iPhone 14 with iOS 16.5 and Dopamine 3.0.13.

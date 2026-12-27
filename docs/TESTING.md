@@ -1,3 +1,5 @@
+[Hisn](../README.md) · [CVE list](COVERAGE.md) · [Supported versions](VERSIONS.md) · [Design](DESIGN.md) · **Testing** · [Adding a patch](ADDING_A_FIX.md) · [CVE database](../db/README.md)
+
 # Testing
 
 Version 1.0.0, 25 and 26 December 2026, iPhone 14 (iPhone14,7), iOS 16.5 (20F66), Dopamine 3.0.13. The device tests are in [tests/device](../tests/device/README.md), the Mac tests run with `make test`. "One-time test" marks a measurement whose program is not in this repository.

@@ -1,3 +1,5 @@
+[Hisn](../README.md) · [CVE list](COVERAGE.md) · **Supported versions** · [Design](DESIGN.md) · [Testing](TESTING.md) · [Adding a patch](ADDING_A_FIX.md) · [CVE database](../db/README.md)
+
 # Supported iOS versions
 
 Generated from [`db/hisn-db.json`](../db/hisn-db.json) (2026-12-25) with `db/tools/make_coverage.py`. Do not edit manually.

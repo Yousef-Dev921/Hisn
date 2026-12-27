@@ -1,3 +1,5 @@
+[Hisn](../README.md) · [CVE list](COVERAGE.md) · [Supported versions](VERSIONS.md) · [Design](DESIGN.md) · [Testing](TESTING.md) · **Adding a patch** · [CVE database](../db/README.md)
+
 # Adding a patch or a protection
 
 There are four ways to handle a CVE. Prefer the ones at the top of the table, because less can break.
