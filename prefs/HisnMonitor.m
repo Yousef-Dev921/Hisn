@@ -68,7 +68,7 @@ HisnVerify *HisnParseVerify(id json) {
         HisnFix *f = [HisnFix new];
         f.key = d[@"key"];
         f.on = HisnInt(d[@"on"]) != 0;
-        f.covered = MAX(0, HisnInt(d[@"covered"])); f.waiting = MAX(0, HisnInt(d[@"waiting"])); f.failed = MAX(0, HisnInt(d[@"failed"]));
+        f.covered = MAX(0, HisnInt(d[@"covered"])); f.failed = MAX(0, HisnInt(d[@"failed"]));
         f.old = MAX(0, HisnInt(d[@"old"])); f.refused = MAX(0, HisnInt(d[@"refused"])); f.without = MAX(0, HisnInt(d[@"without"]));
         [fixes addObject:f];
     }

@@ -139,7 +139,7 @@ static void testStates(void) {
     CHECK(after(m, @[row(@"WhatsApp", @"net.whatsapp.WhatsApp", @"not_started", @[])], nil) == HisnStateNothingOpen && !m.verify.openCount);
     CHECK(after(m, @[row(@"com.apple.WebKit.WebContent", @"", @"active", @[])], @{@"without": @[@"a", @"a", @3],
         @"fixes": @[@{@"key": @"net.tls_leaf", @"on": @YES, @"covered": @40, @"waiting": @2, @"failed": @0, @"old": @-5, @"refused": @"x"}, @{@"key": @"from.the_future", @"failed": @1}, @7]}) == HisnStateWorking);
-    CHECK(m.verify.fixes.count == 1 && m.verify.fixes[0].on && m.verify.fixes[0].covered == 40 && m.verify.fixes[0].waiting == 2 && !m.verify.fixes[0].old && !m.verify.fixes[0].refused && !m.verify.failedFixes.count && [m.verify.withoutFixes isEqual:@[@"a"]]);
+    CHECK(m.verify.fixes.count == 1 && m.verify.fixes[0].on && m.verify.fixes[0].covered == 40 &&!m.verify.fixes[0].old && !m.verify.fixes[0].refused && !m.verify.failedFixes.count && [m.verify.withoutFixes isEqual:@[@"a"]]);
     CHECK(after(m, @[row(@"x", @"net.whatsapp.WhatsApp", @"active", @[])], @{@"fixes": @[@{@"key": @"lock.usb", @"on": @YES, @"failed": @1}]}) == HisnStateUnsupported && [m.verify.failedFixes isEqual:@[@"lock.usb"]]);
     CHECK(after(m, @[row(@"x", @"net.whatsapp.WhatsApp", @"active", @[])], @{@"fixes": @[@{@"key": @"msg.resend", @"on": @YES, @"without": @1}]}) == HisnStateUnsupported && [m.verify.failedFixes isEqual:@[@"msg.resend"]] && m.verify.fixes[0].without == 1);
     NSMutableArray *rows = [@[row(@"x", @"a.signal", @"from_the_future", @[])] mutableCopy];

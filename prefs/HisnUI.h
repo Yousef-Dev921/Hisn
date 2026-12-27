@@ -25,7 +25,7 @@ NSString *HisnOldAppName(HisnOldApp *app);
 
 @interface HisnRow : NSObject
 + (instancetype)title:(NSString *)title sub:(NSString *)sub value:(NSString *)value;
-@property (nonatomic, copy) NSString *caption, *title, *sub, *note, *value; // note: in the tint color under `sub`
+@property (nonatomic, copy) NSString *title, *sub, *note, *value; // note: in the tint color under `sub`
 @property (nonatomic, copy) NSString *symbol;      // of HisnIcons.m, or an SF Symbol; the words must say the same, it is only decoration
 @property (nonatomic, strong) UIColor *color;      // of the symbol
 @property (nonatomic) BOOL tile;                   // the symbol is white on a square of `color`, as in Settings itself; with `big`: as on the Home Screen

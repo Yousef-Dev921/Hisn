@@ -195,7 +195,7 @@ NSArray<NSNumber *> *HisnBarOf(const NSInteger count[HisnStatusCount]) {
 
 @implementation HisnCell {
     UIImageView *_symbol;
-    UILabel *_caption, *_title, *_sub, *_note, *_value;
+    UILabel *_title, *_sub, *_note, *_value;
     UIStackView *_outer, *_body;
     UISwitch *_switch;
     HisnBar *_bar;
@@ -213,7 +213,6 @@ static UILabel *label(UIFontTextStyle style, UIColor *color) {
 
 - (instancetype)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)rid {
     if (!(self = [super initWithStyle:style reuseIdentifier:rid])) return nil;
-    _caption = label(UIFontTextStyleFootnote, UIColor.secondaryLabelColor);
     _title = label(UIFontTextStyleBody, UIColor.labelColor);
     _sub = label(UIFontTextStyleSubheadline, UIColor.secondaryLabelColor);
     _note = label(UIFontTextStyleSubheadline, UIColor.systemBlueColor);
@@ -227,7 +226,7 @@ static UILabel *label(UIFontTextStyle style, UIColor *color) {
     _symbolHeight.priority = UILayoutPriorityRequired - 1;
     _symbol.layer.cornerCurve = kCACornerCurveContinuous;
     _bar = [HisnBar new];
-    UIStackView *texts = [[UIStackView alloc] initWithArrangedSubviews:@[_caption, _title, _sub, _note]];
+    UIStackView *texts = [[UIStackView alloc] initWithArrangedSubviews:@[_title, _sub, _note]];
     texts.axis = UILayoutConstraintAxisVertical;
     texts.spacing = 3;
     _body = [[UIStackView alloc] initWithArrangedSubviews:@[texts, _value]];
@@ -290,7 +289,7 @@ static UIImage *picture(NSString *name, CGFloat side, UIImageSymbolConfiguration
 
 - (void)setRow:(HisnRow *)r {
     _row = r;
-    _caption.text = directed(r.caption); _sub.text = directed(r.sub); _note.text = directed(r.note); _value.text = directed(r.value);
+    _sub.text = directed(r.sub); _note.text = directed(r.note); _value.text = directed(r.value);
     UIFont *font = [UIFont preferredFontForTextStyle:r.big ? UIFontTextStyleTitle3 : r.bold ? UIFontTextStyleHeadline : UIFontTextStyleBody];
     if (r.big) font = [UIFont fontWithDescriptor:[font.fontDescriptor fontDescriptorWithSymbolicTraits:UIFontDescriptorTraitBold] ?: font.fontDescriptor size:0];
     if (r.code) font = [[UIFontMetrics metricsForTextStyle:UIFontTextStyleBody] scaledFontForFont:[UIFont monospacedSystemFontOfSize:15 weight:UIFontWeightRegular]];
@@ -304,7 +303,7 @@ static UIImage *picture(NSString *name, CGFloat side, UIImageSymbolConfiguration
                                                                       NSForegroundColorAttributeName: r.action && !r.spinning ? UIColor.systemBlueColor : UIColor.labelColor}];
     _value.textColor = r.code && r.tap ? UIColor.systemBlueColor : UIColor.secondaryLabelColor;
     _sub.textColor = r.big ? UIColor.labelColor : UIColor.secondaryLabelColor;
-    for (UILabel *l in @[_caption, _title, _sub, _note, _value]) l.hidden = !l.text.length;
+    for (UILabel *l in @[_title, _sub, _note, _value]) l.hidden = !l.text.length;
     _bar.hidden = !r.bar;
     _bar.parts = r.bar;
     // Three looks: the status in the middle of its row, a square as in Settings, or a plain symbol beside the first line.
@@ -342,7 +341,7 @@ static UIImage *picture(NSString *name, CGFloat side, UIImageSymbolConfiguration
     // One element per row for VoiceOver.
     self.accessibilityCustomActions = r.info ? @[[[UIAccessibilityCustomAction alloc] initWithName:HisnL(@"DETAILS") actionHandler:^BOOL(UIAccessibilityCustomAction *__unused a) { r.info(); return YES; }]] : nil;
     NSMutableArray *spoken = [NSMutableArray array];
-    for (NSString *t in @[r.caption ?: @"", r.title ?: @"", r.sub ?: @"", r.note ?: @""]) if (t.length) [spoken addObject:t];
+    for (NSString *t in @[r.title ?: @"", r.sub ?: @"", r.note ?: @""]) if (t.length) [spoken addObject:t];
     self.accessibilityLabel = [spoken componentsJoinedByString:@". "];
     self.accessibilityValue = r.toggle ? _switch.accessibilityValue : r.value ?: r.spoken;
     self.accessibilityTraits = r.toggle ? _switch.accessibilityTraits : (r.tap ? UIAccessibilityTraitButton : UIAccessibilityTraitStaticText) | (r.checked ? UIAccessibilityTraitSelected : 0) | (r.big ? UIAccessibilityTraitHeader : 0);
@@ -380,7 +379,7 @@ static UIImage *picture(NSString *name, CGFloat side, UIImageSymbolConfiguration
     _body.spacing = below ? 3 : 12;
     [_value setContentHuggingPriority:below ? UILayoutPriorityDefaultLow : UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
     _value.preferredMaxLayoutWidth = room;
-    for (UILabel *l in @[_caption, _title, _sub, _note]) l.preferredMaxLayoutWidth = below || !value ? room : room - value - 12;
+    for (UILabel *l in @[_title, _sub, _note]) l.preferredMaxLayoutWidth = below || !value ? room : room - value - 12;
     return [super systemLayoutSizeFittingSize:size withHorizontalFittingPriority:h verticalFittingPriority:v];
 }
 @end

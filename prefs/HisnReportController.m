@@ -192,7 +192,7 @@
         [statuses addObject:years];
     }
     HisnSection *scope = [HisnSection header:nil footer:[notes componentsJoinedByString:@"\n\n"] rows:scopes];
-    return @[scope.rows.count ? scope : [HisnSection header:nil footer:nil rows:@[]], [HisnSection header:nil footer:nil rows:statuses],
+    return @[scope, [HisnSection header:nil footer:nil rows:statuses],
              [HisnSection header:[NSString stringWithFormat:HisnL(@"RP_SHOWN"), HisnNumber((NSInteger)list.count)] footer:nil
                             rows:list.count ? list : @[[HisnRow title:HisnL(@"RP_EMPTY") sub:_query.length && !_given ? HisnL(@"RP_FIXED") : nil value:nil]]]];
 }

@@ -33,12 +33,12 @@ typedef NS_ENUM(NSInteger, HisnState) { // the first one that is true wins
 @property (nonatomic, readonly) BOOL needsAttention;
 @end
 
-// One fix of HisnFix.dylib: the number of running programs in which it is on, waits for the vulnerable library, could
-// not be installed, or is missing because they started with older settings; and what it has rejected in them.
+// One fix of HisnFix.dylib: the number of running programs in which it is on, could not be installed, or is missing
+// because they started with older settings; and what it has rejected in them.
 @interface HisnFix : NSObject
 @property (nonatomic, copy) NSString *key;      // of the policy
 @property (nonatomic) BOOL on;                  // asked for, and needed on this iOS version
-@property (nonatomic) NSInteger covered, waiting, failed, old, refused, without; // without: something keeps Hisn out of the program that needs it
+@property (nonatomic) NSInteger covered, failed, old, refused, without; // without: something keeps Hisn out of the program that needs it
 @end
 
 // An open app that a new start would help.
