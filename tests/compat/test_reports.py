@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reports as r
 import make_coverage as mc
 
-RELEASED, r.VERSION = r.VERSION, "1.0.0"   # the sample reports below are of 1.0.0
+r.VERSION = "1.0.0"   # the sample reports below are of 1.0.0
 GOOD = """Hisn report 1
 hisn 1.0.0
 ios 17.0 21A329
@@ -154,8 +154,9 @@ d = devices["devices"][0]
 check("two do", r.confirmed(devices, "17.0", "arm64e") == [d] and d["models"] == ["iPhone11,8", "iPhone12,1"] and d["works"] == 2 and d["from"] == [7, 9])
 check("the levels", d["levels"] == [2])
 r.VERSION = "3.0.0"   # as if these versions were published
-r.add(devices, with_("hisn 1.0.0", "hisn 2.0.0"), 10)
+old, d = d, r.add(devices, with_("hisn 1.0.0", "hisn 2.0.0"), 10)
 check("a newer Hisn starts counting again", d["hisn"] == "2.0.0" and not d["confirmed"] and d["works"] == 1 and d["models"] == ["iPhone12,1"] and d["levels"] == [2])
+check("the older confirmation stays, named with its version", old is not d and old["confirmed"] and old["hisn"] == "1.0.0" and old["works"] == 2 and r.cell(devices, good) is d and len(devices["devices"]) == 2)
 try:
     r.add(devices, good, 14)
     check("an older Hisn is not counted any more", False)
@@ -171,13 +172,14 @@ try:
 except r.Bad:
     pass
 r.add(devices, r.parse(GOOD.replace("17.0 21A329", "15.8.6 19H402").replace("iPhone12,1 arm64e", "iPhone9,1 arm64")), 13)
-check("sorted by version", [x["ios"] for x in devices["devices"]] == ["15.8.6", "17.0"])
-r.VERSION = r.re.search(r"Version: (.*)", r.source("control"))[1]
+check("sorted by version", [(x["ios"], x["hisn"]) for x in devices["devices"]] == [("15.8.6", "1.0.0"), ("17.0", "1.0.0"), ("17.0", "3.0.0")])
+r.VERSION = r.version_of(r.source("control"))
+check("a data-only package is the same Hisn", r.version_of("Package: x\nVersion: 1.0.0-1\n") == "1.0.0" == r.version_of("Version: 1.0.0\n"))
 check("written and read again", json.loads(r.dump(devices)) == devices)
 real = r.load()
 check("db/devices.json", r.dump(real) == open(r.DEVICES, encoding="utf8").read() and all(set(x) - {"lacks", "developer"} == {"ios", "build", "cpu", "models", "hisn", "levels", "works", "confirmed", "problems", "from"} for x in real["devices"]))
 check("the developer's test is recorded", any("developer" in x for x in real["devices"] if (x["ios"], x["cpu"]) == ("16.5", "arm64e")))
-check("nothing is confirmed for an older Hisn than this one", all(x["hisn"] == RELEASED for x in r.confirmed(real)))
+check("one line for each version, processor and Hisn", len({(x["ios"], x["cpu"], x["hisn"]) for x in real["devices"]}) == len(real["devices"]))
 check("every confirmation in db/devices.json has its evidence", all(x.get("developer") == x["hisn"] or (x["works"] >= r.ENOUGH and not x["problems"]) for x in r.confirmed(real)))
 # Else the page shows a test of the developer without a model or level, and the next report erases what was written by hand.
 check("hisn is not older than the developer's test", all(r.vkey(x.get("developer", "0")) <= r.vkey(x["hisn"]) for x in real["devices"]))
@@ -189,6 +191,15 @@ r.add(two, good, 1)
 check("reports of an older Hisn do not confirm", not r.add(two, r.parse(GOOD.replace("iPhone12,1", "iPhone11,8")), 2)["confirmed"])
 older = r.describe(good, two)
 check("the answer says that an older Hisn cannot confirm", "older" in older and "Hisn 1.1.0" in older and "First report" not in older and "of 2" not in older)
+kept = {"schema": 1, "devices": []}
+r.VERSION = "1.0.0"
+r.add(kept, good, 1), r.add(kept, good, 2)
+r.VERSION = "1.1.0"
+said = r.describe(with_("hisn 1.0.0", "hisn 1.1.0"), kept)
+check("an older confirmation is not called a confirmation of this version", "already confirmed" not in said and "First report" in said and "Hisn 1.1.0" in said)
+late = r.add(kept, r.parse(GOOD.replace("iPhone12,1", "iPhone11,8")), 3)
+check("a late report of the older Hisn keeps its confirmation", late["confirmed"] and late["works"] == 3)
+check("a late problem withdraws it", not r.add(kept, r.parse(GOOD.replace("15/0/0", "15/0/2")), 4)["confirmed"])
 newer = r.describe(with_("hisn 1.0.0", "hisn 1.1.0"), two)
 check("the answer does not count reports of another version", "of 2" not in newer and "First report" in newer and "Hisn 1.1.0" in newer)
 r.VERSION = "1.0.0"

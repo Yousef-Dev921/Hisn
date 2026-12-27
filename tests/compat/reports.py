@@ -9,7 +9,7 @@ usage: python3 tests/compat/reports.py check [FILE]        what does this report
 A report is untrusted input: only known lines with known words are read, and nothing changes db/devices.json but
 `add`, which a maintainer runs after reading the report. Two reports from different people without a problem confirm a
 version for one processor type, and one report of a problem withdraws that. The developer's own test stays, and the
-problem is shown next to it. A confirmation belongs to the Hisn version that was tried. An issue with text besides the
+problem is shown next to it. A confirmation belongs to the Hisn version that was tried and stays when a newer one comes. An issue with text besides the
 report, in its field for problems or anywhere else, is counted only with --notes-read, after the maintainer has read it.
 A report never changes the status of a CVE.
 Exit codes: 0 read, 3 the report cannot be read or counted (the text says why), 2 wrong use.
@@ -58,8 +58,16 @@ def source(*path):
         return f.read()
 
 
+def version_of(control):
+    """The Hisn version of a control file. A revision ("1.0.0-1") is the same Hisn with newer data."""
+    return re.search(r"^Version: ([\d.]+)(?:-\d+)?$", control, re.M)[1]
+
+
+SUPPORT = source("shared", "hisn_support.h")
+A13 = int(re.search(r"#define HISN_A13_MODEL (\d+)", SUPPORT)[1])   # the highest model number with an A12 or A13
+BETA = re.search(r'#define HISN_BETA_BUILD "([^"]+)"', SUPPORT)[1]
 FIXES = {key: (mitigation, int(first)) for key, mitigation, first in re.findall(r'X\(\w+,\s*"[^"]*",\s*"([^"]+)",\s*"([^"]*)",\s*(\d)', source("shared", "hisn_fixes.h"))}
-VERSION = re.search(r"^Version: ([\d.]+)$", source("control"), re.M)[1]
+VERSION = version_of(source("control"))
 # (setting, value, id): with this value of the setting, the report has to say whether the protection works
 PROMISED = [("web.jit", "baseline", "WEB_JIT_OPT_OFF"), ("web.jit", "off", "WEB_JIT_OFF")] + [(key, "1", m) for key, (m, _) in FIXES.items()] + \
     re.findall(r'^    \{@"([a-z._]+)",\s*\{[^}]*\},\s*@"(\w+)",\s*@"([A-Z_]+)"', source("tool", "HCore.m"), re.M)
@@ -166,11 +174,11 @@ def believable(r):
 
 def uncounted(r):
     """Why a report cannot confirm a version, regardless of its result. None: it can."""
-    ios, old = vkey(r["ios"][0]), generation(r) <= 12   # iPhone12 and iPad12 have the A13
+    ios, old = vkey(r["ios"][0]), generation(r) <= A13
     who = next((who for lo, hi, who in SUPPORTED if vkey(lo) <= ios <= vkey(hi)), None)
     if not (who == "all" or (who and old and (who == "up to A13" or r["device"][1] == "arm64e"))):
         return "Hisn does not support this iOS version on this device, so the report cannot confirm it. The results below are still useful."
-    if re.fullmatch(r"\d\d[A-Z]5\d{3}[a-z]", r["ios"][1]):
+    if re.fullmatch(BETA, r["ios"][1]):
         return "This is an iOS beta, so the report cannot confirm the release version."
     return None
 
@@ -259,7 +267,8 @@ def load():
 
 
 def cell(devices, r):
-    return next((d for d in devices["devices"] if d["ios"] == r["ios"][0] and d["cpu"] == r["device"][1]), None)
+    """The line of this version and processor with the newest Hisn."""
+    return max((d for d in devices["devices"] if d["ios"] == r["ios"][0] and d["cpu"] == r["device"][1]), key=lambda d: vkey(d["hisn"]), default=None)
 
 
 def confirmed(devices, ios=None, cpu=None):
@@ -286,7 +295,7 @@ def describe(r, devices):
         w += ["", uncounted(r)]
     elif vkey(r["hisn"][0]) < vkey(VERSION):
         w += ["", "This report is from an older Hisn. Only reports of Hisn %s can confirm a version; after an update, send a new report." % VERSION]
-    elif known and known["confirmed"]:
+    elif known and known["confirmed"] and known["hisn"] == r["hisn"][0]:
         w += ["", "This version is already confirmed on %s with Hisn %s." % (", ".join(known["models"]), known["hisn"])]
     elif known and known["hisn"] == r["hisn"][0]:
         w += ["", "Reports without problems for this version and processor with Hisn %s: %d of %d." % (known["hisn"], known["works"], ENOUGH)]
@@ -308,7 +317,8 @@ def add(devices, r, number, notes_read=False):
     if r["notes"] and not notes_read:
         raise Bad("the issue has text besides the report; read it first (see CONTRIBUTING.md), then add --notes-read")
     d = cell(devices, r)
-    if not d:
+    # An older confirmation stays as it is, and a newer Hisn gets a line of its own.
+    if not d or (d["confirmed"] and vkey(r["hisn"][0]) > vkey(d["hisn"])):
         d = {"ios": r["ios"][0], "build": r["ios"][1], "cpu": r["device"][1], "models": [], "hisn": r["hisn"][0], "levels": [], "works": 0, "confirmed": False, "problems": [], "from": []}
         devices["devices"].append(d)
     if vkey(r["hisn"][0]) < vkey(d["hisn"]):
@@ -326,8 +336,9 @@ def add(devices, r, number, notes_read=False):
     if lacking(r):
         d["lacks"] = lacking(r)   # in every report from this version
     # Only what was tried with this version of Hisn confirms it. The developer's own test stays when a person reports a problem.
-    d["confirmed"] = vkey(d["hisn"]) == vkey(VERSION) and (d.get("developer") == d["hisn"] or (not d["problems"] and d["works"] >= ENOUGH))
-    devices["devices"].sort(key=lambda x: (vkey(x["ios"]), x["build"], x["cpu"]))
+    # Late reports of an older Hisn can withdraw its confirmation, but not make a new one.
+    d["confirmed"] = (vkey(d["hisn"]) == vkey(VERSION) or d["confirmed"]) and (d.get("developer") == d["hisn"] or (not d["problems"] and d["works"] >= ENOUGH))
+    devices["devices"].sort(key=lambda x: (vkey(x["ios"]), x["build"], x["cpu"], vkey(x["hisn"])))
     return d
 
 
