@@ -269,19 +269,19 @@ def in_scope(v):
     return any(b.vkey(lo) <= b.vkey(v) <= b.vkey(hi) for lo, hi, _ in SUPPORTED)
 
 
-def render_devices(p):
+def render_devices(p, devices):
     """What compatibility reports (tests/compat/reports.py) have confirmed, and what is still wanted."""
-    devices = json.load(open(os.path.join(b.DB, "devices.json"), encoding="utf8"))["devices"]
     starts = [b.vkey(x.split("–")[0]) for x in BANDS]
     band = lambda d: max(i for i, s in enumerate(starts) if b.vkey(d["ios"]) >= s)
     p("## Confirmed on devices\n")
-    p("iOS internals differ by version and processor type. Two complete reports without a problem, from two different people, confirm a version for one processor type; the developer's own test also counts. [How to send a report](../README.md#compatibility-reports).\n")
+    p("iOS internals differ by version and processor type. Two complete reports without a problem, from two different people, confirm a version for one processor type, and one report of a problem withdraws that. The developer's own test also counts and stays, with any reported problem next to it. A confirmation belongs to the Hisn version named with it. [How to send a report](../README.md#compatibility-reports).\n")
     p("| iOS | A8 to A11 (arm64) | A12 and later (arm64e) |\n|---|---|---|")
     for i, name in enumerate(BANDS):
         cells = []
         for cpu in ("arm64", "arm64e"):
             here = [d for d in devices if d["cpu"] == cpu and band(d) == i]
-            text = ["**%s confirmed** (%s, %s %s%s)" % (d["ios"], ", ".join(d["models"]), "level" if len(d["levels"]) == 1 else "levels", ", ".join(map(str, d["levels"])), "" if d["from"] else ", tested by the developer") if d["confirmed"] else "%s: %d of 2 reports" % (d["ios"], d["works"]) for d in here]
+            text = ["**%s confirmed** with Hisn %s (%s, %s %s%s)" % (d["ios"], d["hisn"], ", ".join(d["models"]), "level" if len(d["levels"]) == 1 else "levels", ", ".join(map(str, d["levels"])), ", tested by the developer" if d.get("developer") == d["hisn"] else "") if d["confirmed"]
+                    else ("%s: %d of 2 reports with Hisn %s" if d["works"] < 2 else "%s: %d reports without a problem with Hisn %s") % (d["ios"], d["works"], d["hisn"]) for d in here]
             text += ["%s: known problems: %d" % (d["ios"], len(d["problems"])) for d in here if d["problems"]]
             text += ["%s has no switch for %s" % (d["ios"], ", ".join("`%s`" % x for x in d["lacks"])) for d in here if d.get("lacks")]
             thanks = sorted({n for d in here for n in d["from"]})
@@ -307,7 +307,8 @@ def render_versions(db):
         p("| %s to %s | %s |" % (lo, hi, cpu))
     p("\nThese are the versions that Dopamine 3 supports. Dopamine also runs on some betas, such as 26.1 beta 1 to 3. Hisn treats a beta like the final release, so it may count CVEs as fixed that are still open. 17.7.12 is not confirmed with Dopamine yet.")
     p("\nHisn was tested on an iPhone 14 with iOS %s. The other entries on this page are based on the published WebKit source of more than 25 releases from 15.0 to 26.0 and on the symbol lists in Apple's SDKs from 15.2 to 26.0 (`python3 tests/compat/symbols.py` repeats this for the patches). The WebKit source for 18.6 to 18.7.1 is not published; those entries follow from 18.5 and 26.0.\n" % TESTED)
-    render_devices(p)
+    with open(os.path.join(b.DB, "devices.json"), encoding="utf8") as f:
+        render_devices(p, json.load(f)["devices"])
     p("## Protections by version\n")
     p("| Protection | From level | %s |\n|---|---|%s" % (" | ".join(BANDS), "---|" * len(BANDS)))
     for name, level, cells in WORKS:

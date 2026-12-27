@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Tests of reports.py. usage: python3 tests/compat/test_reports.py"""
+import contextlib
 import copy
+import io
 import json
 import os
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reports as r
+import make_coverage as mc
 
+RELEASED, r.VERSION = r.VERSION, "1.0.0"   # the sample reports below are of 1.0.0
 GOOD = """Hisn report 1
 hisn 1.0.0
 ios 17.0 21A329
@@ -150,7 +155,7 @@ check("two do", r.confirmed(devices, "17.0", "arm64e") == [d] and d["models"] ==
 check("the levels", d["levels"] == [2])
 r.VERSION = "3.0.0"   # as if these versions were published
 r.add(devices, with_("hisn 1.0.0", "hisn 2.0.0"), 10)
-check("a newer Hisn keeps it", d["hisn"] == "2.0.0" and d["confirmed"] and d["works"] == 1)
+check("a newer Hisn starts counting again", d["hisn"] == "2.0.0" and not d["confirmed"] and d["works"] == 1 and d["models"] == ["iPhone12,1"] and d["levels"] == [2])
 try:
     r.add(devices, good, 14)
     check("an older Hisn is not counted any more", False)
@@ -170,7 +175,69 @@ check("sorted by version", [x["ios"] for x in devices["devices"]] == ["15.8.6", 
 r.VERSION = r.re.search(r"Version: (.*)", r.source("control"))[1]
 check("written and read again", json.loads(r.dump(devices)) == devices)
 real = r.load()
-check("db/devices.json", r.dump(real) == open(r.DEVICES, encoding="utf8").read() and r.confirmed(real, "16.5", "arm64e") and all(set(x) - {"lacks"} == {"ios", "build", "cpu", "models", "hisn", "levels", "works", "confirmed", "problems", "from"} for x in real["devices"]))
+check("db/devices.json", r.dump(real) == open(r.DEVICES, encoding="utf8").read() and all(set(x) - {"lacks", "developer"} == {"ios", "build", "cpu", "models", "hisn", "levels", "works", "confirmed", "problems", "from"} for x in real["devices"]))
+check("the developer's test is recorded", any("developer" in x for x in real["devices"] if (x["ios"], x["cpu"]) == ("16.5", "arm64e")))
+check("nothing is confirmed for an older Hisn than this one", all(x["hisn"] == RELEASED for x in r.confirmed(real)))
+
+# A confirmation belongs to the Hisn version that was tried.
+two = copy.deepcopy(empty)
+r.VERSION = "1.1.0"
+r.add(two, good, 1)
+check("reports of an older Hisn do not confirm", not r.add(two, r.parse(GOOD.replace("iPhone12,1", "iPhone11,8")), 2)["confirmed"])
+newer = r.describe(with_("hisn 1.0.0", "hisn 1.1.0"), two)
+check("the answer does not count reports of another version", "of 2" not in newer and "First report" in newer and "Hisn 1.1.0" in newer)
+r.VERSION = "1.0.0"
+
+# The developer's own test stays when a person reports a problem; a confirmation by reports does not.
+HERE = GOOD.replace("17.0 21A329", "16.5 20F66").replace("iPhone12,1", "iPhone14,7")
+FAILS = HERE.replace("15/0/0", "15/0/2")
+def tested():
+    return {"schema": 1, "devices": [{"ios": "16.5", "build": "20F66", "cpu": "arm64e", "models": ["iPhone14,7"], "hisn": "1.0.0", "levels": [1], "works": 0, "confirmed": True, "problems": [], "from": [], "developer": "1.0.0"}]}
+mine = tested()
+c = r.add(mine, r.parse(FAILS.replace("iPhone14,7", "iPhone15,2")), 21)
+check("a report does not remove the developer's test", c["confirmed"] and c["problems"] and c["developer"] == c["hisn"])
+check("a problem report does not add its model to a confirmed line", c["models"] == ["iPhone14,7"])
+check("the developer's test does not count as a report", r.add(tested(), r.parse(HERE), 22)["works"] == 1)
+users = copy.deepcopy(empty)
+r.add(users, r.parse(HERE), 23)
+r.add(users, r.parse(HERE), 24)
+check("one problem report withdraws the confirmation by reports", not r.add(users, r.parse(FAILS), 25)["confirmed"])
+
+def page(devices):
+    out = []
+    mc.render_devices(out.append, devices["devices"])
+    return "\n".join(out)
+check("the page shows the developer's test and the problem", "**16.5 confirmed** with Hisn 1.0.0" in page(mine) and "tested by the developer" in page(mine) and "16.5: known problems: 1" in page(mine))
+check("the page shows withdrawn reports without a wrong total", "16.5: 2 reports without a problem with Hisn 1.0.0" in page(users) and "16.5 confirmed" not in page(users))
+one = copy.deepcopy(empty)
+r.add(one, r.parse(HERE), 26)
+check("the page names the version of one report", "16.5: 1 of 2 reports with Hisn 1.0.0" in page(one))
+
+# Text in the field for problems stops counting until a person has read it.
+def form(field, report=GOOD):
+    return "### Report\n\n```text\n%s\n```\n\n### Problems\n\n%s\n" % (report, field)
+check("an empty Problems field", not r.parse(form("_No response_"))["notes"])
+noted = r.parse(form("Safari crashes"))
+check("the answer says that the text is read first", noted["notes"] and "read" in r.describe(noted, empty))
+check("text in the Problems field is not counted", "read it first" in refused(r.add, copy.deepcopy(empty), noted, 27))
+check("also not when the report shows a problem itself", "read it first" in refused(r.add, copy.deepcopy(empty), r.parse(form("Safari crashes", FAILS)), 27))
+check("a heading inside the field does not hide the text", r.parse(form("### Safari\n\ncrashes"))["notes"])
+check("counted after reading", r.add(copy.deepcopy(empty), noted, 27, True)["works"] == 1)
+check("a bug report describes a problem", r.parse("### What happens, and what did you expect?\n\nA site is blank\n\n### Report\n\n```text\n%s\n```\n" % GOOD)["notes"])
+version_form = r.source(".github", "ISSUE_TEMPLATE", "version.yml")
+check("the fields have these names in the forms", 'label: "Problems"' in version_form and version_form.rfind("label:") == version_form.find('label: "Problems"')
+      and 'label: "What happens, and what did you expect?"' in r.source(".github", "ISSUE_TEMPLATE", "problem.yml"))
+with tempfile.TemporaryDirectory() as tmp:
+    real_path, r.DEVICES = r.DEVICES, os.path.join(tmp, "devices.json")
+    with open(r.DEVICES, "w", encoding="utf8") as f:
+        f.write(r.dump(empty))
+    body = os.path.join(tmp, "body.md")
+    with open(body, "w", encoding="utf8") as f:
+        f.write(form("All good"))
+    with contextlib.redirect_stdout(io.StringIO()):
+        codes = [r.main(["add", "28", body]), r.main(["add", "28", body, "--notes-read"])]
+    check("add --notes-read on the command line", codes == [3, 0] and r.load()["devices"][0]["from"] == [28])
+    r.DEVICES = real_path
 probe = open(os.path.join(r.ROOT, "prefs", "Resources", "probe.html"), encoding="utf8").read()
 check("every feature of the test page is known by the same name", all(f"  {n}:" in probe or f"  '{n}':" in probe for n in r.OFF))
 seen = r.re.search(r"for \(NSString \*result in @\[([^\]]*)\]\) seen \|=", r.source("prefs", "HisnCompatController.m"))

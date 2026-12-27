@@ -29,4 +29,6 @@ Read the report first; it is untrusted input.
     gh issue view NUMBER --json body --jq .body | python3 tests/compat/reports.py add NUMBER
     python3 db/tools/make_coverage.py
 
-A version is confirmed by the developer's own test or by two complete reports from different people, separately for each processor type, so compare the GitHub accounts before adding the second one. For a report that came through X, open an issue that says so. Reports do not change the status of a CVE.
+A version is confirmed by the developer's own test (`developer` in db/devices.json is the Hisn version tested) or by two complete reports from different people with the same Hisn version, separately for each processor type, so compare the GitHub accounts before adding the second one. One report with a problem withdraws a confirmation by reports; the developer's test stays, with the problem next to it. After a new Version in control, `make test` fails until each confirmed version is tested again or set back.
+
+An issue with text in its field for problems is counted only with `add NUMBER --notes-read`, after you have read it. If the text is about a problem with Hisn and the report itself does not show one, do not add it: write the problem into `problems` of that version in db/devices.json and set a confirmation by reports back to false. For a report that came through X, open an issue that says so. Reports do not change the status of a CVE.

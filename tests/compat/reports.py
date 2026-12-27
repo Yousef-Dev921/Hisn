@@ -3,12 +3,14 @@
 
 usage: python3 tests/compat/reports.py check [FILE]        what does this report say? Reads standard input without FILE
        python3 tests/compat/reports.py check --event FILE  the same for GitHub's description of an issue
-       gh issue view NUMBER --json body --jq .body | python3 tests/compat/reports.py add NUMBER
+       gh issue view NUMBER --json body --jq .body | python3 tests/compat/reports.py add NUMBER [--notes-read]
                                                            count the report of issue NUMBER in db/devices.json
 
 A report is untrusted input: only known lines with known words are read, and nothing changes db/devices.json but
 `add`, which a maintainer runs after reading the report. Two reports from different people without a problem confirm a
-version for one processor type; a problem in a newer Hisn revokes that. A report never changes the status of a CVE.
+version for one processor type, and one report of a problem withdraws that. The developer's own test stays, and the
+problem is shown next to it. A confirmation belongs to the Hisn version that was tried. An issue with text in its field
+for problems is counted only with --notes-read, after the maintainer has read it. A report never changes the status of a CVE.
 Exit codes: 0 read, 3 the report cannot be read or counted (the text says why), 2 wrong use.
 """
 import json
@@ -134,6 +136,7 @@ def parse(text):
     r["policy"] = {**defaults(int(r["settings"]["level"])), **r["settings"]}
     r["processes"] = {k: r[k] for k in ("pages", "messages", "apps")}
     believable(r)
+    r["notes"] = noted(text)
     return r
 
 
@@ -166,6 +169,15 @@ def uncounted(r):
     if re.fullmatch(r"\d\d[A-Z]5\d{3}[a-z]", r["ios"][1]):
         return "This is an iOS beta, so the report cannot confirm the release version."
     return None
+
+
+def noted(text):
+    """Does the issue describe a problem in words? GitHub writes "_No response_" for a field that was left empty."""
+    text = text.replace("\r", "")
+    if re.search(r"^### What happens", text, re.M):   # the bug report form, where this field is required
+        return True
+    found = re.search(r"^### Problems[ \t]*$(.*)", text, re.M | re.S)   # the last field of the compatibility form
+    return bool(found) and found[1].strip() not in ("", "_No response_")
 
 
 def shortened(r):
@@ -268,16 +280,20 @@ def describe(r, devices):
         w += ["", "This iOS version has no switch for " + ", ".join("`%s`" % k for k in lacking(r)) + ", so these settings have no effect."]
     if r.get("missing"):
         w += ["", "WebKit functions not found by name (some of these are expected): " + ", ".join("`%s`" % m for m in r["missing"])]
+    if r["notes"]:
+        w += ["", "The field for problems has text. A maintainer reads it before the report is counted."]
     if uncounted(r):
         w += ["", uncounted(r)]
     elif known and known["confirmed"]:
-        w += ["", "This version is already confirmed on %s." % ", ".join(known["models"])]
+        w += ["", "This version is already confirmed on %s with Hisn %s." % (", ".join(known["models"]), known["hisn"])]
+    elif known and known["hisn"] == r["hisn"][0]:
+        w += ["", "Reports without problems for this version and processor with Hisn %s: %d of %d." % (known["hisn"], known["works"], ENOUGH)]
     else:
-        w += ["", "Reports without problems for this version and processor: %d of %d." % (known["works"], ENOUGH) if known else "First report for this version and processor."]
+        w += ["", "First report for this version and processor with Hisn %s." % r["hisn"][0]]
     return "\n".join(w) + "\n"
 
 
-def add(devices, r, number):
+def add(devices, r, number, notes_read=False):
     """Counts one report. The same issue counts once."""
     if any(number in d["from"] for d in devices["devices"]):
         raise Bad("issue %d is already counted" % number)
@@ -287,25 +303,28 @@ def add(devices, r, number):
     # A problem counts even if something else is missing in the report, but not while Hisn was off.
     if open_ and (not bad or r["state"][0] not in ("on", "stopped")):
         raise Bad("the report is not complete: " + "; ".join(open_))
+    if r["notes"] and not notes_read:
+        raise Bad("the field for problems has text; read it first (see CONTRIBUTING.md), then add --notes-read")
     d = cell(devices, r)
     if not d:
         d = {"ios": r["ios"][0], "build": r["ios"][1], "cpu": r["device"][1], "models": [], "hisn": r["hisn"][0], "levels": [], "works": 0, "confirmed": False, "problems": [], "from": []}
         devices["devices"].append(d)
     if vkey(r["hisn"][0]) < vkey(d["hisn"]):
         raise Bad("the report is about an older Hisn than the one already counted (%s)" % d["hisn"])
-    if vkey(r["hisn"][0]) > vkey(d["hisn"]):   # what an older Hisn did says little about this one; "confirmed" stays until a problem
-        d["hisn"], d["problems"], d["works"] = r["hisn"][0], [], 0
-    d["models"] = sorted(set(d["models"]) | {r["device"][0]})
+    if vkey(r["hisn"][0]) > vkey(d["hisn"]):   # what an older Hisn did says nothing about this one
+        d.update(hisn=r["hisn"][0], models=[], levels=[], works=0, problems=[])
     d["build"] = " ".join(sorted(set(d["build"].split()) | {r["ios"][1]}))   # one version can have several, by device
     d["from"].append(number)
     if bad:
         d["problems"] = sorted(set(d["problems"]) | set(bad))
     else:
         d["works"] += 1
+        d["models"] = sorted(set(d["models"]) | {r["device"][0]})
         d["levels"] = sorted(set(d["levels"]) | {int(r["policy"]["level"])})
     if lacking(r):
         d["lacks"] = lacking(r)   # in every report from this version
-    d["confirmed"] = not d["problems"] and (d["confirmed"] or d["works"] >= ENOUGH)
+    # Only what was tried with this version of Hisn confirms it. The developer's own test stays when a person reports a problem.
+    d["confirmed"] = vkey(d["hisn"]) == vkey(VERSION) and (d.get("developer") == d["hisn"] or (not d["problems"] and d["works"] >= ENOUGH))
     devices["devices"].sort(key=lambda x: (vkey(x["ios"]), x["build"], x["cpu"]))
     return d
 
@@ -329,9 +348,9 @@ def main(args):
     try:
         if args[:1] == ["check"]:
             print(describe(parse(text_of(args[1:])), load()), end="")
-        elif args[:1] == ["add"] and len(args) in (2, 3) and args[1].isdigit():
+        elif args[:1] == ["add"] and len(rest := [a for a in args[1:] if a != "--notes-read"]) in (1, 2) and rest[0].isdigit():
             devices = load()
-            d = add(devices, parse(text_of(args[2:])), int(args[1]))
+            d = add(devices, parse(text_of(rest[1:])), int(rest[0]), "--notes-read" in args)
             with open(DEVICES, "w", encoding="utf8") as f:
                 f.write(dump(devices))
             print("iOS %s on %s: %d without a problem, confirmed: %s" % (d["ios"], d["cpu"], d["works"], "yes" if d["confirmed"] else "no"))
