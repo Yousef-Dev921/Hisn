@@ -26,7 +26,7 @@ Jumlah CVE yang dicakup Hisn di seluruh versi iOS yang didukung dan semua tingka
 
 CVE yang dicakup tetapi tidak diblokir atau di-patch akan dimitigasi.
 
-Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
+Jika Hisn hanya mematikan sebuah fitur atau kompiler dan tidak ada yang menunjukkan bahwa ini berpengaruh pada suatu CVE, itu adalah hardening umum: CVE tersebut tidak dihitung sebagai dicakup.
 
 > [!IMPORTANT]
 > Hisn tidak menggantikan pembaruan iOS. Kerentanan kernel dan sebagian besar bug di layanan sistem tidak dapat diperbaiki lewat tweak.
@@ -38,7 +38,7 @@ Empat tingkat perlindungan, dari tanpa perubahan yang terasa dalam penggunaan bi
 | Bidang | Yang dilakukan Hisn |
 |---|---|
 | **Hardening WebKit** | Kompiler JIT pengoptimal mati di setiap tingkat, JIT mati sepenuhnya mulai tingkat 3, sedangkan WebGL, Web Audio, WebRTC, XSLT, dan fitur lain mati bergantung pada tingkatnya |
-| **Patch** | Patch di memori untuk kerentanan di library Apple, seperti sertifikat TLS (CVE-2026-114015), Brotli (CVE-2026-111497), rendering font (CVE-2026-86950), dan iMessage (CVE-2025-43200). Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
+| **Patch** | Patch di memori untuk kerentanan di library Apple, seperti sertifikat TLS (CVE-2026-114015), Brotli (CVE-2026-111497), rendering font (CVE-2026-86950), dan iMessage (CVE-2025-43200). Dari semua ini, hanya yang TLS yang dihitung sebagai di-patch; yang lain dihitung sebagai dimitigasi, dan yang iMessage bertumpu pada analisis pihak luar atas perbaikan Apple. |
 | **Gambar** | Di halaman web, Mail, Pesan, WhatsApp, Telegram, dan Signal, file WebP, TIFF, dan DNG diperiksa sebelum didekode iOS. Hingga iOS 17.1, hanya format gambar umum yang bisa dibuka di sana |
 | **Laporan Kerentanan** | Laporan berisi status setiap CVE yang belum diperbaiki versi iOS Anda, dari database berisi <!--total-->2205<!----> CVE dalam buletin keamanan Apple, sebagian besar dari 2021 ke atas |
 | **Pemindaian Keamanan** | Pemindaian untuk mencari jejak exploit kit Coruna dan exploit chain DarkSword yang telah dipublikasikan, kata sandi bawaan, pengaturan SSH, dan izin file |
@@ -92,7 +92,7 @@ Hapus Hisn di Sileo atau Zebra, lalu lakukan reboot userspace. Menghapusnya juga
 | CVE di-patch | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
 | CVE dimitigasi | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
 | Dieksploitasi dalam serangan nyata: diblokir + di-patch + dimitigasi | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| CVE yang hanya mendapat hardening umum (tidak dihitung) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | Fitur web yang berfungsi, dari 24 yang diuji | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (15.4 tanpa Hisn)¹ | 15.4 | JIT sama dengan tingkat 1 | 10.5 | 8.8 |
 
@@ -105,7 +105,7 @@ Jumlah ini untuk iOS 16.5, yang tidak memiliki perbaikan Apple untuk <!--16.5:op
 | Tingkat | Perlindungan | Konsekuensi |
 |---|---|---|
 | 1 Seimbang | Semua patch. Kompiler JIT pengoptimal mati. Hanya format gambar umum (hingga iOS 17.1), dengan pemeriksaan untuk WebP, TIFF, dan DNG. Tanpa akses IOKit untuk halaman web (iOS 16 dan lebih baru). Tanpa XSLT | Perhitungan berat di halaman web 2 hingga 10 kali lebih lambat. Tanpa file PDF sebagai gambar di halaman web (iOS 16 dan lebih baru), tanpa pratinjau otomatis pass Dompet, wajah jam, dan pesanan di iMessage. Beberapa halaman XML lama kehilangan gaya tampilannya (XSLT) |
-| 2 Ditingkatkan | WebGL, WebGPU, Web Audio, dan fitur web yang jarang dipakai mati. Tanpa pratinjau model 3D (USDZ, Reality). Tanpa pemulihan cadangan dari komputer. AirDrop meminta persetujuan untuk setiap file | Beberapa game 3D, peta, alat audio, dan unggahan folder di situs web tidak berfungsi, dan sebagian panggilan browser tidak memiliki enkripsi ujung ke ujung. Pemulihan harus diizinkan lebih dulu; pencadangan tetap berfungsi |
+| 2 Ditingkatkan | WebGL, WebGPU, Web Audio, dan fitur web yang jarang dipakai mati. Tanpa pratinjau file 3D USDZ dan Reality. Tanpa pemulihan cadangan dari komputer. AirDrop meminta persetujuan untuk setiap file | Beberapa game 3D, peta, alat audio, dan unggahan folder di situs web tidak berfungsi, dan sebagian panggilan browser tidak memiliki enkripsi ujung ke ujung. Pemulihan harus diizinkan lebih dulu; pencadangan tetap berfungsi |
 | 3 Kuat | JIT dan WebAssembly mati | Perhitungan berat 4 hingga 50 kali lebih lambat, dan beberapa app web tidak berfungsi |
 | 4 Maksimum | Mode Kuncitara Apple untuk halaman web (iOS 16 atau lebih baru). WebRTC mati. Tanpa Siri, Tampilan Hari Ini, atau Pencarian saat perangkat terkunci | Tanpa panggilan di browser, sebagian besar font web tidak dimuat (font di dalam gambar SVG tetap dimuat), tanpa penyimpanan offline, sebagian unggahan file tidak berfungsi. Rumus matematika tampil sebagai teks biasa, dan format video serta gambar yang kurang umum tidak dimuat. Sebagian situs modern terlihat tidak lengkap. Sebagian perhitungan hingga 100 kali lebih lambat |
 
@@ -117,8 +117,8 @@ Jumlah ini untuk iOS 16.5, yang tidak memiliki perbaikan Apple untuk <!--16.5:op
 |---|---|
 | Diblokir | Kode yang rentan tidak dapat dijangkau lewat jalur serangan yang dicakup Hisn, atau data yang cacat ditolak sebelum sampai ke sana |
 | Di-patch | Hisn memperbaiki bug di memori, di app, halaman web, dan sebagian besar layanan sistem. Layanan yang tidak memuat tweak tetap rentan |
-| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
-| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
+| Dimitigasi | Lebih sulit diserang, bukan diperbaiki. Hisn menutup salah satu jalan menuju bug, atau menghilangkan sesuatu yang diperlukan serangan terhadapnya, dan ada hal yang diketahui tentang CVE ini yang menunjukkan bahwa itu berpengaruh. Serangan mungkin masih berhasil |
+| Hardening umum | Hisn telah mematikan sebuah fitur atau kompiler, tetapi tidak ada yang menunjukkan bahwa ini membuat perbedaan apa pun untuk bug ini. Ini tidak dihitung sebagai dimitigasi atau dicakup: anggap CVE ini masih terbuka |
 
 Mematikan komponen juga dapat melindungi dari bug di dalamnya yang belum diketahui publik. [Daftar CVE](../COVERAGE.md) mencantumkan setiap CVE yang dicakup atau bisa dideteksi Hisn, beserta statusnya di setiap tingkat dan buktinya, serta CVE yang pernah dieksploitasi dalam serangan nyata tetapi tidak dicakupnya di iOS 16.5. `hisnctl audit --all` mencantumkan setiap CVE yang belum diperbaiki versi iOS Anda.
 
@@ -141,12 +141,12 @@ Di versi yang didukung. **Laporan Kerentanan** di Pengaturan menampilkan CVE yan
 - Penyerang yang sudah menjalankan kode di luar sandbox app, atau sudah memiliki akses root atau kernel, dapat mematikan Hisn.
 - Tidak ada perlindungan dalam mode aman, atau setelah perangkat dimulai ulang sampai Anda melakukan jailbreak lagi.
 - BlastDoor, proses dalam sandbox yang mengurai pesan iMessage, tidak memuat tweak, sehingga Hisn tidak berjalan di sana.
-- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
-- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
+- Proses GPU milik WebKit, yang kemungkinan menggambar teks halaman web, tidak memuat tweak. Patch font (CVE-2026-86950) tidak menjangkaunya.
+- Di app, patch Brotli (CVE-2026-111497) hanya mengganti dekompresi secara streaming; fungsi sekali panggil tetap memakai dekoder Apple.
 - Pemeriksaan gambar tidak berjalan di ekstensi app, misalnya ekstensi notifikasi dan berbagi milik WhatsApp, Telegram, dan Signal.
 - App yang masih memakai UIWebView atau membawa dekoder gambarnya sendiri tidak dicakup di bagian itu.
 - AirDrop: Hisn mem-patch bug sertifikat (CVE-2026-114015), tetapi tidak menambal metode kedua yang bisa dipakai pengirim tak dikenal, yang pada Desember 2026 belum ada perbaikannya dari Apple, dan Hisn tidak bisa membantu jika kunci AirDrop Anda sudah dicuri. Atur AirDrop ke Penerimaan Mati saat tidak Anda gunakan ([detail](../DESIGN.md#airdrop)).
-- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
+- CVE-2023-43000, yang dipakai Coruna di iOS 16.2 hingga 16.5.1, tidak dicakup: mulai tingkat 3 hanya ada hardening umum, yang tidak dihitung.
 - Pemindaian hanya mencari jejak yang telah dipublikasikan. Hasil bersih tidak membuktikan bahwa perangkat tidak pernah disusupi.
 
 Hisn diuji dengan file biasa dan file cacat, bukan dengan eksploit sungguhan. Sebuah CVE dihitung sebagai belum diperbaiki jika versi iOS Anda tidak memiliki perbaikan Apple; Apple tidak memublikasikan sejak kapan suatu bug ada. Lihat [cara Hisn diuji](../TESTING.md).

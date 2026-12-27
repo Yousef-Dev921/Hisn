@@ -26,7 +26,7 @@
 
 対象のCVEのうち、ブロックもパッチ適用もされないものは緩和されます。
 
-Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
+Hisnが機能やコンパイラをオフにするだけで、それがCVEに影響するという根拠がないものは、一般的な堅牢化にすぎず、対象のCVEには数えません。
 
 > [!IMPORTANT]
 > HisnはiOSアップデートの代わりにはなりません。カーネルの脆弱性と、システムサービスのほとんどのバグは、Tweakでは修正できません。
@@ -38,7 +38,7 @@ Where Hisn only turns a feature or a compiler off and nothing shows that this af
 | 分野 | Hisnがすること |
 |---|---|
 | **WebKitの強化** | 最適化JITコンパイラはすべてのレベルでオフ、JITはレベル3から完全にオフ。WebGL、Web Audio、WebRTC、XSLTなどの機能はレベルに応じてオフになります |
-| **パッチ** | Appleのライブラリの脆弱性に対する、メモリ上のパッチ。TLS証明書（CVE-2026-114015）、Brotli（CVE-2026-111497）、フォントのレンダリング（CVE-2026-86950）、iMessage（CVE-2025-43200）などです。 Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
+| **パッチ** | Appleのライブラリの脆弱性に対する、メモリ上のパッチ。TLS証明書（CVE-2026-114015）、Brotli（CVE-2026-111497）、フォントのレンダリング（CVE-2026-86950）、iMessage（CVE-2025-43200）などです。このうちパッチ適用済みに数えるのはTLSのものだけで、ほかは緩和済みに数えます。iMessageのパッチは、Appleの修正に対する外部の分析に基づいています。 |
 | **画像** | Webページ、「メール」、「メッセージ」、WhatsApp、Telegram、Signalでは、WebP、TIFF、DNGのファイルを、iOSがデコードする前に検査します。iOS 17.1までは、これらの場所では一般的な画像形式だけを開きます |
 | **脆弱性レポート** | お使いのiOSバージョンで修正されていない各CVEの状況を示すレポート。Appleのセキュリティアドバイザリに掲載された<!--total-->2205<!---->件のCVE（主に2021年以降）のデータベースに基づきます |
 | **セキュリティスキャン** | エクスプロイトキットCorunaとエクスプロイトチェーンDarkSwordの公開されている痕跡、初期パスワード、SSH設定、ファイルアクセス権のスキャン |
@@ -92,7 +92,7 @@ SileoまたはZebraでHisnを削除してから、Userspaceを再起動します
 | パッチ適用済みのCVE | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
 | 緩和済みのCVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
 | 悪用確認済み：ブロック済み + パッチ適用済み + 緩和済み | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| 一般的な堅牢化のみのCVE（対象に数えない） | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | テストした24のWeb機能のうち動作する数 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0（Hisnなしで15.4）¹ | 15.4 | JITはレベル1と同じ | 10.5 | 8.8 |
 
@@ -117,8 +117,8 @@ SileoまたはZebraでHisnを削除してから、Userspaceを再起動します
 |---|---|
 | ブロック済み | Hisnが対応する攻撃経路からは脆弱なコードに到達できないか、不正な形式のデータが到達前に拒否されます |
 | パッチ適用済み | App、Webページ、ほとんどのシステムサービスで、Hisnがメモリ上でバグを修正します。Tweakを読み込まないサービスは脆弱なままです |
-| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
-| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
+| 緩和済み | 攻撃は難しくなりますが、修正されたわけではありません。Hisnがバグに至る経路の1つを塞ぐか、攻撃に必要なものを取り除いており、このCVEについて分かっている情報から、それに意味があるといえます。それでも攻撃が成功する可能性はあります |
+| 一般的な堅牢化 | Hisnは機能やコンパイラをオフにしていますが、このバグに対して何らかの違いがあるという根拠はありません。緩和済みにも対象にも数えません。このCVEは未対策とみなしてください |
 
 コンポーネントをオフにすると、その中にあるまだ公開されていないバグからも保護できる場合があります。[CVE一覧](../COVERAGE.md)には、Hisnが対応または検出できるすべてのCVEについて各レベルでの状況とその根拠を記載し、iOS 16.5で対応していない悪用確認済みのCVEも掲載しています。`hisnctl audit --all` を実行すると、お使いのiOSバージョンで修正されていないすべてのCVEが一覧表示されます。
 
@@ -141,12 +141,12 @@ SileoまたはZebraでHisnを削除してから、Userspaceを再起動します
 - すでにAppのサンドボックス外でコードを実行している攻撃者、またはrootやカーネルへのアクセス権を持つ攻撃者は、Hisnをオフにできます。
 - セーフモード中と、再起動後にもう一度脱獄するまでの間は保護されません。
 - iMessageを解析するサンドボックス化されたプロセス、BlastDoorはTweakを読み込まないため、Hisnはそこでは動作しません。
-- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
-- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
+- WebKitのGPUプロセス（Webページの文字を描画しているとみられます）はTweakを読み込みません。フォントのパッチ（CVE-2026-86950）はここには届きません。
+- App内では、Brotliのパッチ（CVE-2026-111497）が置き換えるのはストリーミング展開だけです。一括展開の関数はAppleのデコーダのままです。
 - 画像の検査は、WhatsApp、Telegram、Signalの通知や共有の機能拡張など、Appの機能拡張の中では動作しません。
 - 今もUIWebViewを使っているAppや、独自の画像デコーダを持つAppでは、その部分は対象外です。
 - AirDrop：Hisnは証明書のバグ（CVE-2026-114015）にはパッチを適用しますが、見知らぬ送信者でも使える2つ目の手法（2026年12月の時点でAppleの修正なし）には対応していません。また、AirDropの鍵がすでに盗まれている場合は、防ぐことができません。使わないときは、AirDropを「受信しない」に設定してください（[詳細](../DESIGN.md#airdrop)）。
-- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
+- CorunaがiOS 16.2〜16.5.1で使用したCVE-2023-43000は、対象外です。レベル3以降にあるのは一般的な堅牢化だけで、これは数に含めていません。
 - スキャンが探すのは、公開されている痕跡だけです。何も検出されなくても、デバイスが一度も侵害されていないという証明にはなりません。
 
 Hisnのテストには通常のファイルと不正な形式のファイルを使い、実際のエクスプロイトは使っていません。お使いのiOSバージョンにAppleの修正がないCVEは、未修正として数えます。Appleは、バグがいつ生じたかを公表していません。詳しくは[Hisnのテスト方法](../TESTING.md)をご覧ください。

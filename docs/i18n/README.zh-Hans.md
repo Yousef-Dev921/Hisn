@@ -26,7 +26,7 @@
 
 覆盖的CVE中未被阻断或修补的，均已缓解。
 
-Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
+如果Hisn只是关闭了某项功能或某个编译器，而没有任何证据表明这对某个CVE有影响，那就只是通用加固：该CVE不计为已覆盖。
 
 > [!IMPORTANT]
 > Hisn不能代替iOS更新。内核漏洞和系统服务中的大多数漏洞无法通过插件修复。
@@ -38,7 +38,7 @@ Where Hisn only turns a feature or a compiler off and nothing shows that this af
 | 领域 | Hisn的作用 |
 |---|---|
 | **WebKit加固** | 所有级别均关闭JIT优化编译器，从级别3起完全关闭JIT，并根据级别关闭WebGL、Web Audio、WebRTC、XSLT等功能 |
-| **补丁** | 在内存中修补Apple系统库的漏洞，例如TLS证书 (CVE-2026-114015)、Brotli (CVE-2026-111497)、字体渲染 (CVE-2026-86950) 和iMessage (CVE-2025-43200)。 Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
+| **补丁** | 在内存中修补Apple系统库的漏洞，例如TLS证书 (CVE-2026-114015)、Brotli (CVE-2026-111497)、字体渲染 (CVE-2026-86950) 和iMessage (CVE-2025-43200)。其中只有TLS一项计为已修补；其余计为已缓解，而iMessage一项依据的是外部对Apple修复的分析。 |
 | **图像** | 在网页、“邮件”、“信息”、WhatsApp、Telegram和Signal中，WebP、TIFF和DNG文件会在iOS解码前进行检查。在iOS 17.1及更早版本上，这些地方只能打开常见图像格式 |
 | **漏洞报告** | 漏洞报告列出你的iOS版本未修复的每个CVE的状态，数据库包含Apple安全公告中的<!--total-->2205<!---->个CVE（大多为2021年起） |
 | **安全扫描** | 扫描Coruna漏洞利用工具包和DarkSword漏洞利用链的已公开痕迹、默认密码、SSH设置和文件权限 |
@@ -92,7 +92,7 @@ Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。
 | 已修补的CVE | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
 | 已缓解的CVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
 | 已遭在野利用：已阻断 + 已修补 + 已缓解 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| 仅有通用加固的CVE（不计入） | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | 测试的24项网页功能中可用的项数 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0（未安装Hisn时为15.4）¹ | 15.4 | JIT与级别1相同 | 10.5 | 8.8 |
 
@@ -105,7 +105,7 @@ Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。
 | 级别 | 防护 | 代价 |
 |---|---|---|
 | 1 均衡 | 所有补丁。关闭JIT优化编译器。仅限常见图像格式（iOS 17.1及更早版本），并检查WebP、TIFF和DNG。网页无法访问IOKit（iOS 16及更高版本）。关闭XSLT | 网页中的大量计算慢2到10倍。网页中无法将PDF文件用作图像（iOS 16及更高版本），iMessage不会自动预览钱包凭证、表盘和订单。部分旧XML页面会失去样式 (XSLT) |
-| 2 增强 | 关闭WebGL、WebGPU、Web Audio和不常用的网页功能。不预览3D模型（USDZ、Reality）。无法通过电脑恢复备份。隔空投送在接收每个文件前询问 | 网站上的部分3D游戏、地图、音频工具和文件夹上传无法使用，部分浏览器通话没有端对端加密。恢复备份前需先允许；仍可照常备份 |
+| 2 增强 | 关闭WebGL、WebGPU、Web Audio和不常用的网页功能。不预览USDZ和Reality 3D文件。无法通过电脑恢复备份。隔空投送在接收每个文件前询问 | 网站上的部分3D游戏、地图、音频工具和文件夹上传无法使用，部分浏览器通话没有端对端加密。恢复备份前需先允许；仍可照常备份 |
 | 3 强力 | 关闭JIT和WebAssembly | 大量计算慢4到50倍，少数网页应用无法使用 |
 | 4 最高 | 为网页启用Apple锁定模式（iOS 16及更高版本）。关闭WebRTC。设备锁定时关闭Siri、“今天”视图和搜索 | 无法在浏览器中通话，大多数网页字体无法载入（SVG图像内的字体仍会载入），没有离线存储，部分上传功能无法使用。数学公式显示为纯文本，不太常见的视频和图像格式无法载入。部分新式网站显示不完整。部分计算最多慢100倍 |
 
@@ -117,8 +117,8 @@ Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。
 |---|---|
 | 已阻断 | 无法通过Hisn覆盖的攻击路径触及存在漏洞的代码，或格式异常的数据在到达该代码之前就被拒绝 |
 | 已修补 | Hisn在App、网页和大多数系统服务的内存中修正错误。不加载插件的服务仍存在漏洞 |
-| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
-| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
+| 已缓解 | 更难攻击，但并未修复。Hisn封堵了通往该漏洞的一条途径，或移除了攻击它所需的某个条件，并且关于此CVE的已知信息表明这确实有作用。攻击仍可能成功 |
+| 仅通用加固 | Hisn关闭了某项功能或某个编译器，但没有任何证据表明这对该漏洞有任何影响。它不计为已缓解或已覆盖：请将该CVE视为未解决 |
 
 关闭某个组件还可能防范其中尚未公开的漏洞。[CVE列表](../COVERAGE.md)列出了Hisn能覆盖或检测的每个CVE在各级别的状态及其依据，以及它在iOS 16.5上未覆盖的已遭在野利用的CVE。`hisnctl audit --all` 列出你的iOS版本未修复的所有CVE。
 
@@ -141,12 +141,12 @@ Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。
 - 已能在App沙盒之外运行代码，或已取得root或内核权限的攻击者，可以关闭Hisn。
 - 在安全模式下，以及重启后到重新越狱之前，没有任何防护。
 - BlastDoor（解析iMessage信息的沙盒进程）不加载插件，因此Hisn不在其中运行。
-- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
-- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
+- WebKit的GPU进程（网页文字很可能由它绘制）不加载插件。字体补丁 (CVE-2026-86950) 对它不起作用。
+- 在App中，Brotli补丁 (CVE-2026-111497) 只替换流式解压；一次性调用的解压函数仍使用Apple的解码器。
 - 图像检查不在App扩展中运行，例如WhatsApp、Telegram和Signal的通知扩展和共享扩展。
 - 仍在使用UIWebView或自带图像解码器的App，其相应部分不在覆盖范围内。
 - 隔空投送：Hisn修补了证书漏洞 (CVE-2026-114015)，但没有应对另一种陌生发送者也能使用的攻击手法（截至2026年12月Apple尚未修复）；如果你的隔空投送密钥已经被窃取，Hisn也无能为力。不使用隔空投送时，请将其设为“接收关闭”（[详情](../DESIGN.md#airdrop)）。
-- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
+- Coruna在iOS 16.2至16.5.1上使用的CVE-2023-43000未被覆盖：从级别3起仅有通用加固，而通用加固不计入。
 - 扫描仅查找已公开的痕迹。未发现痕迹并不能证明设备从未被入侵。
 
 Hisn使用正常文件和格式异常的文件进行了测试，未使用真实的漏洞利用程序。如果你的iOS版本缺少Apple的修复，相应的CVE即计为未修复；Apple不会公布漏洞是何时引入的。参见[Hisn是如何测试的](../TESTING.md)。

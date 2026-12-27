@@ -26,7 +26,7 @@ Estas son las cifras de CVE que Hisn cubre en el conjunto de las versiones de iO
 
 Las CVE cubiertas que no están bloqueadas ni parcheadas están mitigadas.
 
-Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
+Cuando Hisn solo desactiva una función o un compilador y nada demuestra que eso afecte a una CVE, se trata de refuerzo general: no se cuenta como cubierta.
 
 > [!IMPORTANT]
 > Hisn no sustituye a las actualizaciones de iOS. Las vulnerabilidades del kernel y la mayoría de los fallos de los servicios del sistema no se pueden corregir desde un tweak.
@@ -38,7 +38,7 @@ Cuatro niveles de protección, desde uno sin cambios apreciables en el uso norma
 | Área | Qué hace Hisn |
 |---|---|
 | **Refuerzo de WebKit** | Compiladores JIT optimizadores desactivados en todos los niveles, JIT completamente desactivado a partir del nivel 3, y WebGL, Web Audio, WebRTC, XSLT y otras funciones desactivadas según el nivel |
-| **Parches** | Parches en memoria para vulnerabilidades de las bibliotecas de Apple, como las de certificados TLS (CVE-2026-114015), Brotli (CVE-2026-111497), renderizado de tipos de letra (CVE-2026-86950) e iMessage (CVE-2025-43200). Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
+| **Parches** | Parches en memoria para vulnerabilidades de las bibliotecas de Apple, como las de certificados TLS (CVE-2026-114015), Brotli (CVE-2026-111497), renderizado de tipos de letra (CVE-2026-86950) e iMessage (CVE-2025-43200). De ellos, solo el de TLS cuenta como parcheado; los demás cuentan como mitigados, y el de iMessage se basa en un análisis externo de la corrección de Apple. |
 | **Imágenes** | En las páginas web, Mail, Mensajes, WhatsApp, Telegram y Signal, los archivos WebP, TIFF y DNG se comprueban antes de que iOS los decodifique. Hasta iOS 17.1, ahí solo se abren los formatos de imagen comunes |
 | **Informe de vulnerabilidades** | Un informe con el estado de cada CVE que tu versión de iOS no corrige, a partir de una base de datos de <!--total-->2205<!----> CVE de los avisos de seguridad de Apple, en su mayoría de 2021 en adelante |
 | **Análisis de seguridad** | Un análisis de rastros publicados del kit de exploits Coruna y de la cadena de exploits DarkSword, contraseñas predeterminadas, ajustes de SSH y permisos de archivo |
@@ -92,7 +92,7 @@ Elimina Hisn en Sileo o Zebra y después reinicia el espacio de usuario. Al elim
 | CVE parcheadas | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
 | CVE mitigadas | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
 | Con explotación activa: bloqueadas + parcheadas + mitigadas | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| CVE con solo refuerzo general (no se cuentan) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | Funciones web que siguen funcionando, de 24 probadas | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (15.4 sin Hisn)¹ | 15.4 | mismo JIT que el nivel 1 | 10.5 | 8.8 |
 
@@ -117,8 +117,8 @@ Las cifras son para iOS 16.5, que no tiene la corrección de Apple para <!--16.5
 |---|---|
 | Bloqueada | No se puede llegar al código vulnerable por la vía de ataque que cubre Hisn, o los datos mal formados se rechazan antes de llegar a él |
 | Parcheada | Hisn corrige el fallo en la memoria, en las apps, las páginas web y la mayoría de los servicios del sistema. Los servicios que no cargan tweaks siguen siendo vulnerables |
-| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
-| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
+| Mitigada | Más difícil de atacar, pero no corregida. Hisn cierra una vía hacia el fallo, o quita algo que un ataque contra él necesita, y algo que se sabe de esta CVE demuestra que esto importa. Un ataque aún puede funcionar |
+| Refuerzo general | Hisn ha desactivado una función o un compilador, pero nada demuestra que eso cambie algo para este fallo. No se cuenta como mitigada ni cubierta: considera la CVE abierta |
 
 Desactivar componentes también puede proteger frente a fallos en ellos que aún no son públicos. La [lista de CVE](../COVERAGE.md) enumera todas las CVE que Hisn cubre o puede detectar, con su estado en cada nivel y las pruebas en que se basa, y las explotadas activamente que no cubre en iOS 16.5. `hisnctl audit --all` enumera todas las CVE que tu versión de iOS no corrige.
 
@@ -141,12 +141,12 @@ En las versiones compatibles. El **Informe de vulnerabilidades**, en Ajustes, mu
 - Un atacante que ya ejecuta código fuera de la sandbox de las apps, o que tiene acceso root o acceso al kernel, puede desactivar Hisn.
 - No hay protección en modo seguro ni, tras un reinicio, hasta que vuelvas a hacer el jailbreak.
 - BlastDoor, el proceso en sandbox que analiza los iMessages, no carga tweaks, así que Hisn no se ejecuta en él.
-- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
-- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
+- El proceso de GPU de WebKit, que probablemente dibuja el texto de las páginas web, no carga tweaks. El parche de tipos de letra (CVE-2026-86950) no llega a él.
+- En las apps, el parche de Brotli (CVE-2026-111497) solo sustituye la descompresión por flujo (streaming); la función de una sola llamada sigue usando el decodificador de Apple.
 - Las comprobaciones de imágenes no se ejecutan en las extensiones de las apps, como las de notificaciones y de compartir de WhatsApp, Telegram y Signal.
 - Las apps que aún usan UIWebView o que incluyen sus propios decodificadores de imagen no están cubiertas en esas partes.
 - AirDrop: Hisn parchea el fallo de certificados (CVE-2026-114015), pero no un segundo método para remitentes desconocidos que en diciembre de 2026 no tenía corrección de Apple, y no puede ayudar si ya te han robado las claves de AirDrop. Pon AirDrop en Recepción desactivada cuando no lo uses ([detalles](../DESIGN.md#airdrop)).
-- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
+- CVE-2023-43000, usada por Coruna en iOS 16.2 a 16.5.1, no está cubierta: a partir del nivel 3 solo hay refuerzo general, que no se cuenta.
 - El análisis solo busca rastros publicados. Un resultado limpio no demuestra que un dispositivo nunca se haya visto comprometido.
 
 Hisn se ha probado con archivos normales y mal formados, no con exploits reales. Una CVE cuenta como no corregida si tu versión de iOS no tiene la corrección de Apple; Apple no publica cuándo se introdujo un fallo. Consulta [cómo se ha probado Hisn](../TESTING.md).

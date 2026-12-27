@@ -132,12 +132,12 @@
 "LV_COST_BELOW" = "Все недостатки уровня «%@»";
 "LV4_COST_1" = "Нет звонков в браузере";
 "LV4_COST_2" = "Нет автономного хранилища для веб-приложений, а сайты не могут читать выбранные или перетащенные файлы";
-"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
+"LV4_COST_3" = "Большинство собственных шрифтов сайтов не загружается. Некоторые значки могут отображаться квадратами";
 "LV4_COST_4" = "Менее распространенные форматы видео и изображений не загружаются";
 "LV4_COST_5" = "Некоторые современные сайты могут отображаться не полностью, а формулы показываются обычным текстом";
 "LV4_COST_6" = "Нет Siri на заблокированном устройстве, нет экрана «Сегодня» и поиска на экране блокировки";
 "LV4_COST_OLD" = "Математические формулы на сайтах показываются обычным текстом";
-"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
+"LV_NOTE" = "Заблокировано: до уязвимого кода нельзя добраться по тому пути атаки, который охватывает Hisn, либо некорректные данные отклоняются раньше. Пропатчено: Hisn исправляет ошибку в памяти везде, кроме нескольких служб, которые не загружают твики. Затруднено: эту ошибку затрагивает путь, который Hisn закрывает, или техника, которую он убирает, но эксплуатация всё еще может быть возможна. Общий харденинг: функция или компилятор выключены, но нет никаких данных, что это влияет на ошибку, поэтому защитой это не считается.";
 "LV_SOURCE" = "Подсчет CVE по базе от %2$@ для %1$@.";
 "LV_MEASURED" = "Измерено на iPhone 14 с iOS 16.5.";
 "CLEAR_TITLE" = "Изменить уровень?";
@@ -207,7 +207,7 @@
 "ST_BLOCKED" = "Заблокировано";
 "ST_REPAIRED" = "Пропатчено";
 "ST_REDUCED" = "Затруднено";
-"ST_GENERAL" = "General Hardening";
+"ST_GENERAL" = "Общий харденинг";
 "ST_DETECT" = "Только обнаружение";
 "ST_NONE" = "Не охвачено";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -240,7 +240,7 @@
 "VD_IMPACT" = "Последствия";
 "VD_FIXED" = "Исправлено в";
 "VD_REPAIRED" = "Hisn исправляет эту ошибку в памяти, в ваших приложениях и в службах iOS. Службы, которые не загружают твики, остаются уязвимыми.";
-"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
+"VD_GENERAL" = "Общий харденинг выключает функцию или компилятор, но нет никаких данных, что это влияет на эту CVE. Защитой это не считается.";
 "VD_EXPLOITED" = "По данным Apple, CISA или опубликованных отчетов, эта уязвимость использовалась в реальных атаках. Это не означает, что ваше устройство атаковали.";
 "VD_CAMPAIGN" = "Упоминается в отчетах по теме: %@.";
 "VD_PRESUMED" = "Исправление указано только для более новой основной версии. Предполагается, что ваша версия уязвима, но это не подтверждено.";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "Патчи";
 "ADV_FIXES_FOOTER" = "Патч с номером CVE исправляет эту уязвимость или затрудняет ее эксплуатацию — в памяти, пока работает приложение или служба. Остальные блокируют рискованную функцию. Файлы iOS не изменяются.";
 "NET_TLS_LEAF" = "Сертификаты TLS";
-"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "Отклоняет сервер или отправителя AirDrop, у которого не читается первый сертификат (CVE-2026-114015)";
 "NET_BROTLI" = "Распаковка Brotli";
-"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Использует исправленный декодер Google для сжатых веб-данных, кроме распаковки за один шаг в приложениях (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Отрисовка шрифтов";
-"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "В приложениях пропускает глифы с чрезвычайно удаленными точками. Текст веб-страниц, вероятно, не охвачен (CVE-2026-86950)";
 "MSG_RESEND" = "Повторная отправка iMessage";
 "MSG_RESEND_SUB" = "Повторно отправляет только отправленные вами сообщения (CVE-2025-43200)";
 "LOCK_USB" = "Режим ограничения USB";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "Цветовое пространство WebGL";
 "WEB_COLOR_SUB" = "Веб-страницы не могут его изменить (CVE-2024-23214)";
 "BACKUP_FILES" = "Базы данных в резервных копиях";
-"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Файлы из обычных папок для полученных файлов, например вложения Сообщений и Почты и загрузки, попадают в резервную копию, не открываясь как базы данных. Учтены не все такие папки (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Блокировать восстановление резервных копий с компьютера";
 "BACKUP_RESTORE_SUB" = "Создавать резервные копии по-прежнему можно. Выключите это перед восстановлением через Finder или iTunes";
 "MEDIA_MODELS" = "Блокировать предпросмотр 3D-моделей";

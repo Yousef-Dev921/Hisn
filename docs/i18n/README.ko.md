@@ -26,7 +26,7 @@
 
 대응하는 CVE 중 차단하거나 패치하지 않는 것은 완화합니다.
 
-Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
+Hisn이 기능이나 컴파일러를 끄기만 하고 그것이 CVE에 영향을 준다는 근거가 없는 경우는 일반 하드닝이며, 대응하는 CVE로 세지 않습니다.
 
 > [!IMPORTANT]
 > Hisn은 iOS 업데이트를 대신하지 않습니다. 커널 취약점과 대부분의 시스템 서비스 버그는 트윅으로 수정할 수 없습니다.
@@ -38,7 +38,7 @@ Where Hisn only turns a feature or a compiler off and nothing shows that this af
 | 분야 | Hisn이 하는 일 |
 |---|---|
 | **WebKit 강화** | 최적화 JIT 컴파일러는 모든 수준에서, JIT는 수준 3부터 완전히 꺼집니다. WebGL, Web Audio, WebRTC, XSLT 등의 기능은 수준에 따라 꺼집니다 |
-| **패치** | TLS 인증서(CVE-2026-114015), Brotli(CVE-2026-111497), 서체 렌더링(CVE-2026-86950), iMessage(CVE-2025-43200) 등 Apple 라이브러리의 취약점에 대한 메모리 패치. Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
+| **패치** | TLS 인증서(CVE-2026-114015), Brotli(CVE-2026-111497), 서체 렌더링(CVE-2026-86950), iMessage(CVE-2025-43200) 등 Apple 라이브러리의 취약점에 대한 메모리 패치. 이 중 패치된 것으로 세는 것은 TLS 패치뿐이고 나머지는 완화된 것으로 세며, iMessage 패치는 Apple의 수정에 대한 외부 분석에 근거합니다. |
 | **이미지** | 웹 페이지, Mail, 메시지, WhatsApp, Telegram, Signal에서는 iOS가 디코딩하기 전에 WebP, TIFF, DNG 파일을 검사합니다. iOS 17.1까지는 이곳에서 일반적인 이미지 포맷만 열립니다 |
 | **취약점 보고서** | 사용 중인 iOS 버전에서 수정되지 않은 각 CVE의 상태를 보여 주는 보고서. Apple 보안 권고에 실린 CVE <!--total-->2205<!---->개(대부분 2021년 이후)의 데이터베이스를 사용합니다 |
 | **보안 검사** | 익스플로잇 키트 Coruna와 익스플로잇 체인 DarkSword의 공개된 흔적, 기본 암호, SSH 설정, 파일 권한 검사 |
@@ -92,7 +92,7 @@ Sileo 또는 Zebra에서 Hisn을 제거한 다음 Userspace를 재시작합니�
 | 패치된 CVE | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
 | 완화된 CVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
 | 실제 공격에 악용됨: 차단됨 + 패치됨 + 완화됨 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| 일반 하드닝만 적용되는 CVE(대응에 포함하지 않음) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | 테스트한 웹 기능 24개 중 작동하는 수 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0(Hisn 없이 15.4)¹ | 15.4 | 수준 1과 같은 JIT | 10.5 | 8.8 |
 
@@ -117,8 +117,8 @@ Sileo 또는 Zebra에서 Hisn을 제거한 다음 Userspace를 재시작합니�
 |---|---|
 | 차단됨 | Hisn이 대응하는 공격 경로로는 취약한 코드에 도달할 수 없거나, 형식이 잘못된 데이터가 도달하기 전에 거부됩니다 |
 | 패치됨 | Hisn이 앱, 웹 페이지, 대부분의 시스템 서비스의 메모리에서 버그를 바로잡습니다. 트윅을 로드하지 않는 서비스는 여전히 취약합니다 |
-| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
-| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
+| 완화됨 | 공격이 더 어려워지지만 수정된 것은 아닙니다. Hisn이 버그에 이르는 경로 하나를 막거나 공격에 필요한 것을 제거하며, 이 CVE에 대해 알려진 내용상 그것이 의미가 있습니다. 그래도 공격이 성공할 수 있습니다 |
+| 일반 하드닝 | Hisn이 기능이나 컴파일러를 껐지만, 그것이 이 버그에 어떤 차이를 만든다는 근거가 없습니다. 완화된 것으로도, 대응하는 것으로도 세지 않습니다. 이 CVE는 열려 있는 것으로 간주하십시오 |
 
 구성요소를 끄면 그 안에 있는 아직 공개되지 않은 버그로부터도 보호될 수 있습니다. [CVE 목록](../COVERAGE.md)에는 Hisn이 대응하거나 탐지할 수 있는 모든 CVE의 수준별 상태와 근거, 그리고 iOS 16.5에서 대응하지 않는, 실제 공격에 악용된 CVE가 정리되어 있습니다. `hisnctl audit --all`은 사용 중인 iOS 버전에서 수정되지 않은 모든 CVE를 보여 줍니다.
 
@@ -141,12 +141,12 @@ Sileo 또는 Zebra에서 Hisn을 제거한 다음 Userspace를 재시작합니�
 - 이미 앱 샌드박스 밖에서 코드를 실행하고 있거나 root 또는 커널 접근 권한을 가진 공격자는 Hisn을 끌 수 있습니다.
 - 안전 모드에서는, 그리고 재시동한 뒤 다시 탈옥할 때까지는 보호되지 않습니다.
 - iMessage를 해석하는 샌드박스 프로세스인 BlastDoor는 트윅을 로드하지 않으므로, Hisn이 그 안에서 실행되지 않습니다.
-- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
-- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
+- 웹 페이지의 글자를 그리는 것으로 보이는 WebKit의 GPU 프로세스는 트윅을 로드하지 않습니다. 서체 패치(CVE-2026-86950)는 여기에 적용되지 않습니다.
+- 앱에서 Brotli 패치(CVE-2026-111497)는 스트리밍 압축 해제만 대체하며, 한 번에 처리하는 함수는 Apple의 디코더를 그대로 사용합니다.
 - 이미지 검사는 WhatsApp, Telegram, Signal의 알림 및 공유 확장 프로그램 같은 앱 확장 프로그램에서는 실행되지 않습니다.
 - 아직 UIWebView를 사용하거나 자체 이미지 디코더를 포함한 앱에서는 해당 부분에 대응하지 않습니다.
 - AirDrop: Hisn은 인증서 버그(CVE-2026-114015)를 패치하지만, 알 수 없는 발신자도 사용할 수 있는 두 번째 방법(2026년 12월 기준 Apple의 수정 없음)에는 대응하지 않으며, AirDrop 키를 이미 도난당한 경우에는 도움이 되지 않습니다. 사용하지 않을 때는 AirDrop을 ‘수신 끔’으로 설정하십시오([자세한 내용](../DESIGN.md#airdrop)).
-- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
+- Coruna가 iOS 16.2~16.5.1에서 사용한 CVE-2023-43000에는 대응하지 않습니다. 수준 3부터 일반 하드닝만 적용되며, 이는 세지 않습니다.
 - 검사는 공개된 흔적만 찾습니다. 발견된 항목이 없더라도 기기가 한 번도 침해되지 않았다는 증거는 아닙니다.
 
 Hisn은 일반 파일과 형식이 잘못된 파일로 테스트했으며, 실제 익스플로잇으로는 테스트하지 않았습니다. 사용 중인 iOS 버전에 Apple의 수정이 없으면 해당 CVE는 수정되지 않은 것으로 계산합니다. Apple은 버그가 언제 생겼는지 공개하지 않습니다. [Hisn의 테스트 방법](../TESTING.md)을 참고하십시오.

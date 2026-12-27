@@ -113,7 +113,7 @@
 "LV3_GAIN_1" = "إيقاف JavaScript JIT بالكامل، وتعتمد عليه كثير من هجمات المتصفح";
 "LV2_GAIN_1" = "إيقاف الرسومات ثلاثية الأبعاد (WebGL) في صفحات الويب، وقد استُغلت ثغراتها في هجمات حقيقية";
 "LV2_GAIN_2" = "لا ترسل الروابط إشارات تتبع في الخلفية عند الضغط عليها";
-"LV2_GAIN_3" = "لا تُفتح المجسمات ثلاثية الأبعاد القادمة من الرسائل والبريد وصفحات الويب (USDZ, Reality)";
+"LV2_GAIN_3" = "لا تُفتح مجسمات USDZ وReality ثلاثية الأبعاد القادمة من الرسائل والبريد وصفحات الويب";
 "LV2_GAIN_4" = "حظر الاستعادة من الكمبيوتر، فلا يمكن تحميل نسخة احتياطية معدّلة على جهازك";
 "LV2_GAIN_5" = "يسأل AirDrop قبل كل ملف، حتى لو بدا المرسل أحد أجهزتك";
 "LV4_GAIN_1" = "نمط المنع من Apple لصفحات الويب، وقيوده أوسع مما تظهره الأعداد";
@@ -135,12 +135,12 @@
 "LV_COST_BELOW" = "كل ما يتأثر في مستوى «%@»";
 "LV4_COST_1" = "لا مكالمات داخل المتصفح";
 "LV4_COST_2" = "لا تخزين لتطبيقات الويب دون اتصال، ولا تستطيع المواقع قراءة ملفات تختارها أو تسحبها إليها";
-"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
+"LV4_COST_3" = "لا تُحمَّل معظم خطوط الويب المخصصة، وقد تظهر بعض الأيقونات كمربعات";
 "LV4_COST_4" = "لا تعمل صيغ الفيديو والصور الأقل شيوعًا";
 "LV4_COST_5" = "قد تظهر بعض المواقع الحديثة ناقصة، وتظهر المعادلات كنص عادي";
 "LV4_COST_6" = "لا Siri عندما يكون الجهاز مقفلًا، ولا عرض اليوم أو البحث في شاشة القفل";
 "LV4_COST_OLD" = "تظهر المعادلات الرياضية في المواقع كنص عادي";
-"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
+"LV_NOTE" = "«محجوبة»: لا يمكن الوصول إلى الكود الذي فيه الثغرة عبر مسار الهجوم الذي يشمله حصن، أو تُرفض البيانات المشوّهة قبل أن تصل إليه. «مُصلحة»: يصحح حصن الخطأ في الذاكرة، إلا في خدمات قليلة لا تحمّل التويكات. «أصعب استغلالًا»: يغلق حصن طريقًا أو يزيل أسلوبًا يؤثر في هذه الثغرة، لكن استغلالها قد يبقى ممكنًا. «تحصين عام»: أُوقفت ميزة أو أُوقف مترجم، لكن لا شيء يُظهر أن لذلك أثرًا في الثغرة، فلا يُعد حماية.";
 "LV_SOURCE" = "حُسبت الأعداد لنظام %1$@ من قاعدة بيانات الثغرات المؤرخة في %2$@.";
 "LV_MEASURED" = "أُجري القياس على iPhone 14 بنظام iOS 16.5.";
 "CLEAR_TITLE" = "هل تريد تغيير المستوى؟";
@@ -190,7 +190,7 @@
 "SU_MODELS" = "هل تفتح ملفات ثلاثية الأبعاد من الرسائل أو البريد؟";
 "SU_MODELS_SUB" = "مثل قطعة أثاث تعرضها في غرفتك (USDZ).";
 "SU_MODELS_YES" = "تُفتح الملفات ثلاثية الأبعاد كالمعتاد.";
-"SU_MODELS_NO" = "لا تُفتح الملفات ثلاثية الأبعاد القادمة من الرسائل والبريد وصفحات الويب (USDZ, Reality).";
+"SU_MODELS_NO" = "لا تُفتح ملفات USDZ وReality ثلاثية الأبعاد القادمة من الرسائل والبريد وصفحات الويب.";
 "SU_AIRDROP" = "هل ترسل كثيرًا ملفات عبر AirDrop إلى هذا الجهاز من جهاز Mac أو iPhone أو iPad يخصك؟";
 "SU_AIRDROP_SUB" = "يقبل iOS الملفات القادمة من أجهزتك دون سؤال.";
 "SU_AIRDROP_YES" = "تستمر في الوصول دون سؤال.";
@@ -213,7 +213,7 @@
 "ST_BLOCKED" = "محجوبة";
 "ST_REPAIRED" = "مُصلحة";
 "ST_REDUCED" = "أصعب استغلالًا";
-"ST_GENERAL" = "General Hardening";
+"ST_GENERAL" = "تحصين عام";
 "ST_DETECT" = "كشف فقط";
 "ST_NONE" = "غير مشمولة";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -247,7 +247,7 @@
 "VD_IMPACT" = "التأثير";
 "VD_FIXED" = "أُصلحت في";
 "VD_REPAIRED" = "يصحح حصن هذا الخطأ في الذاكرة، في تطبيقاتك وخدمات iOS. تبقى الثغرة في الخدمات التي لا تحمّل التويكات.";
-"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
+"VD_GENERAL" = "«تحصين عام» يعني إيقاف ميزة أو مترجم، لكن لا شيء يُظهر أن لذلك أثرًا في هذه الثغرة. ولا يُعد حماية منها.";
 "VD_EXPLOITED" = "استُغلت في هجمات حقيقية حسب Apple أو CISA أو تقارير منشورة. لا يعني هذا أن جهازك تعرّض لهجوم.";
 "VD_CAMPAIGN" = "مذكورة في تقارير عن: %@.";
 "VD_PRESUMED" = "الإصلاح مدرج لإصدار رئيسي أحدث فقط. يُفترض أن الثغرة موجودة في إصدارك، لكن هذا غير مؤكد.";
@@ -389,11 +389,11 @@
 "ADV_FIXES" = "الإصلاحات";
 "ADV_FIXES_FOOTER" = "الإصلاح الذي يحمل رقم CVE يصحح تلك الثغرة أو يجعل استغلالها أصعب، وذلك في الذاكرة أثناء عمل التطبيق أو الخدمة. أما البقية فتحظر ميزات فيها خطر. لا تتغير ملفات iOS.";
 "NET_TLS_LEAF" = "شهادات TLS";
-"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "رفض الخادم أو مُرسل AirDrop الذي تتعذر قراءة شهادته الأولى (CVE-2026-114015)";
 "NET_BROTLI" = "فك ضغط Brotli";
-"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "استخدام أداة Google المصححة لفك ضغط بيانات الويب، ما عدا فك الضغط بخطوة واحدة في التطبيقات (CVE-2026-111497)";
 "TEXT_GLYPHS" = "عرض الخطوط";
-"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "في التطبيقات، تخطّي أشكال الحروف ذات النقاط البعيدة جدًا. الأرجح أن نص صفحات الويب غير مشمول (CVE-2026-86950)";
 "MSG_RESEND" = "إعادة الإرسال في iMessage";
 "MSG_RESEND_SUB" = "إعادة إرسال الرسائل التي أرسلتها أنت فقط (CVE-2025-43200)";
 "LOCK_USB" = "وضع تقييد USB";
@@ -405,7 +405,7 @@
 "WEB_COLOR" = "نطاق ألوان WebGL";
 "WEB_COLOR_SUB" = "لا تستطيع صفحات الويب تغييره (CVE-2024-23214)";
 "BACKUP_FILES" = "قواعد البيانات في النسخ الاحتياطي";
-"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "الملفات في المجلدات المعتادة للملفات المستلمة، مثل مرفقات الرسائل والبريد والتنزيلات، تُنسخ احتياطيًا دون فتحها كقواعد بيانات. وليست كل هذه المجلدات مشمولة (CVE-2026-145459)";
 "BACKUP_RESTORE" = "حظر استعادة النسخ الاحتياطية من الكمبيوتر";
 "BACKUP_RESTORE_SUB" = "النسخ الاحتياطي لا يتأثر. أوقف هذا الخيار قبل الاستعادة عبر Finder أو iTunes";
 "MEDIA_MODELS" = "حظر معاينة المجسمات ثلاثية الأبعاد";

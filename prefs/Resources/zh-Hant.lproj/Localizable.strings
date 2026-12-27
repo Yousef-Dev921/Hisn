@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "JavaScript JIT 完全關閉。許多瀏覽器漏洞攻擊都仰賴它";
 "LV2_GAIN_1" = "網頁中的 3D 繪圖（WebGL）關閉。WebGL 漏洞曾遭實際利用";
 "LV2_GAIN_2" = "連結無法再於背景傳送追蹤要求";
-"LV2_GAIN_3" = "不會打開來自訊息、郵件和網頁的 3D 模型（USDZ、Reality）";
+"LV2_GAIN_3" = "不會打開來自訊息、郵件和網頁的 USDZ 和 Reality 3D 模型";
 "LV2_GAIN_4" = "無法透過電腦回復備份，因此經過修改的備份無法載入你的裝置";
 "LV2_GAIN_5" = "AirDrop 會在接收每個檔案前詢問，即使傳送方看起來是你自己的裝置";
 "LV4_GAIN_1" = "網頁啟用 Apple 封閉模式。它限制的功能比 CVE 計數所呈現的更多";
@@ -132,12 +132,12 @@
 "LV_COST_BELOW" = "「%@」的所有代價";
 "LV4_COST_1" = "無法在瀏覽器中通話";
 "LV4_COST_2" = "網頁 App 無法離線儲存，網站無法讀取你選擇或拖入的檔案";
-"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
+"LV4_COST_3" = "大多數自訂網頁字體無法載入。部分圖示可能顯示為方塊";
 "LV4_COST_4" = "較少見的影片和影像格式無法載入";
 "LV4_COST_5" = "部分新式網站可能顯示不完整，數學公式會以純文字顯示";
 "LV4_COST_6" = "裝置鎖定時無法使用 Siri，鎖定畫面上無法使用「今天概覽」和搜尋";
 "LV4_COST_OLD" = "網站上的數學公式會以純文字顯示";
-"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
+"LV_NOTE" = "已阻擋：無法透過 Hisn 涵蓋的攻擊途徑接觸到有漏洞的程式碼，或格式異常的資料會先被拒絕。已修補：Hisn 在記憶體中修正錯誤，但少數不載入插件的服務除外。已緩解：Hisn 關閉的某條途徑或移除的某種技術對該漏洞有影響，但仍有可能遭到利用。僅通用強化：某項功能或某個編譯器已關閉，但沒有任何證據顯示這對該漏洞有影響，因此不算作防護。";
 "LV_SOURCE" = "計數適用於 %1$@，依據 %2$@ 的 CVE 資料庫。";
 "LV_MEASURED" = "在搭載 iOS 16.5 的 iPhone 14 上測得。";
 "CLEAR_TITLE" = "要更改等級嗎？";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "你會打開訊息或郵件中的 3D 檔案嗎？";
 "SU_MODELS_SUB" = "例如，可以透過 AR 擺在你房間裡的家具（USDZ）。";
 "SU_MODELS_YES" = "3D 檔案仍可打開。";
-"SU_MODELS_NO" = "不會打開來自訊息、郵件和網頁的 3D 檔案（USDZ、Reality）。";
+"SU_MODELS_NO" = "不會打開來自訊息、郵件和網頁的 USDZ 和 Reality 3D 檔案。";
 "SU_AIRDROP" = "你經常用 AirDrop 從自己的 Mac、iPhone 或 iPad 傳送檔案到此裝置嗎？";
 "SU_AIRDROP_SUB" = "iOS 會直接接受來自你自己裝置的檔案，不會詢問。";
 "SU_AIRDROP_YES" = "仍會直接接收，不會詢問。";
@@ -207,7 +207,7 @@
 "ST_BLOCKED" = "已阻擋";
 "ST_REPAIRED" = "已修補";
 "ST_REDUCED" = "已緩解";
-"ST_GENERAL" = "General Hardening";
+"ST_GENERAL" = "僅通用強化";
 "ST_DETECT" = "僅能偵測";
 "ST_NONE" = "未涵蓋";
 "COUNT_ITEM" = "%1$@：%2$@";
@@ -240,7 +240,7 @@
 "VD_IMPACT" = "影響";
 "VD_FIXED" = "修正版本";
 "VD_REPAIRED" = "Hisn 在你的 App 和 iOS 服務的記憶體中修正此錯誤。不載入插件的服務仍有此漏洞。";
-"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
+"VD_GENERAL" = "「僅通用強化」指關閉了某項功能或某個編譯器，但沒有任何證據顯示這對此 CVE 有影響。它不算作防護。";
 "VD_EXPLOITED" = "據 Apple、CISA 或公開報告指出，此漏洞已遭實際利用。這不代表你的裝置曾遭受攻擊。";
 "VD_CAMPAIGN" = "有關 %@ 的報告中曾提及此漏洞。";
 "VD_PRESUMED" = "僅在較新的主要版本中列有修正。推定你的版本含有此漏洞，但尚未獲得確認。";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "修補程式";
 "ADV_FIXES_FOOTER" = "附有 CVE 編號的修補程式會在 App 或服務執行時，於記憶體中修正對應的漏洞，或使其更難被利用。其他修補程式則阻擋某項有風險的功能。不會更改任何 iOS 檔案。";
 "NET_TLS_LEAF" = "TLS 憑證";
-"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "如果伺服器或 AirDrop 傳送者的第一張憑證無法讀取，便拒絕它（CVE-2026-114015）";
 "NET_BROTLI" = "Brotli 解壓縮";
-"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "使用 Google 修正後的解碼器處理壓縮的網頁資料，但 App 中的一步式解壓縮除外（CVE-2026-111497）";
 "TEXT_GLYPHS" = "字體渲染";
-"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "在 App 中略過含有極遠座標點的字符。網頁文字很可能不在涵蓋範圍內（CVE-2026-86950）";
 "MSG_RESEND" = "iMessage 重新傳送";
 "MSG_RESEND_SUB" = "只會重新傳送由你傳送的訊息（CVE-2025-43200）";
 "LOCK_USB" = "USB 限制模式";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "WebGL 色彩空間";
 "WEB_COLOR_SUB" = "網頁無法更改它（CVE-2024-23214）";
 "BACKUP_FILES" = "備份中的資料庫";
-"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "接收檔案常用的檔案夾（例如訊息和郵件的附件以及下載項目）中的檔案，備份時不會當作資料庫打開。並非所有這類檔案夾都包括在內（CVE-2026-145459）";
 "BACKUP_RESTORE" = "阻擋透過電腦回復備份";
 "BACKUP_RESTORE_SUB" = "仍可照常備份。使用 Finder 或 iTunes 回復前，請關閉此項";
 "MEDIA_MODELS" = "阻擋 3D 模型預覽";

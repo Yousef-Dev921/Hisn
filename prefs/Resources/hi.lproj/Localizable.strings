@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "JavaScript JIT पूरी तरह बंद रहता है। कई ब्राउज़र एक्सप्लॉइट इसी पर निर्भर होते हैं";
 "LV2_GAIN_1" = "वेब पेज में 3D ग्राफ़िक्स (WebGL) बंद रहते हैं। WebGL की ख़ामियाँ असली हमलों में इस्तेमाल हो चुकी हैं";
 "LV2_GAIN_2" = "लिंक अब बैकग्राउंड में ट्रैकिंग पिंग नहीं भेज सकते";
-"LV2_GAIN_3" = "संदेश, मेल और वेब पेज के 3D मॉडल नहीं खुलते (USDZ, Reality)";
+"LV2_GAIN_3" = "संदेश, मेल और वेब पेज के USDZ और Reality 3D मॉडल नहीं खुलते";
 "LV2_GAIN_4" = "कंप्यूटर से बैकअप रीस्टोर नहीं हो सकता, इसलिए संशोधित बैकअप आपके डिवाइस पर नहीं डाला जा सकता";
 "LV2_GAIN_5" = "AirDrop हर फ़ाइल से पहले पूछता है, भले ही भेजने वाला आपका अपना डिवाइस लगे";
 "LV4_GAIN_1" = "वेब पेज के लिए Apple का लॉकडाउन मोड। इसकी पाबंदियाँ CVE की गिनती में दिखने वाले असर से ज़्यादा हैं";
@@ -132,12 +132,12 @@
 "LV_COST_BELOW" = "“%@” स्तर की सभी कमियाँ";
 "LV4_COST_1" = "ब्राउज़र में कॉल नहीं होते";
 "LV4_COST_2" = "वेब ऐप के लिए ऑफ़लाइन स्टोरेज नहीं, और साइटें आपकी चुनी या खींचकर छोड़ी गई फ़ाइलें नहीं पढ़ सकतीं";
-"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
+"LV4_COST_3" = "ज़्यादातर कस्टम वेब फ़ॉन्ट लोड नहीं होते। कुछ आइकन चौकोर खानों जैसे दिख सकते हैं";
 "LV4_COST_4" = "कम प्रचलित वीडियो और इमेज फ़ॉर्मैट लोड नहीं होते";
 "LV4_COST_5" = "कुछ आधुनिक साइटें अधूरी दिख सकती हैं, और गणितीय सूत्र सादे टेक्स्ट में दिखते हैं";
 "LV4_COST_6" = "डिवाइस लॉक होने पर Siri नहीं, और लॉक स्क्रीन पर “आज” दृश्य या खोज नहीं";
 "LV4_COST_OLD" = "वेबसाइटों पर गणितीय सूत्र सादे टेक्स्ट में दिखते हैं";
-"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
+"LV_NOTE" = "ब्लॉक: Hisn जिस हमले के रास्ते को कवर करता है, उससे ख़ामी वाले कोड तक पहुँचा नहीं जा सकता, या ग़लत बनावट वाला डेटा पहले ही अस्वीकार हो जाता है। पैच: Hisn बग को मेमोरी में ठीक करता है, सिवाय कुछ सेवाओं के जिनमें ट्वीक लोड नहीं होते। जोखिम घटा: Hisn जो रास्ता बंद करता है या जो तकनीक हटाता है, उसका बग पर असर पड़ता है, पर फिर भी उसका फ़ायदा उठाना मुमकिन हो सकता है। सामान्य हार्डनिंग: कोई सुविधा या कंपाइलर बंद है, पर ऐसा कुछ नहीं दिखाता कि इसका बग पर कोई असर पड़ता है, इसलिए इसे सुरक्षा नहीं गिना जाता।";
 "LV_SOURCE" = "यह गिनती %1$@ के लिए है और %2$@ के CVE डेटाबेस पर आधारित है।";
 "LV_MEASURED" = "iOS 16.5 वाले iPhone 14 पर मापा गया।";
 "CLEAR_TITLE" = "स्तर बदलें?";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "क्या आप संदेश या मेल में मिली 3D फ़ाइलें खोलते हैं?";
 "SU_MODELS_SUB" = "जैसे, कोई फ़र्नीचर जिसे आप AR से अपने कमरे में रखकर देखते हैं (USDZ)।";
 "SU_MODELS_YES" = "3D फ़ाइलें खुलती रहती हैं।";
-"SU_MODELS_NO" = "संदेश, मेल और वेब पेज की 3D फ़ाइलें नहीं खुलतीं (USDZ, Reality)।";
+"SU_MODELS_NO" = "संदेश, मेल और वेब पेज की USDZ और Reality 3D फ़ाइलें नहीं खुलतीं।";
 "SU_AIRDROP" = "क्या आप अक्सर AirDrop से अपने Mac, iPhone या iPad की फ़ाइलें इस डिवाइस पर भेजते हैं?";
 "SU_AIRDROP_SUB" = "iOS आपके अपने डिवाइस की फ़ाइलें बिना पूछे स्वीकार करता है।";
 "SU_AIRDROP_YES" = "वे पहले की तरह बिना पूछे आती रहेंगी।";
@@ -207,7 +207,7 @@
 "ST_BLOCKED" = "ब्लॉक";
 "ST_REPAIRED" = "पैच";
 "ST_REDUCED" = "जोखिम घटा";
-"ST_GENERAL" = "General Hardening";
+"ST_GENERAL" = "सामान्य हार्डनिंग";
 "ST_DETECT" = "केवल पहचान";
 "ST_NONE" = "कवर नहीं";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -240,7 +240,7 @@
 "VD_IMPACT" = "प्रभाव";
 "VD_FIXED" = "सुधार वाला वर्शन";
 "VD_REPAIRED" = "Hisn आपके ऐप और iOS की सेवाओं में इस ख़ामी को मेमोरी में ठीक करता है। जिन सेवाओं में ट्वीक लोड नहीं होते, उनमें यह बनी रहती है।";
-"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
+"VD_GENERAL" = "सामान्य हार्डनिंग किसी सुविधा या कंपाइलर को बंद करती है, पर ऐसा कुछ नहीं दिखाता कि इसका इस CVE पर कोई असर पड़ता है। इसे सुरक्षा नहीं गिना जाता।";
 "VD_EXPLOITED" = "Apple, CISA या प्रकाशित रिपोर्टों के अनुसार असली हमलों में इस्तेमाल हुई। इसका मतलब यह नहीं कि आपके डिवाइस पर हमला हुआ है।";
 "VD_CAMPAIGN" = "%@ से जुड़ी रिपोर्टों में इसका ज़िक्र है।";
 "VD_PRESUMED" = "सुधार केवल किसी नए मुख्य वर्शन के लिए सूचीबद्ध है। माना जाता है कि यह ख़ामी आपके वर्शन में भी है, पर इसकी पुष्टि नहीं हुई है।";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "पैच";
 "ADV_FIXES_FOOTER" = "CVE नंबर वाला पैच किसी ऐप या सेवा के चलते समय उस ख़ामी को मेमोरी में ठीक करता है या उसका फ़ायदा उठाना कठिन बनाता है। बाकी पैच किसी जोखिम भरी सुविधा को ब्लॉक करते हैं। iOS की कोई फ़ाइल नहीं बदली जाती।";
 "NET_TLS_LEAF" = "TLS सर्टिफ़िकेट";
-"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "ऐसे सर्वर या AirDrop भेजने वाले को अस्वीकार करता है जिसका पहला सर्टिफ़िकेट पढ़ा नहीं जा सकता (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli डीकंप्रेशन";
-"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "कंप्रेस किए गए वेब डेटा के लिए Google का सुधरा हुआ डिकोडर इस्तेमाल करता है, पर ऐप में एक ही बार में होने वाले डीकंप्रेशन के लिए नहीं (CVE-2026-111497)";
 "TEXT_GLYPHS" = "फ़ॉन्ट रेंडरिंग";
-"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "ऐप में, बेहद दूर के बिंदुओं वाले ग्लिफ़ को छोड़ देता है। वेब पेज का टेक्स्ट शायद कवर नहीं होता (CVE-2026-86950)";
 "MSG_RESEND" = "iMessage दोबारा भेजना";
 "MSG_RESEND_SUB" = "केवल आपके भेजे हुए संदेश दोबारा भेजता है (CVE-2025-43200)";
 "LOCK_USB" = "USB रिस्ट्रिक्टेड मोड";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "WebGL कलर स्पेस";
 "WEB_COLOR_SUB" = "वेब पेज इसे नहीं बदल सकते (CVE-2024-23214)";
 "BACKUP_FILES" = "बैकअप में डेटाबेस";
-"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "मिली हुई फ़ाइलों के आम फ़ोल्डरों, जैसे संदेश और मेल के अटैचमेंट और डाउनलोड, की फ़ाइलों का बैकअप उन्हें डेटाबेस की तरह खोले बिना लिया जाता है। ऐसा हर फ़ोल्डर इसमें शामिल नहीं है (CVE-2026-145459)";
 "BACKUP_RESTORE" = "कंप्यूटर से बैकअप रीस्टोर करना ब्लॉक करें";
 "BACKUP_RESTORE_SUB" = "बैकअप लेना फिर भी काम करता है। Finder या iTunes से रीस्टोर करने से पहले इसे बंद करें";
 "MEDIA_MODELS" = "3D मॉडल के प्रीव्यू ब्लॉक करें";

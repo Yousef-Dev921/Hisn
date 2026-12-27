@@ -26,7 +26,7 @@ Số CVE mà Hisn xử lý, tính trên mọi phiên bản iOS được hỗ tr�
 
 Các CVE được xử lý mà không được chặn hoặc vá thì được giảm thiểu.
 
-Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
+Khi Hisn chỉ tắt một tính năng hoặc trình biên dịch và không có gì cho thấy việc này ảnh hưởng đến một CVE, đó là gia cố chung: CVE đó không được tính là đã xử lý.
 
 > [!IMPORTANT]
 > Hisn không thay thế bản cập nhật iOS. Các lỗ hổng kernel và hầu hết lỗi trong dịch vụ hệ thống không thể sửa được bằng một tweak.
@@ -38,7 +38,7 @@ Bốn mức bảo vệ, từ không có thay đổi rõ rệt khi dùng bình th
 | Lĩnh vực | Hisn làm gì |
 |---|---|
 | **Gia cố WebKit** | Tắt các trình biên dịch JIT tối ưu hóa ở mọi mức, tắt hoàn toàn JIT từ mức 3, và tắt WebGL, Web Audio, WebRTC, XSLT cùng các tính năng khác tùy theo mức |
-| **Bản vá** | Bản vá trong bộ nhớ cho các lỗ hổng trong thư viện của Apple, ví dụ chứng chỉ TLS (CVE-2026-114015), Brotli (CVE-2026-111497), hiển thị phông chữ (CVE-2026-86950) và iMessage (CVE-2025-43200). Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
+| **Bản vá** | Bản vá trong bộ nhớ cho các lỗ hổng trong thư viện của Apple, ví dụ chứng chỉ TLS (CVE-2026-114015), Brotli (CVE-2026-111497), hiển thị phông chữ (CVE-2026-86950) và iMessage (CVE-2025-43200). Trong số này, chỉ bản vá TLS được tính là đã vá; các bản còn lại được tính là đã giảm thiểu, và bản cho iMessage dựa trên một phân tích của bên ngoài về bản sửa lỗi của Apple. |
 | **Hình ảnh** | Trong trang web, Mail, Tin nhắn, WhatsApp, Telegram và Signal, tệp WebP, TIFF và DNG được kiểm tra trước khi iOS giải mã. Đến iOS 17.1, ở những nơi đó chỉ mở được các định dạng ảnh phổ biến |
 | **Báo cáo lỗ hổng** | Báo cáo trạng thái của từng CVE mà phiên bản iOS của bạn chưa sửa, từ cơ sở dữ liệu <!--total-->2205<!----> CVE trong các thông báo bảo mật của Apple, chủ yếu từ 2021 trở đi |
 | **Quét bảo mật** | Quét các dấu vết đã công bố của bộ công cụ khai thác Coruna và chuỗi khai thác DarkSword, mật khẩu mặc định, cài đặt SSH và quyền tệp |
@@ -92,7 +92,7 @@ Gỡ Hisn trong Sileo hoặc Zebra, rồi khởi động lại userspace. Khi g�
 | CVE đã vá | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
 | CVE đã giảm thiểu | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
 | Đã bị khai thác trong thực tế: đã chặn + đã vá + đã giảm thiểu | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| CVE chỉ có gia cố chung (không được tính) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | Tính năng web hoạt động, trong 24 tính năng đã thử nghiệm | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (15.4 khi không có Hisn)¹ | 15.4 | cùng JIT như mức 1 | 10.5 | 8.8 |
 
@@ -105,9 +105,9 @@ Số liệu áp dụng cho iOS 16.5, phiên bản chưa có bản sửa lỗi c�
 | Mức | Bảo vệ | Đánh đổi |
 |---|---|---|
 | 1 Cân bằng | Mọi bản vá. Tắt các trình biên dịch JIT tối ưu hóa. Chỉ các định dạng ảnh phổ biến (đến iOS 17.1), có kiểm tra WebP, TIFF và DNG. Trang web không truy cập được IOKit (iOS 16 trở lên). Không có XSLT | Các phép tính nặng trong trang web chậm hơn 2 đến 10 lần. Tệp PDF dùng làm hình ảnh trong trang web không hiển thị (iOS 16 trở lên), iMessage không tự động hiển thị bản xem trước của thẻ Ví, mặt đồng hồ và đơn hàng. Một số trang XML cũ bị mất định dạng (XSLT) |
-| 2 Tăng cường | Tắt WebGL, WebGPU, Web Audio và các tính năng web ít dùng. Không xem trước mô hình 3D (USDZ, Reality). Không khôi phục bản sao lưu từ máy tính. AirDrop hỏi trước mỗi tệp | Một số trò chơi 3D, bản đồ, công cụ âm thanh và việc tải thư mục lên trên trang web không hoạt động, và một số cuộc gọi trong trình duyệt không có mã hóa đầu cuối. Muốn khôi phục thì phải cho phép trước; việc sao lưu vẫn hoạt động |
+| 2 Tăng cường | Tắt WebGL, WebGPU, Web Audio và các tính năng web ít dùng. Không xem trước tệp 3D USDZ và Reality. Không khôi phục bản sao lưu từ máy tính. AirDrop hỏi trước mỗi tệp | Một số trò chơi 3D, bản đồ, công cụ âm thanh và việc tải thư mục lên trên trang web không hoạt động, và một số cuộc gọi trong trình duyệt không có mã hóa đầu cuối. Muốn khôi phục thì phải cho phép trước; việc sao lưu vẫn hoạt động |
 | 3 Mạnh | Tắt JIT và WebAssembly | Các phép tính nặng chậm hơn 4 đến 50 lần, và một vài ứng dụng web không hoạt động |
-| 4 Tối đa | Chế độ phong tỏa của Apple cho trang web (iOS 16 trở lên). Tắt WebRTC. Không có Siri, chế độ xem Hôm nay và Tìm kiếm khi thiết bị đang khóa | Không có cuộc gọi trong trình duyệt, phần lớn phông chữ web (phông chữ nằm trong ảnh SVG vẫn tải được) và lưu trữ ngoại tuyến; một số tính năng tải tệp lên không hoạt động. Công thức toán hiện dưới dạng văn bản thuần, các định dạng video và hình ảnh ít phổ biến không tải được. Một số trang web hiện đại trông không đầy đủ. Một số phép tính chậm hơn đến 100 lần |
+| 4 Tối đa | Chế độ phong tỏa của Apple cho trang web (iOS 16 trở lên). Tắt WebRTC. Không có Siri, chế độ xem Hôm nay và Tìm kiếm khi thiết bị đang khóa | Không có cuộc gọi trong trình duyệt, phần lớn phông chữ web không tải được (phông chữ nằm trong ảnh SVG vẫn tải được), không có lưu trữ ngoại tuyến, một số tính năng tải tệp lên không hoạt động. Công thức toán hiện dưới dạng văn bản thuần, các định dạng video và hình ảnh ít phổ biến không tải được. Một số trang web hiện đại trông không đầy đủ. Một số phép tính chậm hơn đến 100 lần |
 
 </details>
 
@@ -117,8 +117,8 @@ Số liệu áp dụng cho iOS 16.5, phiên bản chưa có bản sửa lỗi c�
 |---|---|
 | Đã chặn | Không thể tiếp cận mã có lỗ hổng qua đường tấn công mà Hisn xử lý, hoặc dữ liệu sai định dạng bị từ chối trước khi đến được đó |
 | Đã vá | Hisn sửa lỗi trong bộ nhớ, ở ứng dụng, trang web và hầu hết dịch vụ hệ thống. Các dịch vụ không nạp tweak vẫn có lỗ hổng |
-| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
-| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
+| Đã giảm thiểu | Khó tấn công hơn, chứ chưa được sửa. Hisn đóng một đường dẫn đến lỗi, hoặc loại bỏ thứ mà một cuộc tấn công vào lỗi đó cần đến, và có thông tin đã biết về CVE này cho thấy điều đó có tác dụng. Cuộc tấn công vẫn có thể thành công |
+| Gia cố chung | Hisn đã tắt một tính năng hoặc trình biên dịch, nhưng không có gì cho thấy việc này tạo ra khác biệt nào đối với lỗi này. Nó không được tính là đã giảm thiểu hay đã xử lý: hãy coi CVE này vẫn còn mở |
 
 Việc tắt các thành phần cũng có thể bảo vệ trước những lỗi trong đó chưa được công khai. [Danh sách CVE](../COVERAGE.md) liệt kê mọi CVE mà Hisn xử lý hoặc phát hiện được, kèm trạng thái ở mỗi mức và căn cứ, cùng những CVE đã bị khai thác trong thực tế mà Hisn không xử lý trên iOS 16.5. `hisnctl audit --all` liệt kê mọi CVE mà phiên bản iOS của bạn chưa sửa.
 
@@ -141,12 +141,12 @@ Trên các phiên bản được hỗ trợ. **Báo cáo lỗ hổng** trong Cà
 - Kẻ tấn công đã chạy được mã bên ngoài sandbox của ứng dụng, hoặc đã có quyền root hay quyền truy cập kernel, có thể tắt Hisn.
 - Không có bảo vệ trong chế độ an toàn, hoặc sau khi khởi động lại cho đến khi bạn jailbreak lại.
 - BlastDoor, tiến trình trong sandbox phân tích tin nhắn iMessage, không nạp tweak nên Hisn không chạy ở đó.
-- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
-- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
+- Tiến trình GPU của WebKit, nhiều khả năng là nơi vẽ chữ của trang web, không nạp tweak. Bản vá phông chữ (CVE-2026-86950) không đến được đó.
+- Trong ứng dụng, bản vá Brotli (CVE-2026-111497) chỉ thay phần giải nén theo luồng; hàm giải nén một lần gọi vẫn dùng bộ giải mã của Apple.
 - Việc kiểm tra hình ảnh không chạy trong tiện ích mở rộng của ứng dụng, chẳng hạn tiện ích thông báo và chia sẻ của WhatsApp, Telegram và Signal.
 - Các ứng dụng vẫn dùng UIWebView hoặc mang theo bộ giải mã hình ảnh riêng không được bảo vệ ở những phần đó.
 - AirDrop: Hisn vá lỗi chứng chỉ (CVE-2026-114015), nhưng không vá cách thứ hai mà người gửi lạ có thể dùng, cách này đến tháng 12 năm 2026 vẫn chưa được Apple sửa, và Hisn không giúp được nếu khóa AirDrop của bạn đã bị đánh cắp. Hãy đặt AirDrop thành Không nhận khi bạn không dùng ([chi tiết](../DESIGN.md#airdrop)).
-- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
+- CVE-2023-43000, được Coruna sử dụng trên iOS 16.2 đến 16.5.1, không được xử lý: từ mức 3 chỉ có gia cố chung, vốn không được tính.
 - Tính năng quét chỉ tìm các dấu vết đã công bố. Kết quả sạch không chứng minh rằng thiết bị chưa từng bị xâm nhập.
 
 Hisn được thử nghiệm với các tệp thông thường và tệp sai định dạng, không phải với mã khai thác thật. Một CVE được tính là chưa sửa nếu phiên bản iOS của bạn chưa có bản sửa lỗi của Apple; Apple không công bố lỗi xuất hiện từ khi nào. Xem [Hisn được thử nghiệm thế nào](../TESTING.md).

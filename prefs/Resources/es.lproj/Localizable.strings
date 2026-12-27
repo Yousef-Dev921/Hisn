@@ -132,12 +132,12 @@
 "LV_COST_BELOW" = "Todos los inconvenientes del nivel %@";
 "LV4_COST_1" = "Sin llamadas en el navegador";
 "LV4_COST_2" = "Las apps web no tienen almacenamiento sin conexión, y los sitios no pueden leer los archivos que eliges o arrastras";
-"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
+"LV4_COST_3" = "La mayoría de los tipos de letra web personalizados no se cargan. Algunos iconos pueden verse como cuadrados";
 "LV4_COST_4" = "Los formatos de vídeo e imagen menos comunes no se cargan";
 "LV4_COST_5" = "Algunos sitios modernos pueden verse incompletos, y las fórmulas aparecen como texto sin formato";
 "LV4_COST_6" = "Sin Siri con el dispositivo bloqueado, y sin visualización Hoy ni búsqueda en la pantalla bloqueada";
 "LV4_COST_OLD" = "Las fórmulas matemáticas de los sitios web aparecen como texto sin formato";
-"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
+"LV_NOTE" = "Bloqueada: no se puede llegar al código vulnerable por la vía de ataque que cubre Hisn, o los datos mal formados se rechazan antes. Parcheada: Hisn corrige el fallo en la memoria, salvo en unos pocos servicios que no cargan tweaks. Mitigada: una vía que Hisn cierra o una técnica que elimina influye en el fallo, pero la explotación aún puede ser posible. Refuerzo general: se desactiva una función o un compilador, pero nada demuestra que eso afecte al fallo, así que no cuenta como protección.";
 "LV_SOURCE" = "Cifras para %1$@ según la base de datos de CVE del %2$@.";
 "LV_MEASURED" = "Medido en un iPhone 14 con iOS 16.5.";
 "CLEAR_TITLE" = "¿Cambiar el nivel?";
@@ -207,7 +207,7 @@
 "ST_BLOCKED" = "Bloqueada";
 "ST_REPAIRED" = "Parcheada";
 "ST_REDUCED" = "Mitigada";
-"ST_GENERAL" = "General Hardening";
+"ST_GENERAL" = "Refuerzo general";
 "ST_DETECT" = "Solo detección";
 "ST_NONE" = "No cubierta";
 "COUNT_ITEM" = "%1$@: %2$@";
@@ -240,7 +240,7 @@
 "VD_IMPACT" = "Impacto";
 "VD_FIXED" = "Corregida en";
 "VD_REPAIRED" = "Hisn corrige este fallo en la memoria, en tus apps y en servicios de iOS. Los servicios que no cargan tweaks siguen siendo vulnerables.";
-"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
+"VD_GENERAL" = "El refuerzo general desactiva una función o un compilador, pero nada demuestra que eso afecte a esta CVE. No cuenta como protección.";
 "VD_EXPLOITED" = "Explotada activamente según Apple, la CISA o informes publicados. Esto no significa que tu dispositivo haya sido atacado.";
 "VD_CAMPAIGN" = "Mencionada en informes sobre %@.";
 "VD_PRESUMED" = "Solo consta una corrección para una versión principal más nueva. Se presume que tu versión es vulnerable, pero no está confirmado.";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "Parches";
 "ADV_FIXES_FOOTER" = "Cada parche con un número de CVE corrige esa vulnerabilidad, o dificulta su explotación, en la memoria mientras se ejecuta una app o un servicio. Los demás bloquean una función arriesgada. No se modifica ningún archivo de iOS.";
 "NET_TLS_LEAF" = "Certificados TLS";
-"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "Rechaza un servidor o un remitente de AirDrop cuyo primer certificado sea ilegible (CVE-2026-114015)";
 "NET_BROTLI" = "Descompresión Brotli";
-"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Usa el decodificador corregido de Google para los datos web comprimidos, salvo en la descompresión en un solo paso en las apps (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Renderizado de tipos de letra";
-"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "En las apps, omite los glifos con puntos extremadamente alejados. El texto de las páginas web probablemente no está cubierto (CVE-2026-86950)";
 "MSG_RESEND" = "Reenvío en iMessage";
 "MSG_RESEND_SUB" = "Solo reenvía los mensajes que enviaste tú (CVE-2025-43200)";
 "LOCK_USB" = "Modo restringido de USB";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "Espacio de color de WebGL";
 "WEB_COLOR_SUB" = "Las páginas web no pueden cambiarlo (CVE-2024-23214)";
 "BACKUP_FILES" = "Bases de datos en las copias";
-"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Los archivos de las carpetas habituales de archivos recibidos, como los adjuntos de Mensajes y Mail y las descargas, se incluyen en la copia de seguridad sin abrirse como bases de datos. No están incluidas todas esas carpetas (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Bloquear la restauración de copias desde un ordenador";
 "BACKUP_RESTORE_SUB" = "Puedes seguir haciendo copias de seguridad. Desactiva esto antes de restaurar con el Finder o iTunes";
 "MEDIA_MODELS" = "Bloquear vista previa de modelos 3D";

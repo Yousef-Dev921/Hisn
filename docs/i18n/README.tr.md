@@ -26,7 +26,7 @@ Desteklenen tüm iOS sürümleri ve koruma düzeylerinin toplamında Hisn'in kap
 
 Kapsanan CVE'lerden engellenmeyen ve yamalanmayanların istismarı zorlaştırılır.
 
-Where Hisn only turns a feature or a compiler off and nothing shows that this affects a CVE, that is general hardening: it is not counted as covered.
+Hisn'in yalnızca bir özelliği veya derleyiciyi kapattığı ve bunun bir CVE'yi etkilediğini hiçbir şeyin göstermediği durum genel sıkılaştırmadır: bu, kapsama sayılmaz.
 
 > [!IMPORTANT]
 > Hisn, iOS güncellemelerinin yerini tutmaz. Çekirdek açıkları ve sistem hizmetlerindeki hataların çoğu bir tweak ile düzeltilemez.
@@ -38,7 +38,7 @@ Normal kullanımda fark edilir bir değişikliğin olmadığı düzeyden, web sa
 | Alan | Hisn ne yapar |
 |---|---|
 | **WebKit sıkılaştırması** | Optimizasyon yapan JIT derleyicileri her düzeyde kapalıdır, JIT 3. düzeyden itibaren tamamen kapalıdır; WebGL, Web Audio, WebRTC, XSLT ve diğer özellikler düzeye bağlı olarak kapalıdır |
-| **Yamalar** | Apple kitaplıklarındaki güvenlik açıkları için bellekte uygulanan yamalar, örneğin TLS sertifikaları (CVE-2026-114015), Brotli (CVE-2026-111497), yazı tipi işleme (CVE-2026-86950) ve iMessage (CVE-2025-43200). Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
+| **Yamalar** | Apple kitaplıklarındaki güvenlik açıkları için bellekte uygulanan yamalar, örneğin TLS sertifikaları (CVE-2026-114015), Brotli (CVE-2026-111497), yazı tipi işleme (CVE-2026-86950) ve iMessage (CVE-2025-43200). Bunlardan yalnızca TLS yaması yamalanmış sayılır; diğerleri zorlaştırılmış sayılır ve iMessage yaması, Apple'ın düzeltmesine ilişkin dışarıdan yapılmış bir analize dayanır. |
 | **Görüntüler** | Web sayfalarında, Mail'de, Mesajlar'da, WhatsApp'ta, Telegram'da ve Signal'de WebP, TIFF ve DNG dosyaları, iOS bunları çözmeden önce denetlenir. iOS 17.1'e kadar buralarda yalnızca yaygın görüntü biçimleri açılır |
 | **Güvenlik Açığı Raporu** | Apple güvenlik duyurularındaki <!--total-->2205<!----> CVE'yi (çoğu 2021 ve sonrasından) içeren bir veritabanına göre, iOS sürümünüzde düzeltilmemiş her CVE'nin durumunu gösteren bir rapor |
 | **Güvenlik Taraması** | Coruna exploit kitinin ve DarkSword exploit zincirinin yayımlanmış izlerini, varsayılan parolaları, SSH ayarlarını ve dosya izinlerini denetleyen bir tarama |
@@ -92,7 +92,7 @@ Hisn'i Sileo veya Zebra ile kaldırın, sonra userspace'i yeniden başlatın. Ka
 | Yamalanan CVE'ler | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
 | İstismarı zorlaştırılan CVE'ler | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
 | Gerçek saldırılarda kullanılan: engellenen + yamalanan + zorlaştırılan | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| Yalnızca genel sıkılaştırma olan CVE'ler (sayılmaz) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | Test edilen 24 web özelliğinden çalışanlar | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (Hisn olmadan 15.4)¹ | 15.4 | 1. düzeyle aynı JIT | 10.5 | 8.8 |
 
@@ -105,7 +105,7 @@ Sayılar iOS 16.5 içindir. Bu sürümde bilinen <!--16.5:open-->1641<!----> CVE
 | Düzey | Koruma | Dezavantajlar |
 |---|---|---|
 | 1 Dengeli | Tüm yamalar. Optimizasyon yapan JIT derleyicileri kapalı. Yalnızca yaygın görüntü biçimleri (iOS 17.1'e kadar); WebP, TIFF ve DNG denetlenir. Web sayfaları için IOKit erişimi yok (iOS 16 ve sonrası). XSLT yok | Web sayfalarındaki ağır hesaplamalar 2 ila 10 kat yavaşlar. Web sayfalarında görüntü olarak kullanılan PDF dosyaları gösterilmez (iOS 16 ve sonrası); iMessage'da Cüzdan kartları, saat kadranları ve siparişler için otomatik önizleme yok. Bazı eski XML sayfaları biçimlendirmesini kaybeder (XSLT) |
-| 2 Güçlendirilmiş | WebGL, WebGPU, Web Audio ve az kullanılan web özellikleri kapalı. 3D model (USDZ, Reality) önizlemesi yok. Bilgisayardaki yedekten geri yükleme yok. AirDrop her dosyadan önce sorar | Web sitelerindeki bazı 3D oyunlar, haritalar, ses araçları ve klasör yüklemeleri çalışmaz; tarayıcıdaki bazı görüşmelerde uçtan uca şifreleme yoktur. Geri yüklemeye önce izin verilmesi gerekir; yedekleme yine çalışır |
+| 2 Güçlendirilmiş | WebGL, WebGPU, Web Audio ve az kullanılan web özellikleri kapalı. USDZ ve Reality 3D dosyalarının önizlemesi yok. Bilgisayardaki yedekten geri yükleme yok. AirDrop her dosyadan önce sorar | Web sitelerindeki bazı 3D oyunlar, haritalar, ses araçları ve klasör yüklemeleri çalışmaz; tarayıcıdaki bazı görüşmelerde uçtan uca şifreleme yoktur. Geri yüklemeye önce izin verilmesi gerekir; yedekleme yine çalışır |
 | 3 Yüksek | JIT ve WebAssembly kapalı | Ağır hesaplamalar 4 ila 50 kat yavaşlar ve birkaç web uygulaması çalışmaz |
 | 4 En Yüksek | Web sayfaları için Apple Kilit Modu (iOS 16 ve sonrası). WebRTC kapalı. Aygıt kilitliyken Siri, Bugün Görüntüsü ve Arama yok | Tarayıcıda görüşme, web yazı tiplerinin çoğu (SVG görüntülerinin içindekiler yine yüklenir) ve çevrimdışı depolama yok; bazı dosya yüklemeleri çalışmaz. Matematik formülleri düz metin olarak gösterilir, daha az kullanılan video ve görüntü biçimleri yüklenmez. Bazı modern siteler eksik görünür. Bazı hesaplamalar 100 kata kadar yavaşlar |
 
@@ -117,8 +117,8 @@ Sayılar iOS 16.5 içindir. Bu sürümde bilinen <!--16.5:open-->1641<!----> CVE
 |---|---|
 | Engellendi | Güvenlik açığı bulunan koda Hisn'in kapsadığı saldırı yolundan ulaşılamaz veya bozuk veriler oraya ulaşmadan reddedilir |
 | Yamalandı | Hisn hatayı uygulamalarda, web sayfalarında ve çoğu sistem hizmetinde bellekte düzeltir. Tweak yüklemeyen hizmetler savunmasız kalır |
-| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
-| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
+| Zorlaştırıldı | Saldırmak daha zordur, ancak hata düzeltilmemiştir. Hisn hataya giden bir yolu kapatır veya ona yönelik bir saldırının ihtiyaç duyduğu bir şeyi kaldırır ve bu CVE hakkında bilinen bir şey, bunun önemli olduğunu gösterir. Saldırı yine de başarılı olabilir |
+| Genel sıkılaştırma | Hisn bir özelliği veya derleyiciyi kapatmıştır, ancak bunun bu hata için herhangi bir fark yarattığını gösteren hiçbir şey yoktur. Zorlaştırılmış veya kapsanan sayılmaz: CVE'yi açık kabul edin |
 
 Bileşenleri kapatmak, bunlardaki henüz herkese açıklanmamış hatalara karşı da koruyabilir. [CVE listesi](../COVERAGE.md), Hisn'in kapsadığı veya tespit edebildiği her CVE'yi her düzeydeki durumu ve dayanağıyla birlikte, ayrıca gerçek saldırılarda kullanılıp iOS 16.5'te kapsamadığı CVE'leri listeler. `hisnctl audit --all`, iOS sürümünüzde düzeltilmemiş tüm CVE'leri listeler.
 
@@ -141,12 +141,12 @@ Desteklenen sürümlerde. Sizin sürümünüzü etkileyenleri Ayarlar'daki **Gü
 - Uygulamanın korumalı alanı dışında zaten kod çalıştıran ya da root veya çekirdek erişimi olan bir saldırgan Hisn'i kapatabilir.
 - Güvenli modda veya yeniden başlatmadan sonra siz tekrar jailbreak yapana kadar koruma yoktur.
 - iMessage mesajlarını ayrıştıran, korumalı alanda çalışan BlastDoor işlemi tweak yüklemez; bu yüzden Hisn orada çalışmaz.
-- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
-- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
+- WebKit'in, web sayfalarının metnini büyük olasılıkla çizen GPU işlemi tweak yüklemez. Yazı tipi yaması (CVE-2026-86950) ona ulaşmaz.
+- Uygulamalarda Brotli yaması (CVE-2026-111497) yalnızca akış biçimindeki sıkıştırma açmanın yerini alır; tek çağrılık işlev Apple'ın çözücüsünü kullanmaya devam eder.
 - Görüntü denetimleri, WhatsApp, Telegram ve Signal'in bildirim ve paylaşma uzantıları gibi uygulama uzantılarında çalışmaz.
 - Hâlâ UIWebView kullanan veya kendi görüntü çözücülerini getiren uygulamalar bu bölümlerde kapsanmaz.
 - AirDrop: Hisn sertifika hatasını (CVE-2026-114015) yamalar, ancak tanınmayan göndericilerin kullanabildiği ve Aralık 2026 itibarıyla Apple'ın düzeltmediği ikinci bir yöntemi kapsamaz; AirDrop anahtarlarınız zaten çalınmışsa da yardımcı olamaz. AirDrop'u kullanmadığınız zaman “Alma Kapalı” olarak ayarlayın ([ayrıntılar](../DESIGN.md#airdrop)).
-- CVE-2023-43000, used by Coruna on iOS 16.2 to 16.5.1, is not covered: from level 3 there is only general hardening, which is not counted.
+- Coruna'nın iOS 16.2 ile 16.5.1 arasında kullandığı CVE-2023-43000 kapsanmaz: 3. düzeyden itibaren yalnızca genel sıkılaştırma vardır ve bu sayılmaz.
 - Tarama yalnızca yayımlanmış izleri arar. Temiz bir sonuç, bir aygıtın hiç ele geçirilmediğini kanıtlamaz.
 
 Hisn, gerçek exploit'lerle değil, normal ve bozuk dosyalarla test edildi. iOS sürümünüzde Apple'ın düzeltmesi yoksa bir CVE düzeltilmemiş sayılır; Apple bir hatanın ne zaman ortaya çıktığını yayımlamaz. Bkz. [Hisn nasıl test edildi](../TESTING.md).

@@ -132,12 +132,12 @@
 "LV_COST_BELOW" = "「%@」のすべてのデメリット";
 "LV4_COST_1" = "ブラウザで通話できません";
 "LV4_COST_2" = "Web Appはオフラインストレージを使用できず、ファイルを選択またはドラッグしても、サイトはその内容を読み取れません";
-"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
+"LV4_COST_3" = "ほとんどのカスタムWebフォントは読み込まれません。一部のアイコンが四角で表示される場合があります";
 "LV4_COST_4" = "あまり一般的でないビデオと画像の形式は読み込まれません";
 "LV4_COST_5" = "最新の技術を使う一部のサイトは表示が不完全になることがあり、数式はプレーンテキストで表示されます";
 "LV4_COST_6" = "デバイスのロック中はSiriを使えず、ロック画面では今日の表示と検索も使えません";
 "LV4_COST_OLD" = "Webサイトの数式はプレーンテキストで表示されます";
-"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
+"LV_NOTE" = "ブロック済み：Hisnが対応する攻撃経路からは脆弱なコードに到達できないか、不正な形式のデータが事前に拒否されます。パッチ適用済み：Hisnがメモリ上でバグを修正します（Tweakを読み込まない一部のサービスを除く）。緩和済み：Hisnが塞ぐ経路または取り除く手法がこのバグに関係していますが、悪用される可能性は残ります。一般的な堅牢化：機能やコンパイラはオフになりますが、それがこのバグに影響するという根拠はないため、保護とはみなしません。";
 "LV_SOURCE" = "%1$@での件数です。%2$@付のCVEデータベースに基づきます。";
 "LV_MEASURED" = "iOS 16.5を搭載したiPhone 14で測定しました。";
 "CLEAR_TITLE" = "レベルを変更しますか？";
@@ -207,7 +207,7 @@
 "ST_BLOCKED" = "ブロック済み";
 "ST_REPAIRED" = "パッチ適用済み";
 "ST_REDUCED" = "緩和済み";
-"ST_GENERAL" = "General Hardening";
+"ST_GENERAL" = "一般的な堅牢化";
 "ST_DETECT" = "検出のみ";
 "ST_NONE" = "対象外";
 "COUNT_ITEM" = "%1$@：%2$@";
@@ -240,7 +240,7 @@
 "VD_IMPACT" = "影響";
 "VD_FIXED" = "修正バージョン";
 "VD_REPAIRED" = "Hisnは、お使いのAppとiOSサービスのメモリ上でこのバグを修正します。Tweakを読み込まないサービスは脆弱なままです。";
-"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
+"VD_GENERAL" = "一般的な堅牢化は機能やコンパイラをオフにしますが、それがこのCVEに影響するという根拠はありません。保護とはみなしません。";
 "VD_EXPLOITED" = "Apple、CISA、または公開されているレポートによると、実際に悪用されています。お使いのデバイスが攻撃されたことを意味するものではありません。";
 "VD_CAMPAIGN" = "%@に関するレポートで言及されています。";
 "VD_PRESUMED" = "修正は、より新しいメジャーバージョンにのみ記載されています。お使いのバージョンは脆弱であると推定されますが、確認されてはいません。";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "パッチ";
 "ADV_FIXES_FOOTER" = "CVE番号のあるパッチは、Appやサービスの実行中にメモリ上で、その脆弱性を修正するか、悪用を難しくします。それ以外のパッチは、危険な機能をブロックします。iOSのファイルは変更しません。";
 "NET_TLS_LEAF" = "TLS証明書";
-"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "最初の証明書が読み取れないサーバやAirDropの送信元を拒否します（CVE-2026-114015）";
 "NET_BROTLI" = "Brotliの展開";
-"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "圧縮されたWebデータに、Googleの修正済みデコーダを使用します。ただしApp内の一括展開は除きます（CVE-2026-111497）";
 "TEXT_GLYPHS" = "フォントのレンダリング";
-"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "App内で、極端に離れた点を持つグリフをスキップします。Webページの文字はおそらく対象外です（CVE-2026-86950）";
 "MSG_RESEND" = "iMessageの再送信";
 "MSG_RESEND_SUB" = "自分が送信したメッセージだけを再送信します（CVE-2025-43200）";
 "LOCK_USB" = "USB制限モード";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "WebGLの色空間";
 "WEB_COLOR_SUB" = "Webページからは変更できません（CVE-2024-23214）";
 "BACKUP_FILES" = "バックアップのデータベース";
-"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "「メッセージ」と「メール」の添付ファイルやダウンロードなど、受信ファイル用の一般的なフォルダ内のファイルを、データベースとして開かずにバックアップします。そうしたフォルダがすべて含まれるわけではありません（CVE-2026-145459）";
 "BACKUP_RESTORE" = "コンピュータからのバックアップ復元をブロック";
 "BACKUP_RESTORE_SUB" = "バックアップの作成は引き続きできます。FinderやiTunesで復元する前にオフにしてください";
 "MEDIA_MODELS" = "3Dモデルのプレビューをブロック";

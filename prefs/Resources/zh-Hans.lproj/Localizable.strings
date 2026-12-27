@@ -110,7 +110,7 @@
 "LV3_GAIN_1" = "JavaScript JIT完全关闭。许多浏览器漏洞利用都依赖它";
 "LV2_GAIN_1" = "网页中的3D图形 (WebGL) 关闭。WebGL漏洞曾遭在野利用";
 "LV2_GAIN_2" = "链接无法再在后台发送跟踪请求";
-"LV2_GAIN_3" = "不会打开来自信息、邮件和网页的3D模型（USDZ、Reality）";
+"LV2_GAIN_3" = "不会打开来自信息、邮件和网页的USDZ和Reality 3D模型";
 "LV2_GAIN_4" = "无法通过电脑恢复备份，因此经过修改的备份无法载入你的设备";
 "LV2_GAIN_5" = "隔空投送会在接收每个文件前询问，即使发送方看起来是你自己的设备";
 "LV4_GAIN_1" = "网页启用Apple锁定模式。它限制的功能比CVE计数所体现的更多";
@@ -132,12 +132,12 @@
 "LV_COST_BELOW" = "“%@”的所有代价";
 "LV4_COST_1" = "无法在浏览器中通话";
 "LV4_COST_2" = "网页应用无法离线存储，网站无法读取你选取或拖入的文件";
-"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
+"LV4_COST_3" = "大多数自定义网页字体无法载入。部分图标可能显示为方块";
 "LV4_COST_4" = "不太常见的视频和图像格式无法载入";
 "LV4_COST_5" = "部分新式网站可能显示不完整，数学公式显示为纯文本";
 "LV4_COST_6" = "设备锁定时无法使用Siri，锁定屏幕上无法使用“今天”视图和搜索";
 "LV4_COST_OLD" = "网站上的数学公式显示为纯文本";
-"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
+"LV_NOTE" = "已阻断：无法通过Hisn覆盖的攻击路径触及存在漏洞的代码，或格式异常的数据会先被拒绝。已修补：Hisn在内存中修正错误，但少数不加载插件的服务除外。已缓解：Hisn关闭的某条路径或移除的某种技术对该漏洞有影响，但仍可能被利用。仅通用加固：某项功能或某个编译器已关闭，但没有任何证据表明这对该漏洞有影响，因此不算作防护。";
 "LV_SOURCE" = "计数适用于%1$@，基于%2$@的CVE数据库。";
 "LV_MEASURED" = "在搭载iOS 16.5的iPhone 14上测得。";
 "CLEAR_TITLE" = "要更改级别吗？";
@@ -185,7 +185,7 @@
 "SU_MODELS" = "你会打开信息或邮件中的3D文件吗？";
 "SU_MODELS_SUB" = "例如，可以通过AR摆放在你房间里的家具 (USDZ)。";
 "SU_MODELS_YES" = "3D文件仍可打开。";
-"SU_MODELS_NO" = "不会打开来自信息、邮件和网页的3D文件（USDZ、Reality）。";
+"SU_MODELS_NO" = "不会打开来自信息、邮件和网页的USDZ和Reality 3D文件。";
 "SU_AIRDROP" = "你经常用隔空投送从自己的Mac、iPhone或iPad向此设备发送文件吗？";
 "SU_AIRDROP_SUB" = "iOS会直接接受来自你自己设备的文件，不会询问。";
 "SU_AIRDROP_YES" = "仍会直接接收，不会询问。";
@@ -207,7 +207,7 @@
 "ST_BLOCKED" = "已阻断";
 "ST_REPAIRED" = "已修补";
 "ST_REDUCED" = "已缓解";
-"ST_GENERAL" = "General Hardening";
+"ST_GENERAL" = "仅通用加固";
 "ST_DETECT" = "仅可检测";
 "ST_NONE" = "未覆盖";
 "COUNT_ITEM" = "%1$@：%2$@";
@@ -240,7 +240,7 @@
 "VD_IMPACT" = "影响";
 "VD_FIXED" = "修复版本";
 "VD_REPAIRED" = "Hisn在你的App和iOS服务的内存中修正此错误。不加载插件的服务仍存在此漏洞。";
-"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
+"VD_GENERAL" = "“仅通用加固”指关闭了某项功能或某个编译器，但没有任何证据表明这对此CVE有影响。它不算作防护。";
 "VD_EXPLOITED" = "据Apple、CISA或公开报告称，此漏洞已遭在野利用。这并不表示你的设备遭到过攻击。";
 "VD_CAMPAIGN" = "有关%@的报告中提及了此漏洞。";
 "VD_PRESUMED" = "仅在更高的主要版本中列有修复。推定你的版本存在此漏洞，但尚未得到确认。";
@@ -378,11 +378,11 @@
 "ADV_FIXES" = "补丁";
 "ADV_FIXES_FOOTER" = "带CVE编号的补丁会在App或服务运行时，在内存中修正对应的漏洞，或使其更难被利用。其他补丁则阻止某项有风险的功能。不会更改任何iOS文件。";
 "NET_TLS_LEAF" = "TLS证书";
-"NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
+"NET_TLS_LEAF_SUB" = "如果服务器或隔空投送发送方的第一个证书无法读取，则拒绝它 (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli解压缩";
-"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "用Google修复后的解码器处理压缩的网页数据，但App中的一步式解压除外 (CVE-2026-111497)";
 "TEXT_GLYPHS" = "字体渲染";
-"TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
+"TEXT_GLYPHS_SUB" = "在App中跳过含有极远坐标点的字形。网页文字很可能不在覆盖范围内 (CVE-2026-86950)";
 "MSG_RESEND" = "iMessage重新发送";
 "MSG_RESEND_SUB" = "仅重新发送由你发送的信息 (CVE-2025-43200)";
 "LOCK_USB" = "USB限制模式";
@@ -394,7 +394,7 @@
 "WEB_COLOR" = "WebGL色彩空间";
 "WEB_COLOR_SUB" = "网页无法更改它 (CVE-2024-23214)";
 "BACKUP_FILES" = "备份中的数据库";
-"BACKUP_FILES_SUB" = "Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases. Not every such folder is included (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "接收文件的常用文件夹（例如信息和邮件的附件以及下载项）中的文件，备份时不会作为数据库打开。并非所有这类文件夹都包括在内 (CVE-2026-145459)";
 "BACKUP_RESTORE" = "阻止通过电脑恢复备份";
 "BACKUP_RESTORE_SUB" = "仍可照常备份。使用访达 (Finder) 或iTunes恢复前，请关闭此项";
 "MEDIA_MODELS" = "阻止3D模型预览";
