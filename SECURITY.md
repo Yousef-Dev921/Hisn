@@ -1,6 +1,8 @@
 # Security policy
 
-Report vulnerabilities in Hisn through [GitHub's private report form](https://github.com/Yousef-Dev921/Hisn/security/advisories/new) (Security → Report a vulnerability), not in a public issue. Include the Hisn version, device, iOS version and the impact. A description or a crash log is enough; do not attach working exploits.
+Report vulnerabilities in Hisn through [GitHub's private report form](https://github.com/Yousef-Dev921/Hisn/security/advisories/new) (Security → Report a vulnerability), not in a public issue. Include the Hisn version, device, iOS version and the impact. A description or a crash log is enough: no proof of concept is needed, and do not attach working exploits.
+
+Hisn has one maintainer. Reports are read when possible; no response time is promised.
 
 In scope:
 
