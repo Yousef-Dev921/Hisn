@@ -1,28 +1,50 @@
 <p align="center"><img src="../images/icon.png" width="104" alt=""></p>
 <h1 align="center">Hisn · حصن</h1>
-<p align="center"><b>适用于无根（rootless）越狱的已知iOS漏洞补丁和缓解措施。</b><br>iPhone和iPad · iOS 15.0至18.7.1和26.0至26.0.1</p>
-<p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+<p align="center"><b>面向无根（rootless）越狱的安全插件：<br>针对已知iOS漏洞的补丁和缓解措施。</b><br>iPhone和iPad · iOS 15.0至18.7.1和26.0至26.0.1</p>
+<p align="center"><a href="#安装"><b>安装</b></a> · <a href="#功能">功能</a> · <a href="#防护级别">防护级别</a> · <a href="#局限">局限</a> · <a href="../COVERAGE.md">CVE列表</a> · <a href="#文档">文档</a></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></sub></p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="200" alt="“设置”中的Hisn"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="200" alt="快速设置"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="200" alt="防护级别"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="200" alt="漏洞报告"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="23.5%" alt="“设置”中的Hisn，防护已启用"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="23.5%" alt="快速设置中关于网页3D游戏的问题"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="23.5%" alt="四个防护级别及其CVE数量"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="23.5%" alt="漏洞报告，列出已遭在野利用的CVE"></picture>
 </p>
+<p align="center"><sub>状态 · 快速设置 · 防护级别 · 漏洞报告</sub></p>
 
-越狱设备通常停留在旧版iOS上，Apple后来修复的漏洞在这些设备上仍然存在。综合所有支持的iOS版本和防护级别，Hisn共覆盖其中<!--covered-->354<!---->个CVE：<!--stopped-->159<!---->个已阻断或已修补，其余已缓解。这<!--covered-->354<!---->个CVE中有<!--xcovered-->34<!---->个已遭在野利用。Hisn保护iOS中处理不可信数据的部分：WebKit、图像解码、iMessage、TLS、隔空投送和备份。
+越狱设备通常停留在旧版iOS上，Apple后来修复的漏洞在这些设备上仍然存在。Hisn保护iOS中处理不可信数据的部分：WebKit、图像解码、iMessage、TLS、隔空投送和备份。
 
+综合所有支持的iOS版本和防护级别，Hisn覆盖的CVE数量如下：
+
+<div align="center">
+
+| 覆盖的CVE | 已阻断或已修补 | 覆盖且已遭在野利用 |
+|:---:|:---:|:---:|
+| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+
+</div>
+
+覆盖的CVE中未被阻断或修补的，均已缓解。
+
+> [!IMPORTANT]
 > Hisn不能代替iOS更新。内核漏洞和系统服务中的大多数漏洞无法通过插件修复。
 
 ## 功能
 
-- 四个防护级别，从正常使用时无明显变化，到为网页启用Apple锁定模式。每项防护也都有单独的开关。
-- WebKit加固：所有级别均关闭JIT优化编译器，从级别3起完全关闭JIT，并根据级别关闭WebGL、Web Audio、WebRTC、XSLT等功能。
-- 在内存中修补Apple系统库的漏洞，例如TLS证书 (CVE-2026-114015)、Brotli (CVE-2026-111497)、字体渲染 (CVE-2026-86950) 和iMessage (CVE-2025-43200)。
-- 在网页、“邮件”、“信息”、WhatsApp、Telegram和Signal中，WebP、TIFF和DNG文件会在iOS解码前进行检查。在iOS 17.1及更早版本上，这些地方只能打开常见图像格式。
-- 漏洞报告列出你的iOS版本未修复的每个CVE的状态，数据库包含Apple安全公告中的<!--total-->2205<!---->个CVE（大多为2021年起）。
-- 扫描Coruna漏洞利用工具包和DarkSword漏洞利用链的已公开痕迹、默认密码、SSH设置和文件权限。
-- 没有持续运行的守护进程，也不更改任何iOS系统文件。只有运行 `sudo hisnctl harden --fix` 时，越狱环境文件的所有者和权限才会更改（可用 `--undo` 还原）。部分防护会更改Apple自带的iOS设置，移除Hisn时会改回原样。级别1的Speedometer 3.0得分与未安装Hisn的设备相同。
+四个防护级别，从正常使用时无明显变化，到为网页启用Apple锁定模式。每项防护也都有单独的开关。
+
+| 领域 | Hisn的作用 |
+|---|---|
+| **WebKit加固** | 所有级别均关闭JIT优化编译器，从级别3起完全关闭JIT，并根据级别关闭WebGL、Web Audio、WebRTC、XSLT等功能 |
+| **补丁** | 在内存中修补Apple系统库的漏洞，例如TLS证书 (CVE-2026-114015)、Brotli (CVE-2026-111497)、字体渲染 (CVE-2026-86950) 和iMessage (CVE-2025-43200) |
+| **图像** | 在网页、“邮件”、“信息”、WhatsApp、Telegram和Signal中，WebP、TIFF和DNG文件会在iOS解码前进行检查。在iOS 17.1及更早版本上，这些地方只能打开常见图像格式 |
+| **漏洞报告** | 漏洞报告列出你的iOS版本未修复的每个CVE的状态，数据库包含Apple安全公告中的<!--total-->2205<!---->个CVE（大多为2021年起） |
+| **安全扫描** | 扫描Coruna漏洞利用工具包和DarkSword漏洞利用链的已公开痕迹、默认密码、SSH设置和文件权限 |
+
+- 没有持续运行的守护进程，也不更改任何iOS系统文件。
+- 只有运行 `sudo hisnctl harden --fix` 时，越狱环境文件的所有者和权限才会更改（可用 `--undo` 还原）。
+- 部分防护会更改Apple自带的iOS设置，移除Hisn时会改回原样。
+- 级别1的Speedometer 3.0得分与未安装Hisn的设备相同。
 - 设置界面支持16种语言，并提供命令行工具 `hisnctl`。
 
 ## 支持的版本
@@ -33,23 +55,31 @@
 | 17.4至18.7.1 | A13及更早 |
 | 26.0至26.0.1 | A12和A13 |
 
-这些是Dopamine 3支持的版本。Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。它已在搭载iOS 16.5和Dopamine 3.0.13的iPhone 14上测试；其他越狱工具，例如palera1n（无根）和RootHide，未经测试。对其他版本的支持基于Apple公开的WebKit源代码和SDK；[VERSIONS.md](../VERSIONS.md)列出了各版本上预期可用的功能。
+这些是Dopamine 3支持的版本。Hisn已在搭载iOS 16.5和Dopamine 3.0.13的iPhone 14上测试；其他越狱工具，例如palera1n（无根）和RootHide，未经测试。对其他版本的支持基于Apple公开的WebKit源代码和SDK；参见[各版本上预期可用的功能](../VERSIONS.md)。
 
 ## 安装
 
-1. 从[Releases页面](https://github.com/Yousef-Dev921/Hisn/releases)下载 `.deb` 文件，用Sileo或Zebra安装，或以root身份运行 `dpkg -i`。
+Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。
+
+1. 从[最新版本](https://github.com/Yousef-Dev921/Hisn/releases/latest)下载 `.deb` 文件，用Sileo或Zebra安装，或以root身份运行 `dpkg -i`。
 2. 在越狱App中轻点**重启用户空间**，让正在运行的系统服务也得到修补。
 3. 打开**设置 → Hisn**并选择级别，或通过**快速设置**回答最多10个问题，由它选择设置。
 
 更改设置后，已打开的App需要关闭后重新打开。Hisn可以替你关闭在后台挂起的App。
 
-如果某个网站或App无法正常工作，请选择较低的级别，或在**高级**中关闭单项防护。`hisnctl disable` 会关闭Hisn；已打开的App在重新打开之前仍受保护。如果24小时内因Hisn启动而发生三次崩溃，它会自行停用。App Store和侧载App（WhatsApp、Telegram和Signal除外）的崩溃不计算在内，以免某个App能借此关掉防护；如果其中某个App无法打开，请在**设置 → Hisn**中关闭**防护**，或运行 `sudo hisnctl disable`。
+### 故障排除
 
-## 卸载
+- 如果某个网站或App无法正常工作，请选择较低的级别，或在**高级**中关闭单项防护。
+- `sudo hisnctl disable` 会关闭Hisn；已打开的App在重新打开之前仍受保护。
+- 如果24小时内因Hisn启动而发生三次崩溃，它会自行停用。
+- App Store和侧载App（WhatsApp、Telegram和Signal除外）的崩溃不计算在内，以免某个App能借此关掉防护；如果其中某个App无法打开，请在**设置 → Hisn**中关闭**防护**，或运行 `sudo hisnctl disable`。
+
+### 卸载
 
 在Sileo或Zebra中移除Hisn，然后重启用户空间。移除时，Hisn更改过的iOS设置也会改回原样。如果你运行过 `hisnctl harden --fix` 并想恢复原来的文件权限，请在移除Hisn之前运行 `sudo hisnctl harden --undo`。
 
-请在移除越狱之前先移除Hisn。否则，级别4会让网页锁定模式保持开启，并让锁定屏幕上的Siri和“今天”视图保持关闭；从级别2起，隔空投送会继续在接收每个文件前询问。
+> [!WARNING]
+> 请在移除越狱之前先移除Hisn。否则，级别4会让网页锁定模式保持开启，并让锁定屏幕上的Siri、“今天”视图和搜索保持关闭；从级别2起，隔空投送会继续在接收每个文件前询问。
 
 ## 防护级别
 
@@ -65,22 +95,9 @@
 
 计数适用于iOS 16.5。该版本缺少Apple对<!--16.5:open-->1639<!---->个已知CVE的修复，其中<!--16.5:xopen-->37<!---->个已遭在野利用。
 
-- 已阻断：无法通过Hisn覆盖的攻击路径触及存在漏洞的代码，或格式异常的数据在到达该代码之前就被拒绝。
-- 已修补：Hisn在App、网页和大多数系统服务的内存中修正错误。不加载插件的服务仍存在漏洞。CVE-2024-23214在级别1为已修补，从级别2起为已阻断。
-- 已缓解：漏洞更难被利用，但仍有可能被利用。在级别3和4，其中<!--16.5:3:general-->37<!---->个仅由通用加固覆盖（无JIT，无RWX内存）。
+¹ 不含使用Web组件的子测试，这些子测试无法在锁定模式下运行。
 
-关闭某个组件还可能防范其中尚未公开的漏洞。[COVERAGE.md](../COVERAGE.md)列出了Hisn能覆盖或检测的每个CVE在各级别的状态及其依据，以及它在iOS 16.5上未覆盖的已遭在野利用的CVE。`hisnctl audit --all` 列出你的iOS版本未修复的所有CVE。
-
-以下是Hisn在支持的版本上阻断或修补的已遭在野利用的CVE（设置中的**漏洞报告**会显示影响你的版本的CVE）：
-
-| 状态 | CVE |
-|---|---|
-| 从级别1起阻断 | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
-| 从级别3起阻断 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
-| 在级别4阻断 | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
-| 在所有级别修补 | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
-
-<details><summary>各级别的具体更改</summary>
+<details><summary><b>各级别的具体更改</b></summary>
 
 | 级别 | 防护 | 代价 |
 |---|---|---|
@@ -91,7 +108,30 @@
 
 </details>
 
-¹ 不含使用Web组件的子测试，这些子测试无法在锁定模式下运行。
+### 状态的含义
+
+| 状态 | 含义 |
+|---|---|
+| 已阻断 | 无法通过Hisn覆盖的攻击路径触及存在漏洞的代码，或格式异常的数据在到达该代码之前就被拒绝 |
+| 已修补 | Hisn在App、网页和大多数系统服务的内存中修正错误。不加载插件的服务仍存在漏洞 |
+| 已缓解 | 漏洞更难被利用，但仍有可能被利用。在级别3和4，其中<!--16.5:3:general-->37<!---->个仅由通用加固覆盖（无JIT，无RWX内存） |
+
+CVE-2024-23214在级别1为已修补，从级别2起为已阻断。
+
+关闭某个组件还可能防范其中尚未公开的漏洞。[CVE列表](../COVERAGE.md)列出了Hisn能覆盖或检测的每个CVE在各级别的状态及其依据，以及它在iOS 16.5上未覆盖的已遭在野利用的CVE。`hisnctl audit --all` 列出你的iOS版本未修复的所有CVE。
+
+<details><summary><b>Hisn阻断或修补的已遭在野利用的CVE</b></summary>
+
+以支持的版本为准。设置中的**漏洞报告**会显示影响你的版本的CVE。
+
+| 状态 | CVE |
+|---|---|
+| 从级别1起阻断 | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
+| 从级别3起阻断 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
+| 在级别4阻断 | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
+| 在所有级别修补 | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
+
+</details>
 
 ## 局限
 
@@ -105,7 +145,7 @@
 - Coruna在iOS 16.2至16.5.1上使用的CVE-2023-43000仅能缓解，且从级别3起才有效。
 - 扫描仅查找已公开的痕迹。未发现痕迹并不能证明设备从未被入侵。
 
-Hisn使用正常文件和格式异常的文件进行了测试，未使用真实的漏洞利用程序。如果你的iOS版本缺少Apple的修复，相应的CVE即计为未修复；Apple不会公布漏洞是何时引入的。参见[TESTING.md](../TESTING.md)。
+Hisn使用正常文件和格式异常的文件进行了测试，未使用真实的漏洞利用程序。如果你的iOS版本缺少Apple的修复，相应的CVE即计为未修复；Apple不会公布漏洞是何时引入的。参见[Hisn是如何测试的](../TESTING.md)。
 
 ## 兼容性报告
 
@@ -115,22 +155,24 @@ Hisn使用的iOS私有函数会随版本变化，因此欢迎提交来自其他�
 2. 检查文本。其中包含你的设备型号和处理器、iOS和越狱版本、Hisn设置，以及哪些功能在你的设备上可用，但不包含任何App名称、账户或文件。不会自动发送任何内容。
 3. 轻点**在GitHub上继续**。如果没有GitHub账户，请轻点**拷贝或共享**，然后在X上将文本发送给[@yousef_dev921](https://x.com/yousef_dev921)。
 
-[更正或添加CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [报告问题](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
+表单： [兼容性报告](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) · [更正或添加CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [报告问题](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
 
 ## 命令行
 
-```
-hisnctl status            查看设置和已安装的组件
-hisnctl level 1|2|3|4     设置防护级别
-hisnctl verify            检查Hisn是否在运行中的App里生效
-hisnctl restart           关闭仍在使用旧设置的已挂起App
-hisnctl report            生成此设备的兼容性报告
-hisnctl audit             列出此iOS版本未修复的已知CVE
-hisnctl scan              查找已知漏洞利用链的痕迹（只读）
-hisnctl check FILE        检查WebP、TIFF或DNG图像或字体
-hisnctl harden --check    查找不安全的文件权限、默认密码、有风险的SSH设置和调试服务器
-hisnctl disable | enable  关闭或开启Hisn
-```
+| 命令 | 作用 |
+|---|---|
+| `hisnctl status` | 查看设置和已安装的组件 |
+| `hisnctl level 1\|2\|3\|4` | 设置防护级别 |
+| `hisnctl verify` | 检查Hisn是否在运行中的App里生效 |
+| `hisnctl restart` | 关闭仍在使用旧设置的已挂起App |
+| `hisnctl report` | 生成此设备的兼容性报告 |
+| `hisnctl audit` | 列出此iOS版本未修复的已知CVE |
+| `hisnctl scan` | 查找已知漏洞利用链的痕迹（只读） |
+| `hisnctl check FILE` | 检查WebP、TIFF或DNG图像或字体 |
+| `hisnctl harden --check` | 查找不安全的文件权限、默认密码、有风险的SSH设置和调试服务器 |
+| `hisnctl harden --fix` | 更改越狱环境文件的所有者和权限 |
+| `hisnctl harden --undo` | 还原原来的所有者和权限 |
+| `hisnctl disable \| enable` | 关闭或开启Hisn |
 
 `status`、`audit` 和 `check` 无需root权限；其他命令需要 `sudo`。大多数命令支持 `--json`。
 
@@ -138,12 +180,25 @@ hisnctl disable | enable  关闭或开启Hisn
 
 需要装有Xcode的Mac、位于 `~/theos` 的[Theos](https://theos.dev)、放在 `~/theos/sdks` 中来自[theos/sdks](https://github.com/theos/sdks)的 `iPhoneOS16.5.sdk`，以及 `brew install ldid xz`。
 
-```
+```sh
 make package FINALPACKAGE=1
 make test
 ```
 
-[参与贡献](../../CONTRIBUTING.md) · [添加补丁](../ADDING_A_FIX.md) · [设计](../DESIGN.md) · [CVE数据库](../../db/README.md) · [安全政策](../../SECURITY.md) · [更新日志](../../CHANGELOG.md)
+## 文档
+
+| 页面 | 内容 |
+|---|---|
+| [CVE列表](../COVERAGE.md) | Hisn能覆盖或检测的每个CVE，及其在各级别的状态和依据 |
+| [支持的版本](../VERSIONS.md) | 各iOS版本上预期可用的功能，以及需要哪些报告 |
+| [设计](../DESIGN.md) | Hisn的工作原理 |
+| [测试](../TESTING.md) | 测试了什么、如何测试，以及哪些未测试 |
+| [CVE数据库](../../db/README.md) | 数据来源和各状态的判定规则 |
+| [添加补丁](../ADDING_A_FIX.md) | 如何添加补丁或防护 |
+| [参与贡献](../../CONTRIBUTING.md) | 如何协助、构建和测试 |
+| [安全政策](../../SECURITY.md) | 如何私下报告Hisn中的漏洞 |
+| [更新日志](../../CHANGELOG.md) | 每个版本的变化 |
+| [许可证](../../LICENSE) | MIT |
 
 ## 致谢
 

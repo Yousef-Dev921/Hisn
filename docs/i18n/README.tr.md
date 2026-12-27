@@ -1,28 +1,50 @@
 <p align="center"><img src="../images/icon.png" width="104" alt=""></p>
 <h1 align="center">Hisn · حصن</h1>
-<p align="center"><b>Rootless jailbreak'lerde bilinen iOS açıkları için yamalar ve risk azaltıcı önlemler.</b><br>iPhone ve iPad · iOS 15.0 - 18.7.1 ve 26.0 - 26.0.1</p>
-<p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <b>Türkçe</b> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+<p align="center"><b>Rootless jailbreak'ler için bir güvenlik tweak'i:<br>bilinen iOS açıkları için yamalar ve risk azaltıcı önlemler.</b><br>iPhone ve iPad · iOS 15.0 - 18.7.1 ve 26.0 - 26.0.1</p>
+<p align="center"><a href="#yükleme"><b>Yükle</b></a> · <a href="#özellikler">Özellikler</a> · <a href="#koruma-düzeyleri">Koruma düzeyleri</a> · <a href="#sınırlamalar">Sınırlamalar</a> · <a href="../COVERAGE.md">CVE listesi</a> · <a href="#belgeler">Belgeler</a></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <b>Türkçe</b> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></sub></p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="200" alt="Ayarlar'da Hisn"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="200" alt="Hızlı Kurulum"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="200" alt="Koruma Düzeyi"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="200" alt="Güvenlik Açığı Raporu"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="23.5%" alt="Ayarlar'da Hisn, koruma etkin"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="23.5%" alt="Hızlı Kurulum'un web sitelerindeki 3D oyunlarla ilgili bir sorusu"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="23.5%" alt="Dört koruma düzeyi ve CVE sayıları"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="23.5%" alt="Gerçek saldırılarda kullanılan CVE'leri gösteren Güvenlik Açığı Raporu"></picture>
 </p>
+<p align="center"><sub>Durum · Hızlı Kurulum · Koruma düzeyleri · Güvenlik Açığı Raporu</sub></p>
 
-Jailbreak yapılmış aygıtlar genellikle eski bir iOS sürümünde kalır; Apple'ın sonradan düzelttiği güvenlik açıkları bu sürümde açık kalmaya devam eder. Hisn, desteklenen tüm iOS sürümleri ve koruma düzeylerinin toplamında bu CVE'lerin <!--covered-->354<!----> tanesini kapsar: <!--stopped-->159<!----> tanesi engellenir veya yamalanır, diğerlerinin istismarı zorlaştırılır. Bu <!--covered-->354<!----> CVE'nin <!--xcovered-->34<!----> tanesi gerçek saldırılarda kullanıldı. Hisn, iOS'in güvenilmeyen verileri işleyen bölümlerini korur: WebKit, görüntü çözme, iMessage, TLS, AirDrop ve yedekler.
+Jailbreak yapılmış aygıtlar genellikle eski bir iOS sürümünde kalır; Apple'ın sonradan düzelttiği güvenlik açıkları bu sürümde açık kalmaya devam eder. Hisn, iOS'in güvenilmeyen verileri işleyen bölümlerini korur: WebKit, görüntü çözme, iMessage, TLS, AirDrop ve yedekler.
 
+Desteklenen tüm iOS sürümleri ve koruma düzeylerinin toplamında Hisn'in kapsadığı CVE sayıları:
+
+<div align="center">
+
+| Kapsanan CVE'ler | Engellenen veya yamalanan | Kapsanan ve gerçek saldırılarda kullanılan |
+|:---:|:---:|:---:|
+| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+
+</div>
+
+Kapsanan CVE'lerden engellenmeyen ve yamalanmayanların istismarı zorlaştırılır.
+
+> [!IMPORTANT]
 > Hisn, iOS güncellemelerinin yerini tutmaz. Çekirdek açıkları ve sistem hizmetlerindeki hataların çoğu bir tweak ile düzeltilemez.
 
 ## Özellikler
 
-- Normal kullanımda fark edilir bir değişikliğin olmadığı düzeyden, web sayfaları için Apple Kilit Modu'nu kullanan düzeye kadar dört koruma düzeyi. Her korumanın kendi anahtarı da vardır.
-- WebKit sıkılaştırması: optimizasyon yapan JIT derleyicileri her düzeyde kapalıdır, JIT 3. düzeyden itibaren tamamen kapalıdır; WebGL, Web Audio, WebRTC, XSLT ve diğer özellikler düzeye bağlı olarak kapalıdır.
-- Apple kitaplıklarındaki güvenlik açıkları için bellekte uygulanan yamalar, örneğin TLS sertifikaları (CVE-2026-114015), Brotli (CVE-2026-111497), yazı tipi işleme (CVE-2026-86950) ve iMessage (CVE-2025-43200).
-- Web sayfalarında, Mail'de, Mesajlar'da, WhatsApp'ta, Telegram'da ve Signal'de WebP, TIFF ve DNG dosyaları, iOS bunları çözmeden önce denetlenir. iOS 17.1'e kadar buralarda yalnızca yaygın görüntü biçimleri açılır.
-- Apple güvenlik duyurularındaki <!--total-->2205<!----> CVE'yi (çoğu 2021 ve sonrasından) içeren bir veritabanına göre, iOS sürümünüzde düzeltilmemiş her CVE'nin durumunu gösteren bir rapor.
-- Coruna exploit kitinin ve DarkSword exploit zincirinin yayımlanmış izlerini, varsayılan parolaları, SSH ayarlarını ve dosya izinlerini denetleyen bir tarama.
-- Sürekli çalışan bir daemon yoktur ve iOS sistem dosyaları değiştirilmez. Jailbreak dosyalarının sahibi ve izinleri yalnızca `sudo hisnctl harden --fix` komutunu çalıştırırsanız değişir (`--undo` bunları geri yükler). Bazı korumalar Apple'ın kendi iOS ayarlarını değiştirir; Hisn'i kaldırdığınızda bu ayarlar eski hâline döner. 1. düzeyin Speedometer 3.0 puanı, Hisn olmayan bir aygıtınkiyle aynıdır.
+Normal kullanımda fark edilir bir değişikliğin olmadığı düzeyden, web sayfaları için Apple Kilit Modu'nu kullanan düzeye kadar dört koruma düzeyi. Her korumanın kendi anahtarı da vardır.
+
+| Alan | Hisn ne yapar |
+|---|---|
+| **WebKit sıkılaştırması** | Optimizasyon yapan JIT derleyicileri her düzeyde kapalıdır, JIT 3. düzeyden itibaren tamamen kapalıdır; WebGL, Web Audio, WebRTC, XSLT ve diğer özellikler düzeye bağlı olarak kapalıdır |
+| **Yamalar** | Apple kitaplıklarındaki güvenlik açıkları için bellekte uygulanan yamalar, örneğin TLS sertifikaları (CVE-2026-114015), Brotli (CVE-2026-111497), yazı tipi işleme (CVE-2026-86950) ve iMessage (CVE-2025-43200) |
+| **Görüntüler** | Web sayfalarında, Mail'de, Mesajlar'da, WhatsApp'ta, Telegram'da ve Signal'de WebP, TIFF ve DNG dosyaları, iOS bunları çözmeden önce denetlenir. iOS 17.1'e kadar buralarda yalnızca yaygın görüntü biçimleri açılır |
+| **Güvenlik Açığı Raporu** | Apple güvenlik duyurularındaki <!--total-->2205<!----> CVE'yi (çoğu 2021 ve sonrasından) içeren bir veritabanına göre, iOS sürümünüzde düzeltilmemiş her CVE'nin durumunu gösteren bir rapor |
+| **Güvenlik Taraması** | Coruna exploit kitinin ve DarkSword exploit zincirinin yayımlanmış izlerini, varsayılan parolaları, SSH ayarlarını ve dosya izinlerini denetleyen bir tarama |
+
+- Sürekli çalışan bir daemon yoktur ve iOS sistem dosyaları değiştirilmez.
+- Jailbreak dosyalarının sahibi ve izinleri yalnızca `sudo hisnctl harden --fix` komutunu çalıştırırsanız değişir (`--undo` bunları geri yükler).
+- Bazı korumalar Apple'ın kendi iOS ayarlarını değiştirir; Hisn'i kaldırdığınızda bu ayarlar eski hâline döner.
+- 1. düzeyin Speedometer 3.0 puanı, Hisn olmayan bir aygıtınkiyle aynıdır.
 - 16 dilde ayarlar ve komut satırı için `hisnctl`.
 
 ## Desteklenen sürümler
@@ -33,23 +55,31 @@ Jailbreak yapılmış aygıtlar genellikle eski bir iOS sürümünde kalır; App
 | 17.4 ile 18.7.1 arası | A13'e kadar |
 | 26.0 ile 26.0.1 arası | A12 ve A13 |
 
-Bunlar Dopamine 3'ün desteklediği sürümlerdir. Hisn, ElleKit ve PreferenceLoader bulunan bir rootless jailbreak gerektirir. iOS 16.5 ve Dopamine 3.0.13 yüklü bir iPhone 14'te test edildi; palera1n (rootless) ve RootHide gibi diğer jailbreak'ler test edilmedi. Diğer sürümlerin desteği, Apple'ın yayımladığı WebKit kaynak koduna ve SDK'lara dayanır; her birinde nelerin çalışmasının beklendiği [VERSIONS.md](../VERSIONS.md) dosyasında listelenir.
+Bunlar Dopamine 3'ün desteklediği sürümlerdir. Hisn, iOS 16.5 ve Dopamine 3.0.13 yüklü bir iPhone 14'te test edildi; palera1n (rootless) ve RootHide gibi diğer jailbreak'ler test edilmedi. Diğer sürümlerin desteği, Apple'ın yayımladığı WebKit kaynak koduna ve SDK'lara dayanır; [her sürümde nelerin çalışmasının beklendiğine](../VERSIONS.md) bakın.
 
 ## Yükleme
 
-1. `.deb` dosyasını [Releases sayfasından](https://github.com/Yousef-Dev921/Hisn/releases) indirip Sileo veya Zebra ile yükleyin ya da root olarak `dpkg -i` komutunu çalıştırın.
+Hisn, ElleKit ve PreferenceLoader bulunan bir rootless jailbreak gerektirir.
+
+1. `.deb` dosyasını [en son sürümden](https://github.com/Yousef-Dev921/Hisn/releases/latest) indirip Sileo veya Zebra ile yükleyin ya da root olarak `dpkg -i` komutunu çalıştırın.
 2. Çalışmakta olan sistem hizmetlerinin de yamalanması için jailbreak uygulamanızda **Userspace'i Yeniden Başlat** düğmesine dokunun.
 3. **Ayarlar → Hisn** sayfasını açıp bir düzey seçin veya **Hızlı Kurulum** en fazla 10 soruyla ayarları sizin için seçsin.
 
 Bir değişiklikten sonra açık uygulamaların yeniden açılması gerekir. Hisn, arka planda askıya alınmış uygulamaları sizin için kapatabilir.
 
-Bir site veya uygulama çalışmazsa daha düşük bir düzey seçin veya **İleri Düzey** altında tek bir korumayı kapatın. `hisnctl disable` Hisn'i kapatır; zaten açık olan uygulamalar ise yeniden açılana kadar Hisn'i kullanmaya devam eder. Hisn'in yüklenmesi 24 saat içinde üç çökmeye yol açarsa Hisn kendini kapatır. WhatsApp, Telegram ve Signal dışındaki App Store uygulamalarının ve sideload ile yüklenen uygulamaların çökmeleri sayılmaz; böylece bir uygulama korumayı kapatamaz. Bu uygulamalardan biri açılmaz olursa **Ayarlar → Hisn** sayfasında **Koruma** anahtarını kapatın veya `sudo hisnctl disable` komutunu çalıştırın.
+### Sorun giderme
 
-## Kaldırma
+- Bir site veya uygulama çalışmazsa daha düşük bir düzey seçin veya **İleri Düzey** altında tek bir korumayı kapatın.
+- `sudo hisnctl disable` Hisn'i kapatır; zaten açık olan uygulamalar ise yeniden açılana kadar Hisn'i kullanmaya devam eder.
+- Hisn'in yüklenmesi 24 saat içinde üç çökmeye yol açarsa Hisn kendini kapatır.
+- WhatsApp, Telegram ve Signal dışındaki App Store uygulamalarının ve sideload ile yüklenen uygulamaların çökmeleri sayılmaz; böylece bir uygulama korumayı kapatamaz. Bu uygulamalardan biri açılmaz olursa **Ayarlar → Hisn** sayfasında **Koruma** anahtarını kapatın veya `sudo hisnctl disable` komutunu çalıştırın.
+
+### Kaldırma
 
 Hisn'i Sileo veya Zebra ile kaldırın, sonra userspace'i yeniden başlatın. Kaldırma işlemi, Hisn'in değiştirdiği iOS ayarlarını da eski hâline getirir. `hisnctl harden --fix` komutunu çalıştırdıysanız ve eski dosya izinlerini geri istiyorsanız, Hisn'i kaldırmadan önce `sudo hisnctl harden --undo` komutunu çalıştırın.
 
-Jailbreak'i kaldırmadan önce Hisn'i kaldırın. Aksi halde 4. düzeyde web sayfaları için Kilit Modu açık, Kilitli Ekran'da Siri ve Bugün Görüntüsü kapalı kalır; 2. düzeyden itibaren de AirDrop her dosyadan önce sormaya devam eder.
+> [!WARNING]
+> Jailbreak'i kaldırmadan önce Hisn'i kaldırın. Aksi halde 4. düzeyde web sayfaları için Kilit Modu açık, Kilitli Ekran'da Siri, Bugün Görüntüsü ve Arama kapalı kalır; 2. düzeyden itibaren de AirDrop her dosyadan önce sormaya devam eder.
 
 ## Koruma düzeyleri
 
@@ -65,22 +95,9 @@ Jailbreak'i kaldırmadan önce Hisn'i kaldırın. Aksi halde 4. düzeyde web say
 
 Sayılar iOS 16.5 içindir. Bu sürümde bilinen <!--16.5:open-->1639<!----> CVE için Apple'ın düzeltmesi yoktur; bunların <!--16.5:xopen-->37<!----> tanesi gerçek saldırılarda kullanıldı.
 
-- Engellendi: güvenlik açığı bulunan koda Hisn'in kapsadığı saldırı yolundan ulaşılamaz veya bozuk veriler oraya ulaşmadan reddedilir.
-- Yamalandı: Hisn hatayı uygulamalarda, web sayfalarında ve çoğu sistem hizmetinde bellekte düzeltir. Tweak yüklemeyen hizmetler savunmasız kalır. CVE-2024-23214, 1. düzeyde yamalanır, 2. düzeyden itibaren engellenir.
-- Zorlaştırıldı: hatanın istismar edilmesi daha zordur ancak yine de mümkün olabilir. 3. ve 4. düzeylerde bunların <!--16.5:3:general-->37<!----> tanesi yalnızca genel sıkılaştırma (JIT yok, RWX bellek yok) kapsamındadır.
+¹ Kilit Modu'nda çalışmayan web bileşenlerini kullanan alt testler hariç.
 
-Bileşenleri kapatmak, bunlardaki henüz herkese açıklanmamış hatalara karşı da koruyabilir. [COVERAGE.md](../COVERAGE.md), Hisn'in kapsadığı veya tespit edebildiği her CVE'yi her düzeydeki durumu ve dayanağıyla birlikte, ayrıca gerçek saldırılarda kullanılıp iOS 16.5'te kapsamadığı CVE'leri listeler. `hisnctl audit --all`, iOS sürümünüzde düzeltilmemiş tüm CVE'leri listeler.
-
-Gerçek saldırılarda kullanılan ve Hisn'in desteklenen sürümlerde engellediği veya yamaladığı CVE'ler (sizin sürümünüzü etkileyenleri Ayarlar'daki **Güvenlik Açığı Raporu** gösterir):
-
-| Durum | CVE |
-|---|---|
-| 1. düzeyden itibaren engellendi | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
-| 3. düzeyden itibaren engellendi | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
-| 4. düzeyde engellendi | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
-| Her düzeyde yamalandı | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
-
-<details><summary>Her düzeyin değiştirdikleri</summary>
+<details><summary><b>Her düzeyin değiştirdikleri</b></summary>
 
 | Düzey | Koruma | Dezavantajlar |
 |---|---|---|
@@ -91,7 +108,30 @@ Gerçek saldırılarda kullanılan ve Hisn'in desteklenen sürümlerde engelledi
 
 </details>
 
-¹ Kilit Modu'nda çalışmayan web bileşenlerini kullanan alt testler hariç.
+### Durumların anlamı
+
+| Durum | Anlamı |
+|---|---|
+| Engellendi | Güvenlik açığı bulunan koda Hisn'in kapsadığı saldırı yolundan ulaşılamaz veya bozuk veriler oraya ulaşmadan reddedilir |
+| Yamalandı | Hisn hatayı uygulamalarda, web sayfalarında ve çoğu sistem hizmetinde bellekte düzeltir. Tweak yüklemeyen hizmetler savunmasız kalır |
+| Zorlaştırıldı | Hatanın istismar edilmesi daha zordur ancak yine de mümkün olabilir. 3. ve 4. düzeylerde bunların <!--16.5:3:general-->37<!----> tanesi yalnızca genel sıkılaştırma (JIT yok, RWX bellek yok) kapsamındadır |
+
+CVE-2024-23214, 1. düzeyde yamalanır, 2. düzeyden itibaren engellenir.
+
+Bileşenleri kapatmak, bunlardaki henüz herkese açıklanmamış hatalara karşı da koruyabilir. [CVE listesi](../COVERAGE.md), Hisn'in kapsadığı veya tespit edebildiği her CVE'yi her düzeydeki durumu ve dayanağıyla birlikte, ayrıca gerçek saldırılarda kullanılıp iOS 16.5'te kapsamadığı CVE'leri listeler. `hisnctl audit --all`, iOS sürümünüzde düzeltilmemiş tüm CVE'leri listeler.
+
+<details><summary><b>Gerçek saldırılarda kullanılan ve Hisn'in engellediği veya yamaladığı CVE'ler</b></summary>
+
+Desteklenen sürümlerde. Sizin sürümünüzü etkileyenleri Ayarlar'daki **Güvenlik Açığı Raporu** gösterir.
+
+| Durum | CVE |
+|---|---|
+| 1. düzeyden itibaren engellendi | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
+| 3. düzeyden itibaren engellendi | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
+| 4. düzeyde engellendi | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
+| Her düzeyde yamalandı | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
+
+</details>
 
 ## Sınırlamalar
 
@@ -105,7 +145,7 @@ Gerçek saldırılarda kullanılan ve Hisn'in desteklenen sürümlerde engelledi
 - Coruna'nın iOS 16.2 ile 16.5.1 arasında kullandığı CVE-2023-43000'in istismarı yalnızca zorlaştırılır, o da 3. düzeyden itibaren.
 - Tarama yalnızca yayımlanmış izleri arar. Temiz bir sonuç, bir aygıtın hiç ele geçirilmediğini kanıtlamaz.
 
-Hisn, gerçek exploit'lerle değil, normal ve bozuk dosyalarla test edildi. iOS sürümünüzde Apple'ın düzeltmesi yoksa bir CVE düzeltilmemiş sayılır; Apple bir hatanın ne zaman ortaya çıktığını yayımlamaz. Bkz. [TESTING.md](../TESTING.md).
+Hisn, gerçek exploit'lerle değil, normal ve bozuk dosyalarla test edildi. iOS sürümünüzde Apple'ın düzeltmesi yoksa bir CVE düzeltilmemiş sayılır; Apple bir hatanın ne zaman ortaya çıktığını yayımlamaz. Bkz. [Hisn nasıl test edildi](../TESTING.md).
 
 ## Uyumluluk raporları
 
@@ -115,22 +155,24 @@ Hisn, iOS'in sürümden sürüme değişen özel (private) işlevlerini kullanı
 2. Metni kontrol edin. Aygıtınızın modelini ve işlemcisini, iOS ve jailbreak sürümlerini, Hisn ayarlarını ve aygıtınızda nelerin çalıştığını içerir; uygulama adlarını, hesapları veya dosyaları içermez. Hiçbir şey otomatik olarak gönderilmez.
 3. **GitHub'da Devam Et** düğmesine dokunun. GitHub hesabınız yoksa **Kopyala veya Paylaş** düğmesine dokunup metni X'te [@yousef_dev921](https://x.com/yousef_dev921) hesabına gönderin.
 
-[CVE düzeltin veya ekleyin](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Sorun bildirin](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
+Formlar: [Uyumluluk raporu](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) · [CVE düzeltin veya ekleyin](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Sorun bildirin](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
 
 ## Komut satırı
 
-```
-hisnctl status            ayarlar ve yüklü bileşenler
-hisnctl level 1|2|3|4     koruma düzeyini seçer
-hisnctl verify            Hisn'in çalışan uygulamalarda etkin olup olmadığını denetler
-hisnctl restart           hâlâ eski ayarları kullanan askıya alınmış uygulamaları kapatır
-hisnctl report            bu aygıt için uyumluluk raporu
-hisnctl audit             bu iOS sürümünün düzeltmediği bilinen CVE'ler
-hisnctl scan              bilinen exploit zincirlerinin izlerini arar (salt okunur)
-hisnctl check FILE        bir WebP, TIFF veya DNG görüntüsünü ya da yazı tipini denetler
-hisnctl harden --check    güvenli olmayan dosya izinlerini, varsayılan parolaları, riskli SSH ayarlarını ve hata ayıklama sunucularını bulur
-hisnctl disable | enable  Hisn'i kapatır veya açar
-```
+| Komut | Ne yapar |
+|---|---|
+| `hisnctl status` | Ayarlar ve yüklü bileşenler |
+| `hisnctl level 1\|2\|3\|4` | Koruma düzeyini seçer |
+| `hisnctl verify` | Hisn'in çalışan uygulamalarda etkin olup olmadığını denetler |
+| `hisnctl restart` | Hâlâ eski ayarları kullanan askıya alınmış uygulamaları kapatır |
+| `hisnctl report` | Bu aygıt için uyumluluk raporu |
+| `hisnctl audit` | Bu iOS sürümünün düzeltmediği bilinen CVE'ler |
+| `hisnctl scan` | Bilinen exploit zincirlerinin izlerini arar (salt okunur) |
+| `hisnctl check FILE` | Bir WebP, TIFF veya DNG görüntüsünü ya da yazı tipini denetler |
+| `hisnctl harden --check` | Güvenli olmayan dosya izinlerini, varsayılan parolaları, riskli SSH ayarlarını ve hata ayıklama sunucularını bulur |
+| `hisnctl harden --fix` | Jailbreak dosyalarının sahibini ve izinlerini değiştirir |
+| `hisnctl harden --undo` | Eski sahibi ve izinleri geri yükler |
+| `hisnctl disable \| enable` | Hisn'i kapatır veya açar |
 
 `status`, `audit` ve `check` root olmadan çalışır; diğer komutlar `sudo` gerektirir. Çoğu komut `--json` seçeneğini destekler.
 
@@ -138,12 +180,25 @@ hisnctl disable | enable  Hisn'i kapatır veya açar
 
 Xcode yüklü bir Mac, `~/theos` içinde [Theos](https://theos.dev), `~/theos/sdks` içinde [theos/sdks](https://github.com/theos/sdks) deposundan `iPhoneOS16.5.sdk` ve `brew install ldid xz` gerekir.
 
-```
+```sh
 make package FINALPACKAGE=1
 make test
 ```
 
-[Katkıda bulunma](../../CONTRIBUTING.md) · [Yama ekleme](../ADDING_A_FIX.md) · [Tasarım](../DESIGN.md) · [CVE veritabanı](../../db/README.md) · [Güvenlik politikası](../../SECURITY.md) · [Değişiklik günlüğü](../../CHANGELOG.md)
+## Belgeler
+
+| Sayfa | İçeriği |
+|---|---|
+| [CVE listesi](../COVERAGE.md) | Hisn'in kapsadığı veya tespit edebildiği her CVE, her düzeydeki durumu ve dayanağıyla |
+| [Desteklenen sürümler](../VERSIONS.md) | Her iOS sürümünde nelerin çalışmasının beklendiği ve hangi raporların arandığı |
+| [Tasarım](../DESIGN.md) | Hisn'in nasıl çalıştığı |
+| [Testler](../TESTING.md) | Nelerin, nasıl test edildiği ve nelerin test edilmediği |
+| [CVE veritabanı](../../db/README.md) | Verilerin kaynağı ve her durumun kuralları |
+| [Yama ekleme](../ADDING_A_FIX.md) | Yama veya koruma nasıl eklenir |
+| [Katkıda bulunma](../../CONTRIBUTING.md) | Nasıl yardım edilir, derlenir ve test edilir |
+| [Güvenlik politikası](../../SECURITY.md) | Hisn'deki bir güvenlik açığı gizli olarak nasıl bildirilir |
+| [Değişiklik günlüğü](../../CHANGELOG.md) | Her sürümde nelerin değiştiği |
+| [Lisans](../../LICENSE) | MIT |
 
 ## Emeği geçenler
 

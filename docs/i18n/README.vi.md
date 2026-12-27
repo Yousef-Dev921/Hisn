@@ -1,28 +1,50 @@
 <p align="center"><img src="../images/icon.png" width="104" alt=""></p>
 <h1 align="center">Hisn · حصن</h1>
-<p align="center"><b>Bản vá và biện pháp giảm thiểu cho các lỗ hổng iOS đã biết trên jailbreak rootless.</b><br>iPhone và iPad · iOS 15.0 đến 18.7.1 và 26.0 đến 26.0.1</p>
-<p align="center"><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Indonesia</a> · <b>Tiếng Việt</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+<p align="center"><b>Tweak bảo mật cho jailbreak rootless:<br>bản vá và biện pháp giảm thiểu cho các lỗ hổng iOS đã biết.</b><br>iPhone và iPad · iOS 15.0 đến 18.7.1 và 26.0 đến 26.0.1</p>
+<p align="center"><a href="#cài-đặt"><b>Cài đặt</b></a> · <a href="#tính-năng">Tính năng</a> · <a href="#mức-bảo-vệ">Mức bảo vệ</a> · <a href="#hạn-chế">Hạn chế</a> · <a href="../COVERAGE.md">Danh sách CVE</a> · <a href="#tài-liệu">Tài liệu</a></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <b>Tiếng Việt</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></sub></p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="200" alt="Hisn trong Cài đặt"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="200" alt="Thiết lập nhanh"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="200" alt="Mức bảo vệ"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="200" alt="Báo cáo lỗ hổng"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="23.5%" alt="Hisn trong Cài đặt, đang bảo vệ"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="23.5%" alt="Một câu hỏi của Thiết lập nhanh về trò chơi 3D trên trang web"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="23.5%" alt="Bốn mức bảo vệ và số CVE của từng mức"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="23.5%" alt="Báo cáo lỗ hổng, với các CVE đã bị khai thác trong thực tế"></picture>
 </p>
+<p align="center"><sub>Trạng thái · Thiết lập nhanh · Mức bảo vệ · Báo cáo lỗ hổng</sub></p>
 
-Thiết bị đã jailbreak thường ở lại phiên bản iOS cũ, nên các lỗ hổng mà Apple đã sửa sau đó vẫn còn mở. Hisn xử lý <!--covered-->354<!----> CVE trong số này tính trên mọi phiên bản iOS được hỗ trợ và mọi mức bảo vệ: <!--stopped-->159<!----> CVE được chặn hoặc vá, số còn lại được giảm thiểu. <!--xcovered-->34<!----> trong <!--covered-->354<!----> CVE đã bị khai thác trong thực tế. Hisn bảo vệ các phần của iOS xử lý dữ liệu không đáng tin cậy: WebKit, giải mã hình ảnh, iMessage, TLS, AirDrop và bản sao lưu.
+Thiết bị đã jailbreak thường ở lại phiên bản iOS cũ, nên các lỗ hổng mà Apple đã sửa sau đó vẫn còn mở. Hisn bảo vệ các phần của iOS xử lý dữ liệu không đáng tin cậy: WebKit, giải mã hình ảnh, iMessage, TLS, AirDrop và bản sao lưu.
 
+Số CVE mà Hisn xử lý, tính trên mọi phiên bản iOS được hỗ trợ và mọi mức bảo vệ:
+
+<div align="center">
+
+| CVE được xử lý | Được chặn hoặc vá | Được xử lý và đã bị khai thác |
+|:---:|:---:|:---:|
+| **<!--covered-->354<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->34<!---->** |
+
+</div>
+
+Các CVE được xử lý mà không được chặn hoặc vá thì được giảm thiểu.
+
+> [!IMPORTANT]
 > Hisn không thay thế bản cập nhật iOS. Các lỗ hổng kernel và hầu hết lỗi trong dịch vụ hệ thống không thể sửa được bằng một tweak.
 
 ## Tính năng
 
-- Bốn mức bảo vệ, từ không có thay đổi rõ rệt khi dùng bình thường đến Chế độ phong tỏa của Apple cho trang web. Mỗi lớp bảo vệ cũng có công tắc riêng.
-- Gia cố WebKit: tắt các trình biên dịch JIT tối ưu hóa ở mọi mức, tắt hoàn toàn JIT từ mức 3, và tắt WebGL, Web Audio, WebRTC, XSLT cùng các tính năng khác tùy theo mức.
-- Bản vá trong bộ nhớ cho các lỗ hổng trong thư viện của Apple, ví dụ chứng chỉ TLS (CVE-2026-114015), Brotli (CVE-2026-111497), hiển thị phông chữ (CVE-2026-86950) và iMessage (CVE-2025-43200).
-- Trong trang web, Mail, Tin nhắn, WhatsApp, Telegram và Signal, tệp WebP, TIFF và DNG được kiểm tra trước khi iOS giải mã. Đến iOS 17.1, ở những nơi đó chỉ mở được các định dạng ảnh phổ biến.
-- Báo cáo trạng thái của từng CVE mà phiên bản iOS của bạn chưa sửa, từ cơ sở dữ liệu <!--total-->2205<!----> CVE trong các thông báo bảo mật của Apple, chủ yếu từ 2021 trở đi.
-- Quét các dấu vết đã công bố của bộ công cụ khai thác Coruna và chuỗi khai thác DarkSword, mật khẩu mặc định, cài đặt SSH và quyền tệp.
-- Không có daemon luôn chạy, và không tệp hệ thống nào của iOS bị thay đổi. Chủ sở hữu và quyền của các tệp jailbreak chỉ thay đổi khi bạn chạy `sudo hisnctl harden --fix` (`--undo` khôi phục lại). Một số lớp bảo vệ thay đổi cài đặt sẵn có của Apple trong iOS, và khi gỡ Hisn các cài đặt đó được trả lại như cũ. Mức 1 có điểm Speedometer 3.0 bằng với thiết bị không có Hisn.
+Bốn mức bảo vệ, từ không có thay đổi rõ rệt khi dùng bình thường đến Chế độ phong tỏa của Apple cho trang web. Mỗi lớp bảo vệ cũng có công tắc riêng.
+
+| Lĩnh vực | Hisn làm gì |
+|---|---|
+| **Gia cố WebKit** | Tắt các trình biên dịch JIT tối ưu hóa ở mọi mức, tắt hoàn toàn JIT từ mức 3, và tắt WebGL, Web Audio, WebRTC, XSLT cùng các tính năng khác tùy theo mức |
+| **Bản vá** | Bản vá trong bộ nhớ cho các lỗ hổng trong thư viện của Apple, ví dụ chứng chỉ TLS (CVE-2026-114015), Brotli (CVE-2026-111497), hiển thị phông chữ (CVE-2026-86950) và iMessage (CVE-2025-43200) |
+| **Hình ảnh** | Trong trang web, Mail, Tin nhắn, WhatsApp, Telegram và Signal, tệp WebP, TIFF và DNG được kiểm tra trước khi iOS giải mã. Đến iOS 17.1, ở những nơi đó chỉ mở được các định dạng ảnh phổ biến |
+| **Báo cáo lỗ hổng** | Báo cáo trạng thái của từng CVE mà phiên bản iOS của bạn chưa sửa, từ cơ sở dữ liệu <!--total-->2205<!----> CVE trong các thông báo bảo mật của Apple, chủ yếu từ 2021 trở đi |
+| **Quét bảo mật** | Quét các dấu vết đã công bố của bộ công cụ khai thác Coruna và chuỗi khai thác DarkSword, mật khẩu mặc định, cài đặt SSH và quyền tệp |
+
+- Không có daemon luôn chạy, và không tệp hệ thống nào của iOS bị thay đổi.
+- Chủ sở hữu và quyền của các tệp jailbreak chỉ thay đổi khi bạn chạy `sudo hisnctl harden --fix` (`--undo` khôi phục lại).
+- Một số lớp bảo vệ thay đổi cài đặt sẵn có của Apple trong iOS, và khi gỡ Hisn các cài đặt đó được trả lại như cũ.
+- Mức 1 có điểm Speedometer 3.0 bằng với thiết bị không có Hisn.
 - Phần cài đặt có 16 ngôn ngữ, và `hisnctl` dành cho dòng lệnh.
 
 ## Phiên bản được hỗ trợ
@@ -33,23 +55,31 @@ Thiết bị đã jailbreak thường ở lại phiên bản iOS cũ, nên các 
 | 17.4 đến 18.7.1 | đến A13 |
 | 26.0 đến 26.0.1 | A12 và A13 |
 
-Đây là các phiên bản mà Dopamine 3 hỗ trợ. Hisn cần một jailbreak rootless có ElleKit và PreferenceLoader. Hisn đã được thử nghiệm trên iPhone 14 chạy iOS 16.5 với Dopamine 3.0.13; các jailbreak khác, như palera1n (rootless) và RootHide, chưa được thử nghiệm. Việc hỗ trợ các phiên bản khác dựa trên mã nguồn WebKit và các SDK mà Apple công bố; [VERSIONS.md](../VERSIONS.md) liệt kê những gì dự kiến hoạt động trên từng phiên bản.
+Đây là các phiên bản mà Dopamine 3 hỗ trợ. Hisn đã được thử nghiệm trên iPhone 14 chạy iOS 16.5 với Dopamine 3.0.13; các jailbreak khác, như palera1n (rootless) và RootHide, chưa được thử nghiệm. Việc hỗ trợ các phiên bản khác dựa trên mã nguồn WebKit và các SDK mà Apple công bố; xem [những gì dự kiến hoạt động trên từng phiên bản](../VERSIONS.md).
 
 ## Cài đặt
 
-1. Tải tệp `.deb` từ [trang Releases](https://github.com/Yousef-Dev921/Hisn/releases) rồi cài bằng Sileo hoặc Zebra, hoặc chạy `dpkg -i` với quyền root.
+Hisn cần một jailbreak rootless có ElleKit và PreferenceLoader.
+
+1. Tải tệp `.deb` từ [bản phát hành mới nhất](https://github.com/Yousef-Dev921/Hisn/releases/latest) rồi cài bằng Sileo hoặc Zebra, hoặc chạy `dpkg -i` với quyền root.
 2. Chạm **Khởi động lại Userspace** trong ứng dụng jailbreak để các dịch vụ hệ thống đang chạy cũng được vá.
 3. Mở **Cài đặt → Hisn** và chọn một mức, hoặc để **Thiết lập nhanh** chọn cài đặt qua tối đa 10 câu hỏi.
 
 Sau khi thay đổi, bạn phải mở lại các ứng dụng đang mở. Hisn có thể đóng giúp bạn những ứng dụng đang tạm dừng trong nền.
 
-Nếu một trang web hoặc ứng dụng ngừng hoạt động, hãy chọn mức thấp hơn hoặc tắt riêng một lớp bảo vệ trong **Nâng cao**. `hisnctl disable` tắt Hisn; trong các ứng dụng đang mở, Hisn vẫn hoạt động cho đến khi chúng được mở lại. Hisn sẽ tự tắt nếu việc khởi động của nó gây ra ba lần crash trong vòng 24 giờ. Crash của các ứng dụng từ App Store và ứng dụng sideload, trừ WhatsApp, Telegram và Signal, không được tính, để một ứng dụng không thể làm tắt lớp bảo vệ; nếu một ứng dụng như vậy không mở được nữa, hãy tắt **Bảo vệ** trong **Cài đặt → Hisn** hoặc chạy `sudo hisnctl disable`.
+### Khắc phục sự cố
 
-## Gỡ cài đặt
+- Nếu một trang web hoặc ứng dụng ngừng hoạt động, hãy chọn mức thấp hơn hoặc tắt riêng một lớp bảo vệ trong **Nâng cao**.
+- `sudo hisnctl disable` tắt Hisn; trong các ứng dụng đang mở, Hisn vẫn hoạt động cho đến khi chúng được mở lại.
+- Hisn sẽ tự tắt nếu việc khởi động của nó gây ra ba lần crash trong vòng 24 giờ.
+- Crash của các ứng dụng từ App Store và ứng dụng sideload, trừ WhatsApp, Telegram và Signal, không được tính, để một ứng dụng không thể làm tắt lớp bảo vệ; nếu một ứng dụng như vậy không mở được nữa, hãy tắt **Bảo vệ** trong **Cài đặt → Hisn** hoặc chạy `sudo hisnctl disable`.
+
+### Gỡ cài đặt
 
 Gỡ Hisn trong Sileo hoặc Zebra, rồi khởi động lại userspace. Khi gỡ, các cài đặt iOS mà Hisn đã thay đổi cũng được trả lại. Nếu bạn đã chạy `hisnctl harden --fix` và muốn lấy lại quyền tệp cũ, hãy chạy `sudo hisnctl harden --undo` trước khi gỡ Hisn.
 
-Hãy gỡ Hisn trước khi gỡ jailbreak. Nếu không, mức 4 sẽ để Chế độ phong tỏa cho trang web vẫn bật, Siri và chế độ xem Hôm nay vẫn tắt trên Màn hình khóa, và từ mức 2, AirDrop vẫn tiếp tục hỏi trước mỗi tệp.
+> [!WARNING]
+> Hãy gỡ Hisn trước khi gỡ jailbreak. Nếu không, mức 4 sẽ để Chế độ phong tỏa cho trang web vẫn bật, Siri, chế độ xem Hôm nay và Tìm kiếm vẫn tắt trên Màn hình khóa, và từ mức 2, AirDrop vẫn tiếp tục hỏi trước mỗi tệp.
 
 ## Mức bảo vệ
 
@@ -65,22 +95,9 @@ Hãy gỡ Hisn trước khi gỡ jailbreak. Nếu không, mức 4 sẽ để Ch�
 
 Số liệu áp dụng cho iOS 16.5, phiên bản chưa có bản sửa lỗi của Apple cho <!--16.5:open-->1639<!----> CVE đã biết, trong đó <!--16.5:xopen-->37<!----> CVE đã bị khai thác trong thực tế.
 
-- Đã chặn: không thể tiếp cận mã có lỗ hổng qua đường tấn công mà Hisn xử lý, hoặc dữ liệu sai định dạng bị từ chối trước khi đến được đó.
-- Đã vá: Hisn sửa lỗi trong bộ nhớ, ở ứng dụng, trang web và hầu hết dịch vụ hệ thống. Các dịch vụ không nạp tweak vẫn có lỗ hổng. CVE-2024-23214 được vá ở mức 1 và bị chặn từ mức 2.
-- Đã giảm thiểu: lỗi khó bị khai thác hơn, nhưng vẫn có thể bị khai thác. Ở mức 3 và 4, <!--16.5:3:general-->37<!----> CVE trong số này chỉ được xử lý bằng biện pháp gia cố chung (không có JIT, không có bộ nhớ RWX).
+¹ Không tính các bài kiểm tra con dùng web component, vốn không chạy trong Chế độ phong tỏa.
 
-Việc tắt các thành phần cũng có thể bảo vệ trước những lỗi trong đó chưa được công khai. [COVERAGE.md](../COVERAGE.md) liệt kê mọi CVE mà Hisn xử lý hoặc phát hiện được, kèm trạng thái ở mỗi mức và căn cứ, cùng những CVE đã bị khai thác trong thực tế mà Hisn không xử lý trên iOS 16.5. `hisnctl audit --all` liệt kê mọi CVE mà phiên bản iOS của bạn chưa sửa.
-
-Các CVE đã bị khai thác trong thực tế mà Hisn chặn hoặc vá trên các phiên bản được hỗ trợ (**Báo cáo lỗ hổng** trong Cài đặt cho biết CVE nào ảnh hưởng đến phiên bản của bạn):
-
-| Trạng thái | CVE |
-|---|---|
-| Đã chặn từ mức 1 | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
-| Đã chặn từ mức 3 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
-| Đã chặn ở mức 4 | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
-| Đã vá ở mọi mức | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
-
-<details><summary>Từng mức thay đổi những gì</summary>
+<details><summary><b>Từng mức thay đổi những gì</b></summary>
 
 | Mức | Bảo vệ | Đánh đổi |
 |---|---|---|
@@ -91,7 +108,30 @@ Các CVE đã bị khai thác trong thực tế mà Hisn chặn hoặc vá trên
 
 </details>
 
-¹ Không tính các bài kiểm tra con dùng web component, vốn không chạy trong Chế độ phong tỏa.
+### Ý nghĩa của các trạng thái
+
+| Trạng thái | Ý nghĩa |
+|---|---|
+| Đã chặn | Không thể tiếp cận mã có lỗ hổng qua đường tấn công mà Hisn xử lý, hoặc dữ liệu sai định dạng bị từ chối trước khi đến được đó |
+| Đã vá | Hisn sửa lỗi trong bộ nhớ, ở ứng dụng, trang web và hầu hết dịch vụ hệ thống. Các dịch vụ không nạp tweak vẫn có lỗ hổng |
+| Đã giảm thiểu | Lỗi khó bị khai thác hơn, nhưng vẫn có thể bị khai thác. Ở mức 3 và 4, <!--16.5:3:general-->37<!----> CVE trong số này chỉ được xử lý bằng biện pháp gia cố chung (không có JIT, không có bộ nhớ RWX) |
+
+CVE-2024-23214 được vá ở mức 1 và bị chặn từ mức 2.
+
+Việc tắt các thành phần cũng có thể bảo vệ trước những lỗi trong đó chưa được công khai. [Danh sách CVE](../COVERAGE.md) liệt kê mọi CVE mà Hisn xử lý hoặc phát hiện được, kèm trạng thái ở mỗi mức và căn cứ, cùng những CVE đã bị khai thác trong thực tế mà Hisn không xử lý trên iOS 16.5. `hisnctl audit --all` liệt kê mọi CVE mà phiên bản iOS của bạn chưa sửa.
+
+<details><summary><b>CVE đã bị khai thác trong thực tế mà Hisn chặn hoặc vá</b></summary>
+
+Trên các phiên bản được hỗ trợ. **Báo cáo lỗ hổng** trong Cài đặt cho biết CVE nào ảnh hưởng đến phiên bản của bạn.
+
+| Trạng thái | CVE |
+|---|---|
+| Đã chặn từ mức 1 | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
+| Đã chặn từ mức 3 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
+| Đã chặn ở mức 4 | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
+| Đã vá ở mọi mức | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
+
+</details>
 
 ## Hạn chế
 
@@ -105,7 +145,7 @@ Các CVE đã bị khai thác trong thực tế mà Hisn chặn hoặc vá trên
 - CVE-2023-43000, được Coruna dùng trên iOS 16.2 đến 16.5.1, chỉ được giảm thiểu, từ mức 3.
 - Tính năng quét chỉ tìm các dấu vết đã công bố. Kết quả sạch không chứng minh rằng thiết bị chưa từng bị xâm nhập.
 
-Hisn được thử nghiệm với các tệp thông thường và tệp sai định dạng, không phải với mã khai thác thật. Một CVE được tính là chưa sửa nếu phiên bản iOS của bạn chưa có bản sửa lỗi của Apple; Apple không công bố lỗi xuất hiện từ khi nào. Xem [TESTING.md](../TESTING.md).
+Hisn được thử nghiệm với các tệp thông thường và tệp sai định dạng, không phải với mã khai thác thật. Một CVE được tính là chưa sửa nếu phiên bản iOS của bạn chưa có bản sửa lỗi của Apple; Apple không công bố lỗi xuất hiện từ khi nào. Xem [Hisn được thử nghiệm thế nào](../TESTING.md).
 
 ## Báo cáo tương thích
 
@@ -115,22 +155,24 @@ Hisn dùng các hàm riêng tư của iOS, vốn thay đổi giữa các phiên 
 2. Kiểm tra nội dung. Nội dung chứa kiểu máy và bộ xử lý, phiên bản iOS và jailbreak, cài đặt của Hisn và những gì hoạt động trên thiết bị của bạn, nhưng không chứa tên ứng dụng, tài khoản hay tệp nào. Không có gì được gửi tự động.
 3. Chạm **Tiếp tục trên GitHub**. Nếu không có tài khoản GitHub, hãy chạm **Sao chép hoặc chia sẻ** rồi gửi nội dung cho [@yousef_dev921](https://x.com/yousef_dev921) trên X.
 
-[Đính chính hoặc thêm CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Báo cáo sự cố](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
+Biểu mẫu: [Báo cáo tương thích](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) · [Đính chính hoặc thêm CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Báo cáo sự cố](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
 
 ## Dòng lệnh
 
-```
-hisnctl status            cài đặt và các thành phần đã cài
-hisnctl level 1|2|3|4     đặt mức bảo vệ
-hisnctl verify            kiểm tra Hisn có hoạt động trong các ứng dụng đang chạy
-hisnctl restart           đóng các ứng dụng tạm dừng vẫn dùng cài đặt cũ
-hisnctl report            báo cáo tương thích cho thiết bị này
-hisnctl audit             CVE đã biết mà phiên bản iOS này chưa sửa
-hisnctl scan              tìm dấu vết chuỗi khai thác đã biết (chỉ đọc)
-hisnctl check FILE        kiểm tra ảnh WebP, TIFF hoặc DNG, hoặc phông chữ
-hisnctl harden --check    tìm quyền tệp không an toàn, mật khẩu mặc định, cài đặt SSH rủi ro và máy chủ gỡ lỗi
-hisnctl disable | enable  tắt hoặc bật Hisn
-```
+| Lệnh | Tác dụng |
+|---|---|
+| `hisnctl status` | Cài đặt và các thành phần đã cài |
+| `hisnctl level 1\|2\|3\|4` | Đặt mức bảo vệ |
+| `hisnctl verify` | Kiểm tra Hisn có hoạt động trong các ứng dụng đang chạy |
+| `hisnctl restart` | Đóng các ứng dụng tạm dừng vẫn dùng cài đặt cũ |
+| `hisnctl report` | Báo cáo tương thích cho thiết bị này |
+| `hisnctl audit` | CVE đã biết mà phiên bản iOS này chưa sửa |
+| `hisnctl scan` | Tìm dấu vết chuỗi khai thác đã biết (chỉ đọc) |
+| `hisnctl check FILE` | Kiểm tra ảnh WebP, TIFF hoặc DNG, hoặc phông chữ |
+| `hisnctl harden --check` | Tìm quyền tệp không an toàn, mật khẩu mặc định, cài đặt SSH rủi ro và máy chủ gỡ lỗi |
+| `hisnctl harden --fix` | Đổi chủ sở hữu và quyền của các tệp jailbreak |
+| `hisnctl harden --undo` | Khôi phục chủ sở hữu và quyền cũ |
+| `hisnctl disable \| enable` | Tắt hoặc bật Hisn |
 
 `status`, `audit` và `check` chạy không cần root; các lệnh khác cần `sudo`. Hầu hết các lệnh hỗ trợ `--json`.
 
@@ -138,12 +180,25 @@ hisnctl disable | enable  tắt hoặc bật Hisn
 
 Bạn cần máy Mac có Xcode, [Theos](https://theos.dev) trong `~/theos`, `iPhoneOS16.5.sdk` từ [theos/sdks](https://github.com/theos/sdks) trong `~/theos/sdks`, và `brew install ldid xz`.
 
-```
+```sh
 make package FINALPACKAGE=1
 make test
 ```
 
-[Đóng góp](../../CONTRIBUTING.md) · [Thêm một bản vá](../ADDING_A_FIX.md) · [Thiết kế](../DESIGN.md) · [Cơ sở dữ liệu CVE](../../db/README.md) · [Chính sách bảo mật](../../SECURITY.md) · [Nhật ký thay đổi](../../CHANGELOG.md)
+## Tài liệu
+
+| Trang | Nội dung |
+|---|---|
+| [Danh sách CVE](../COVERAGE.md) | Mọi CVE mà Hisn xử lý hoặc phát hiện được, kèm trạng thái ở mỗi mức và căn cứ |
+| [Phiên bản được hỗ trợ](../VERSIONS.md) | Những gì dự kiến hoạt động trên từng phiên bản iOS và các báo cáo đang cần |
+| [Thiết kế](../DESIGN.md) | Hisn hoạt động thế nào |
+| [Thử nghiệm](../TESTING.md) | Đã thử nghiệm những gì, bằng cách nào, và những gì chưa |
+| [Cơ sở dữ liệu CVE](../../db/README.md) | Nguồn dữ liệu và quy tắc của từng trạng thái |
+| [Thêm một bản vá](../ADDING_A_FIX.md) | Cách thêm bản vá hoặc lớp bảo vệ |
+| [Đóng góp](../../CONTRIBUTING.md) | Cách giúp đỡ, biên dịch và thử nghiệm |
+| [Chính sách bảo mật](../../SECURITY.md) | Cách báo cáo riêng tư một lỗ hổng trong Hisn |
+| [Nhật ký thay đổi](../../CHANGELOG.md) | Những thay đổi ở mỗi phiên bản |
+| [Giấy phép](../../LICENSE) | MIT |
 
 ## Ghi công
 
