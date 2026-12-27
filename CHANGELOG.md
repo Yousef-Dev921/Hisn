@@ -6,6 +6,7 @@ Initial release for rootless jailbreaks on iOS 15.0 to 18.7.1 and 26.0 to 26.0.1
 
 - Four protection levels, Quick Setup, and a switch for every protection.
 - WebKit: optimizing JIT compilers and XSLT off at every level, and on iOS 16 and later no IOKit access and no PDF images in web pages; WebGL, WebGPU, Web Audio and rarely used features off from level 2; JIT and WebAssembly off from level 3; Lockdown Mode for web pages (iOS 16 and later), WebRTC off, and MathML off from iOS 15.4, at level 4.
+- At level 4 on iOS 16, web pages get no web font at all: also not inside SVG pictures, which Apple's Lockdown Mode misses there, and not the few fonts that Lockdown Mode still allows.
 - Images: WebP, TIFF and DNG files are checked before iOS decodes them in web pages, Mail, Messages, WhatsApp, Telegram and Signal; up to iOS 17.1 only common image formats open there.
 - Patches for TLS certificates (CVE-2026-114015), Brotli (CVE-2026-111497), font rendering (CVE-2026-86950), iMessage (CVE-2025-43200) and USB Restricted Mode (CVE-2025-24200); on older versions also for WebKit animations (CVE-2023-32373), WebKit history (CVE-2022-22620) and the WebGL color space (CVE-2024-23214); and a partial patch for backups (CVE-2026-145459, mitigated).
 - From level 2: AirDrop asks before every file, 3D model previews are off, and restoring a backup from a computer is blocked until it is allowed. At level 4: no Siri, Today View or Search while the device is locked.
