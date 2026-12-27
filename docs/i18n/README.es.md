@@ -10,19 +10,19 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="200" alt="Informe de vulnerabilidades"></picture>
 </p>
 
-Los dispositivos con jailbreak suelen quedarse en una versión antigua de iOS, donde siguen abiertas vulnerabilidades que Apple ha corregido después. Hisn cubre <!--covered-->354<!----> de estas CVE en el conjunto de las versiones compatibles: <!--stopped-->159<!----> están bloqueadas o parcheadas, y las demás están mitigadas. <!--xcovered-->34<!----> de las <!--covered-->354<!----> se han explotado activamente. Hisn protege las partes de iOS que procesan datos no fiables: WebKit, la decodificación de imágenes, iMessage, TLS, AirDrop y las copias de seguridad.
+Los dispositivos con jailbreak suelen quedarse en una versión antigua de iOS, donde siguen abiertas vulnerabilidades que Apple ha corregido después. Hisn cubre <!--covered-->354<!----> de estas CVE en el conjunto de las versiones de iOS compatibles y de los niveles de protección: <!--stopped-->159<!----> están bloqueadas o parcheadas, y las demás están mitigadas. <!--xcovered-->34<!----> de las <!--covered-->354<!----> se han explotado activamente. Hisn protege las partes de iOS que procesan datos no fiables: WebKit, la decodificación de imágenes, iMessage, TLS, AirDrop y las copias de seguridad.
 
-> Hisn no sustituye a las actualizaciones de iOS. Las vulnerabilidades del kernel y la mayoría de los fallos de los servicios del sistema no se pueden corregir desde un jailbreak.
+> Hisn no sustituye a las actualizaciones de iOS. Las vulnerabilidades del kernel y la mayoría de los fallos de los servicios del sistema no se pueden corregir desde un tweak.
 
 ## Funciones
 
-- Cuatro niveles de protección, desde uno sin cambios apreciables hasta el modo de aislamiento de Apple para páginas web. Cada protección tiene además su propio interruptor.
+- Cuatro niveles de protección, desde uno sin cambios apreciables en el uso normal hasta el modo de aislamiento de Apple para páginas web. Cada protección tiene además su propio interruptor.
 - Refuerzo de WebKit: compiladores JIT optimizadores desactivados en todos los niveles, JIT completamente desactivado a partir del nivel 3, y WebGL, Web Audio, WebRTC, XSLT y otras funciones desactivadas según el nivel.
 - Parches en memoria para vulnerabilidades de las bibliotecas de Apple, como las de certificados TLS (CVE-2026-114015), Brotli (CVE-2026-111497), renderizado de tipos de letra (CVE-2026-86950) e iMessage (CVE-2025-43200).
-- Safari, Mail y las apps de mensajería solo abren formatos de imagen comunes, y los archivos WebP, TIFF y DNG se comprueban antes de que iOS los decodifique.
-- Un informe con el estado de cada CVE conocida para tu versión de iOS, a partir de una base de datos de <!--total-->2205<!----> CVE (la mayoría de 2021 a 2026).
-- Un análisis de rastros publicados de los kits de exploits Coruna y DarkSword, contraseñas predeterminadas, ajustes de SSH y permisos de archivo.
-- Sin daemon en segundo plano y sin cambios en los archivos del sistema ni del jailbreak. El nivel 1 obtiene la misma puntuación en Speedometer 3.0 que un dispositivo sin Hisn.
+- En las páginas web, Mail, Mensajes, WhatsApp, Telegram y Signal, los archivos WebP, TIFF y DNG se comprueban antes de que iOS los decodifique. Hasta iOS 17.1, ahí solo se abren los formatos de imagen comunes.
+- Un informe con el estado de cada CVE que tu versión de iOS no corrige, a partir de una base de datos de <!--total-->2205<!----> CVE de los avisos de seguridad de Apple, en su mayoría de 2021 en adelante.
+- Un análisis de rastros publicados del kit de exploits Coruna y de la cadena de exploits DarkSword, contraseñas predeterminadas, ajustes de SSH y permisos de archivo.
+- Ningún daemon en ejecución permanente y ningún cambio en los archivos de sistema de iOS. El propietario y los permisos de los archivos del jailbreak solo cambian si ejecutas `sudo hisnctl harden --fix` (`--undo` los restaura). Algunas protecciones cambian ajustes propios de iOS, y al eliminar Hisn se restauran. El nivel 1 obtiene la misma puntuación en Speedometer 3.0 que un dispositivo sin Hisn.
 - Ajustes en 16 idiomas y `hisnctl` para la línea de comandos.
 
 ## Versiones compatibles
@@ -33,7 +33,7 @@ Los dispositivos con jailbreak suelen quedarse en una versión antigua de iOS, d
 | 17.4 a 18.7.1 | hasta el A13 |
 | 26.0 a 26.0.1 | A12 y A13 |
 
-Son las versiones que admite Dopamine 3. Hisn se ha probado en un iPhone 14 con iOS 16.5. La compatibilidad con las demás versiones se basa en el código fuente de WebKit y los SDK publicados por Apple; [VERSIONS.md](../VERSIONS.md) indica qué funciona en cada una.
+Son las versiones que admite Dopamine 3. Hisn necesita un jailbreak rootless con ElleKit y PreferenceLoader. Se ha probado en un iPhone 14 con iOS 16.5 y Dopamine 3.0.13; otros jailbreaks, como palera1n (rootless) y RootHide, no se han probado. La compatibilidad con las demás versiones se basa en el código fuente de WebKit y los SDK publicados por Apple; [VERSIONS.md](../VERSIONS.md) indica qué se espera que funcione en cada una.
 
 ## Instalación
 
@@ -43,13 +43,19 @@ Son las versiones que admite Dopamine 3. Hisn se ha probado en un iPhone 14 con 
 
 Después de un cambio, hay que cerrar y volver a abrir las apps abiertas. Hisn puede cerrar por ti las que están suspendidas en segundo plano.
 
-Si un sitio o una app deja de funcionar, elige un nivel más bajo o desactiva una sola protección en **Avanzado**. `hisnctl disable` desactiva Hisn; en las apps ya abiertas sigue activo hasta que se vuelven a abrir. Si las apps fallan tres veces mientras se carga Hisn, este se desactiva solo.
+Si un sitio o una app deja de funcionar, elige un nivel más bajo o desactiva una sola protección en **Avanzado**. `hisnctl disable` desactiva Hisn; en las apps ya abiertas sigue activo hasta que se vuelvan a abrir. Hisn se desactiva solo si su arranque provoca tres fallos en 24 horas. Los fallos de las apps de la App Store y de las instaladas por sideloading (excepto WhatsApp, Telegram y Signal) no cuentan, para que una app no pueda desactivar la protección; si una de esas apps deja de abrirse, desactiva **Protección** en **Ajustes → Hisn** o ejecuta `sudo hisnctl disable`.
+
+## Desinstalación
+
+Elimina Hisn en Sileo o Zebra y después reinicia el espacio de usuario. Al eliminarlo, también se restauran los ajustes de iOS que Hisn había cambiado. Si ejecutaste `hisnctl harden --fix` y quieres recuperar los permisos de archivo anteriores, ejecuta `sudo hisnctl harden --undo` antes de eliminar Hisn.
+
+Elimina Hisn antes de quitar el jailbreak. De lo contrario, el nivel 4 deja activado el modo de aislamiento para las páginas web y desactivadas Siri y la visualización Hoy en la pantalla bloqueada, y desde el nivel 2 AirDrop sigue preguntando antes de cada archivo.
 
 ## Niveles de protección
 
 | | 1 Equilibrado | 2 Reforzado | 3 Fuerte | 4 Máximo |
 |---|---|---|---|---|
-| Cambio apreciable | Ninguno en sitios normales | Sin funciones web poco usadas, nada va más lento | Apps web alrededor de un 30 % más lentas | Los sitios web se ven más sencillos |
+| Cambio apreciable | Ninguno en sitios normales | 3D y herramientas de audio de sitios web desactivados, AirDrop siempre pregunta, sin restauración desde un ordenador | Apps web alrededor de un 30 % más lentas | Los sitios web se ven más sencillos |
 | CVE bloqueadas | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
 | CVE parcheadas | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
 | CVE mitigadas | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->62<!----> | <!--16.5:3:reduced-->100<!----> | <!--16.5:4:reduced-->144<!----> |
@@ -59,11 +65,11 @@ Si un sitio o una app deja de funcionar, elige un nivel más bajo o desactiva un
 
 Las cifras son para iOS 16.5, que no tiene la corrección de Apple para <!--16.5:open-->1639<!----> CVE conocidas, <!--16.5:xopen-->37<!----> de ellas explotadas activamente.
 
-- Bloqueada: no se puede llegar al código vulnerable, o los datos mal formados se rechazan antes de llegar a él.
+- Bloqueada: no se puede llegar al código vulnerable por la vía de ataque que cubre Hisn, o los datos mal formados se rechazan antes de llegar a él.
 - Parcheada: Hisn corrige el fallo en la memoria, en las apps, las páginas web y la mayoría de los servicios del sistema. Los servicios que no cargan tweaks siguen siendo vulnerables. CVE-2024-23214 está parcheada en el nivel 1 y bloqueada desde el nivel 2.
 - Mitigada: el fallo es más difícil de explotar, pero la explotación aún puede ser posible. En los niveles 3 y 4, <!--16.5:3:general-->37<!----> de estas CVE solo están cubiertas por un refuerzo general (sin JIT, sin memoria RWX).
 
-Desactivar componentes también protege frente a fallos en ellos que aún no son públicos. [COVERAGE.md](../COVERAGE.md) enumera todas las CVE con su estado en cada nivel y las pruebas en que se basa.
+Desactivar componentes también puede proteger frente a fallos en ellos que aún no son públicos. [COVERAGE.md](../COVERAGE.md) enumera todas las CVE que Hisn cubre o puede detectar, con su estado en cada nivel y las pruebas en que se basa, y las explotadas activamente que no cubre en iOS 16.5. `hisnctl audit --all` enumera todas las CVE que tu versión de iOS no corrige.
 
 CVE explotadas activamente que Hisn bloquea o parchea en las versiones compatibles (el **Informe de vulnerabilidades**, en Ajustes, muestra las que afectan a la tuya):
 
@@ -78,10 +84,10 @@ CVE explotadas activamente que Hisn bloquea o parchea en las versiones compatibl
 
 | Nivel | Protección | Inconvenientes |
 |---|---|---|
-| 1 Equilibrado | Todos los parches. Compiladores JIT optimizadores desactivados. Solo formatos de imagen comunes (hasta iOS 17.1), con comprobación de WebP, TIFF y DNG. Sin acceso a IOKit para las páginas web. Sin XSLT | Los cálculos pesados en páginas web son entre 2 y 10 veces más lentos. Sin archivos PDF como imágenes en páginas web, sin previsualizaciones automáticas de pases de Cartera en iMessage |
+| 1 Equilibrado | Todos los parches. Compiladores JIT optimizadores desactivados. Solo formatos de imagen comunes (hasta iOS 17.1), con comprobación de WebP, TIFF y DNG. Sin acceso a IOKit para las páginas web (iOS 16 y posteriores). Sin XSLT | Los cálculos pesados en páginas web son entre 2 y 10 veces más lentos. Sin archivos PDF como imágenes en páginas web (iOS 16 y posteriores), sin previsualizaciones automáticas de pases de Cartera, esferas de reloj ni pedidos en iMessage. Algunas páginas XML antiguas pierden su formato (XSLT) |
 | 2 Reforzado | WebGL, WebGPU, Web Audio y las funciones web poco usadas, desactivados. Sin previsualizaciones de modelos 3D. Sin restauración de copias de seguridad desde un ordenador. AirDrop pregunta antes de cada archivo | Algunos juegos 3D, mapas, herramientas de audio y subidas de carpetas en sitios web no funcionan, y algunas llamadas del navegador no tienen cifrado de extremo a extremo. Para restaurar, primero hay que permitirlo; hacer copias de seguridad sigue funcionando |
 | 3 Fuerte | JIT y WebAssembly desactivados | Los cálculos pesados son entre 4 y 50 veces más lentos, y unas pocas apps web no funcionan |
-| 4 Máximo | El modo de aislamiento de Apple para páginas web (iOS 16 y posteriores). WebRTC desactivado. Sin Siri, visualización Hoy ni Buscar con el dispositivo bloqueado | Sin llamadas en el navegador, sin tipos de letra web, sin almacenamiento sin conexión, algunas subidas de archivos no funcionan. Algunos sitios modernos se ven incompletos. Algunos cálculos son hasta 100 veces más lentos |
+| 4 Máximo | El modo de aislamiento de Apple para páginas web (iOS 16 y posteriores). WebRTC desactivado. Sin Siri, visualización Hoy ni búsqueda con el dispositivo bloqueado | Sin llamadas en el navegador, sin tipos de letra web, sin almacenamiento sin conexión, algunas subidas de archivos no funcionan. Las fórmulas matemáticas aparecen como texto sin formato, y los formatos de vídeo e imagen menos comunes no se cargan. Algunos sitios modernos se ven incompletos. Algunos cálculos son hasta 100 veces más lentos |
 
 </details>
 
@@ -90,11 +96,12 @@ CVE explotadas activamente que Hisn bloquea o parchea en las versiones compatibl
 ## Limitaciones
 
 - No se corrigen las vulnerabilidades del kernel, de los controladores ni de la mayoría de los servicios del sistema. Esto incluye las que [usan Dopamine y TrollStore](../DESIGN.md#vulnerabilities-used-by-dopamine-and-trollstore).
-- Un atacante que ya tiene acceso root o acceso al kernel puede desactivar Hisn.
+- Un atacante que ya ejecuta código fuera de la sandbox de las apps, o que tiene acceso root o acceso al kernel, puede desactivar Hisn.
 - No hay protección en modo seguro ni, tras un reinicio, hasta que vuelvas a hacer el jailbreak.
 - BlastDoor, el proceso en sandbox que analiza los iMessages, no carga tweaks, así que Hisn no se ejecuta en él.
 - Las comprobaciones de imágenes no se ejecutan en las extensiones de las apps, como las de notificaciones y de compartir de WhatsApp, Telegram y Signal.
 - Las apps que aún usan UIWebView o que incluyen sus propios decodificadores de imagen no están cubiertas en esas partes.
+- AirDrop: Hisn parchea el fallo de certificados (CVE-2026-114015), pero no un segundo método para remitentes desconocidos que en diciembre de 2026 no tenía corrección de Apple, y no puede ayudar si ya te han robado las claves de AirDrop. Pon AirDrop en Recepción desactivada cuando no lo uses ([detalles](../DESIGN.md#airdrop)).
 - CVE-2023-43000, usada por Coruna en iOS 16.2 a 16.5.1, solo está mitigada, y a partir del nivel 3.
 - El análisis solo busca rastros publicados. Un resultado limpio no demuestra que un dispositivo nunca se haya visto comprometido.
 
@@ -105,7 +112,7 @@ Hisn se ha probado con archivos normales y mal formados, no con exploits reales.
 Hisn usa funciones privadas de iOS que cambian entre versiones, así que los informes de otros dispositivos son bienvenidos, sobre todo de iPad, de dispositivos con A8 a A11 y de iOS 15.0 a 15.3, 17, 18 y 26 ([los que más faltan](../VERSIONS.md#most-wanted-reports)).
 
 1. Abre un sitio web en Safari y abre Mensajes. Después ve a **Ajustes → Hisn → Ayudar a mejorar Hisn**.
-2. Revisa el texto. Contiene el modelo de tu dispositivo, la versión de iOS y los ajustes de Hisn, pero no incluye apps, cuentas ni archivos. No se envía nada automáticamente.
+2. Revisa el texto. Contiene el modelo y el procesador de tu dispositivo, las versiones de iOS y del jailbreak, los ajustes de Hisn y lo que funciona en tu dispositivo, pero no incluye cuentas, archivos ni nombres de apps. No se envía nada automáticamente.
 3. Toca **Continuar en GitHub**. Si no tienes cuenta de GitHub, toca **Copiar o compartir** y envía el texto a [@yousef_dev921](https://x.com/yousef_dev921) en X.
 
 [Corregir o añadir una CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Informar de un problema](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
@@ -119,9 +126,9 @@ hisnctl verify            comprobar que Hisn está activo en las apps en ejecuci
 hisnctl restart           cerrar las apps suspendidas que aún usan los ajustes anteriores
 hisnctl report            informe de compatibilidad de este dispositivo
 hisnctl audit             CVE conocidas que esta versión de iOS no corrige
-hisnctl scan              buscar rastros de kits de exploits conocidos (solo lectura)
+hisnctl scan              buscar rastros de cadenas de exploits conocidas (solo lectura)
 hisnctl check FILE        comprobar una imagen WebP, TIFF o DNG o un tipo de letra
-hisnctl harden --check    buscar permisos de archivo y ajustes de SSH inseguros
+hisnctl harden --check    buscar permisos de archivo inseguros, contraseñas predeterminadas, ajustes de SSH arriesgados y servidores de depuración
 hisnctl disable | enable  desactivar o activar Hisn
 ```
 
@@ -140,7 +147,7 @@ make test
 
 ## Créditos
 
-Los datos de las CVE proceden de los avisos de seguridad de Apple, los commits de WebKit, la lista KEV de la CISA y los informes de Google Threat Intelligence. El decodificador Brotli de `fixes/brotli` es de Google. Hisn y el decodificador se publican bajo la licencia MIT.
+Los datos de las CVE proceden de los avisos de seguridad de Apple, los commits de WebKit, la lista KEV de la CISA e informes de Google Threat Intelligence y Kaspersky. Varios parches se basan en investigaciones públicas de [Calif](https://calif.io/research/airdrop) (AirDrop y renderizado de tipos de letra), de los autores de BoringSSLCertFix y cve-2026-114015-fix (certificados TLS), de Quarkslab (CVE-2025-24200) y de jaybird1291 (CVE-2025-43200); la comprobación del registro de apagado sigue el método iShutdown de Kaspersky. El decodificador Brotli de `fixes/brotli` es de Google. Hisn y el decodificador se publican bajo la [licencia MIT](../../LICENSE).
 
 <p align="center">Desarrollador: <a href="https://x.com/yousef_dev921">@yousef_dev921</a></p>
 <p align="center"><sub>Hecho con ❤️ en Arabia Saudí</sub></p>

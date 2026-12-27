@@ -10,19 +10,19 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="200" alt="漏洞报告"></picture>
 </p>
 
-越狱设备通常停留在旧版iOS上，Apple后来修复的漏洞在这些设备上仍然存在。在所有支持的版本中，Hisn共覆盖其中<!--covered-->354<!---->个CVE：<!--stopped-->159<!---->个已阻断或已修补，其余已缓解。这<!--covered-->354<!---->个CVE中有<!--xcovered-->34<!---->个已遭在野利用。Hisn保护iOS中处理不可信数据的部分：WebKit、图像解码、iMessage、TLS、隔空投送和备份。
+越狱设备通常停留在旧版iOS上，Apple后来修复的漏洞在这些设备上仍然存在。综合所有支持的iOS版本和防护级别，Hisn共覆盖其中<!--covered-->354<!---->个CVE：<!--stopped-->159<!---->个已阻断或已修补，其余已缓解。这<!--covered-->354<!---->个CVE中有<!--xcovered-->34<!---->个已遭在野利用。Hisn保护iOS中处理不可信数据的部分：WebKit、图像解码、iMessage、TLS、隔空投送和备份。
 
-> Hisn不能代替iOS更新。内核漏洞和系统服务中的大多数漏洞无法在越狱环境中修复。
+> Hisn不能代替iOS更新。内核漏洞和系统服务中的大多数漏洞无法通过插件修复。
 
 ## 功能
 
-- 四个防护级别，从无明显变化到为网页启用Apple锁定模式。每项防护也都有单独的开关。
+- 四个防护级别，从正常使用时无明显变化，到为网页启用Apple锁定模式。每项防护也都有单独的开关。
 - WebKit加固：所有级别均关闭JIT优化编译器，从级别3起完全关闭JIT，并根据级别关闭WebGL、Web Audio、WebRTC、XSLT等功能。
 - 在内存中修补Apple系统库的漏洞，例如TLS证书 (CVE-2026-114015)、Brotli (CVE-2026-111497)、字体渲染 (CVE-2026-86950) 和iMessage (CVE-2025-43200)。
-- Safari浏览器、“邮件”和即时通讯App仅打开常见图像格式，WebP、TIFF和DNG文件会在iOS解码前进行检查。
-- 漏洞报告列出你的iOS版本中每个已知CVE的状态，数据库包含<!--total-->2205<!---->个CVE（大多为2021至2026年）。
-- 扫描Coruna和DarkSword漏洞利用工具包的已公开痕迹、默认密码、SSH设置和文件权限。
-- 没有后台守护进程，不更改系统或越狱环境的文件。级别1的Speedometer 3.0得分与未安装Hisn的设备相同。
+- 在网页、“邮件”、“信息”、WhatsApp、Telegram和Signal中，WebP、TIFF和DNG文件会在iOS解码前进行检查。在iOS 17.1及更早版本上，这些地方只能打开常见图像格式。
+- 漏洞报告列出你的iOS版本未修复的每个CVE的状态，数据库包含Apple安全公告中的<!--total-->2205<!---->个CVE（大多为2021年起）。
+- 扫描Coruna漏洞利用工具包和DarkSword漏洞利用链的已公开痕迹、默认密码、SSH设置和文件权限。
+- 没有持续运行的守护进程，也不更改任何iOS系统文件。只有运行 `sudo hisnctl harden --fix` 时，越狱环境文件的所有者和权限才会更改（可用 `--undo` 还原）。部分防护会更改Apple自带的iOS设置，移除Hisn时会改回原样。级别1的Speedometer 3.0得分与未安装Hisn的设备相同。
 - 设置界面支持16种语言，并提供命令行工具 `hisnctl`。
 
 ## 支持的版本
@@ -33,7 +33,7 @@
 | 17.4至18.7.1 | A13及更早 |
 | 26.0至26.0.1 | A12和A13 |
 
-这些是Dopamine 3支持的版本。Hisn已在搭载iOS 16.5的iPhone 14上测试。对其他版本的支持基于Apple公开的WebKit源代码和SDK；[VERSIONS.md](../VERSIONS.md)列出了各版本上有效的功能。
+这些是Dopamine 3支持的版本。Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。它已在搭载iOS 16.5和Dopamine 3.0.13的iPhone 14上测试；其他越狱工具，例如palera1n（无根）和RootHide，未经测试。对其他版本的支持基于Apple公开的WebKit源代码和SDK；[VERSIONS.md](../VERSIONS.md)列出了各版本上预期可用的功能。
 
 ## 安装
 
@@ -41,15 +41,21 @@
 2. 在越狱App中轻点**重启用户空间**，让正在运行的系统服务也得到修补。
 3. 打开**设置 → Hisn**并选择级别，或通过**快速设置**回答最多10个问题，由它选择设置。
 
-更改设置后，需要重新打开已打开的App。Hisn可以替你关闭在后台挂起的App。
+更改设置后，已打开的App需要关闭后重新打开。Hisn可以替你关闭在后台挂起的App。
 
-如果某个网站或App无法正常工作，请选择较低的级别，或在**高级**中关闭单项防护。`hisnctl disable` 会关闭Hisn；已打开的App在重新打开之前仍受保护。如果加载Hisn时App崩溃三次，它会自行停用。
+如果某个网站或App无法正常工作，请选择较低的级别，或在**高级**中关闭单项防护。`hisnctl disable` 会关闭Hisn；已打开的App在重新打开之前仍受保护。如果24小时内因Hisn启动而发生三次崩溃，它会自行停用。App Store和侧载App（WhatsApp、Telegram和Signal除外）的崩溃不计算在内，以免某个App能借此关掉防护；如果其中某个App无法打开，请在**设置 → Hisn**中关闭**防护**，或运行 `sudo hisnctl disable`。
+
+## 卸载
+
+在Sileo或Zebra中移除Hisn，然后重启用户空间。移除时，Hisn更改过的iOS设置也会改回原样。如果你运行过 `hisnctl harden --fix` 并想恢复原来的文件权限，请在移除Hisn之前运行 `sudo hisnctl harden --undo`。
+
+请在移除越狱之前先移除Hisn。否则，级别4会让网页锁定模式保持开启，并让锁定屏幕上的Siri和“今天”视图保持关闭；从级别2起，隔空投送会继续在接收每个文件前询问。
 
 ## 防护级别
 
 | | 1 均衡 | 2 增强 | 3 强力 | 4 最高 |
 |---|---|---|---|---|
-| 可察觉的变化 | 普通网站无变化 | 停用不常用的网页功能，速度不受影响 | 网页应用慢约30% | 网站外观更简单 |
+| 可察觉的变化 | 普通网站无变化 | 网站上的3D和音频工具停用，隔空投送始终询问，无法通过电脑恢复备份 | 网页应用慢约30% | 网站外观更简单 |
 | 已阻断的CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
 | 已修补的CVE | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
 | 已缓解的CVE | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->62<!----> | <!--16.5:3:reduced-->100<!----> | <!--16.5:4:reduced-->144<!----> |
@@ -59,11 +65,11 @@
 
 计数适用于iOS 16.5。该版本缺少Apple对<!--16.5:open-->1639<!---->个已知CVE的修复，其中<!--16.5:xopen-->37<!---->个已遭在野利用。
 
-- 已阻断：无法触及存在漏洞的代码，或格式异常的数据在到达该代码之前就被拒绝。
+- 已阻断：无法通过Hisn覆盖的攻击路径触及存在漏洞的代码，或格式异常的数据在到达该代码之前就被拒绝。
 - 已修补：Hisn在App、网页和大多数系统服务的内存中修正错误。不加载插件的服务仍存在漏洞。CVE-2024-23214在级别1为已修补，从级别2起为已阻断。
 - 已缓解：漏洞更难被利用，但仍有可能被利用。在级别3和4，其中<!--16.5:3:general-->37<!---->个仅由通用加固覆盖（无JIT，无RWX内存）。
 
-关闭某个组件还能防范其中尚未公开的漏洞。[COVERAGE.md](../COVERAGE.md)列出了每个CVE在各级别的状态及其依据。
+关闭某个组件还可能防范其中尚未公开的漏洞。[COVERAGE.md](../COVERAGE.md)列出了Hisn能覆盖或检测的每个CVE在各级别的状态及其依据，以及它在iOS 16.5上未覆盖的已遭在野利用的CVE。`hisnctl audit --all` 列出你的iOS版本未修复的所有CVE。
 
 以下是Hisn在支持的版本上阻断或修补的已遭在野利用的CVE（设置中的**漏洞报告**会显示影响你的版本的CVE）：
 
@@ -78,10 +84,10 @@
 
 | 级别 | 防护 | 代价 |
 |---|---|---|
-| 1 均衡 | 所有补丁。关闭JIT优化编译器。仅限常见图像格式（至iOS 17.1），并检查WebP、TIFF和DNG。网页无法访问IOKit。关闭XSLT | 网页中的大量计算慢2到10倍。网页中无法将PDF文件用作图像，iMessage不会自动预览钱包凭证 |
+| 1 均衡 | 所有补丁。关闭JIT优化编译器。仅限常见图像格式（iOS 17.1及更早版本），并检查WebP、TIFF和DNG。网页无法访问IOKit（iOS 16及更高版本）。关闭XSLT | 网页中的大量计算慢2到10倍。网页中无法将PDF文件用作图像（iOS 16及更高版本），iMessage不会自动预览钱包凭证、表盘和订单。部分旧XML页面会失去样式 (XSLT) |
 | 2 增强 | 关闭WebGL、WebGPU、Web Audio和不常用的网页功能。不预览3D模型。无法通过电脑恢复备份。隔空投送在接收每个文件前询问 | 网站上的部分3D游戏、地图、音频工具和文件夹上传无法使用，部分浏览器通话没有端对端加密。恢复备份前需先允许；仍可照常备份 |
 | 3 强力 | 关闭JIT和WebAssembly | 大量计算慢4到50倍，少数网页应用无法使用 |
-| 4 最高 | 为网页启用Apple锁定模式（iOS 16及更高版本）。关闭WebRTC。设备锁定时关闭Siri、“今天”视图和搜索 | 无法在浏览器中通话，没有网页字体，没有离线存储，部分上传功能无法使用。部分新式网站显示不完整。部分计算最多慢100倍 |
+| 4 最高 | 为网页启用Apple锁定模式（iOS 16及更高版本）。关闭WebRTC。设备锁定时关闭Siri、“今天”视图和搜索 | 无法在浏览器中通话，没有网页字体，没有离线存储，部分上传功能无法使用。数学公式显示为纯文本，不太常见的视频和图像格式无法载入。部分新式网站显示不完整。部分计算最多慢100倍 |
 
 </details>
 
@@ -90,11 +96,12 @@
 ## 局限
 
 - 不修复内核、驱动程序和大多数系统服务中的漏洞，其中包括[Dopamine和TrollStore所利用的漏洞](../DESIGN.md#vulnerabilities-used-by-dopamine-and-trollstore)。
-- 已取得root或内核权限的攻击者可以关闭Hisn。
+- 已能在App沙盒之外运行代码，或已取得root或内核权限的攻击者，可以关闭Hisn。
 - 在安全模式下，以及重启后到重新越狱之前，没有任何防护。
 - BlastDoor（解析iMessage信息的沙盒进程）不加载插件，因此Hisn不在其中运行。
 - 图像检查不在App扩展中运行，例如WhatsApp、Telegram和Signal的通知扩展和共享扩展。
 - 仍在使用UIWebView或自带图像解码器的App，其相应部分不在覆盖范围内。
+- 隔空投送：Hisn修补了证书漏洞 (CVE-2026-114015)，但没有应对另一种陌生发送者也能使用的攻击手法（截至2026年12月Apple尚未修复）；如果你的隔空投送密钥已经被窃取，Hisn也无能为力。不使用隔空投送时，请将其设为“接收关闭”（[详情](../DESIGN.md#airdrop)）。
 - Coruna在iOS 16.2至16.5.1上使用的CVE-2023-43000仅能缓解，且从级别3起才有效。
 - 扫描仅查找已公开的痕迹。未发现痕迹并不能证明设备从未被入侵。
 
@@ -105,7 +112,7 @@ Hisn使用正常文件和格式异常的文件进行了测试，未使用真实�
 Hisn使用的iOS私有函数会随版本变化，因此欢迎提交来自其他设备的报告，尤其是iPad、A8至A11设备，以及iOS 15.0至15.3、17、18和26（[最需要的报告](../VERSIONS.md#most-wanted-reports)）。
 
 1. 在Safari浏览器中打开一个网站，并打开“信息”，然后前往**设置 → Hisn → 帮助改进Hisn**。
-2. 检查文本。其中包含你的设备型号、iOS版本和Hisn设置，但不包含任何App、账户或文件信息。不会自动发送任何内容。
+2. 检查文本。其中包含你的设备型号和处理器、iOS和越狱版本、Hisn设置，以及哪些功能在你的设备上可用，但不包含任何App名称、账户或文件。不会自动发送任何内容。
 3. 轻点**在GitHub上继续**。如果没有GitHub账户，请轻点**拷贝或共享**，然后在X上将文本发送给[@yousef_dev921](https://x.com/yousef_dev921)。
 
 [更正或添加CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [报告问题](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
@@ -119,9 +126,9 @@ hisnctl verify            检查Hisn是否在运行中的App里生效
 hisnctl restart           关闭仍在使用旧设置的已挂起App
 hisnctl report            生成此设备的兼容性报告
 hisnctl audit             列出此iOS版本未修复的已知CVE
-hisnctl scan              查找已知漏洞利用工具包的痕迹（只读）
+hisnctl scan              查找已知漏洞利用链的痕迹（只读）
 hisnctl check FILE        检查WebP、TIFF或DNG图像或字体
-hisnctl harden --check    查找不安全的文件权限和SSH设置
+hisnctl harden --check    查找不安全的文件权限、默认密码、有风险的SSH设置和调试服务器
 hisnctl disable | enable  关闭或开启Hisn
 ```
 
@@ -140,7 +147,7 @@ make test
 
 ## 致谢
 
-CVE数据来自Apple安全公告、WebKit提交记录、CISA KEV清单和Google威胁情报报告。`fixes/brotli` 中的Brotli解码器由Google开发。Hisn和该解码器均以MIT许可证发布。
+CVE数据来自Apple安全公告、WebKit提交记录、CISA KEV清单，以及Google威胁情报和Kaspersky的报告。有几个补丁基于以下公开研究：[Calif](https://calif.io/research/airdrop)（隔空投送和字体渲染）、BoringSSLCertFix和cve-2026-114015-fix的作者（TLS证书）、Quarkslab (CVE-2025-24200) 以及jaybird1291 (CVE-2025-43200)；关机日志检查沿用Kaspersky的iShutdown方法。`fixes/brotli` 中的Brotli解码器由Google开发。Hisn和该解码器均以[MIT许可证](../../LICENSE)发布。
 
 <p align="center">开发者：<a href="https://x.com/yousef_dev921">@yousef_dev921</a></p>
 <p align="center"><sub>用❤️制作于沙特阿拉伯</sub></p>

@@ -10,19 +10,19 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="200" alt="Laporan Kerentanan"></picture>
 </p>
 
-Perangkat yang di-jailbreak biasanya tetap memakai versi iOS lama, tempat kerentanan yang sejak itu sudah diperbaiki Apple masih terbuka. Hisn mencakup <!--covered-->354<!----> dari CVE tersebut di seluruh versi yang didukung: <!--stopped-->159<!----> diblokir atau di-patch, dan sisanya dimitigasi. <!--xcovered-->34<!----> dari <!--covered-->354<!----> CVE itu pernah dieksploitasi dalam serangan nyata. Hisn melindungi bagian iOS yang menangani data tidak tepercaya: WebKit, dekode gambar, iMessage, TLS, AirDrop, dan cadangan.
+Perangkat yang di-jailbreak biasanya tetap memakai versi iOS lama, sehingga kerentanan yang kemudian diperbaiki Apple masih terbuka di sana. Hisn mencakup <!--covered-->354<!----> dari CVE tersebut di seluruh versi iOS yang didukung dan semua tingkat perlindungan: <!--stopped-->159<!----> diblokir atau di-patch, dan sisanya dimitigasi. <!--xcovered-->34<!----> dari <!--covered-->354<!----> CVE itu pernah dieksploitasi dalam serangan nyata. Hisn melindungi bagian iOS yang menangani data tidak tepercaya: WebKit, dekode gambar, iMessage, TLS, AirDrop, dan cadangan.
 
-> Hisn tidak menggantikan pembaruan iOS. Kerentanan kernel dan sebagian besar bug di layanan sistem tidak dapat diperbaiki dari jailbreak.
+> Hisn tidak menggantikan pembaruan iOS. Kerentanan kernel dan sebagian besar bug di layanan sistem tidak dapat diperbaiki lewat tweak.
 
 ## Fitur
 
-- Empat tingkat perlindungan, dari tanpa perubahan yang terasa hingga Mode Kuncitara Apple untuk halaman web. Setiap perlindungan juga memiliki tombolnya sendiri.
+- Empat tingkat perlindungan, dari tanpa perubahan yang terasa dalam penggunaan biasa hingga Mode Kuncitara Apple untuk halaman web. Setiap perlindungan juga memiliki tombolnya sendiri.
 - Hardening WebKit: kompiler JIT pengoptimal mati di setiap tingkat, JIT mati sepenuhnya mulai tingkat 3, sedangkan WebGL, Web Audio, WebRTC, XSLT, dan fitur lain mati bergantung pada tingkatnya.
 - Patch di memori untuk kerentanan di library Apple, seperti sertifikat TLS (CVE-2026-114015), Brotli (CVE-2026-111497), rendering font (CVE-2026-86950), dan iMessage (CVE-2025-43200).
-- Safari, Mail, dan app perpesanan hanya membuka format gambar umum, dan file WebP, TIFF, dan DNG diperiksa sebelum didekode iOS.
-- Laporan berisi status setiap CVE yang diketahui untuk versi iOS Anda, dari database berisi <!--total-->2205<!----> CVE (sebagian besar dari 2021 hingga 2026).
-- Pemindaian untuk mencari jejak exploit kit Coruna dan DarkSword yang telah dipublikasikan, kata sandi bawaan, pengaturan SSH, dan izin file.
-- Tanpa daemon di latar belakang dan tanpa perubahan pada file sistem atau jailbreak. Skor Speedometer 3.0 di tingkat 1 sama dengan perangkat tanpa Hisn.
+- Di halaman web, Mail, Pesan, WhatsApp, Telegram, dan Signal, file WebP, TIFF, dan DNG diperiksa sebelum didekode iOS. Hingga iOS 17.1, hanya format gambar umum yang bisa dibuka di sana.
+- Laporan berisi status setiap CVE yang belum diperbaiki versi iOS Anda, dari database berisi <!--total-->2205<!----> CVE dalam buletin keamanan Apple, sebagian besar dari 2021 ke atas.
+- Pemindaian untuk mencari jejak exploit kit Coruna dan exploit chain DarkSword yang telah dipublikasikan, kata sandi bawaan, pengaturan SSH, dan izin file.
+- Tanpa daemon yang selalu berjalan, dan tidak ada file sistem iOS yang diubah. Pemilik dan izin file jailbreak hanya berubah jika Anda menjalankan `sudo hisnctl harden --fix` (`--undo` memulihkannya). Sebagian perlindungan mengubah pengaturan bawaan Apple di iOS, dan menghapus Hisn mengembalikannya. Skor Speedometer 3.0 di tingkat 1 sama dengan perangkat tanpa Hisn.
 - Pengaturan dalam 16 bahasa, dan `hisnctl` untuk baris perintah.
 
 ## Versi yang didukung
@@ -33,7 +33,7 @@ Perangkat yang di-jailbreak biasanya tetap memakai versi iOS lama, tempat kerent
 | 17.4 hingga 18.7.1 | sampai A13 |
 | 26.0 hingga 26.0.1 | A12 dan A13 |
 
-Ini adalah versi yang didukung Dopamine 3. Hisn diuji pada iPhone 14 dengan iOS 16.5. Dukungan untuk versi lain didasarkan pada kode sumber WebKit dan SDK yang diterbitkan Apple; [VERSIONS.md](../VERSIONS.md) mencantumkan apa yang berfungsi di masing-masing versi.
+Ini adalah versi yang didukung Dopamine 3. Hisn memerlukan jailbreak rootless dengan ElleKit dan PreferenceLoader. Hisn diuji pada iPhone 14 dengan iOS 16.5 dan Dopamine 3.0.13; jailbreak lain, seperti palera1n (rootless) dan RootHide, belum diuji. Dukungan untuk versi lain didasarkan pada kode sumber WebKit dan SDK yang diterbitkan Apple; [VERSIONS.md](../VERSIONS.md) mencantumkan apa yang diperkirakan berfungsi di masing-masing versi.
 
 ## Instalasi
 
@@ -43,13 +43,19 @@ Ini adalah versi yang didukung Dopamine 3. Hisn diuji pada iPhone 14 dengan iOS 
 
 Setelah ada perubahan, app yang terbuka harus dibuka ulang. Hisn dapat menutup app yang ditangguhkan di latar belakang untuk Anda.
 
-Jika sebuah situs atau app berhenti berfungsi, pilih tingkat yang lebih rendah atau matikan satu perlindungan di **Lanjutan**. `hisnctl disable` mematikan Hisn; di app yang sudah terbuka, Hisn tetap aktif sampai app itu dibuka ulang. Jika app crash tiga kali saat Hisn dimuat, Hisn menonaktifkan diri.
+Jika sebuah situs atau app berhenti berfungsi, pilih tingkat yang lebih rendah atau matikan satu perlindungan di **Lanjutan**. `hisnctl disable` mematikan Hisn; di app yang sudah terbuka, Hisn tetap aktif sampai app itu dibuka ulang. Hisn menonaktifkan diri jika pemuatannya menyebabkan tiga crash dalam 24 jam. Crash pada app dari App Store dan app sideload selain WhatsApp, Telegram, dan Signal tidak dihitung, agar sebuah app tidak bisa mematikan perlindungan; jika salah satu app itu tidak bisa dibuka lagi, matikan **Perlindungan** di **Pengaturan → Hisn** atau jalankan `sudo hisnctl disable`.
+
+## Menghapus instalasi
+
+Hapus Hisn di Sileo atau Zebra, lalu lakukan reboot userspace. Menghapusnya juga mengembalikan pengaturan iOS yang diubah Hisn. Jika Anda pernah menjalankan `hisnctl harden --fix` dan ingin izin file lama kembali, jalankan `sudo hisnctl harden --undo` sebelum menghapus Hisn.
+
+Hapus Hisn sebelum Anda menghapus jailbreak. Jika tidak, tingkat 4 membiarkan Mode Kuncitara untuk halaman web tetap aktif serta Siri dan Tampilan Hari Ini tetap mati di Layar Terkunci, dan mulai tingkat 2 AirDrop terus meminta persetujuan untuk setiap file.
 
 ## Tingkat perlindungan
 
 | | 1 Seimbang | 2 Ditingkatkan | 3 Kuat | 4 Maksimum |
 |---|---|---|---|---|
-| Perubahan yang terasa | Tidak ada di situs biasa | Fitur web yang jarang dipakai mati, tanpa perlambatan | App web sekitar 30% lebih lambat | Situs web tampak lebih sederhana |
+| Perubahan yang terasa | Tidak ada di situs biasa | Grafis 3D dan alat audio di situs web mati, AirDrop selalu bertanya, tanpa pemulihan dari komputer | App web sekitar 30% lebih lambat | Situs web tampak lebih sederhana |
 | CVE diblokir | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
 | CVE di-patch | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
 | CVE dimitigasi | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->62<!----> | <!--16.5:3:reduced-->100<!----> | <!--16.5:4:reduced-->144<!----> |
@@ -59,11 +65,11 @@ Jika sebuah situs atau app berhenti berfungsi, pilih tingkat yang lebih rendah a
 
 Jumlah ini untuk iOS 16.5, yang tidak memiliki perbaikan Apple untuk <!--16.5:open-->1639<!----> CVE yang diketahui, <!--16.5:xopen-->37<!----> di antaranya pernah dieksploitasi dalam serangan nyata.
 
-- Diblokir: kode yang rentan tidak dapat dijangkau, atau data yang cacat ditolak sebelum sampai ke sana.
+- Diblokir: kode yang rentan tidak dapat dijangkau lewat jalur serangan yang dicakup Hisn, atau data yang cacat ditolak sebelum sampai ke sana.
 - Di-patch: Hisn memperbaiki bug di memori, di app, halaman web, dan sebagian besar layanan sistem. Layanan yang tidak memuat tweak tetap rentan. CVE-2024-23214 di-patch di tingkat 1 dan diblokir mulai tingkat 2.
 - Dimitigasi: bug lebih sulit dieksploitasi, tetapi eksploitasi mungkin masih bisa terjadi. Di tingkat 3 dan 4, <!--16.5:3:general-->37<!----> di antaranya hanya dicakup oleh hardening umum (tanpa JIT, tanpa memori RWX).
 
-Mematikan komponen juga melindungi dari bug di dalamnya yang belum diketahui publik. [COVERAGE.md](../COVERAGE.md) mencantumkan setiap CVE beserta statusnya di setiap tingkat dan buktinya.
+Mematikan komponen juga dapat melindungi dari bug di dalamnya yang belum diketahui publik. [COVERAGE.md](../COVERAGE.md) mencantumkan setiap CVE yang dicakup atau bisa dideteksi Hisn, beserta statusnya di setiap tingkat dan buktinya, serta CVE yang pernah dieksploitasi dalam serangan nyata tetapi tidak dicakupnya di iOS 16.5. `hisnctl audit --all` mencantumkan setiap CVE yang belum diperbaiki versi iOS Anda.
 
 CVE yang pernah dieksploitasi dalam serangan nyata dan diblokir atau di-patch oleh Hisn di versi yang didukung (**Laporan Kerentanan** di Pengaturan menampilkan CVE yang memengaruhi versi Anda):
 
@@ -78,10 +84,10 @@ CVE yang pernah dieksploitasi dalam serangan nyata dan diblokir atau di-patch ol
 
 | Tingkat | Perlindungan | Konsekuensi |
 |---|---|---|
-| 1 Seimbang | Semua patch. Kompiler JIT pengoptimal mati. Hanya format gambar umum (hingga iOS 17.1), dengan pemeriksaan untuk WebP, TIFF, dan DNG. Tanpa akses IOKit untuk halaman web. Tanpa XSLT | Perhitungan berat di halaman web 2 hingga 10 kali lebih lambat. Tanpa file PDF sebagai gambar di halaman web, tanpa pratinjau otomatis pass Dompet di iMessage |
-| 2 Ditingkatkan | WebGL, WebGPU, Web Audio, dan fitur web yang jarang dipakai mati. Tanpa pratinjau model 3D. Tanpa pemulihan cadangan dari komputer. AirDrop bertanya sebelum setiap file | Beberapa game 3D, peta, alat audio, dan unggahan folder di situs web tidak berfungsi, dan sebagian panggilan browser tidak memiliki enkripsi ujung ke ujung. Pemulihan harus diizinkan lebih dulu; pencadangan tetap berfungsi |
+| 1 Seimbang | Semua patch. Kompiler JIT pengoptimal mati. Hanya format gambar umum (hingga iOS 17.1), dengan pemeriksaan untuk WebP, TIFF, dan DNG. Tanpa akses IOKit untuk halaman web (iOS 16 dan lebih baru). Tanpa XSLT | Perhitungan berat di halaman web 2 hingga 10 kali lebih lambat. Tanpa file PDF sebagai gambar di halaman web (iOS 16 dan lebih baru), tanpa pratinjau otomatis pass Dompet, wajah jam, dan pesanan di iMessage. Beberapa halaman XML lama kehilangan gaya tampilannya (XSLT) |
+| 2 Ditingkatkan | WebGL, WebGPU, Web Audio, dan fitur web yang jarang dipakai mati. Tanpa pratinjau model 3D. Tanpa pemulihan cadangan dari komputer. AirDrop meminta persetujuan untuk setiap file | Beberapa game 3D, peta, alat audio, dan unggahan folder di situs web tidak berfungsi, dan sebagian panggilan browser tidak memiliki enkripsi ujung ke ujung. Pemulihan harus diizinkan lebih dulu; pencadangan tetap berfungsi |
 | 3 Kuat | JIT dan WebAssembly mati | Perhitungan berat 4 hingga 50 kali lebih lambat, dan beberapa app web tidak berfungsi |
-| 4 Maksimum | Mode Kuncitara Apple untuk halaman web (iOS 16 atau lebih baru). WebRTC mati. Tanpa Siri, Tampilan Hari Ini, atau Pencarian saat perangkat terkunci | Tanpa panggilan di browser, tanpa font web, tanpa penyimpanan offline, sebagian unggahan file tidak berfungsi. Sebagian situs modern terlihat tidak lengkap. Sebagian perhitungan hingga 100 kali lebih lambat |
+| 4 Maksimum | Mode Kuncitara Apple untuk halaman web (iOS 16 atau lebih baru). WebRTC mati. Tanpa Siri, Tampilan Hari Ini, atau Pencarian saat perangkat terkunci | Tanpa panggilan di browser, tanpa font web, tanpa penyimpanan offline, sebagian unggahan file tidak berfungsi. Rumus matematika tampil sebagai teks biasa, dan format video serta gambar yang kurang umum tidak dimuat. Sebagian situs modern terlihat tidak lengkap. Sebagian perhitungan hingga 100 kali lebih lambat |
 
 </details>
 
@@ -90,11 +96,12 @@ CVE yang pernah dieksploitasi dalam serangan nyata dan diblokir atau di-patch ol
 ## Batasan
 
 - Kerentanan di kernel, driver, dan sebagian besar layanan sistem tidak diperbaiki. Ini termasuk kerentanan yang [dipakai oleh Dopamine dan TrollStore](../DESIGN.md#vulnerabilities-used-by-dopamine-and-trollstore).
-- Penyerang yang sudah memiliki akses root atau kernel dapat mematikan Hisn.
+- Penyerang yang sudah menjalankan kode di luar sandbox app, atau sudah memiliki akses root atau kernel, dapat mematikan Hisn.
 - Tidak ada perlindungan dalam mode aman, atau setelah perangkat dimulai ulang sampai Anda melakukan jailbreak lagi.
 - BlastDoor, proses dalam sandbox yang mengurai pesan iMessage, tidak memuat tweak, sehingga Hisn tidak berjalan di sana.
 - Pemeriksaan gambar tidak berjalan di ekstensi app, misalnya ekstensi notifikasi dan berbagi milik WhatsApp, Telegram, dan Signal.
 - App yang masih memakai UIWebView atau membawa dekoder gambarnya sendiri tidak dicakup di bagian itu.
+- AirDrop: Hisn mem-patch bug sertifikat (CVE-2026-114015), tetapi tidak menambal metode kedua yang bisa dipakai pengirim tak dikenal, yang pada Desember 2026 belum ada perbaikannya dari Apple, dan Hisn tidak bisa membantu jika kunci AirDrop Anda sudah dicuri. Atur AirDrop ke Penerimaan Mati saat tidak Anda gunakan ([detail](../DESIGN.md#airdrop)).
 - CVE-2023-43000, yang dipakai Coruna di iOS 16.2 hingga 16.5.1, hanya dimitigasi, mulai tingkat 3.
 - Pemindaian hanya mencari jejak yang telah dipublikasikan. Hasil bersih tidak membuktikan bahwa perangkat tidak pernah disusupi.
 
@@ -102,10 +109,10 @@ Hisn diuji dengan file biasa dan file cacat, bukan dengan eksploit sungguhan. Se
 
 ## Laporan kompatibilitas
 
-Hisn memakai fungsi privat iOS yang berubah antarversi, sehingga laporan dari perangkat lain sangat diterima, terutama dari iPad, perangkat A8 hingga A11, serta iOS 15.0 hingga 15.3, 17, 18, dan 26 ([paling dicari](../VERSIONS.md#most-wanted-reports)).
+Hisn memakai fungsi privat iOS yang berubah antarversi, sehingga laporan dari perangkat lain sangat diharapkan, terutama dari iPad, perangkat A8 hingga A11, serta iOS 15.0 hingga 15.3, 17, 18, dan 26 ([paling dicari](../VERSIONS.md#most-wanted-reports)).
 
 1. Buka sebuah situs web di Safari dan buka Pesan, lalu buka **Pengaturan → Hisn → Bantu Tingkatkan Hisn**.
-2. Periksa teksnya. Isinya model perangkat, versi iOS, dan pengaturan Hisn, tetapi tidak ada app, akun, atau file. Tidak ada yang dikirim secara otomatis.
+2. Periksa teksnya. Isinya model dan prosesor perangkat Anda, versi iOS dan jailbreak, pengaturan Hisn, serta apa yang berfungsi di perangkat Anda, tetapi tidak ada nama app, akun, atau file. Tidak ada yang dikirim secara otomatis.
 3. Ketuk **Lanjutkan di GitHub**. Jika tidak punya akun GitHub, ketuk **Salin atau Bagikan** dan kirim teksnya ke [@yousef_dev921](https://x.com/yousef_dev921) di X.
 
 [Koreksi atau tambahkan CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Laporkan masalah](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
@@ -119,9 +126,9 @@ hisnctl verify            periksa apakah Hisn aktif di app yang berjalan
 hisnctl restart           tutup app yang ditangguhkan dan masih memakai pengaturan lama
 hisnctl report            laporan kompatibilitas untuk perangkat ini
 hisnctl audit             CVE diketahui yang tidak diperbaiki versi iOS ini
-hisnctl scan              cari jejak exploit kit yang dikenal (hanya baca)
+hisnctl scan              cari jejak exploit chain yang dikenal (hanya baca)
 hisnctl check FILE        periksa gambar WebP, TIFF, atau DNG atau font
-hisnctl harden --check    temukan izin file dan pengaturan SSH yang tidak aman
+hisnctl harden --check    temukan izin file tidak aman, kata sandi bawaan, pengaturan SSH berisiko, dan server debug
 hisnctl disable | enable  matikan atau aktifkan Hisn
 ```
 
@@ -140,7 +147,7 @@ make test
 
 ## Kredit
 
-Data CVE berasal dari buletin keamanan Apple, commit WebKit, daftar CISA KEV, dan laporan Google Threat Intelligence. Dekoder Brotli di `fixes/brotli` dibuat oleh Google. Hisn dan dekoder itu dirilis dengan lisensi MIT.
+Data CVE berasal dari buletin keamanan Apple, commit WebKit, daftar CISA KEV, serta laporan dari Google Threat Intelligence dan Kaspersky. Beberapa patch bersandar pada riset publik dari [Calif](https://calif.io/research/airdrop) (AirDrop dan rendering font), pembuat BoringSSLCertFix dan cve-2026-114015-fix (sertifikat TLS), Quarkslab (CVE-2025-24200), dan jaybird1291 (CVE-2025-43200); pemeriksaan log pematian mengikuti metode iShutdown dari Kaspersky. Dekoder Brotli di `fixes/brotli` dibuat oleh Google. Hisn dan dekoder itu dirilis dengan [lisensi MIT](../../LICENSE).
 
 <p align="center">Pengembang: <a href="https://x.com/yousef_dev921">@yousef_dev921</a></p>
 <p align="center"><sub>Dibuat dengan ❤️ di Arab Saudi</sub></p>
