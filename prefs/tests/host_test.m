@@ -553,7 +553,7 @@ static void testStrings(void) {
         NSString *k = [code substringWithRange:[r rangeAtIndex:1]];
         if (!en[k]) { failures++; printf("FAIL no string %s\n", k.UTF8String); }
     }
-    for (NSString *f in @[@"jit", @"features", @"extras", @"pdf", @"policy", @"iokit", @"xslt", @"types", @"hooks", @"msg", @"net.tls_leaf", @"lock.usb", @"shared", @"lockdown"]) CHECK(en[HisnTitleKeyForFailure(f) ?: @""]);
+    for (NSString *f in @[@"jit", @"features", @"extras", @"pdf", @"policy", @"iokit", @"xslt", @"types", @"hooks", @"msg", @"net.tls_leaf", @"lock.usb", @"shared", @"fonts", @"lockdown"]) CHECK(en[HisnTitleKeyForFailure(f) ?: @""]);
     for (NSString *k in en) { // unused strings; the ones that the code puts together are listed here
         if ([code containsString:[NSString stringWithFormat:@"@\"%@\"", k]]) continue;
         BOOL built = [k hasPrefix:@"imp."] || [k hasPrefix:@"area."];

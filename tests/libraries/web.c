@@ -28,14 +28,18 @@ static int sandbox_says, sandbox_asked, pdf_off;
 static int t_sandbox(const char *flag, audit_token_t t) { (void)t; CHECK(!strcmp(flag, "BlockIOKitInWebContentSandbox")); sandbox_asked++; return sandbox_says; }
 static void t_pdf(void) { pdf_off++; }
 static int t_types(CFArrayRef a) { (void)a; return -1; }
+static CFArrayRef t_fonts(CFDataRef d) { (void)d; return (CFArrayRef)kCFBooleanTrue; }   // CoreText: makes a font of the bytes
 #include "../../web/HisnWeb.c"
 
-static const answer all[] = {{"sandbox_enable_state_flag", (void *)t_sandbox}, {"CGEnterLockdownModeForPDF", (void *)t_pdf}, {"CGImageSourceSetAllowableTypes", (void *)t_types}, {0}},
-                    none[] = {{"sandbox_enable_state_flag", NULL}, {"CGEnterLockdownModeForPDF", NULL}, {"CGImageSourceSetAllowableTypes", NULL}, {0}};
+static const answer all[] = {{"sandbox_enable_state_flag", (void *)t_sandbox}, {"CGEnterLockdownModeForPDF", (void *)t_pdf}, {"CGImageSourceSetAllowableTypes", (void *)t_types}, {"CTFontManagerCreateFontDescriptorsFromData", (void *)t_fonts}, {0}},
+                    none[] = {{"sandbox_enable_state_flag", NULL}, {"CGEnterLockdownModeForPDF", NULL}, {"CGImageSourceSetAllowableTypes", NULL}, {"CTFontManagerCreateFontDescriptorsFromData", NULL}, {0}};
 static const char *const env[] = {"JSC_useJIT", "JSC_useWasm", "JSC_allowDoubleShape", "JSC_useDFGJIT", "JSC_useFTLJIT", "JSC_useOMGJIT", "JSC_webAssemblyBBQAirModeThreshold"};
 
+// the names of the web processes: the second kind is the one of Lockdown Mode
+#define PLAIN "com.apple.WebKit.WebContent"
+#define LOCKDOWN PLAIN ".CaptivePortal"
 static void start(double version, int level) {   // a new web process
-    ios = version; answers = all; hook_count = 0; hooks_fail_from = 99; sandbox_says = 1; sandbox_asked = pdf_off = copies = 0; off = off_at_copy = 0; have_symbols = true;
+    setprogname(PLAIN); ios = version; answers = all; hook_count = 0; hooks_fail_from = 99; sandbox_says = 1; sandbox_asked = pdf_off = copies = 0; off = off_at_copy = 0; have_symbols = true;
     hisn_policy_defaults(&given, level); given.from_file = true;
     off_count = 0; hooked = false; orig_settings = NULL; orig_globals = NULL; orig_page = NULL; memset(orig_xslt, 0, sizeof orig_xslt);
     strlcpy((char *)hisn_web_state, "HISNWEB1:", sizeof hisn_web_state);
@@ -48,6 +52,15 @@ static const char *said(void) {   // the state text without the time at its end
     CHECK(!strncmp(t, "HISNWEB1:", 9));
     if (us) *us = 0;
     return t + 9;
+}
+// the font maker after a start in the process `name`: what hisn_web_state says, or "" when it is left alone
+static const char *fonts(double version, int level, const char *name) {
+    start(version, level); setprogname(name); hisn_web_init();
+    CFArrayRef (*f)(CFDataRef) = (CFArrayRef (*)(CFDataRef))replaced((void *)t_fonts);
+    const char *s = said(), *at = strstr(s, ";fonts=");
+    CHECK(!f || !f(NULL));   // where it is taken over, no font comes out of any bytes
+    CHECK(!!f == (at && !strncmp(at, ";fonts=off", 10)));
+    return at ? (strncmp(at, ";fonts=off", 10) ? "UNAVAILABLE" : "off") : "";
 }
 static unsigned bits(int from, int to) { unsigned b = 0; for (int i = from; i <= to; i++) b |= 1u << i; return b; }
 static unsigned page(void) {   // WebKit copies its settings for a page, then for a worker: what is off in both
@@ -123,8 +136,22 @@ int main(void) {
     start(16.5, 1); sandbox_says = 0; hisn_web_init(); CHECK(sandbox_asked == 1 && strstr(said(), ";iokit=UNAVAILABLE;"));
     start(16.5, 1); sandbox_says = -1; hisn_web_init(); CHECK(strstr(said(), ";iokit=UNAVAILABLE;"));
     start(16.5, 1); answers = none; hisn_web_init(); CHECK(strstr(said(), ";pdf=UNAVAILABLE;iokit=UNAVAILABLE;"));
+    // Lockdown Mode's rule against web fonts does not reach the page of an SVG picture: on iOS 16 its web processes make no font at all
+    there = usual;
+    start(16.5, 4); setprogname(LOCKDOWN); hisn_web_init();
+    SAME(said(), "jit=off;features=ok;off=5;extras=9;shared=off;fonts=off;pdf=off;iokit=denied;xslt=off;types=1;hooks=7;policy=file");
+    SAME(fonts(16.0, 4, LOCKDOWN), "off");
+    SAME(fonts(16.5, 4, LOCKDOWN ".Service"), "off");
+    SAME(fonts(16.5, 4, PLAIN), "");                  // Safari's excluded sites, and everything below level 4
+    SAME(fonts(16.5, 3, LOCKDOWN), "");               // the user's own Lockdown Mode: Hisn claims nothing about it
+    SAME(fonts(15.8, 4, LOCKDOWN), "");               // no Lockdown Mode there
+    SAME(fonts(17.0, 4, LOCKDOWN), "");               // later versions do not expect this failure: nothing is taken over or claimed
+    SAME(fonts(18.0, 4, LOCKDOWN), "");
+    SAME(fonts(26.0, 4, LOCKDOWN), "");
+    start(16.5, 4); setprogname(LOCKDOWN); answers = none; hisn_web_init(); CHECK(strstr(said(), ";shared=off;fonts=UNAVAILABLE;"));
+    start(16.5, 4); setprogname(LOCKDOWN); hooks_fail_from = 0; hisn_web_init(); CHECK(strstr(said(), ";fonts=UNAVAILABLE;"));
     // the longest text fits, with the time at its end
     there = usual; there.fn[HISN_SYM_UPDATE_SETTINGS] = NULL;
-    start(16.5, 4); answers = none; hooks_fail_from = 0; hisn_web_init(); CHECK(strstr((const char *)hisn_web_state, ";policy=file;us=") && strlen((const char *)hisn_web_state) + 20 < sizeof hisn_web_state);
+    start(16.5, 4); setprogname(LOCKDOWN); answers = none; hooks_fail_from = 0; hisn_web_init(); CHECK(strstr((const char *)hisn_web_state, ";fonts=UNAVAILABLE;") && strstr((const char *)hisn_web_state, ";policy=file;us=") && strlen((const char *)hisn_web_state) + 20 < sizeof hisn_web_state);
     return finish("web process");
 }

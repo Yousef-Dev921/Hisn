@@ -43,7 +43,7 @@ An app that is already open keeps the settings it started with. `hisnctl restart
 | `web.extras` | 1 = available: link pings, speech input, BroadcastChannel, suggestion lists, folder upload, OffscreenCanvas, AR previews, encoded transforms of WebRTC | 1 | 0 | 0 | 0 |
 | `web.webrtc`, `web.mathml` | 1 = available | 1 | 1 | 1 | 0 |
 | `web.sandbox` | 1 = WebKit's own sandbox switch that denies IOKit to web pages (iOS 16; later versions always deny it, iOS 15 has no such switch) | 1 | 1 | 1 | 1 |
-| `web.native_lockdown` | 1 = Apple's Lockdown Mode for web pages (iOS 16 and later), and no shared workers | 0 | 0 | 0 | 1 |
+| `web.native_lockdown` | 1 = Apple's Lockdown Mode for web pages (iOS 16 and later), no shared workers, and on iOS 16 no web font inside SVG pictures either | 0 | 0 | 0 | 1 |
 | `media.types` | 1 = common image formats only (up to iOS 17.1; later versions only have WebKit's own list), no PDF images in web pages (iOS 16 and later) | 1 | 1 | 1 | 1 |
 | `media.verify` | 1 = check the structure of WebP, TIFF and DNG files before iOS decodes them | 1 | 1 | 1 | 1 |
 | `msg.rare_previews` | 1 = iMessage previews passes, watch faces and orders automatically | 0 | 0 | 0 | 0 |

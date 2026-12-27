@@ -9,6 +9,7 @@
 //     enforces it, so code running in WebContent cannot turn it off again. From iOS 17 on, IOKit is always denied.
 //  5. Images on web pages go through the same allow-list and validators as in HisnMedia, and from iOS 16 on PDF files
 //     used as images are not decoded.
+//  6. On iOS 16 the web processes of Lockdown Mode make no web font, so that a font inside an SVG picture cannot load.
 #include "../shared/hisn_policy.h"
 #include "../shared/hisn_symcache.h"
 #include "../shared/hisn_imageio.h"
@@ -89,6 +90,20 @@ static const char *deny_pdf(void) {
     return enter ? "off" : "UNAVAILABLE";
 }
 
+// Lockdown Mode's rule against downloaded fonts is a setting of the page. An SVG picture is laid out on a page of its own,
+// which WebKit makes with default settings and hands the rule on to only from version 624. So on iOS 16, in the web
+// processes of Lockdown Mode, CoreText makes no font from bytes: WebKit takes that like a font that cannot be read.
+// Not from iOS 17 on: WebKit reads the font there before it asks CoreText and does not expect this answer.
+static CFArrayRef no_fonts(CFDataRef data) { (void)data; return NULL; }
+static void deny_fonts(void) {
+    if (__builtin_available(iOS 17.0, *)) return;
+    if (__builtin_available(iOS 16.0, *)) {} else return;   // no Lockdown Mode before
+    if (!strstr(getprogname(), ".CaptivePortal")) return;   // the name WebKit gives the processes of Lockdown Mode
+    void *f = dlsym(RTLD_DEFAULT, "CTFontManagerCreateFontDescriptorsFromData"), *orig = NULL;
+    if (f) MSHookFunction(f, (void *)no_fonts, &orig);
+    note(orig ? ";fonts=off" : ";fonts=UNAVAILABLE");
+}
+
 // Returns whether everything in the policy could be applied; `extras` tells how many of the small features were found
 // and `shared` whether shared workers were (only looked for with Lockdown Mode).
 static bool disable_features(const hisn_policy *p, int *extras, bool *shared) {
@@ -158,6 +173,7 @@ __attribute__((constructor)) static void hisn_web_init(void) {
     snprintf(b, sizeof b, "features=%s;off=%d;extras=%d", ok ? "ok" : "UNAVAILABLE", hooked ? off_count - extras - shared : 0, hooked ? extras : 0);
     note(b);
     if (p.web_native_lockdown) note(shared && hooked ? ";shared=off" : ";shared=UNAVAILABLE");
+    if (p.web_native_lockdown) deny_fonts();
     if (p.media_types) { note(";pdf="); note(deny_pdf()); }
     if (p.web_sandbox) { note(";iokit="); note(deny_iokit()); }
     if (!p.web_xslt) note(disable_xslt() ? ";xslt=off" : ";xslt=UNAVAILABLE");

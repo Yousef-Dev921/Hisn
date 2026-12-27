@@ -99,7 +99,7 @@ static Loaded look(task_t task, NSString *own) {
 }
 
 static NSString *problemNames(NSArray *problems) {
-    NSDictionary *names = @{@"policy": @"reading the policy file", @"features": @"turning web features off", @"extras": @"turning rarely used web features off", @"shared": @"turning shared workers off", @"pdf": @"the block of PDF images",
+    NSDictionary *names = @{@"policy": @"reading the policy file", @"features": @"turning web features off", @"extras": @"turning rarely used web features off", @"shared": @"turning shared workers off", @"fonts": @"the block on web fonts", @"pdf": @"the block of PDF images",
                             @"iokit": @"the IOKit block", @"xslt": @"the XSLT block", @"types": @"the image allow-list", @"hooks": @"the image checks", @"msg": @"the checks of iMessage previews", @"lockdown": @"Lockdown Mode for web pages"};
     NSMutableArray *out = [NSMutableArray array];
     for (NSString *p in problems) [out addObject:names[p] ?: p];

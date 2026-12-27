@@ -306,6 +306,7 @@ NSArray<NSString *> *HStateFailures(NSDictionary *p, NSString *state, BOOL web) 
     if (web && ![v[@"features"] isEqual:@"ok"]) [out addObject:@"features"];
     else if (web && is(p, @"web.extras", @"0") && v[@"extras"] && ![v[@"extras"] integerValue]) [out addObject:@"extras"];
     if (web && [v[@"shared"] isEqual:@"UNAVAILABLE"]) [out addObject:@"shared"];
+    if (web && [v[@"fonts"] isEqual:@"UNAVAILABLE"]) [out addObject:@"fonts"];
     if (web && [v[@"pdf"] isEqual:@"UNAVAILABLE"]) [out addObject:@"pdf"];
     if (web && is(p, @"web.sandbox", @"1") && ![@[@"denied", @"system", @"none"] containsObject:v[@"iokit"] ?: @""]) [out addObject:@"iokit"];
     if (web && is(p, @"web.xslt", @"0") && ![v[@"xslt"] isEqual:@"off"]) [out addObject:@"xslt"];
