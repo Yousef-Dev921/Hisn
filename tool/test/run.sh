@@ -174,6 +174,7 @@ h check "$T/plain" "$T/bad.ttf"; ok "check: bad font rejected" '[ $rc = 3 ] && g
 h check "$T/plain.link"; ok "check: link refused" '[ $rc = 1 ]'
 h check "$T/none"; ok "check: missing file" '[ $rc = 1 ]'
 h check; ok "check: usage" '[ $rc = 2 ]'
+e="$T/$(printf 'x\033[2Jy')"; cp "$T/plain" "$e"; h check "$e"; ok "check: no escape byte from a file name" '[ $rc = 0 ] && grep -qF "x?[2Jy: " "$T/out" && ! grep -q "$(printf "\033")" "$T/out"'
 }
 
 p_policy() {
@@ -402,6 +403,8 @@ end; sleep 0.2; run "$W" "$L/HisnWeb.dylib"; run "$T/imagent" "$T/sent/HisnFix.d
 run "$T/imagent" "$J/basebin/systemhook.dylib"; sleep 1; hj verify; ok "verify: tweaks are kept out of the only process with the bug" '[ $rc = 3 ] && fixed "[1, 0, 1]" 1 "[]"'
 h verify; ok "verify: says so" 'grep -q "msg.resend.*active in 1, NOT active in 1 that" "$T/out"'
 end; run "$T/closed/com.apple.WebKit.WebContent"; p=$!; sleep 1; hj verify; ok "verify: a web page that cannot be inspected is not a success" '[ $rc = 3 ] && r $p result "\"unknown\"" && js "$T/out" "d[\"problems\"] == 1"'
+lib "$T/esc/HisnWeb.dylib" "HISNWEB1:$(printf '\033[2J')$web2"   # a process can write anything into its own text
+end; run "$W" "$T/esc/HisnWeb.dylib"; p=$!; sleep 1; h verify; ok "verify: no escape byte from another process" 'grep -q "pid $p" "$T/out" && ! grep -q "$(printf "\033")" "$T/out"'
 end
 }
 

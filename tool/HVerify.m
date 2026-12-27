@@ -34,7 +34,9 @@ static NSString *stateIn(task_t task, uint64_t load, const char *magic) {
                         if (p) {
                             size_t left = d.length - (size_t)(p - (const char *)d.bytes) - mlen;
                             p += mlen;
-                            return [[NSString alloc] initWithBytes:p length:strnlen(p, MIN(left, (size_t)STATE_LEN)) encoding:NSASCIIStringEncoding];
+                            size_t len = strnlen(p, MIN(left, (size_t)STATE_LEN));
+                            for (size_t k = 0; k < len; k++) if (p[k] < 0x20 || p[k] > 0x7e) return nil; // another process wrote it, and a root terminal shows it
+                            return [[NSString alloc] initWithBytes:p length:len encoding:NSASCIIStringEncoding];
                         }
                     }
                 }

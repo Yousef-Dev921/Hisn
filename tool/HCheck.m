@@ -18,7 +18,9 @@ int HCmdCheck(BOOL json, NSArray<NSString *> *files) {
         else if (image || font) { verdict = @"no_match"; text = @"no known malicious structure found"; }
         else { verdict = @"not_inspected"; text = @"this file type is not inspected"; }
         [rows addObject:@{@"file": f, @"verdict": verdict, @"text": text}];
-        if (!json) HOut(@"%@: %@", f, text);
+        NSString *line = d ? [NSString stringWithFormat:@"%@: %@", f, text] : text; // an error of HReadFile names the file itself
+        // a file name can come from whoever sent the file, and it must not steer the terminal
+        if (!json) HOut(@"%@", [[line componentsSeparatedByCharactersInSet:NSCharacterSet.controlCharacterSet] componentsJoinedByString:@"?"]);
     }
     if (json) HPrintJSON(@{@"files": rows});
     return rejected ? H_FINDINGS : unreadable ? H_FAIL : H_OK;

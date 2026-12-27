@@ -279,7 +279,7 @@ static NSArray *accessRisks(void) {
     for (NSNumber *pid in [procs.allKeys sortedArrayUsingSelector:@selector(compare:)]) {
         NSString *n = [procs[pid] lastPathComponent];
         if ([n hasPrefix:@"frida-server"] || [n hasPrefix:@"debugserver"])
-            [r addObject:@{@"id": @"debug_server", @"detail": [NSString stringWithFormat:@"%@ is running (pid %@). Stop it when you are not debugging; it can give control of other processes.", n, pid]}];
+            [r addObject:@{@"id": @"debug_server", @"detail": [NSString stringWithFormat:@"%@ is running (pid %@). Stop it when you are not debugging; it can give control of other processes.", HPlain(n), pid]}];
     }
     return r;
 }
