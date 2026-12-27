@@ -7,7 +7,10 @@ static void choose(HisnPage *page, NSInteger level) {
     if (level == store.level && !changed) return;
     if (!changed) { [page saved:[store setLevel:level]]; return; }
     __weak HisnPage *weakPage = page;
-    [page alert:HisnL(@"CLEAR_TITLE") body:[NSString stringWithFormat:HisnL(@"CLEAR_BODY"), HisnNumber((NSInteger)changed)] action:HisnL(@"CHANGE_LEVEL")
+    BOOL same = level == store.level; // then only the own changes are replaced, the same as Reset on the Advanced page
+    NSString *body = same ? [NSString stringWithFormat:HisnL(@"COUNT_ITEM"), HisnL(@"ADV_CHANGED"), HisnNumber((NSInteger)changed)]
+                          : [NSString stringWithFormat:HisnL(@"CLEAR_BODY"), HisnNumber((NSInteger)changed)];
+    [page alert:HisnL(same ? @"RESET" : @"CLEAR_TITLE") body:body action:HisnL(same ? @"RESET" : @"CHANGE_LEVEL")
         handler:^{ [weakPage saved:[store setLevel:level]]; }];
 }
 
@@ -116,7 +119,7 @@ static NSString *lines(NSString *first, NSString *format) {
     BOOL fixes = NO;
     for (NSString *k in HisnFixKeys()) fixes |= HisnFixNeeded(k, m.version) && [HLevelDefaults(1)[k] isEqual:@"1"]; // not on a version that has all of them from Apple
     NSString *below = level > 1 ? HisnLevelName(level - 1) : nil, *number = [NSString stringWithFormat:@"LV%ld_", (long)level];
-    HisnRow *gains = [HisnRow title:without(level) ? [@[HisnL(@"LV4_GAIN_OLD"), HisnL(@"LV4_GAIN_2")] componentsJoinedByString:@"\n"] : lines(below ? [NSString stringWithFormat:HisnL(@"LV_GAIN_BELOW"), below] : fixes ? HisnL(@"LV_GAIN_FIXES") : nil, [number stringByAppendingString:@"GAIN_"]) sub:nil value:nil];
+    HisnRow *gains = [HisnRow title:without(level) ? [@[[NSString stringWithFormat:HisnL(@"LV_GAIN_BELOW"), below], HisnL(@"LV4_GAIN_OLD"), HisnL(@"LV4_GAIN_2")] componentsJoinedByString:@"\n"] : lines(below ? [NSString stringWithFormat:HisnL(@"LV_GAIN_BELOW"), below] : fixes ? HisnL(@"LV_GAIN_FIXES") : nil, [number stringByAppendingString:@"GAIN_"]) sub:nil value:nil];
     gains.bullet = @"plus.circle.fill"; gains.color = UIColor.systemGreenColor;
     NSString *first = below ? [NSString stringWithFormat:HisnL(@"LV_COST_BELOW"), below] : nil, *lost = lines(first, [number stringByAppendingString:@"COST_"]);
     if (without(level)) lost = [@[first, HisnL(@"LV4_COST_1"), HisnL(@"LV4_COST_OLD"), HisnL(@"LV4_COST_6")] componentsJoinedByString:@"\n"];
