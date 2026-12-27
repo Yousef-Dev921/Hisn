@@ -93,6 +93,7 @@ Gerçek saldırılarda kullanılan ve Hisn'in desteklenen sürümlerde engelledi
 - Zaten root veya çekirdek erişimi olan bir saldırgan Hisn'i kapatabilir.
 - Güvenli modda veya yeniden başlatmadan sonra siz tekrar jailbreak yapana kadar koruma yoktur.
 - iMessage mesajlarını ayrıştıran, korumalı alanda çalışan BlastDoor işlemi tweak yüklemez; bu yüzden Hisn orada çalışmaz.
+- Görüntü denetimleri, WhatsApp, Telegram ve Signal'in bildirim ve paylaşma uzantıları gibi uygulama uzantılarında çalışmaz.
 - Hâlâ UIWebView kullanan veya kendi görüntü çözücülerini getiren uygulamalar bu bölümlerde kapsanmaz.
 - Coruna'nın iOS 16.2 ile 16.5.1 arasında kullandığı CVE-2023-43000'in istismarı yalnızca zorlaştırılır, o da 3. düzeyden itibaren.
 - Tarama yalnızca yayımlanmış izleri arar. Temiz bir sonuç, bir aygıtın hiç ele geçirilmediğini kanıtlamaz.

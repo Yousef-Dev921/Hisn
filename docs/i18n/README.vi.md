@@ -93,6 +93,7 @@ Các CVE đã bị khai thác trong thực tế mà Hisn chặn hoặc vá trên
 - Kẻ tấn công đã có quyền root hoặc quyền truy cập kernel có thể tắt Hisn.
 - Không có bảo vệ trong chế độ an toàn, hoặc sau khi khởi động lại cho đến khi bạn jailbreak lại.
 - BlastDoor, tiến trình trong sandbox phân tích tin nhắn iMessage, không nạp tweak nên Hisn không chạy ở đó.
+- Việc kiểm tra hình ảnh không chạy trong tiện ích mở rộng của ứng dụng, chẳng hạn tiện ích thông báo và chia sẻ của WhatsApp, Telegram và Signal.
 - Các ứng dụng vẫn dùng UIWebView hoặc mang theo bộ giải mã hình ảnh riêng không được bảo vệ ở những phần đó.
 - CVE-2023-43000, được Coruna dùng trên iOS 16.2 đến 16.5.1, chỉ được giảm thiểu, từ mức 3.
 - Tính năng quét chỉ tìm các dấu vết đã công bố. Kết quả sạch không chứng minh rằng thiết bị chưa từng bị xâm nhập.

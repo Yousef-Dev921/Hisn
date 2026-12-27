@@ -93,6 +93,7 @@ Aktiv ausgenutzte CVEs, die Hisn auf unterstützten Versionen blockiert oder pat
 - Ein Angreifer, der bereits root- oder Kernel-Zugriff hat, kann Hisn ausschalten.
 - Im abgesicherten Modus und nach einem Neustart bis zum erneuten Jailbreak besteht kein Schutz.
 - BlastDoor, der Prozess mit Sandbox, der iMessages verarbeitet, lädt keine Tweaks. Hisn läuft dort also nicht.
+- Die Bildprüfungen laufen nicht in App-Erweiterungen, etwa in den Mitteilungs- und Teilen-Erweiterungen von WhatsApp, Telegram und Signal.
 - Apps, die noch UIWebView verwenden oder eigene Bilddecoder mitbringen, sind in diesen Teilen nicht abgedeckt.
 - CVE-2023-43000, von Coruna unter iOS 16.2 bis 16.5.1 genutzt, ist nur mitigiert, und zwar ab Stufe 3.
 - Der Scan sucht nur nach veröffentlichten Spuren. Ein Ergebnis ohne Funde beweist nicht, dass ein Gerät nie kompromittiert wurde.

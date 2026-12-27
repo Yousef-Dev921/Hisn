@@ -93,6 +93,7 @@ CVE yang pernah dieksploitasi dalam serangan nyata dan diblokir atau di-patch ol
 - Penyerang yang sudah memiliki akses root atau kernel dapat mematikan Hisn.
 - Tidak ada perlindungan dalam mode aman, atau setelah perangkat dimulai ulang sampai Anda melakukan jailbreak lagi.
 - BlastDoor, proses dalam sandbox yang mengurai pesan iMessage, tidak memuat tweak, sehingga Hisn tidak berjalan di sana.
+- Pemeriksaan gambar tidak berjalan di ekstensi app, misalnya ekstensi notifikasi dan berbagi milik WhatsApp, Telegram, dan Signal.
 - App yang masih memakai UIWebView atau membawa dekoder gambarnya sendiri tidak dicakup di bagian itu.
 - CVE-2023-43000, yang dipakai Coruna di iOS 16.2 hingga 16.5.1, hanya dimitigasi, mulai tingkat 3.
 - Pemindaian hanya mencari jejak yang telah dipublikasikan. Hasil bersih tidak membuktikan bahwa perangkat tidak pernah disusupi.
