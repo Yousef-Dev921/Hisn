@@ -92,19 +92,19 @@ From level 1. Tested on the iPhone: An unreadable first certificate is rejected;
 
 ### Patch: Brotli decompression
 
-From level 1. Tested on the iPhone: Google's fixed decoder is active in apps and web pages; downloads are identical with and without it.
+From level 1. Tested on the iPhone: Google's fixed decoder is active in apps, for streamed data, and in web pages; downloads are identical with and without it.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2026-111497](https://nvd.nist.gov/vuln/detail/CVE-2026-111497) | brotli | Memory corruption | 26.7.3, 27.2.1 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
+| ⚠️ [CVE-2026-111497](https://nvd.nist.gov/vuln/detail/CVE-2026-111497) | brotli | Memory corruption | 26.7.3, 27.2.1 | Mitigated | Mitigated | Mitigated | Mitigated | Patch active |
 
 ### Patch: font rendering
 
-From level 1. Tested on the iPhone: The check is active; 16 texts in four fonts and four sizes are identical with and without it.
+From level 1. Tested on the iPhone: The check is active; 16 texts in four fonts and four sizes are identical with and without it. Hisn does not run in WebKit's GPU process, which likely draws the text of web pages.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2026-86950](https://nvd.nist.gov/vuln/detail/CVE-2026-86950) | CoreGraphics | Code execution | 18.7.11, 26.7.1 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
+| ⚠️ [CVE-2026-86950](https://nvd.nist.gov/vuln/detail/CVE-2026-86950) | CoreGraphics | Code execution | 18.7.11, 26.7.1 | Mitigated | Mitigated | Mitigated | Mitigated | Patch active |
 
 ### Patch: WebKit animations (up to iOS 16.4)
 
@@ -128,7 +128,7 @@ From level 1. Tested on the iPhone: The patch is active, and 15 drawings are ide
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| [CVE-2024-23214](https://nvd.nist.gov/vuln/detail/CVE-2024-23214) | WebKit | Code execution | 16.7.5, 17.3 | Blocked | Blocked | Blocked | Blocked | Feature off |
+| [CVE-2024-23214](https://nvd.nist.gov/vuln/detail/CVE-2024-23214) | WebKit | Code execution | 16.7.5, 17.3 | Blocked | Blocked | Blocked | Blocked | Patch active |
 
 ### Patch: backup databases
 
@@ -136,7 +136,7 @@ From level 1. Tested on the iPhone: Active in the iOS backup service. In a test 
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2026-145459](https://nvd.nist.gov/vuln/detail/CVE-2026-145459) | MobileBackup | Code execution | 27.3.1 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
+| ⚠️ [CVE-2026-145459](https://nvd.nist.gov/vuln/detail/CVE-2026-145459) | MobileBackup | Code execution | 27.3.1 | Mitigated | Mitigated | Mitigated | Mitigated | Patch active |
 
 ### Patch: iMessage resend
 
@@ -144,7 +144,7 @@ From level 1. Tested on the iPhone: The check is active in `imagent`; its logic 
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2025-43200](https://nvd.nist.gov/vuln/detail/CVE-2025-43200) | Messages | Other | 15.8.4, 16.7.11, 17.7.5, 18.3.1 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
+| ⚠️ [CVE-2025-43200](https://nvd.nist.gov/vuln/detail/CVE-2025-43200) | Messages | Other | 15.8.4, 16.7.11, 17.7.5, 18.3.1 | Mitigated | Mitigated | Mitigated | Mitigated | Patch active |
 
 ### Patch: USB Restricted Mode
 
@@ -152,7 +152,7 @@ From level 1. Tested on the iPhone: The check is active in `profiled`, and other
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2025-24200](https://nvd.nist.gov/vuln/detail/CVE-2025-24200) | Accessibility | Lock screen / physical access | 15.8.4, 16.7.11, 17.7.5, 18.3.1 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
+| ⚠️ [CVE-2025-24200](https://nvd.nist.gov/vuln/detail/CVE-2025-24200) | Accessibility | Lock screen / physical access | 15.8.4, 16.7.11, 17.7.5, 18.3.1 | Mitigated | Mitigated | Mitigated | Mitigated | Patch active |
 
 ### Optimizing JIT compilers off (DFG and FTL for JavaScript, OMG for WebAssembly)
 
@@ -371,7 +371,7 @@ From level 1. Tested on the iPhone: Files with malformed tables are rejected; 16
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2023-41064](https://nvd.nist.gov/vuln/detail/CVE-2023-41064) | ImageIO (BLASTPASS) | Code execution | 15.7.9, 16.6.1 | Mitigated | Mitigated | Mitigated | Mitigated | Tested |
+| ⚠️ [CVE-2023-41064](https://nvd.nist.gov/vuln/detail/CVE-2023-41064) | ImageIO (BLASTPASS) | Code execution | 15.7.9, 16.6.1 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
 
 ### DNG structure check
 
@@ -379,7 +379,7 @@ From level 1. Tested on the iPhone: A file with the mismatch gets no preview in 
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2025-43300](https://nvd.nist.gov/vuln/detail/CVE-2025-43300) | ImageIO | Memory corruption | 15.8.5, 16.7.12, 17.7.10, 18.6.2 | Mitigated | Mitigated | Mitigated | Mitigated | Tested |
+| ⚠️ [CVE-2025-43300](https://nvd.nist.gov/vuln/detail/CVE-2025-43300) | ImageIO | Memory corruption | 15.8.5, 16.7.12, 17.7.10, 18.6.2 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
 
 ### No automatic previews of passes in iMessage
 

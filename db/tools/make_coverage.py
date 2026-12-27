@@ -36,8 +36,8 @@ PAGES = (("CVE list", "COVERAGE.md"), ("Supported versions", "VERSIONS.md"), ("D
 # id: (heading, first level, what was tested on the iPhone 14 with iOS 16.5)
 MITIGATIONS = collections.OrderedDict([
     ("NET_TLS_LEAF", ("Patch: TLS certificates", 1, "An unreadable first certificate is rejected; ten HTTPS sites work as before")),
-    ("NET_BROTLI", ("Patch: Brotli decompression", 1, "Google's fixed decoder is active in apps and web pages; downloads are identical with and without it")),
-    ("TEXT_GLYPHS", ("Patch: font rendering", 1, "The check is active; 16 texts in four fonts and four sizes are identical with and without it")),
+    ("NET_BROTLI", ("Patch: Brotli decompression", 1, "Google's fixed decoder is active in apps, for streamed data, and in web pages; downloads are identical with and without it")),
+    ("TEXT_GLYPHS", ("Patch: font rendering", 1, "The check is active; 16 texts in four fonts and four sizes are identical with and without it. Hisn does not run in WebKit's GPU process, which likely draws the text of web pages")),
     ("WEB_ANIMATION", ("Patch: WebKit animations (up to iOS 16.4)", 1, "iOS 16.5 has Apple's fix, so a test build of the patch treated the iPhone as iOS 16.4: it was active, and 21 ordinary uses of animations gave the same results with and without it")),
     ("WEB_HISTORY", ("Patch: WebKit history (iOS 15.0 to 15.3)", 1, "Not tested on a device, because iOS 16.5 no longer has the vulnerable function. Its logic was tested on a Mac")),
     ("WEB_COLOR", ("Patch: WebGL color space (iOS 16.4 to 17.2)", 1, "The patch is active, and 15 drawings are identical with and without it. Two of them change the color space, which the patch caught every time")),
@@ -114,7 +114,7 @@ def fixed(c):
 
 
 # The bug itself or a file with exactly its malformed structure was tested on the iPhone.
-TESTED_CVES = {"CVE-2026-114015", "CVE-2023-4863", "CVE-2023-41064", "CVE-2025-43300"}
+TESTED_CVES = {"CVE-2026-114015", "CVE-2023-4863"}
 
 
 def only_jit(c):
@@ -132,7 +132,8 @@ def proof(c, fix_known):
     if best(c) in ("detect", "general"):
         return ""
     here = b.affected(c, TESTED) in ("open", "presumed-open")
-    return "Patch active" if here and "repaired" in c["s"].values() else "Feature off" if here and best(c) == "blocked" else "Source" if c["id"] in fix_known else "Advisory"
+    patched = any(m in MITIGATIONS and MITIGATIONS[m][0].startswith("Patch:") for m in c["m"])
+    return "Patch active" if here and patched else "Feature off" if here and best(c) == "blocked" else "Source" if c["id"] in fix_known else "Advisory"
 
 
 _covered = {}
