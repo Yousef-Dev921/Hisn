@@ -18,8 +18,9 @@ sed -i '' "s#/var/jb/#$J/#g; s#\"/var/jb\"#\"$J\"#g; s#/var/mobile/#$T/m/#g" "$T
 sed -i '' "s#@\"/var/containers/Shared/.*#@\"$T/dev\"#; s#@\"/private/var/protected/.*/#@\"$T/dev/#; s#@\"/private/var/db/diagnostics/#@\"$T/dev/#" "$T/tool/HDevice.m"
 sed -i '' "s#@\"/private/var/tmp\", @\"/tmp\"#@\"$T/tmp\"#; s#HPathInside(path, @\"/private/var\")#HPathInside(path, @\"$T/run\")#; s#@\"/System\", @\"/usr\"#@\"$T/sys\", @\"/System\", @\"/usr\"#" "$T/tool/HScan.m"; mkdir "$T/caches" "$T/run" "$T/sys"; sed -i '' "s#@\"/private$T/m/Library/Caches\"#@\"$T/caches\"#" "$T/tool/HScan.m"
 sed -i '' 's#sysctlString("kern.osproductversion")#(getenv("HISN_OS") ? @(getenv("HISN_OS")) : sysctlString("kern.osproductversion"))#' "$T/tool/HUtil.m"
-# not the processes of other parts, which run at the same time
-sed -i '' "s#^        if (p) out\[#        if (p \&\& (![p hasPrefix:@\"$(dirname "$(dirname "$T")")/\"] || [p hasPrefix:@\"$T/\"])) out[#" "$T/tool/HUtil.m"; grep -q 'if (p && ' "$T/tool/HUtil.m"
+# only the processes that this part starts: the Mac's own (the web pages of an open Safari, a debug server) and those of the
+# other parts, which run at the same time, would be counted
+sed -i '' "s#^        if (p) out\[#        if (p \&\& [p hasPrefix:@\"$T/\"]) out[#" "$T/tool/HUtil.m"; grep -q 'if (p && ' "$T/tool/HUtil.m"
 python3 -I - "$T" <<'P'
 import re, sys
 T = sys.argv[1]; f = T + '/tool/HPolicy.m'; s = open(f).read()
@@ -337,6 +338,7 @@ lib "$T/three/HisnWeb.dylib" "HISNWEB1:$(echo "$web2" | sed 's/off=3;extras=8/of
 lib "$T/unshared/HisnWeb.dylib" "HISNWEB1:$(echo "$web2" | sed 's/off=3;extras=8/off=5;extras=8;shared=UNAVAILABLE/')"
 W="$T/com.apple.WebKit.WebContent"; cp "$T/p" "$W"; cp "$T/p" "$T/IMTranscoderAgent"
 for n in tlsyes tlswait tlsfail tlsoff tlsnone tlsasleep; do cp "$T/p" "$T/$n"; done
+cp "$T/closed/com.apple.WebKit.WebContent" "$T/closed/service"
 all=''; run() { "$@" & p=$!; all="$all $p"; }
 run "$W" "$L/HisnWeb.dylib"; good=$p
 run "$W" "$L/HisnWeb.dylib" rwx; rwx=$p
@@ -349,7 +351,7 @@ run "$W" "$J/basebin/systemhook.dylib"; sleepy=$p
 run "$W" "$J/basebin/systemhook.dylib" "$L/HisnFix.dylib"; none=$p
 run "$T/IMTranscoderAgent" "$L/HisnMedia.dylib"; msg=$p
 run "$T/tlsyes" "$L/HisnFix.dylib" "$TLS"; run "$T/tlswait" "$T/wait/HisnFix.dylib"; run "$T/tlsfail" "$T/fail/HisnFix.dylib" "$TLS"; run "$T/tlsoff" "$T/off/HisnFix.dylib" "$TLS"
-run "$T/tlsnone" "$TLS"; run "$T/tlsasleep" "$TLS" "$J/basebin/systemhook.dylib"
+run "$T/tlsnone" "$TLS"; run "$T/tlsasleep" "$TLS" "$J/basebin/systemhook.dylib"; run "$T/closed/service"   # cannot be inspected
 old() { touch -t 202001010000 "$E/policy.conf"; }
 r() { js "$T/out" "[p for p in d[\"processes\"] if p[\"pid\"] == $1][0][\"$2\"] == $3"; }   # field of one process
 sleep 2; h level 3; old; hj verify
@@ -361,7 +363,7 @@ ok "verify: policy not readable by the process" 'r $def result "\"partial\"" && 
 ok "verify: prepared in advance" 'r $sleepy result "\"not_started\""'
 ok "verify: other tweaks loaded, Hisn not" 'r $none result "\"not_loaded\""'
 ok "verify: iMessage service" 'r $msg result "\"active\"" && r $msg kind "\"app\""'
-ok "verify: counts" '[ $rc = 3 ] && js "$T/out" "d[\"checked\"] == 9 and d[\"problems\"] == 7 and d[\"applied\"] and d[\"fix_unreadable\"] > 0 and not d[\"kill_switch\"]"'
+ok "verify: counts" '[ $rc = 3 ] && js "$T/out" "d[\"checked\"] == 9 and d[\"problems\"] == 7 and d[\"applied\"] and d[\"fix_unreadable\"] == 1 and not d[\"kill_switch\"]"'
 cat >"$T/fix.py" <<'P'
 import json, sys
 d = json.load(open(sys.argv[1])); f = {x["key"]: x for x in d["fixes"]}; t = f["net.tls_leaf"]; g = f["text.glyphs"]; no = set(d["fix_not_covered"])
