@@ -96,6 +96,19 @@ assert "presumed open" in db["note"], "NOTE in build_db.py must say that an earl
 
 # fixes/ in the library and in the database: same CVE, same first fixed versions, same first level
 import make_coverage as cov  # noqa: E402
+
+# the About page names the supported versions, one range before iOS 26 and one from it on
+spans = []
+for lo, hi, _ in cov.SUPPORTED:
+    if spans and lo.split(".")[0] == spans[-1][1].split(".")[0]:
+        spans[-1][1] = hi
+    else:
+        spans.append([lo, hi])
+header = open(os.path.join(b.DB, "..", "prefs", "HisnLogic.h"), encoding="utf8").read()
+assert len(spans) == 2, "the About page shows two ranges; prefs/HisnLogic.h and prefs/HisnAboutController.m have to follow make_coverage.SUPPORTED"
+for name, (lo, hi) in zip(("HISN_IOS_BEFORE_26", "HISN_IOS_26"), spans):
+    assert '#define %s @"%s–%s"' % (name, lo, hi) in header, "prefs/HisnLogic.h: %s must be %s–%s, as in make_coverage.SUPPORTED" % (name, lo, hi)
+
 rows = re.findall(r'^ *X\([A-Z]+, *"([a-z]+)", *"([a-z_.]+)", *"([A-Z_]+)", *([1-4]), *"([^"]*)", *"([^"]*)", *"([^"]*)", *"[^"]*"\)', open(os.path.join(b.DB, "..", "shared", "hisn_fixes.h"), encoding="utf8").read(), re.M)
 assert len(rows) >= 11, "only %d patches read from shared/hisn_fixes.h; its layout may have changed, see the pattern above" % len(rows)
 for i, what in enumerate(("name", "key", "protection")):

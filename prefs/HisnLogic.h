@@ -40,9 +40,9 @@ typedef NS_ENUM(NSInteger, HisnStatus) { HisnStatusBlocked, HisnStatusRepaired, 
 - (BOOL)isAddedByLevel:(NSInteger)level;                   // closed or made harder there, and better than one level below
 @end
 
-// The versions that Dopamine supports, for the texts only.
-#define HISN_OLDEST_IOS @"15.0"
-#define HISN_NEWEST_IOS @"26.0.1"
+// The versions that Dopamine supports, for the About page. db/tools/test_db.py compares them with make_coverage.py.
+#define HISN_IOS_BEFORE_26 @"15.0–18.7.1"
+#define HISN_IOS_26 @"26.0–26.0.1"
 
 // CVEs by year, the newest first. The few from before HISN_FIRST_YEAR come last, as year 0.
 enum { HISN_FIRST_YEAR = 2021 };

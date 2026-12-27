@@ -80,7 +80,7 @@ static void openAddress(NSString *address) { [UIApplication.sharedApplication op
     }
     return @[[HisnSection header:nil footer:nil rows:@[head]],
              [HisnSection header:nil footer:nil rows:@[
-                 [self icon:@"phone.check" color:UIColor.systemBlueColor title:@"AB_SUPPORTED" value:HisnLatin(HISN_OLDEST_IOS @"–" HISN_NEWEST_IOS)],
+                 [self icon:@"phone.check" color:UIColor.systemBlueColor title:@"AB_SUPPORTED" value:HisnList(@[HisnLatin(HISN_IOS_BEFORE_26), HisnLatin(HISN_IOS_26)])],
                  data, [self icon:@"calendar" color:UIColor.systemRedColor title:@"AB_YEARS" value:_report.years ? HisnLatin(_report.years) : wait]]],
              [HisnSection header:nil footer:nil rows:people], [HisnSection header:nil footer:nil rows:more]];
 }
