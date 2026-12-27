@@ -45,7 +45,7 @@ Expected: `no preview` for malformed files, and also for `pkpass`, `watchface` a
 
 Copies the patches to a temporary folder on the device, runs them in small test programs and removes everything again. It does not install the package and does not touch system processes, so run it before the first installation on a new iOS version. It shows for `arm64` and `arm64e`:
 
-- whether three downloads and 16 drawn texts are the same with and without the patches;
+- whether three downloads, 6 one-call decompressions and 16 drawn texts are the same with and without the patches;
 - whether every patch finds the function or class that it hooks. `=1` means active, `=-1` means that this iOS version differs;
 - time and memory in an app and in a system service.
 

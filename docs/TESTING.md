@@ -83,8 +83,8 @@ Some of these tasks take only 3 to 6 ms without Hisn, so their numbers vary by a
 - The slowest malicious file takes about 80 ms.
 - An image file that is truncated while it is being checked (one-time test): 20,458 files opened during constant changes, no crash and none rejected by mistake.
 - The certificate patch for iOS 18.4 and later reads a list that Apple does not document. It was checked on macOS 27.3, which has the same list.
-- Patches: 994 checks with mock versions of Apple's classes, covering every branch.
-- Dylibs in a process: 817 checks of what each level turns on, which settings file is accepted, and that a component that does not work reports it.
+- Patches: 1,003 checks with mock versions of Apple's classes, covering every branch.
+- Dylibs in a process: 963 checks of what each level turns on, which settings file is accepted, and that a component that does not work reports it.
 - The parser for compatibility reports rejects truncated texts, links, mentions, HTML, unknown lines and combinations that no device has, and counts an issue only once.
 - The root tool, settings logic, crash guard and database have their own tests, all part of `make test`.
 

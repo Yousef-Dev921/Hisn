@@ -53,7 +53,7 @@ An app that is already open keeps the settings it started with. `hisnctl restart
 | `net.tls_leaf` | Reject a server or AirDrop sender with an unreadable certificate (CVE-2026-114015) | 1 | 1 | 1 | 1 |
 | `net.brotli` | Decompress Brotli data with Google's fixed decoder (CVE-2026-111497) | 1 | 1 | 1 | 1 |
 | `text.glyphs` | Do not draw glyphs with extremely distant points (CVE-2026-86950) | 1 | 1 | 1 | 1 |
-| `msg.resend` | iMessage only resends messages sent from this device (CVE-2025-43200) | 1 | 1 | 1 | 1 |
+| `msg.resend` | iMessage only resends messages sent from this account (CVE-2025-43200) | 1 | 1 | 1 | 1 |
 | `lock.usb` | USB Restricted Mode cannot be changed while the device is locked (CVE-2025-24200) | 1 | 1 | 1 | 1 |
 | `web.animation` | Keep an element alive while its animation styles are saved (CVE-2023-32373, up to iOS 16.4) | 1 | 1 | 1 | 1 |
 | `web.history` | Keep the saved state of a page alive while the page navigates (CVE-2022-22620, up to iOS 15.3) | 1 | 1 | 1 | 1 |
