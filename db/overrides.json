@@ -96,9 +96,8 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Outside research places this bug in the APAC audio decoder. An iPhone 14 on iOS 16.5 lists no APAC decoder; earlier versions are taken to lack it too. Apple names no codec",
-  "conf": "high",
-  "absent": "16.5"
+  "why": "Outside research places this bug in the APAC audio decoder. An iPhone 14 on iOS 16.5 lists no APAC decoder, but other versions were not checked and Apple names no codec, so it stays counted",
+  "conf": "high"
  },
  "CVE-2025-43200": {
   "m": [

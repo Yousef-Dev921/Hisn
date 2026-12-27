@@ -4,14 +4,6 @@
 <p align="center"><a href="#installation"><b>Installer</b></a> · <a href="#fonctions">Fonctions</a> · <a href="#niveaux-de-protection">Niveaux de protection</a> · <a href="#limites">Limites</a> · <a href="../COVERAGE.md">Liste des CVE</a> · <a href="#documentation">Documentation</a></p>
 <p align="center"><sub><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></sub></p>
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="23.5%" alt="Hisn dans Réglages, avec la protection active"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="23.5%" alt="Une question de la configuration rapide sur les jeux 3D des sites web"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="23.5%" alt="Les quatre niveaux de protection et leur nombre de CVE"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="23.5%" alt="Le rapport de vulnérabilités, avec des CVE activement exploitées"></picture>
-</p>
-<p align="center"><sub>État · Configuration rapide · Niveaux de protection · Rapport de vulnérabilités</sub></p>
-
 Les appareils jailbreakés restent en général sur une ancienne version d’iOS, où les vulnérabilités qu’Apple a corrigées depuis restent ouvertes. Hisn protège les parties d’iOS qui traitent des données non fiables : WebKit, le décodage d’images, iMessage, TLS, AirDrop et les sauvegardes.
 
 Voici le nombre de CVE que Hisn couvre, toutes versions d’iOS prises en charge et tous niveaux de protection confondus :
@@ -20,7 +12,7 @@ Voici le nombre de CVE que Hisn couvre, toutes versions d’iOS prises en charge
 
 | CVE couvertes | Bloquées ou patchées | Couvertes et activement exploitées |
 |:---:|:---:|:---:|
-| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
+| **<!--covered-->188<!---->** | **<!--stopped-->149<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
@@ -88,15 +80,15 @@ Supprimez Hisn dans Sileo ou Zebra, puis redémarrez le userspace (« Redémarr
 | | 1 Équilibré | 2 Renforcé | 3 Fort | 4 Maximal |
 |---|---|---|---|---|
 | Changement perceptible | Aucun sur les sites normaux | Outils 3D et audio des sites web désactivés, AirDrop demande toujours confirmation, pas de restauration depuis un ordinateur | Apps web environ 30 % plus lentes | Les sites ont un aspect plus simple |
-| CVE bloquées | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| CVE bloquées | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->64<!----> | <!--16.5:3:blocked-->76<!----> | <!--16.5:4:blocked-->80<!----> |
 | CVE patchées | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
-| CVE atténuées | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
-| Activement exploitées : bloquées + patchées + atténuées | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| CVE avec durcissement général seulement (non comptées) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| CVE atténuées | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->21<!----> | <!--16.5:4:reduced-->34<!----> |
+| Activement exploitées : bloquées + patchées + atténuées | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->10<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->11<!----> |
+| CVE avec durcissement général seulement (non comptées) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->37<!----> | <!--16.5:3:general-->73<!----> | <!--16.5:4:general-->90<!----> |
 | Fonctions web utilisables, sur 24 testées | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (sans Hisn : 15,4)¹ | 15,4 | même JIT qu’au niveau 1 | 10,5 | 8,8 |
 
-Les chiffres valent pour iOS 16.5, auquel il manque le correctif d’Apple pour <!--16.5:open-->1641<!----> CVE connues, dont <!--16.5:xopen-->37<!----> activement exploitées.
+Les chiffres valent pour iOS 16.5, auquel il manque le correctif d’Apple pour <!--16.5:open-->1642<!----> CVE connues, dont <!--16.5:xopen-->38<!----> activement exploitées.
 
 ¹ Sans les sous-tests qui utilisent des composants web, car ceux-ci ne fonctionnent pas en mode Isolement.
 

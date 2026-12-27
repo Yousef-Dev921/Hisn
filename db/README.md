@@ -26,7 +26,7 @@ Optional: `absent` last iOS version known not to have the vulnerable code, `bz` 
 
 | Result | Rule |
 |---|---|
-| `absent` | The code did not exist, or Apple kept it disabled, up to this version. Set manually and only where checked: in the WebKit source, or because iOS does not have the component at all (CVE-2025-31200: an iPhone 14 on iOS 16.5 lists no APAC decoder; that the bug is in that decoder comes from outside research, and earlier versions are taken to lack it too); `absent_why` in `webkit-evidence.json` says what was missing. If Apple lists a fix for code that the source shows as disabled, Apple's advisory counts |
+| `absent` | The code did not exist, or Apple kept it disabled, up to this version. Set manually and only where checked in the WebKit source; `absent_why` in `webkit-evidence.json` says what was missing. If Apple lists a fix for code that the source shows as disabled, Apple's advisory counts |
 | `fixed` / `open` | The device's major branch has a fix: compare versions number by number (16.7.10 > 16.7.9) |
 | `presumed-open` | No fix on this major, but a newer major has one |
 | `fixed` | Only older majors have a fix, at least one in the main line (x.0 to x.6) |

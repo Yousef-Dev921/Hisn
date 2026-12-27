@@ -4,14 +4,6 @@
 <p align="center"><a href="#安裝"><b>安裝</b></a> · <a href="#功能">功能</a> · <a href="#防護等級">防護等級</a> · <a href="#限制">限制</a> · <a href="../COVERAGE.md">CVE 清單</a> · <a href="#文件">文件</a></p>
 <p align="center"><sub><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <b>繁體中文</b> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></sub></p>
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="23.5%" alt="「設定」中的 Hisn，防護已啟用"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="23.5%" alt="快速設定中關於網頁 3D 遊戲的問題"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="23.5%" alt="四個防護等級及其 CVE 數量"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="23.5%" alt="漏洞報告，列出已遭實際利用的 CVE"></picture>
-</p>
-<p align="center"><sub>狀態 · 快速設定 · 防護等級 · 漏洞報告</sub></p>
-
 越獄裝置通常停留在舊版 iOS，Apple 後來修正的漏洞在這些裝置上依然存在。Hisn 保護 iOS 中處理不受信任資料的部分：WebKit、影像解碼、iMessage、TLS、AirDrop 和備份。
 
 綜合所有支援的 iOS 版本和防護等級，Hisn 涵蓋的 CVE 數量如下：
@@ -20,7 +12,7 @@
 
 | 涵蓋的 CVE | 已阻擋或已修補 | 涵蓋且已遭實際利用 |
 |:---:|:---:|:---:|
-| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
+| **<!--covered-->188<!---->** | **<!--stopped-->149<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
@@ -88,15 +80,15 @@ Hisn 需要具備 ElleKit 和 PreferenceLoader 的 rootless 越獄。
 | | 1 均衡 | 2 加強 | 3 強力 | 4 最高 |
 |---|---|---|---|---|
 | 可察覺的變化 | 一般網站沒有變化 | 網站上的 3D 和音訊工具停用，AirDrop 一律詢問，無法透過電腦回復備份 | 網頁 App 約慢 30% | 網站外觀較簡單 |
-| 已阻擋的 CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| 已阻擋的 CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->64<!----> | <!--16.5:3:blocked-->76<!----> | <!--16.5:4:blocked-->80<!----> |
 | 已修補的 CVE | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
-| 已緩解的 CVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
-| 已遭實際利用：已阻擋 + 已修補 + 已緩解 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| 僅有通用強化的 CVE（不計入） | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| 已緩解的 CVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->21<!----> | <!--16.5:4:reduced-->34<!----> |
+| 已遭實際利用：已阻擋 + 已修補 + 已緩解 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->10<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->11<!----> |
+| 僅有通用強化的 CVE（不計入） | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->37<!----> | <!--16.5:3:general-->73<!----> | <!--16.5:4:general-->90<!----> |
 | 測試的 24 項網頁功能中可用的項數 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0（未安裝 Hisn 時為 15.4）¹ | 15.4 | JIT 與等級 1 相同 | 10.5 | 8.8 |
 
-計數適用於 iOS 16.5。該版本缺少 Apple 對 <!--16.5:open-->1641<!----> 個已知 CVE 的修正，其中 <!--16.5:xopen-->37<!----> 個已遭實際利用。
+計數適用於 iOS 16.5。該版本缺少 Apple 對 <!--16.5:open-->1642<!----> 個已知 CVE 的修正，其中 <!--16.5:xopen-->38<!----> 個已遭實際利用。
 
 ¹ 不含使用 Web 元件的子測試，這些子測試無法在封閉模式下執行。
 

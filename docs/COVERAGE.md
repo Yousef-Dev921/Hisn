@@ -4,7 +4,7 @@
 
 Generated from [`db/hisn-db.json`](../db/hisn-db.json) (2026-12-25) with `db/tools/make_coverage.py`. Do not edit manually.
 
-The database has 2205 CVEs from 125 Apple security advisories. Hisn covers 190 of them on at least one supported iOS version and level: 150 are blocked or patched, 40 are mitigated. For 130 more there is only general hardening, which is not counted: nothing shows that it affects them. For 9 more, only published traces can be detected. All others need an iOS update.
+The database has 2205 CVEs from 125 Apple security advisories. Hisn covers 188 of them on at least one supported iOS version and level: 149 are blocked or patched, 39 are mitigated. For 132 more there is only general hardening, which is not counted: nothing shows that it affects them. For 9 more, only published traces can be detected. All others need an iOS update.
 
 | Status | Meaning |
 |---|---|
@@ -31,12 +31,12 @@ No real exploit was used. For WebKit CVEs whose fix commit was found, the publis
 
 | iOS | Not fixed by Apple | Exploited in the wild | Level 1: blocked / patched / mitigated | Level 2 | Level 3 | Level 4 |
 |---|---|---|---|---|---|---|
-| 15.4.1 | 1996 | 54 | 49 / 2 / 12 (⚠️ 9 / 1 / 8) | 72 / 2 / 18 (⚠️ 9 / 1 / 9), 39 general | 87 / 2 / 20 (⚠️ 11 / 1 / 11), 86 general | 89 / 2 / 35 (⚠️ 12 / 1 / 11), 105 general |
-| 15.8.6 | 1765 | 26 | 36 / 1 / 8 (⚠️ 4 / 0 / 4) | 57 / 1 / 14 (⚠️ 4 / 0 / 5), 37 general | 69 / 1 / 16 (⚠️ 4 / 0 / 7), 77 general | 70 / 1 / 30 (⚠️ 4 / 0 / 7), 96 general |
-| 16.5 | 1641 | 37 | 42 / 1 / 14 (⚠️ 8 / 0 / 8) | 65 / 1 / 20 (⚠️ 8 / 0 / 9), 36 general | 77 / 1 / 22 (⚠️ 8 / 0 / 11), 71 general | 81 / 1 / 35 (⚠️ 9 / 0 / 12), 88 general |
-| 16.6.1 | 1595 | 31 | 38 / 1 / 12 (⚠️ 6 / 0 / 6) | 60 / 1 / 18 (⚠️ 6 / 0 / 7), 36 general | 72 / 1 / 20 (⚠️ 6 / 0 / 9), 69 general | 76 / 1 / 33 (⚠️ 7 / 0 / 10), 86 general |
-| 17.0 | 1518 | 30 | 34 / 1 / 12 (⚠️ 6 / 0 / 6) | 62 / 1 / 18 (⚠️ 6 / 0 / 7), 36 general | 75 / 1 / 20 (⚠️ 6 / 0 / 9), 65 general | 79 / 1 / 33 (⚠️ 7 / 0 / 10), 82 general |
-| 17.3.1 | 1432 | 21 | 30 / 1 / 11 (⚠️ 3 / 0 / 6) | 58 / 1 / 17 (⚠️ 3 / 0 / 7), 36 general | 74 / 1 / 18 (⚠️ 3 / 0 / 8), 62 general | 77 / 1 / 27 (⚠️ 3 / 0 / 9), 79 general |
+| 15.4.1 | 1997 | 55 | 49 / 2 / 12 (⚠️ 9 / 1 / 8) | 71 / 2 / 18 (⚠️ 9 / 1 / 9), 40 general | 86 / 2 / 19 (⚠️ 11 / 1 / 10), 88 general | 88 / 2 / 34 (⚠️ 12 / 1 / 10), 107 general |
+| 15.8.6 | 1766 | 27 | 36 / 1 / 8 (⚠️ 4 / 0 / 4) | 56 / 1 / 14 (⚠️ 4 / 0 / 5), 38 general | 68 / 1 / 15 (⚠️ 4 / 0 / 6), 79 general | 69 / 1 / 29 (⚠️ 4 / 0 / 6), 98 general |
+| 16.5 | 1642 | 38 | 42 / 1 / 14 (⚠️ 8 / 0 / 8) | 64 / 1 / 20 (⚠️ 8 / 0 / 9), 37 general | 76 / 1 / 21 (⚠️ 8 / 0 / 10), 73 general | 80 / 1 / 34 (⚠️ 9 / 0 / 11), 90 general |
+| 16.6.1 | 1595 | 31 | 38 / 1 / 12 (⚠️ 6 / 0 / 6) | 59 / 1 / 18 (⚠️ 6 / 0 / 7), 37 general | 71 / 1 / 19 (⚠️ 6 / 0 / 8), 71 general | 75 / 1 / 32 (⚠️ 7 / 0 / 9), 88 general |
+| 17.0 | 1518 | 30 | 34 / 1 / 12 (⚠️ 6 / 0 / 6) | 61 / 1 / 18 (⚠️ 6 / 0 / 7), 37 general | 74 / 1 / 19 (⚠️ 6 / 0 / 8), 67 general | 78 / 1 / 32 (⚠️ 7 / 0 / 9), 84 general |
+| 17.3.1 | 1432 | 21 | 30 / 1 / 11 (⚠️ 3 / 0 / 6) | 57 / 1 / 17 (⚠️ 3 / 0 / 7), 37 general | 73 / 1 / 18 (⚠️ 3 / 0 / 8), 63 general | 76 / 1 / 27 (⚠️ 3 / 0 / 9), 80 general |
 | 18.7.1 | 990 | 9 | 30 / 1 / 7 (⚠️ 2 / 0 / 3) | 49 / 1 / 9 (⚠️ 2 / 0 / 4), 31 general | 73 / 1 / 9 (⚠️ 2 / 0 / 4), 53 general | 77 / 1 / 9 (⚠️ 2 / 0 / 4), 60 general |
 | 26.0.1 | 944 | 9 | 29 / 1 / 7 (⚠️ 2 / 0 / 3) | 47 / 1 / 9 (⚠️ 2 / 0 / 4), 30 general | 71 / 1 / 9 (⚠️ 2 / 0 / 4), 52 general | 75 / 1 / 9 (⚠️ 2 / 0 / 4), 59 general |
 
@@ -58,19 +58,19 @@ A CVE counts as not fixed if the version lacks Apple's fix. Apple does not publi
 
 ### Level 2 adds
 
-**Blocked (35):** CVE-2022-22629, CVE-2022-26717, CVE-2022-32912, CVE-2023-38611, CVE-2024-4558, CVE-2024-23226, CVE-2024-27830, CVE-2024-27850, CVE-2024-27859, CVE-2024-40776, CVE-2024-40779, CVE-2024-40780, CVE-2024-44296, CVE-2025-24213, CVE-2025-31217, CVE-2025-43216, CVE-2025-43392, CVE-2025-43419, CVE-2026-28913, CVE-2026-28917, CVE-2026-28944, CVE-2026-39872, CVE-2026-43670, CVE-2026-43700, CVE-2026-43709, CVE-2026-43726, CVE-2026-43742, CVE-2026-43794, CVE-2026-64718, CVE-2026-64783, CVE-2026-112639, CVE-2026-112680, CVE-2026-112695, CVE-2026-112699, CVE-2026-145405
+**Blocked (34):** CVE-2022-22629, CVE-2022-26717, CVE-2022-32912, CVE-2023-38611, CVE-2024-4558, CVE-2024-23226, CVE-2024-27830, CVE-2024-27850, CVE-2024-27859, CVE-2024-40776, CVE-2024-40779, CVE-2024-40780, CVE-2024-44296, CVE-2025-31217, CVE-2025-43216, CVE-2025-43392, CVE-2025-43419, CVE-2026-28913, CVE-2026-28917, CVE-2026-28944, CVE-2026-39872, CVE-2026-43670, CVE-2026-43700, CVE-2026-43709, CVE-2026-43726, CVE-2026-43742, CVE-2026-43794, CVE-2026-64718, CVE-2026-64783, CVE-2026-112639, CVE-2026-112680, CVE-2026-112695, CVE-2026-112699, CVE-2026-145405
 
 **Mitigated (7):** CVE-2024-44252, CVE-2024-44258, CVE-2024-54525, ⚠️ CVE-2025-6558, ⚠️ CVE-2025-14174, CVE-2025-24104, CVE-2025-43537
 
-**General hardening, not counted (46):** CVE-2021-30911, CVE-2021-30929, CVE-2021-30940, CVE-2021-30941, CVE-2021-30971, CVE-2021-30973, CVE-2021-30979, CVE-2022-42810, CVE-2023-27949, CVE-2023-32368, CVE-2024-44126, CVE-2025-24127, CVE-2025-31281, CVE-2025-43221, CVE-2025-43224, CVE-2025-43383, CVE-2025-43384, CVE-2025-43385, CVE-2025-43386, CVE-2026-28940, CVE-2026-28941, CVE-2026-28966, CVE-2026-43729, CVE-2026-43733, CVE-2026-64722, CVE-2026-84497, CVE-2026-84532, CVE-2026-112413, CVE-2026-112449, CVE-2026-112461, CVE-2026-112485, CVE-2026-112486, CVE-2026-112491, CVE-2026-112565, CVE-2026-113893, CVE-2026-113953, CVE-2026-113959, CVE-2026-113999, CVE-2026-132305, CVE-2026-132313, CVE-2026-132314, CVE-2026-132323, CVE-2026-132330, CVE-2026-132436, CVE-2026-132552, CVE-2026-145430
+**General hardening, not counted (47):** CVE-2021-30911, CVE-2021-30929, CVE-2021-30940, CVE-2021-30941, CVE-2021-30971, CVE-2021-30973, CVE-2021-30979, CVE-2022-42810, CVE-2023-27949, CVE-2023-32368, CVE-2024-44126, CVE-2025-24127, CVE-2025-24213, CVE-2025-31281, CVE-2025-43221, CVE-2025-43224, CVE-2025-43383, CVE-2025-43384, CVE-2025-43385, CVE-2025-43386, CVE-2026-28940, CVE-2026-28941, CVE-2026-28966, CVE-2026-43729, CVE-2026-43733, CVE-2026-64722, CVE-2026-84497, CVE-2026-84532, CVE-2026-112413, CVE-2026-112449, CVE-2026-112461, CVE-2026-112485, CVE-2026-112486, CVE-2026-112491, CVE-2026-112565, CVE-2026-113893, CVE-2026-113953, CVE-2026-113959, CVE-2026-113999, CVE-2026-132305, CVE-2026-132313, CVE-2026-132314, CVE-2026-132323, CVE-2026-132330, CVE-2026-132436, CVE-2026-132552, CVE-2026-145430
 
 ### Level 3 adds
 
 **Blocked (40):** CVE-2022-32886, ⚠️ CVE-2022-48503, ⚠️ CVE-2023-32435, CVE-2024-27808, CVE-2024-44185, CVE-2024-54479, CVE-2024-54508, CVE-2025-24158, CVE-2025-24162, CVE-2025-24189, CVE-2025-24264, CVE-2025-30427, CVE-2025-31204, CVE-2025-43213, CVE-2025-43214, CVE-2025-43265, CVE-2025-43430, CVE-2025-43431, CVE-2025-43432, CVE-2025-43434, CVE-2025-43535, CVE-2025-43536, CVE-2026-20644, CVE-2026-28901, CVE-2026-28947, CVE-2026-28953, CVE-2026-43658, CVE-2026-43712, CVE-2026-43740, CVE-2026-43745, CVE-2026-65332, CVE-2026-65336, CVE-2026-65340, CVE-2026-86974, CVE-2026-86985, CVE-2026-112623, CVE-2026-113903, CVE-2026-132406, CVE-2026-132518, CVE-2026-145397
 
-**Mitigated (2):** ⚠️ CVE-2023-43010, ⚠️ CVE-2024-27834
+**Mitigated (1):** ⚠️ CVE-2024-27834
 
-**General hardening, not counted (64):** CVE-2021-30889, CVE-2021-30934, CVE-2021-30936, CVE-2021-30951, ⚠️ CVE-2021-30952, CVE-2021-30953, CVE-2021-30984, CVE-2022-22590, CVE-2022-22624, CVE-2022-22628, CVE-2022-26710, CVE-2022-32863, CVE-2022-32885, CVE-2022-32888, ⚠️ CVE-2022-32893, CVE-2022-42826, CVE-2022-42867, CVE-2022-46691, CVE-2022-46696, CVE-2022-46699, CVE-2022-46700, CVE-2023-23517, CVE-2023-23518, ⚠️ CVE-2023-28205, CVE-2023-32393, CVE-2023-38600, CVE-2023-39434, CVE-2023-40414, CVE-2023-42852, CVE-2023-42866, CVE-2023-42875, CVE-2023-42950, CVE-2023-42970, ⚠️ CVE-2023-43000, CVE-2024-23213, CVE-2024-27820, CVE-2024-27856, CVE-2024-54534, CVE-2025-24223, CVE-2025-31223, CVE-2025-31273, ⚠️ CVE-2025-31277, CVE-2025-43433, CVE-2026-43705, CVE-2026-43715, CVE-2026-65341, CVE-2026-65391, CVE-2026-112626, CVE-2026-112637, CVE-2026-112640, CVE-2026-112651, CVE-2026-112655, CVE-2026-112697, CVE-2026-113949, CVE-2026-132415, CVE-2026-132509, CVE-2026-132512, CVE-2026-132515, CVE-2026-132517, CVE-2026-132520, CVE-2026-132521, CVE-2026-145377, CVE-2026-145409, CVE-2026-145410
+**General hardening, not counted (65):** CVE-2021-30889, CVE-2021-30934, CVE-2021-30936, CVE-2021-30951, ⚠️ CVE-2021-30952, CVE-2021-30953, CVE-2021-30984, CVE-2022-22590, CVE-2022-22624, CVE-2022-22628, CVE-2022-26710, CVE-2022-32863, CVE-2022-32885, CVE-2022-32888, ⚠️ CVE-2022-32893, CVE-2022-42826, CVE-2022-42867, CVE-2022-46691, CVE-2022-46696, CVE-2022-46699, CVE-2022-46700, CVE-2023-23517, CVE-2023-23518, ⚠️ CVE-2023-28205, CVE-2023-32393, CVE-2023-38600, CVE-2023-39434, CVE-2023-40414, CVE-2023-42852, CVE-2023-42866, CVE-2023-42875, CVE-2023-42950, CVE-2023-42970, ⚠️ CVE-2023-43000, ⚠️ CVE-2023-43010, CVE-2024-23213, CVE-2024-27820, CVE-2024-27856, CVE-2024-54534, CVE-2025-24223, CVE-2025-31223, CVE-2025-31273, ⚠️ CVE-2025-31277, CVE-2025-43433, CVE-2026-43705, CVE-2026-43715, CVE-2026-65341, CVE-2026-65391, CVE-2026-112626, CVE-2026-112637, CVE-2026-112640, CVE-2026-112651, CVE-2026-112655, CVE-2026-112697, CVE-2026-113949, CVE-2026-132415, CVE-2026-132509, CVE-2026-132512, CVE-2026-132515, CVE-2026-132517, CVE-2026-132520, CVE-2026-132521, CVE-2026-145377, CVE-2026-145409, CVE-2026-145410
 
 ### Level 4 adds
 
@@ -229,7 +229,7 @@ From level 3. Tested on the iPhone: `WebAssembly` does not exist in pages, worke
 |---|---|---|---|---|---|---|---|---|
 | ⚠️ [CVE-2022-48503](https://nvd.nist.gov/vuln/detail/CVE-2022-48503) | JavaScriptCore | Code execution | 15.6 | Detection Only | Detection Only | Blocked | Blocked | Source |
 | ⚠️ [CVE-2023-32435](https://nvd.nist.gov/vuln/detail/CVE-2023-32435) | WebKit | Code execution | 15.7.7, 16.4 | – | – | Blocked | Blocked | Source |
-| ⚠️ [CVE-2023-43010](https://nvd.nist.gov/vuln/detail/CVE-2023-43010) | WebKit | Memory corruption | 15.8.7, 16.7.15, 17.2 | Detection Only | Detection Only | Mitigated | Mitigated | Source |
+| ⚠️ [CVE-2023-43010](https://nvd.nist.gov/vuln/detail/CVE-2023-43010) | WebKit | Memory corruption | 15.8.7, 16.7.15, 17.2 | Detection Only | Detection Only | General hardening | General hardening |  |
 | [CVE-2022-32886](https://nvd.nist.gov/vuln/detail/CVE-2022-32886) | WebKit | Code execution | 15.7, 16 | – | – | Blocked | Blocked | Source |
 | [CVE-2022-32888](https://nvd.nist.gov/vuln/detail/CVE-2022-32888) | WebKit | Code execution | 15.7, 16 | – | – | General hardening | General hardening |  |
 | [CVE-2024-44185](https://nvd.nist.gov/vuln/detail/CVE-2024-44185) | WebKit | Crash / denial of service | 17.6 | – | – | Blocked | Blocked | Feature off |
@@ -313,7 +313,7 @@ From level 2. Tested on the iPhone: `AudioContext` and `OfflineAudioContext` do 
 | [CVE-2024-40776](https://nvd.nist.gov/vuln/detail/CVE-2024-40776) | WebKit | Crash / denial of service | 16.7.9, 17.6 | – | Blocked | Blocked | Blocked | Feature off |
 | [CVE-2024-40779](https://nvd.nist.gov/vuln/detail/CVE-2024-40779) | WebKit | Crash / denial of service | 16.7.9, 17.6 | – | Blocked | Blocked | Blocked | Feature off |
 | [CVE-2024-40780](https://nvd.nist.gov/vuln/detail/CVE-2024-40780) | WebKit | Crash / denial of service | 16.7.9, 17.6 | – | Blocked | Blocked | Blocked | Feature off |
-| [CVE-2025-24213](https://nvd.nist.gov/vuln/detail/CVE-2025-24213) | WebKit | Memory corruption | 17.7.7, 18.5 | – | Blocked | Blocked | Blocked | Feature off |
+| [CVE-2025-24213](https://nvd.nist.gov/vuln/detail/CVE-2025-24213) | WebKit | Memory corruption | 17.7.7, 18.5 | – | General hardening | General hardening | General hardening |  |
 | [CVE-2025-43216](https://nvd.nist.gov/vuln/detail/CVE-2025-43216) | WebKit | Crash / denial of service | 17.7.9, 18.6 | – | Blocked | Blocked | Blocked | Feature off |
 | [CVE-2026-39872](https://nvd.nist.gov/vuln/detail/CVE-2026-39872) | WebKit | Crash / denial of service | 18.7.10, 26.5.2 | – | Blocked | Blocked | Blocked | Feature off |
 | [CVE-2026-43670](https://nvd.nist.gov/vuln/detail/CVE-2026-43670) | WebKit | Cross-origin / script injection | 18.7.9, 26.5 | – | Blocked | Blocked | Blocked | Feature off |
@@ -621,10 +621,12 @@ Only an iOS update fixes these. General hardening, where there is some, is not c
 | ⚠️ [CVE-2023-42824](https://nvd.nist.gov/vuln/detail/CVE-2023-42824) | Kernel | Privilege escalation | 16.7.1, 17.0.3 |
 | ⚠️ [CVE-2023-42916](https://nvd.nist.gov/vuln/detail/CVE-2023-42916) | WebKit | Data exposure | 15.8.1, 16.7.3, 17.1.2 |
 | ⚠️ [CVE-2023-43000](https://nvd.nist.gov/vuln/detail/CVE-2023-43000) | WebKit | Memory corruption | 15.8.7, 16.6 |
+| ⚠️ [CVE-2023-43010](https://nvd.nist.gov/vuln/detail/CVE-2023-43010) | WebKit | Memory corruption | 15.8.7, 16.7.15, 17.2 |
 | ⚠️ [CVE-2024-23225](https://nvd.nist.gov/vuln/detail/CVE-2024-23225) | Kernel | Security check bypass | 16.7.6, 17.4 |
 | ⚠️ [CVE-2024-23296](https://nvd.nist.gov/vuln/detail/CVE-2024-23296) | RTKit | Security check bypass | 16.7.8, 17.4 |
 | ⚠️ [CVE-2024-44309](https://nvd.nist.gov/vuln/detail/CVE-2024-44309) | WebKit | Cross-origin / script injection | 17.7.2, 18.1.1 |
 | ⚠️ [CVE-2025-24085](https://nvd.nist.gov/vuln/detail/CVE-2025-24085) | CoreMedia | Privilege escalation | 17.7.6, 18.3 |
+| ⚠️ [CVE-2025-31200](https://nvd.nist.gov/vuln/detail/CVE-2025-31200) | CoreAudio | Code execution | 18.4.1 |
 | ⚠️ [CVE-2025-31201](https://nvd.nist.gov/vuln/detail/CVE-2025-31201) | RPAC | Security check bypass | 18.4.1 |
 | ⚠️ [CVE-2025-43510](https://nvd.nist.gov/vuln/detail/CVE-2025-43510) | Kernel | Other | 18.7.2, 26.1 |
 | ⚠️ [CVE-2025-43520](https://nvd.nist.gov/vuln/detail/CVE-2025-43520) | Kernel | Kernel memory access | 18.7.2, 26.1 |

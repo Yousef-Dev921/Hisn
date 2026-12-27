@@ -4,14 +4,6 @@
 <p align="center"><a href="#instalasi"><b>Instal</b></a> · <a href="#fitur">Fitur</a> · <a href="#tingkat-perlindungan">Tingkat perlindungan</a> · <a href="#batasan">Batasan</a> · <a href="../COVERAGE.md">Daftar CVE</a> · <a href="#dokumentasi">Dokumentasi</a></p>
 <p align="center"><sub><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <b>Bahasa Indonesia</b> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></sub></p>
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="23.5%" alt="Hisn di Pengaturan, dengan perlindungan aktif"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="23.5%" alt="Pertanyaan Penyiapan Cepat tentang game 3D di situs web"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="23.5%" alt="Empat tingkat perlindungan dan jumlah CVE masing-masing"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="23.5%" alt="Laporan Kerentanan, dengan CVE yang pernah dieksploitasi dalam serangan nyata"></picture>
-</p>
-<p align="center"><sub>Status · Penyiapan Cepat · Tingkat perlindungan · Laporan Kerentanan</sub></p>
-
 Perangkat yang di-jailbreak biasanya tetap memakai versi iOS lama, sehingga kerentanan yang kemudian diperbaiki Apple masih terbuka di sana. Hisn melindungi bagian iOS yang menangani data tidak tepercaya: WebKit, dekode gambar, iMessage, TLS, AirDrop, dan cadangan.
 
 Jumlah CVE yang dicakup Hisn di seluruh versi iOS yang didukung dan semua tingkat perlindungan:
@@ -20,7 +12,7 @@ Jumlah CVE yang dicakup Hisn di seluruh versi iOS yang didukung dan semua tingka
 
 | CVE yang dicakup | Diblokir atau di-patch | Dicakup dan pernah dieksploitasi |
 |:---:|:---:|:---:|
-| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
+| **<!--covered-->188<!---->** | **<!--stopped-->149<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
@@ -88,15 +80,15 @@ Hapus Hisn di Sileo atau Zebra, lalu lakukan reboot userspace. Menghapusnya juga
 | | 1 Seimbang | 2 Ditingkatkan | 3 Kuat | 4 Maksimum |
 |---|---|---|---|---|
 | Perubahan yang terasa | Tidak ada di situs biasa | Grafis 3D dan alat audio di situs web mati, AirDrop selalu bertanya, tanpa pemulihan dari komputer | App web sekitar 30% lebih lambat | Situs web tampak lebih sederhana |
-| CVE diblokir | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| CVE diblokir | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->64<!----> | <!--16.5:3:blocked-->76<!----> | <!--16.5:4:blocked-->80<!----> |
 | CVE di-patch | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
-| CVE dimitigasi | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
-| Dieksploitasi dalam serangan nyata: diblokir + di-patch + dimitigasi | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| CVE yang hanya mendapat hardening umum (tidak dihitung) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| CVE dimitigasi | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->21<!----> | <!--16.5:4:reduced-->34<!----> |
+| Dieksploitasi dalam serangan nyata: diblokir + di-patch + dimitigasi | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->10<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->11<!----> |
+| CVE yang hanya mendapat hardening umum (tidak dihitung) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->37<!----> | <!--16.5:3:general-->73<!----> | <!--16.5:4:general-->90<!----> |
 | Fitur web yang berfungsi, dari 24 yang diuji | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (15.4 tanpa Hisn)¹ | 15.4 | JIT sama dengan tingkat 1 | 10.5 | 8.8 |
 
-Jumlah ini untuk iOS 16.5, yang tidak memiliki perbaikan Apple untuk <!--16.5:open-->1641<!----> CVE yang diketahui, <!--16.5:xopen-->37<!----> di antaranya pernah dieksploitasi dalam serangan nyata.
+Jumlah ini untuk iOS 16.5, yang tidak memiliki perbaikan Apple untuk <!--16.5:open-->1642<!----> CVE yang diketahui, <!--16.5:xopen-->38<!----> di antaranya pernah dieksploitasi dalam serangan nyata.
 
 ¹ Tanpa subtes yang memakai komponen web, yang tidak berjalan dalam Mode Kuncitara.
 

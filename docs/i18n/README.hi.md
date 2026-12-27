@@ -4,14 +4,6 @@
 <p align="center"><a href="#इंस्टॉलेशन"><b>इंस्टॉल करें</b></a> · <a href="#सुविधाएँ">सुविधाएँ</a> · <a href="#सुरक्षा-स्तर">सुरक्षा स्तर</a> · <a href="#सीमाएँ">सीमाएँ</a> · <a href="../COVERAGE.md">CVE सूची</a> · <a href="#दस्तावेज़">दस्तावेज़</a></p>
 <p align="center"><sub><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <b>हिन्दी</b> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></sub></p>
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="23.5%" alt="सेटिंग्ज़ में Hisn, सुरक्षा सक्रिय"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="23.5%" alt="वेबसाइटों पर 3D गेम के बारे में क्विक सेटअप का एक सवाल"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="23.5%" alt="चार सुरक्षा स्तर और उनकी CVE संख्याएँ"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="23.5%" alt="सुरक्षा ख़ामी रिपोर्ट, जिसमें असली हमलों में इस्तेमाल हुए CVE हैं"></picture>
-</p>
-<p align="center"><sub>स्थिति · क्विक सेटअप · सुरक्षा स्तर · सुरक्षा ख़ामी रिपोर्ट</sub></p>
-
 जेलब्रेक किए गए डिवाइस आम तौर पर पुराने iOS वर्शन पर रहते हैं, जहाँ वे ख़ामियाँ खुली रहती हैं जिन्हें Apple बाद में ठीक कर चुका है। Hisn iOS के उन हिस्सों की रक्षा करता है जो अविश्वसनीय डेटा संभालते हैं: WebKit, इमेज डिकोडिंग, iMessage, TLS, AirDrop और बैकअप।
 
 सभी समर्थित iOS वर्शन और सुरक्षा स्तर मिलाकर Hisn इतने CVE कवर करता है:
@@ -20,7 +12,7 @@
 
 | कवर किए गए CVE | ब्लॉक या पैच | कवर किए गए और हमलों में इस्तेमाल हुए |
 |:---:|:---:|:---:|
-| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
+| **<!--covered-->188<!---->** | **<!--stopped-->149<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
@@ -88,15 +80,15 @@ Sileo या Zebra में Hisn को हटाएँ, फिर userspace �
 | | 1 संतुलित | 2 बेहतर | 3 मज़बूत | 4 अधिकतम |
 |---|---|---|---|---|
 | महसूस होने वाला बदलाव | आम साइटों पर कुछ नहीं | वेबसाइटों पर 3D ग्राफ़िक्स और ऑडियो टूल बंद, AirDrop हमेशा पूछता है, कंप्यूटर से रीस्टोर नहीं | वेब ऐप लगभग 30% धीमे | वेबसाइटें ज़्यादा सादी दिखती हैं |
-| ब्लॉक किए गए CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| ब्लॉक किए गए CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->64<!----> | <!--16.5:3:blocked-->76<!----> | <!--16.5:4:blocked-->80<!----> |
 | पैच किए गए CVE | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
-| घटे जोखिम वाले CVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
-| असली हमलों में इस्तेमाल: ब्लॉक + पैच + जोखिम घटा | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| केवल सामान्य हार्डनिंग वाले CVE (गिने नहीं गए) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| घटे जोखिम वाले CVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->21<!----> | <!--16.5:4:reduced-->34<!----> |
+| असली हमलों में इस्तेमाल: ब्लॉक + पैच + जोखिम घटा | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->10<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->11<!----> |
+| केवल सामान्य हार्डनिंग वाले CVE (गिने नहीं गए) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->37<!----> | <!--16.5:3:general-->73<!----> | <!--16.5:4:general-->90<!----> |
 | परखी गई 24 वेब सुविधाओं में से काम करने वाली | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (Hisn के बिना 15.4)¹ | 15.4 | JIT स्तर 1 जैसा ही | 10.5 | 8.8 |
 
-यह गिनती iOS 16.5 के लिए है, जिसमें <!--16.5:open-->1641<!----> ज्ञात CVE के लिए Apple का सुधार नहीं है; उनमें से <!--16.5:xopen-->37<!----> असली हमलों में इस्तेमाल हो चुके हैं।
+यह गिनती iOS 16.5 के लिए है, जिसमें <!--16.5:open-->1642<!----> ज्ञात CVE के लिए Apple का सुधार नहीं है; उनमें से <!--16.5:xopen-->38<!----> असली हमलों में इस्तेमाल हो चुके हैं।
 
 ¹ वेब कंपोनेंट वाले सबटेस्ट के बिना, जो लॉकडाउन मोड में नहीं चलते।
 

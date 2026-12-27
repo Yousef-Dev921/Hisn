@@ -4,14 +4,6 @@
 <p align="center"><a href="#インストール"><b>インストール</b></a> · <a href="#機能">機能</a> · <a href="#保護レベル">保護レベル</a> · <a href="#制限事項">制限事項</a> · <a href="../COVERAGE.md">CVE一覧</a> · <a href="#ドキュメント">ドキュメント</a></p>
 <p align="center"><sub><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.vi.md">Tiếng Việt</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a></sub></p>
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="23.5%" alt="「設定」のHisn、保護が有効な状態"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="23.5%" alt="Webサイトの3Dゲームに関するクイックセットアップの質問"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="23.5%" alt="4つの保護レベルとCVEの件数"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="23.5%" alt="悪用確認済みのCVEを表示した脆弱性レポート"></picture>
-</p>
-<p align="center"><sub>状況 · クイックセットアップ · 保護レベル · 脆弱性レポート</sub></p>
-
 脱獄したデバイスは古いiOSのまま使われることが多く、Appleがその後修正した脆弱性が残っています。Hisnが保護するのは、信頼できないデータを扱うiOSの部分、つまりWebKit、画像のデコード、iMessage、TLS、AirDrop、バックアップです。
 
 対応するiOSバージョンと保護レベル全体で、Hisnが対象とするCVEの件数は次のとおりです。
@@ -20,7 +12,7 @@
 
 | 対象のCVE | ブロックまたはパッチ適用 | 対象のうち悪用確認済み |
 |:---:|:---:|:---:|
-| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
+| **<!--covered-->188<!---->** | **<!--stopped-->149<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
@@ -88,15 +80,15 @@ SileoまたはZebraでHisnを削除してから、Userspaceを再起動します
 | | 1 バランス | 2 強化 | 3 強力 | 4 最大 |
 |---|---|---|---|---|
 | 目立った変化 | 通常のサイトではなし | Webサイトの3Dとオーディオツールがオフ、AirDropは常に確認、コンピュータから復元不可 | Web Appが約30%遅くなる | Webサイトの見た目がシンプルになる |
-| ブロック済みのCVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| ブロック済みのCVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->64<!----> | <!--16.5:3:blocked-->76<!----> | <!--16.5:4:blocked-->80<!----> |
 | パッチ適用済みのCVE | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
-| 緩和済みのCVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
-| 悪用確認済み：ブロック済み + パッチ適用済み + 緩和済み | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| 一般的な堅牢化のみのCVE（対象に数えない） | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| 緩和済みのCVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->21<!----> | <!--16.5:4:reduced-->34<!----> |
+| 悪用確認済み：ブロック済み + パッチ適用済み + 緩和済み | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->10<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->11<!----> |
+| 一般的な堅牢化のみのCVE（対象に数えない） | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->37<!----> | <!--16.5:3:general-->73<!----> | <!--16.5:4:general-->90<!----> |
 | テストした24のWeb機能のうち動作する数 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0（Hisnなしで15.4）¹ | 15.4 | JITはレベル1と同じ | 10.5 | 8.8 |
 
-件数はiOS 16.5のものです。このバージョンには、既知のCVEのうち<!--16.5:open-->1641<!---->件に対するAppleの修正がなく、そのうち<!--16.5:xopen-->37<!---->件は実際に悪用されています。
+件数はiOS 16.5のものです。このバージョンには、既知のCVEのうち<!--16.5:open-->1642<!---->件に対するAppleの修正がなく、そのうち<!--16.5:xopen-->38<!---->件は実際に悪用されています。
 
 ¹ Webコンポーネントを使うサブテストを除いた値です。このサブテストはロックダウンモードでは動作しません。
 

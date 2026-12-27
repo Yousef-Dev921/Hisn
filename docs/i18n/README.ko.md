@@ -4,14 +4,6 @@
 <p align="center"><a href="#설치"><b>설치하기</b></a> · <a href="#기능">기능</a> · <a href="#보호-수준">보호 수준</a> · <a href="#한계">한계</a> · <a href="../COVERAGE.md">CVE 목록</a> · <a href="#문서">문서</a></p>
 <p align="center"><sub><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b></sub></p>
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="23.5%" alt="설정의 Hisn, 보호가 활성화된 상태"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="23.5%" alt="웹사이트의 3D 게임에 관한 빠른 설정 질문"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="23.5%" alt="네 가지 보호 수준과 CVE 개수"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="23.5%" alt="실제 공격에 악용된 CVE가 표시된 취약점 보고서"></picture>
-</p>
-<p align="center"><sub>상태 · 빠른 설정 · 보호 수준 · 취약점 보고서</sub></p>
-
 탈옥한 기기는 보통 이전 iOS 버전에 머물러 있어, Apple이 이후에 수정한 취약점이 그대로 남습니다. Hisn은 신뢰할 수 없는 데이터를 처리하는 iOS 영역인 WebKit, 이미지 디코딩, iMessage, TLS, AirDrop, 백업을 보호합니다.
 
 지원하는 iOS 버전과 보호 수준 전체에서 Hisn이 대응하는 CVE 수:
@@ -20,7 +12,7 @@
 
 | 대응하는 CVE | 차단 또는 패치 | 대응하며 실제 악용된 CVE |
 |:---:|:---:|:---:|
-| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
+| **<!--covered-->188<!---->** | **<!--stopped-->149<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
@@ -88,15 +80,15 @@ Sileo 또는 Zebra에서 Hisn을 제거한 다음 Userspace를 재시작합니�
 | | 1 균형 | 2 강화 | 3 강력 | 4 최대 |
 |---|---|---|---|---|
 | 눈에 띄는 변화 | 일반 사이트에서는 없음 | 웹 사이트의 3D 및 오디오 도구 꺼짐, AirDrop이 항상 물음, 컴퓨터에서 복원 불가 | 웹 앱이 약 30% 느려짐 | 웹 사이트가 더 단순하게 보임 |
-| 차단된 CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| 차단된 CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->64<!----> | <!--16.5:3:blocked-->76<!----> | <!--16.5:4:blocked-->80<!----> |
 | 패치된 CVE | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
-| 완화된 CVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
-| 실제 공격에 악용됨: 차단됨 + 패치됨 + 완화됨 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| 일반 하드닝만 적용되는 CVE(대응에 포함하지 않음) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| 완화된 CVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->21<!----> | <!--16.5:4:reduced-->34<!----> |
+| 실제 공격에 악용됨: 차단됨 + 패치됨 + 완화됨 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->10<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->11<!----> |
+| 일반 하드닝만 적용되는 CVE(대응에 포함하지 않음) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->37<!----> | <!--16.5:3:general-->73<!----> | <!--16.5:4:general-->90<!----> |
 | 테스트한 웹 기능 24개 중 작동하는 수 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0(Hisn 없이 15.4)¹ | 15.4 | 수준 1과 같은 JIT | 10.5 | 8.8 |
 
-개수는 iOS 16.5 기준입니다. 이 버전에는 알려진 CVE <!--16.5:open-->1641<!---->개에 대한 Apple의 수정이 없으며, 그중 <!--16.5:xopen-->37<!---->개는 실제 공격에 악용되었습니다.
+개수는 iOS 16.5 기준입니다. 이 버전에는 알려진 CVE <!--16.5:open-->1642<!---->개에 대한 Apple의 수정이 없으며, 그중 <!--16.5:xopen-->38<!---->개는 실제 공격에 악용되었습니다.
 
 ¹ 웹 컴포넌트를 사용하는 하위 테스트를 제외한 값입니다. 이 테스트는 차단 모드에서 실행되지 않습니다.
 

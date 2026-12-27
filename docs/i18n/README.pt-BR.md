@@ -4,14 +4,6 @@
 <p align="center"><a href="#instalação"><b>Instalar</b></a> · <a href="#recursos">Recursos</a> · <a href="#níveis-de-proteção">Níveis de proteção</a> · <a href="#limitações">Limitações</a> · <a href="../COVERAGE.md">Lista de CVEs</a> · <a href="#documentação">Documentação</a></p>
 <p align="center"><sub><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <b>Português (Brasil)</b> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></sub></p>
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="23.5%" alt="O Hisn nos Ajustes, com a proteção ativa"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="23.5%" alt="Uma pergunta da Configuração Rápida sobre jogos 3D em sites"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="23.5%" alt="Os quatro níveis de proteção e seus números de CVEs"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="23.5%" alt="O Relatório de Vulnerabilidades, com CVEs exploradas ativamente"></picture>
-</p>
-<p align="center"><sub>Status · Configuração Rápida · Níveis de proteção · Relatório de vulnerabilidades</sub></p>
-
 Dispositivos com jailbreak costumam ficar em uma versão antiga do iOS, na qual continuam abertas vulnerabilidades que a Apple corrigiu depois. O Hisn protege as partes do iOS que lidam com dados não confiáveis: WebKit, decodificação de imagens, iMessage, TLS, AirDrop e backups.
 
 Veja quantas CVEs o Hisn cobre no conjunto das versões do iOS compatíveis e dos níveis de proteção:
@@ -20,7 +12,7 @@ Veja quantas CVEs o Hisn cobre no conjunto das versões do iOS compatíveis e do
 
 | CVEs cobertas | Bloqueadas ou com patch | Cobertas e exploradas ativamente |
 |:---:|:---:|:---:|
-| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
+| **<!--covered-->188<!---->** | **<!--stopped-->149<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
@@ -88,15 +80,15 @@ Remova o Hisn no Sileo ou no Zebra e depois reinicie o userspace. A remoção ta
 | | 1 Equilibrado | 2 Reforçado | 3 Forte | 4 Máximo |
 |---|---|---|---|---|
 | Mudança perceptível | Nenhuma em sites normais | 3D e ferramentas de áudio em sites desativados, AirDrop sempre pergunta, sem restauração pelo computador | Apps web cerca de 30% mais lentos | Sites com visual mais simples |
-| CVEs bloqueadas | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| CVEs bloqueadas | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->64<!----> | <!--16.5:3:blocked-->76<!----> | <!--16.5:4:blocked-->80<!----> |
 | CVEs com patch | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
-| CVEs mitigadas | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
-| Com exploração ativa: bloqueadas + com patch + mitigadas | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| CVEs só com reforço geral (não contadas) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| CVEs mitigadas | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->21<!----> | <!--16.5:4:reduced-->34<!----> |
+| Com exploração ativa: bloqueadas + com patch + mitigadas | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->10<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->11<!----> |
+| CVEs só com reforço geral (não contadas) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->37<!----> | <!--16.5:3:general-->73<!----> | <!--16.5:4:general-->90<!----> |
 | Recursos web que funcionam, de 24 testados | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (15.4 sem o Hisn)¹ | 15.4 | mesmo JIT do nível 1 | 10.5 | 8.8 |
 
-As contagens são para o iOS 16.5, que não tem a correção da Apple para <!--16.5:open-->1641<!----> CVEs conhecidas, <!--16.5:xopen-->37<!----> delas exploradas ativamente.
+As contagens são para o iOS 16.5, que não tem a correção da Apple para <!--16.5:open-->1642<!----> CVEs conhecidas, <!--16.5:xopen-->38<!----> delas exploradas ativamente.
 
 ¹ Sem os subtestes que usam componentes web, que não funcionam no Modo de Isolamento.
 

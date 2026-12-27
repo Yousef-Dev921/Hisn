@@ -1967,12 +1967,11 @@
   "s": {
    "1": "none",
    "2": "none",
-   "3": "reduced",
-   "4": "reduced"
+   "3": "general",
+   "4": "general"
   },
-  "why": "The commit for this bug changes how WebAssembly modules are read but shows no flaw. WebAssembly is off from level 3; take the protection as partial [WasmSectionParser should use tryReserveInitialCapacity instead of tryReserveCapacity.]",
-  "conf": "medium",
-  "specific": "The public commit for Apple's bug 260913 changes the parser of WebAssembly modules, which is off from level 3"
+  "why": "The public commit for this bug changes how WebAssembly modules are read but shows no flaw, so nothing shows that turning WebAssembly or the JIT off affects it [WasmSectionParser: tryReserveInitialCapacity]",
+  "conf": "medium"
  },
  "CVE-2024-4558": {
   "bz": 274165,
@@ -3265,11 +3264,11 @@
   ],
   "s": {
    "1": "none",
-   "2": "blocked",
-   "3": "blocked",
-   "4": "blocked"
+   "2": "general",
+   "3": "general",
+   "4": "general"
   },
-  "why": "Taken to be fixed by the revert of a Web Audio change of iOS 18.4 that caused a JIT bug. Web Audio is off from level 2. What iPadOS 17.7.7 changed is not known [Revert: Enable Denormal Disabling on ARM platforms]",
+  "why": "Likely fixed by undoing a Web Audio change of iOS 18.4. WebKit of iOS 16.5 and 17 lacks that change, so nothing shows that Web Audio off helps there [Revert: Enable Denormal Disabling on ARM platforms]",
   "conf": "medium"
  },
  "CVE-2025-24216": {

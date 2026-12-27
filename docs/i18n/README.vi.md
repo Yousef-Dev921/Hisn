@@ -4,14 +4,6 @@
 <p align="center"><a href="#cài-đặt"><b>Cài đặt</b></a> · <a href="#tính-năng">Tính năng</a> · <a href="#mức-bảo-vệ">Mức bảo vệ</a> · <a href="#hạn-chế">Hạn chế</a> · <a href="../COVERAGE.md">Danh sách CVE</a> · <a href="#tài-liệu">Tài liệu</a></p>
 <p align="center"><sub><a href="../../README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <b>Tiếng Việt</b> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></sub></p>
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/home-dark.png"><img src="../images/home.png" width="23.5%" alt="Hisn trong Cài đặt, đang bảo vệ"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/setup-dark.png"><img src="../images/setup.png" width="23.5%" alt="Một câu hỏi của Thiết lập nhanh về trò chơi 3D trên trang web"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/levels-dark.png"><img src="../images/levels.png" width="23.5%" alt="Bốn mức bảo vệ và số CVE của từng mức"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../images/report-dark.png"><img src="../images/report.png" width="23.5%" alt="Báo cáo lỗ hổng, với các CVE đã bị khai thác trong thực tế"></picture>
-</p>
-<p align="center"><sub>Trạng thái · Thiết lập nhanh · Mức bảo vệ · Báo cáo lỗ hổng</sub></p>
-
 Thiết bị đã jailbreak thường ở lại phiên bản iOS cũ, nên các lỗ hổng mà Apple đã sửa sau đó vẫn còn mở. Hisn bảo vệ các phần của iOS xử lý dữ liệu không đáng tin cậy: WebKit, giải mã hình ảnh, iMessage, TLS, AirDrop và bản sao lưu.
 
 Số CVE mà Hisn xử lý, tính trên mọi phiên bản iOS được hỗ trợ và mọi mức bảo vệ:
@@ -20,7 +12,7 @@ Số CVE mà Hisn xử lý, tính trên mọi phiên bản iOS được hỗ tr�
 
 | CVE được xử lý | Được chặn hoặc vá | Được xử lý và đã bị khai thác |
 |:---:|:---:|:---:|
-| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
+| **<!--covered-->188<!---->** | **<!--stopped-->149<!---->** | **<!--xcovered-->28<!---->** |
 
 </div>
 
@@ -88,15 +80,15 @@ Gỡ Hisn trong Sileo hoặc Zebra, rồi khởi động lại userspace. Khi g�
 | | 1 Cân bằng | 2 Tăng cường | 3 Mạnh | 4 Tối đa |
 |---|---|---|---|---|
 | Thay đổi rõ rệt | Không có trên các trang thông thường | Tắt đồ họa 3D và công cụ âm thanh trên trang web, AirDrop luôn hỏi, không khôi phục từ máy tính | Ứng dụng web chậm hơn khoảng 30% | Trang web trông đơn giản hơn |
-| CVE đã chặn | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| CVE đã chặn | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->64<!----> | <!--16.5:3:blocked-->76<!----> | <!--16.5:4:blocked-->80<!----> |
 | CVE đã vá | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
-| CVE đã giảm thiểu | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
-| Đã bị khai thác trong thực tế: đã chặn + đã vá + đã giảm thiểu | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
-| CVE chỉ có gia cố chung (không được tính) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
+| CVE đã giảm thiểu | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->21<!----> | <!--16.5:4:reduced-->34<!----> |
+| Đã bị khai thác trong thực tế: đã chặn + đã vá + đã giảm thiểu | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->10<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->11<!----> |
+| CVE chỉ có gia cố chung (không được tính) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->37<!----> | <!--16.5:3:general-->73<!----> | <!--16.5:4:general-->90<!----> |
 | Tính năng web hoạt động, trong 24 tính năng đã thử nghiệm | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (15.4 khi không có Hisn)¹ | 15.4 | cùng JIT như mức 1 | 10.5 | 8.8 |
 
-Số liệu áp dụng cho iOS 16.5, phiên bản chưa có bản sửa lỗi của Apple cho <!--16.5:open-->1641<!----> CVE đã biết, trong đó <!--16.5:xopen-->37<!----> CVE đã bị khai thác trong thực tế.
+Số liệu áp dụng cho iOS 16.5, phiên bản chưa có bản sửa lỗi của Apple cho <!--16.5:open-->1642<!----> CVE đã biết, trong đó <!--16.5:xopen-->38<!----> CVE đã bị khai thác trong thực tế.
 
 ¹ Không tính các bài kiểm tra con dùng web component, vốn không chạy trong Chế độ phong tỏa.
 
