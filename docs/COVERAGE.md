@@ -367,7 +367,7 @@ From level 1. Tested on the iPhone: Files with malformed tables are rejected; 16
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2023-41064](https://nvd.nist.gov/vuln/detail/CVE-2023-41064) | ImageIO | Code execution | 15.7.9, 16.6.1 | Mitigated | Mitigated | Mitigated | Mitigated | Tested |
+| ⚠️ [CVE-2023-41064](https://nvd.nist.gov/vuln/detail/CVE-2023-41064) | ImageIO (BLASTPASS) | Code execution | 15.7.9, 16.6.1 | Mitigated | Mitigated | Mitigated | Mitigated | Tested |
 
 ### DNG structure check
 
@@ -383,7 +383,7 @@ From level 1. Tested on the iPhone: A received pass is not sent to BlastDoor aut
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2023-41061](https://nvd.nist.gov/vuln/detail/CVE-2023-41061) | Wallet | Code execution | 16.6.1 | Mitigated | Mitigated | Mitigated | Mitigated | Source |
+| ⚠️ [CVE-2023-41061](https://nvd.nist.gov/vuln/detail/CVE-2023-41061) | Wallet (BLASTPASS) | Code execution | 16.6.1 | Mitigated | Mitigated | Mitigated | Mitigated | Source |
 
 ### No PDF images in web pages
 
@@ -408,11 +408,11 @@ From level 2. Tested on the iPhone: Apple's backup service rejects the request b
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| [CVE-2024-44252](https://nvd.nist.gov/vuln/detail/CVE-2024-44252) | MobileBackup | Other | 17.7.1, 18.1 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2024-44258](https://nvd.nist.gov/vuln/detail/CVE-2024-44258) | Managed Configuration | Other | 17.7.1, 18.1 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2024-54525](https://nvd.nist.gov/vuln/detail/CVE-2024-54525) | MobileBackup | Other | 18.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-24104](https://nvd.nist.gov/vuln/detail/CVE-2025-24104) | Managed Configuration | Other | 17.7.4, 18.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-43537](https://nvd.nist.gov/vuln/detail/CVE-2025-43537) | Books | Other | 18.7.5, 26.2 | – | Mitigated | Mitigated | Mitigated | Source |
+| [CVE-2024-44252](https://nvd.nist.gov/vuln/detail/CVE-2024-44252) | MobileBackup | File system access | 17.7.1, 18.1 | – | Mitigated | Mitigated | Mitigated | Source |
+| [CVE-2024-44258](https://nvd.nist.gov/vuln/detail/CVE-2024-44258) | Managed Configuration | File system access | 17.7.1, 18.1 | – | Mitigated | Mitigated | Mitigated | Source |
+| [CVE-2024-54525](https://nvd.nist.gov/vuln/detail/CVE-2024-54525) | MobileBackup | File system access | 18.2 | – | Mitigated | Mitigated | Mitigated | Source |
+| [CVE-2025-24104](https://nvd.nist.gov/vuln/detail/CVE-2025-24104) | Managed Configuration | File system access | 17.7.4, 18.3 | – | Mitigated | Mitigated | Mitigated | Source |
+| [CVE-2025-43537](https://nvd.nist.gov/vuln/detail/CVE-2025-43537) | Books | File system access | 18.7.5, 26.2 | – | Mitigated | Mitigated | Mitigated | Source |
 
 ### 3D model previews blocked
 

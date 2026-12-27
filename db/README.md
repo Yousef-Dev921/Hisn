@@ -16,7 +16,7 @@ improvements. The builder cannot use them; compare their CVEs with the database 
 ## Fields
 `id`, `c` component, `fix` fixed version per major branch, `imp` impact category (our wording, not Apple's),
 `exp` exploited according to Apple, to CISA's KEV list (`kev: true`) or to the published reports on Coruna, DarkSword and Triangulation (`camp`), `surface`, `m` mitigation ids, `s` status per level.
-Optional: `absent` last iOS version known not to have the vulnerable code, `bz` WebKit Bugzilla number, `rsr` Rapid Security Response that also fixed it, `camp` exploit kit, `why` and `conf` from an override.
+Optional: `absent` last iOS version known not to have the vulnerable code, `bz` WebKit Bugzilla number, `rsr` Rapid Security Response that also fixed it, `camp` campaigns named in published reports, `maybe` ImageIO CVE whose image format Apple does not name (the allow-list may help, but it is not counted, and no program reads this field), `why` and `conf` from an override.
 
 ## Is a device affected?
 `affected(cve, version)` in `tools/build_db.py`, checked in this order:
@@ -56,15 +56,15 @@ The default is `none`. Except for libxslt, no rule assigns `blocked`; only the e
   processes that load tweaks; other processes stay vulnerable. It needs Apple's published fix or the vulnerable code as evidence. Where Apple's fix does more
   than the patch (CVE-2026-145459), the status stays `reduced`.
 - Model I/O, RealityKit and ARKit: `reduced` from level 2, because Quick Look no longer opens 3D models; not when Apple says that an app is the attacker.
-- Siri, Spotlight and others when Apple's text names the lock screen or physical access: `reduced` at level 4.
+- Siri, Spotlight and others when Apple's text names the Lock Screen or physical access: `reduced` at level 4.
 - The WebP and DNG checks count only for CVE-2023-41064 (the WebP bug, which Google lists as CVE-2023-4863) and CVE-2025-43300. The TrueType check for CVE-2023-41990 exists only
   as a command (`hisnctl check`), so it does not count at any level.
 - Kernel, driver and other system bugs: `none`.
-- `detect` instead of `none` for every CVE of a campaign that has entries in `ioc.json` (Coruna and DarkSword). It means that known
+- `detect` instead of `none` for every CVE of a campaign that has a path, file hash or process name in `ioc.json` (Coruna and DarkSword). It means that known
   traces of the kit can be found, not that exploitation of the bug itself is detected. Triangulation has none, so CVEs known only from there get no `detect`.
 
 ## Overrides
-Format: `{cve: {"m":[...], "s":{"1":...}, "why":..., "conf":"high|medium|low", "absent":"16.5", "aka":"AirDrop"}}`. `aka` is a name under which the
+Format: `{cve: {"m":[...], "s":{"1":...}, "why":..., "conf":"high|medium|low", "absent":"16.5", "aka":"AirDrop", "surface":"web"}}`. `aka` is a name under which the
 bug is known.
 
 `blocked` means that the vulnerable code cannot be reached through the attack path that Hisn covers. It needs evidence from a
@@ -103,7 +103,7 @@ device (`tests/device/web`) or from the source, for every way in, including work
 | Field | Meaning |
 |---|---|
 | `commit` | The fix in WebKit's public repository, 40 or 12 hex digits; `null` if none was found |
-| `files` | The corrected source files without tests, at most six of the important ones; a folder if a whole library was replaced |
+| `files` | The corrected source files without tests (only the test if the commit found adds nothing else), at most six of the important ones; a folder if a whole library was replaced |
 | `tiers` | The parts of WebKit that were corrected, in the words below. For readers only; it does not set the status |
 | `m`, `s` | The protections that matter (`MITS` in `build_db.py`) and the status at each level |
 | `why` | One or two sentences, up to 240 characters: what the bug is, and why the status follows from it |
@@ -125,5 +125,5 @@ device (`tests/device/web`) or from the source, for every way in, including work
 Memory bugs for which Apple names only a crash get `none` unless the vulnerable code itself cannot be reached. If in doubt, use the weaker status.
 
 ## ioc.json
-Exact values from the two Google GTIG posts, with the source on each entry. `min` is how many strings of the same `rule` must match.
-Entries with `legit: true` are normal iOS names or folders and are never a finding on their own.
+Exact values from the two Google GTIG posts, with the source on each entry. `hisnctl scan` checks `paths`, `sha256` and `processes`; `domains` and `strings` (with their `rule` and `min`) are listed for reference and are not searched.
+Entries with `legit: true` are normal iOS names or folders and are never a finding on their own; all current `processes` entries are of this kind.

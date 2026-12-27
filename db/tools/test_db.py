@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for hisn-db.json, ioc.json and the version logic. Run: python3 tools/test_db.py"""
+"""Checks for hisn-db.json, ioc.json and the version logic. Run: python3 db/tools/test_db.py"""
 import collections
 import json
 import os
@@ -45,7 +45,7 @@ ids = [c["id"] for c in db["cves"]]
 assert len(ids) == len(set(ids)), "listed twice: %s; rebuild hisn-db.json" % sorted({i for i in ids if ids.count(i) > 1})
 assert not db.get("missing"), "advisories that were not downloaded: %s; run fetch_advisories.py again, then rebuild" % db.get("missing")
 assert not db.get("empty"), "advisories without any CVE: %s; Apple may have changed the page layout, see parse_folder() in build_db.py" % db.get("empty")
-scanned = {e["src"] for k in ("sha256", "domains", "paths", "strings", "processes") for e in ioc[k]}
+scanned = {e["src"] for k in ("sha256", "paths", "processes") for e in ioc[k] if not e.get("legit")}
 for c in db["cves"]:
     cid = c["id"]
     assert re.fullmatch(r"CVE-\d{4}-\d{4,7}", cid) and c["c"] and c["fix"], "%s: bad id, component or fixed version; check parse_folder() in build_db.py" % cid
@@ -73,6 +73,8 @@ ov_path = os.path.join(b.DB, "overrides.json")
 index = {c["id"]: c for c in db["cves"]}
 if os.path.exists(ev_path):
     manual = json.load(open(ov_path, encoding="utf8")) if os.path.exists(ov_path) else {}
+    for cid, e in manual.items():
+        assert len(e.get("why", "")) <= 240, "overrides.json, %s: `why` is longer than 240 characters; build_db.py cuts it there" % cid
     for cid, e in json.load(open(ev_path, encoding="utf8")).items():
         here = "webkit-evidence.json, %s: " % cid
         assert not {"commit", "files", "tiers", "m", "s", "why", "conf"} - set(e), here + "add %s" % sorted({"commit", "files", "tiers", "m", "s", "why", "conf"} - set(e))
@@ -82,6 +84,7 @@ if os.path.exists(ev_path):
         assert set(e["m"]) <= set(b.MITS), here + "unknown protection %s; the names are in MITS in build_db.py" % sorted(set(e["m"]) - set(b.MITS))
         assert set(e["tiers"]) <= TIERS, here + "unknown tier %s; the names are in db/README.md" % sorted(set(e["tiers"]) - TIERS)
         assert e["why"].strip(), here + "`why` must describe the bug and why the status follows from it"
+        assert len(e["why"]) <= 240, here + "`why` is %d characters; build_db.py cuts it at 240" % len(e["why"])
         if cid not in index or cid in manual:
             continue
         assert not e.get("bz") or index[cid].get("bz") in (None, e["bz"]), here + "Apple lists Bugzilla number %s, the entry has %s; correct `bz`" % (index[cid].get("bz"), e["bz"])

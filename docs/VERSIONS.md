@@ -207,8 +207,8 @@ fixed: fixed by Apple. **1** to **4**: blocked from this level. **P**: patched a
 | [CVE-2023-32439](https://nvd.nist.gov/vuln/detail/CVE-2023-32439) | WebKit | **1** | fixed | **1** | fixed | fixed | fixed | fixed | fixed |
 | [CVE-2023-37450](https://nvd.nist.gov/vuln/detail/CVE-2023-37450) | WebKit | **1** | fixed | **1** | fixed | fixed | fixed | fixed | fixed |
 | [CVE-2023-38606](https://nvd.nist.gov/vuln/detail/CVE-2023-38606) | Kernel | no | fixed | no | fixed | fixed | fixed | fixed | fixed |
-| [CVE-2023-41061](https://nvd.nist.gov/vuln/detail/CVE-2023-41061) | Wallet | 1+ | 1+ | 1+ | fixed | fixed | fixed | fixed | fixed |
-| [CVE-2023-41064](https://nvd.nist.gov/vuln/detail/CVE-2023-41064) | ImageIO | 1+ | fixed | 1+ | fixed | fixed | fixed | fixed | fixed |
+| [CVE-2023-41061](https://nvd.nist.gov/vuln/detail/CVE-2023-41061) | Wallet (BLASTPASS) | 1+ | 1+ | 1+ | fixed | fixed | fixed | fixed | fixed |
+| [CVE-2023-41064](https://nvd.nist.gov/vuln/detail/CVE-2023-41064) | ImageIO (BLASTPASS) | 1+ | fixed | 1+ | fixed | fixed | fixed | fixed | fixed |
 | [CVE-2023-41974](https://nvd.nist.gov/vuln/detail/CVE-2023-41974) | Kernel | no | no | no | no | fixed | fixed | fixed | fixed |
 | [CVE-2023-41990](https://nvd.nist.gov/vuln/detail/CVE-2023-41990) | FontParser | no | fixed | fixed | fixed | fixed | fixed | fixed | fixed |
 | [CVE-2023-41991](https://nvd.nist.gov/vuln/detail/CVE-2023-41991) | Security | no | no | no | no | no | fixed | fixed | fixed |

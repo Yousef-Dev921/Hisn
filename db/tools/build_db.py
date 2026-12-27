@@ -3,9 +3,9 @@
 
 usage: python3 -I build_db.py <advisory folder> [-o out.json] [--generated YYYY-MM-DD]
 
-Reads a_<id>.html + list.json, then ../webkit-evidence.json and ../overrides.json
-(relative to this file) when they exist, and from ../ioc.json which kits the scan
-knows. Same input gives byte-identical output.
+Reads a_<id>.html + list.json (and kev.json, if there), then ../webkit-evidence.json and
+../overrides.json (relative to this file) when they exist, and from ../ioc.json which kits
+the scan knows. Same input gives byte-identical output.
 Advisory text is untrusted: it is only matched with regexes, never executed.
 """
 import collections
@@ -33,6 +33,9 @@ NOTE = ("A CVE fixed in iOS N is presumed open on earlier versions. Apple does n
         "introduced, so an earlier version may not contain it.")
 
 # CVEs that published reports name as used in these campaigns. Such a CVE counts as exploited.
+# Coruna: https://cloud.google.com/blog/topics/threat-intelligence/coruna-powerful-ios-exploit-kit
+# DarkSword: https://cloud.google.com/blog/topics/threat-intelligence/darksword-ios-exploit-chain
+# Triangulation: https://securelist.com/operation-triangulation-the-last-hardware-mystery/111669/
 CORUNA = "2021-30952 2022-48503 2023-43000 2023-43010 2024-23222 2023-32409 2023-32434 2023-41974 2023-38606 2024-23225 2024-23296"
 DARKSWORD = "2025-31277 2025-43529 2026-20700 2025-14174 2025-43510 2025-43520"
 TRIANGULATION = "2023-32434 2023-32435 2023-38606 2023-41990"
@@ -43,10 +46,10 @@ for _n, _l in (("coruna", CORUNA), ("darksword", DARKSWORD), ("triangulation", T
 
 
 def scanned():
-    """Campaigns that `hisnctl scan` can find: those with at least one entry in ioc.json."""
+    """Campaigns that `hisnctl scan` can find: those with a path, file hash or process name of their own in ioc.json."""
     with open(os.path.join(DB, "ioc.json"), encoding="utf8") as f:
         ioc = json.load(f)
-    return {e["src"] for k in ("sha256", "domains", "paths", "strings", "processes") for e in ioc[k]}
+    return {e["src"] for k in ("sha256", "paths", "processes") for e in ioc[k] if not e.get("legit")}
 
 
 SCANNED = scanned()
@@ -56,6 +59,10 @@ DNG = {"CVE-2025-43300"}
 # Formats that the image allow-list rejects in the covered apps (measured on iOS 16.5).
 BLOCKED_FORMATS = re.compile(r"\b(open)?exr\b|jpeg ?2000|\bjp2\b|\bpsd\b|photoshop|\bicns\b|\btga\b|targa|\bktx\b|"
                              r"\bastc\b|\bpvr\b|\bpict\b|\bsgi\b|radiance|\bpbm\b", re.I)
+
+
+# Apple spells some components in two ways; the second spelling is used, so that a search finds all of them.
+ALIAS = {"QuickLook": "Quick Look", "SoftwareUpdate": "Software Update", "Watch app": "Watch App", "File Provider": "FileProvider"}
 
 
 # ---------------------------------------------------------------- versions
@@ -68,7 +75,7 @@ def vkey(v):
 
 
 def affected(cve, version):
-    """Return open | presumed-open | fixed | unknown for one db record.
+    """Return open | presumed-open | fixed | unknown | absent for one db record.
 
     open           this major has a fix and the device is older than it
     presumed-open  only newer majors have a listed fix
@@ -180,8 +187,8 @@ IMPACT_RULES = [
     ("Privacy preference bypass", r"privacy preferences|bypass.{0,30}privacy|tcc"),
     ("Security check bypass", r"bypass|circumvent|gatekeeper|signature"),
     ("Network interception", r"network (traffic|position)|intercept|man-in-the-middle"),
-    ("File system access", r"file system|arbitrary files|overwrite|modify.{0,30}files|delete files"),
-    ("Data exposure", r"sensitive|access.{0,40}(data|information|contacts|photos|location)|leak|track|fingerprint|location|private|determine|observe|read|view|disclos"),
+    ("File system access", r"file system|arbitrary files|overwrite|modif\w*.{0,30}files|delete files"),
+    ("Data exposure", r"sensitive|(identify|enumerate).{0,40}(apps|applications)|access.{0,40}(data|information|contacts|photos|location)|leak|track|fingerprint|location|private|determine|observe|read|view|disclos"),
 ]
 IMPACT_RULES = [(n, re.compile(r, re.I)) for n, r in IMPACT_RULES]
 MEM = re.compile(r"use.after.free|out.of.bounds|type confusion|memory corruption|buffer overflow|integer overflow|"
@@ -320,6 +327,7 @@ def build(folder, generated):
     sources, entries, missing = parse_folder(folder)
     by = collections.defaultdict(list)
     for e in entries:
+        e["comp"] = ALIAS.get(e["comp"], e["comp"])
         by[e["cve"]].append(e)
     cves = []
     for cid in sorted(by, key=lambda c: tuple(int(x) for x in c.split("-")[1:])):
@@ -387,8 +395,8 @@ def main():
     db = build(a[0], gen)
     tmp = out + ".part"
     with open(tmp, "w", encoding="utf8") as f:
-        json.dump(db, f, ensure_ascii=False, separators=(",", ":"))
-        f.write("\n")
+        # one source and one CVE per line, so that a change shows which of them it touches
+        f.write(json.dumps(db, ensure_ascii=False, separators=(",", ":")).replace('},{"id":', '},\n{"id":') + "\n")
     os.replace(tmp, out)
     print("%d CVEs, %d advisories, missing: %s" % (len(db["cves"]), len(db["sources"]), db.get("missing", [])))
     print("advisories with no CVE parsed:", db.get("empty", []))

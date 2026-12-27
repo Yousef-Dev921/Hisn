@@ -798,7 +798,7 @@
    "3": "none",
    "4": "blocked"
   },
-  "why": "libvpx VP8 encoder (webmproject/libvpx 3fbd1dca). Web pages reach it through WebRTC, and from iOS 16.4 on through WebCodecs; level 4 turns off the first, and Lockdown Mode the second. iOS 15 has no Lockdown Mode, so it is not counted there although WebRTC is off",
+  "why": "libvpx VP8 encoder (libvpx 3fbd1dca). Web pages reach it through WebRTC, and from iOS 16.4 on also through WebCodecs. Level 4 turns off the first, Lockdown Mode the second. Not counted on iOS 15, which has no Lockdown Mode",
   "conf": "medium"
  },
  "CVE-2023-23496": {
@@ -5975,7 +5975,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "No setting changes this: the vulnerable code runs in the graphics process and is reached from an already compromised web process [[CoreIPC][GPUProcess] UserMediaCaptureManagerProxy::startProducingData races prepareAudioDescription() against]",
+  "why": "No setting changes this: the vulnerable code runs in the graphics process and is reached from an already compromised web process",
   "conf": "high"
  },
  "CVE-2026-43732": {
@@ -7759,25 +7759,6 @@
   },
   "why": "Logic/policy/privacy fix in other; no setting changes it [[WebM player] Implement CORS checking]",
   "conf": "high"
- },
- "CVE-2026-125350": {
-  "bz": 330608,
-  "commit": null,
-  "files": [],
-  "tiers": [
-   "other"
-  ],
-  "m": [
-   "WEB_JIT_OFF"
-  ],
-  "s": {
-   "1": "none",
-   "2": "none",
-   "3": "reduced",
-   "4": "reduced"
-  },
-  "why": "Double free in libxslt. Web pages compile stylesheets through three libxslt functions, which Hisn blocks",
-  "conf": "low"
  },
  "CVE-2026-132406": {
   "bz": 327884,
