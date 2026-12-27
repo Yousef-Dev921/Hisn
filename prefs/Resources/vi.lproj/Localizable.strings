@@ -17,7 +17,7 @@
 "SAFETY" = "Quét bảo mật";
 "SAFETY_NEVER" = "Chưa chạy";
 "SAFETY_CLEAR" = "Không phát hiện gì";
-"SAFETY_COUNT" = "Phát hiện: %@";
+"SAFETY_COUNT" = "Cần xem xét: %@";
 "ABOUT" = "Giới thiệu về Hisn";
 "SAVE_FAILED" = "Không thể lưu";
 "SAVE_FAILED_BODY" = "Không thể ghi tệp cài đặt. Cài đặt trước đó của bạn vẫn có hiệu lực.";
@@ -41,10 +41,10 @@
 "S_OLD_B" = "Vẫn dùng cài đặt cũ: %@.";
 "S_REOPEN_B" = "Hãy đóng rồi mở lại: %@.";
 "S_REBOOT_T" = "Cần khởi động lại userspace";
-"S_REBOOT_B" = "Một số dịch vụ iOS vẫn dùng cài đặt cũ. Hãy chạm “Khởi động lại Userspace” trong ứng dụng jailbreak. Mọi ứng dụng đang mở sẽ đóng lại.";
+"S_REBOOT_B" = "Một số dịch vụ iOS vẫn đang chạy mà chưa được vá hoặc với cài đặt cũ. Hãy chạm “Khởi động lại Userspace” trong ứng dụng jailbreak. Mọi ứng dụng đang mở sẽ đóng lại.";
 "WEB_APPS" = "Safari (và các ứng dụng khác hiển thị trang web)";
 "S_NOTLOADED_B" = "Hisn chưa được nạp trong: %@. Hãy kiểm tra xem tweak injection có bị tắt ở đó không, ví dụ trong Choicy.";
-"S_UNSUPPORTED_B" = "Không hoạt động trên %1$@: %2$@. Mọi thứ khác vẫn hoạt động.";
+"S_UNSUPPORTED_B" = "Không được áp dụng trên %1$@: %2$@. Mọi thứ khác vẫn hoạt động.";
 "S_FEATURES" = "Công tắc tính năng web";
 "S_OFF_T" = "Tính năng bảo vệ đang tắt";
 "S_OFF_B" = "Các ứng dụng bạn mở từ bây giờ sẽ chạy mà không có Hisn.";
@@ -61,7 +61,7 @@
 "S_APPLYING_B" = "Việc này mất vài giây.";
 "S_NOTAPPLIED_T" = "Chưa áp dụng cài đặt";
 "S_NOTAPPLIED_B" = "Lựa chọn của bạn đã được lưu nhưng chưa được áp dụng đầy đủ. Hãy khởi động lại userspace từ ứng dụng jailbreak.";
-"S_UNTESTED" = "Chưa được xác nhận trên %@. Bạn có thể gửi báo cáo từ mục Giúp cải thiện Hisn.";
+"S_UNTESTED" = "Chưa được xác nhận trên %@ với loại bộ xử lý của bạn. Bạn có thể gửi báo cáo từ mục Giúp cải thiện Hisn.";
 
 "OA_WEB" = "Trang web";
 "OA_WEB_SUB" = "Safari và các ứng dụng hiển thị trang web";
@@ -81,17 +81,17 @@
 "OA_REJECTED" = "Hình ảnh bị từ chối: %@";
 "OA_FOOTER" = "Chỉ hiển thị các ứng dụng đang mở mà Hisn bảo vệ.";
 "FIX_FAILED" = "Vá thất bại: %@";
-"FIX_OLD" = "Cài đặt cũ: %@";
+"FIX_OLD" = "Chưa khởi động lại: %@";
 "FIX_REFUSED" = "Đã từ chối: %@";
 "FIX_READY" = "Sẵn sàng";
-"FIX_WAITS" = "Khởi động lại Userspace";
-"FIX_BY_APPLE" = "Không cần trên phiên bản của bạn";
+"FIX_WAITS" = "Cần khởi động lại Userspace";
+"FIX_BY_APPLE" = "Không cần trên iOS của bạn";
 "FIX_WITHOUT" = "Chưa vá: %@";
 "FIX_FOOTER" = "Số liệu bao gồm các ứng dụng và dịch vụ hệ thống đang chạy.";
-"FIX_REBOOT" = "Các dịch vụ đã chạy sẵn khi cài Hisn sẽ được vá sau khi bạn khởi động lại userspace từ ứng dụng jailbreak.";
+"FIX_REBOOT" = "Các dịch vụ đã chạy sẵn sẽ dùng cài đặt hiện tại sau khi bạn khởi động lại userspace từ ứng dụng jailbreak.";
 "FIX_NEVER" = "Một vài dịch vụ không nạp tweak nên không được vá.";
 "LV1_SUB" = "Không có thay đổi rõ rệt khi dùng bình thường";
-"LV2_SUB" = "Tắt tính năng web ít dùng, không bị chậm";
+"LV2_SUB" = "Không có 3D trên trang web, không khôi phục bản sao lưu từ máy tính, không bị chậm";
 "LV3_SUB" = "Tắt JIT: ứng dụng web chậm hơn, một vài ứng dụng không hoạt động";
 "LV4_SUB" = "Chế độ phong tỏa cho trang web, không có Siri khi khóa";
 "LV4_SUB_OLD" = "Không gọi được trong trình duyệt, không có Siri khi khóa";
@@ -100,21 +100,21 @@
 
 "GAINS" = "Mức này bổ sung";
 "COSTS" = "Đánh đổi";
-"LV_ADDS" = "CVE được thêm ở mức này";
+"LV_ADDS" = "CVE được xử lý tốt hơn ở mức này";
 "LV_EXPLOITED" = "Đã bị khai thác trong thực tế: %@";
 "LV_GAIN_FIXES" = "Bản vá cho các lỗ hổng iOS đã biết, một số đã bị khai thác trong thực tế";
 "LV1_GAIN_1" = "Safari, Mail và ứng dụng nhắn tin chỉ mở các định dạng ảnh phổ biến. Ảnh WebP, TIFF và DNG được kiểm tra trước";
 "LV1_GAIN_1_17" = "Ảnh WebP, TIFF và DNG được kiểm tra trước khi mở";
 "LV1_GAIN_2" = "Trang web không thể truy cập trực tiếp trình điều khiển phần cứng (IOKit)";
-"LV1_GAIN_3" = "Tắt các trình biên dịch JIT tối ưu, nhờ đó chặn được nhiều lỗ hổng WebKit";
+"LV1_GAIN_3" = "Tắt các trình biên dịch JIT tối ưu hóa, nhờ đó chặn được nhiều lỗ hổng WebKit";
 "LV3_GAIN_1" = "JIT của JavaScript bị tắt hoàn toàn. Nhiều mã khai thác trình duyệt phụ thuộc vào JIT";
 "LV2_GAIN_1" = "Đồ họa 3D (WebGL) bị tắt trong trang web. Các lỗi của WebGL từng bị khai thác trong thực tế";
 "LV2_GAIN_2" = "Liên kết không còn gửi được ping theo dõi trong nền";
 "LV2_GAIN_3" = "Không mở mô hình 3D từ tin nhắn, thư và trang web";
 "LV2_GAIN_4" = "Không thể khôi phục bản sao lưu từ máy tính, nên không thể đưa bản sao lưu đã bị chỉnh sửa vào thiết bị của bạn";
-"LV2_GAIN_5" = "AirDrop hỏi trước mỗi tệp, kể cả khi người gửi trông giống thiết bị của bạn";
+"LV2_GAIN_5" = "AirDrop hỏi trước mỗi tệp, kể cả khi bên gửi có vẻ là thiết bị của chính bạn";
 "LV4_GAIN_1" = "Chế độ phong tỏa của Apple cho trang web. Chế độ này hạn chế nhiều hơn những gì số lượng CVE thể hiện";
-"LV4_GAIN_2" = "Siri, Chế độ xem hôm nay và Tìm kiếm bị tắt khi thiết bị đang khóa";
+"LV4_GAIN_2" = "Siri, chế độ xem Hôm nay và Tìm kiếm bị tắt khi thiết bị đang khóa";
 "LV4_GAIN_OLD" = "Cuộc gọi trong trình duyệt (WebRTC) và công thức toán (MathML) bị tắt. Chế độ phong tỏa cho trang web cần iOS 16 trở lên";
 "LV_GAIN_BELOW" = "Mọi thứ ở mức %@";
 "LV1_COST_1" = "Các phép tính nặng trong trang web chậm hơn 2 đến 10 lần. Việc duyệt web thông thường không bị ảnh hưởng";
@@ -134,9 +134,9 @@
 "LV4_COST_3" = "Không có phông chữ web tùy chỉnh. Một số biểu tượng có thể hiện thành ô vuông";
 "LV4_COST_4" = "Các định dạng video và hình ảnh ít phổ biến không tải được";
 "LV4_COST_5" = "Một số trang web hiện đại có thể hiển thị thiếu, và công thức toán hiện dưới dạng văn bản thuần";
-"LV4_COST_6" = "Không có Siri khi thiết bị đang khóa, không có Chế độ xem hôm nay và Tìm kiếm trên màn hình khóa";
+"LV4_COST_6" = "Không có Siri khi thiết bị đang khóa, không có chế độ xem Hôm nay và Tìm kiếm trên Màn hình khóa";
 "LV4_COST_OLD" = "Công thức toán trên trang web hiện dưới dạng văn bản thuần";
-"LV_NOTE" = "Đã chặn: không thể tiếp cận mã có lỗ hổng, hoặc dữ liệu sai định dạng bị từ chối trước. Đã vá: Hisn sửa lỗi trong bộ nhớ, trừ ở một vài dịch vụ không nạp tweak. Đã giảm thiểu: lỗi khó bị khai thác hơn, nhưng vẫn có thể bị khai thác.";
+"LV_NOTE" = "Đã chặn: không thể tiếp cận mã có lỗ hổng qua đường tấn công mà Hisn xử lý, hoặc dữ liệu sai định dạng bị từ chối trước. Đã vá: Hisn sửa lỗi trong bộ nhớ, trừ ở một vài dịch vụ không nạp tweak. Đã giảm thiểu: lỗi khó bị khai thác hơn, nhưng vẫn có thể bị khai thác.";
 "LV_SOURCE" = "Số liệu cho %1$@, theo cơ sở dữ liệu CVE ngày %2$@.";
 "LV_MEASURED" = "Được đo trên iPhone 14 chạy iOS 16.5.";
 "CLEAR_TITLE" = "Đổi mức bảo vệ?";
@@ -180,7 +180,7 @@
 "SU_RARE" = "Bạn có nhập bằng giọng nói trên trang web, hoặc tải cả thư mục lên trang web không?";
 "SU_RARE_SUB" = "Hoặc xem sản phẩm bằng AR, hoặc chọn từ danh sách gợi ý trong biểu mẫu.";
 "SU_RARE_YES" = "Các tính năng này vẫn hoạt động.";
-"SU_RARE_NO" = "Các tính năng này bị tắt. Hầu hết trang web không dùng đến, và tính năng đọc chính tả của bàn phím vẫn hoạt động.";
+"SU_RARE_NO" = "Các tính năng này bị tắt, mã hóa đầu cuối trong một số cuộc gọi trên trình duyệt cũng vậy. Tính năng đọc chính tả của bàn phím vẫn hoạt động.";
 "SU_MODELS" = "Bạn có mở tệp 3D từ tin nhắn hoặc thư không?";
 "SU_MODELS_SUB" = "Ví dụ đồ nội thất mà bạn đặt thử trong phòng bằng AR (USDZ).";
 "SU_MODELS_YES" = "Tệp 3D vẫn mở được.";
@@ -194,7 +194,7 @@
 "SU_RESTORE_YES" = "Việc khôi phục vẫn hoạt động.";
 "SU_RESTORE_NO" = "Việc khôi phục từ máy tính bị chặn, vì bản sao lưu đã bị chỉnh sửa có thể được dùng để tấn công. Bạn có thể cho phép lại bất cứ lúc nào.";
 "SU_LOCK" = "Bạn có dùng Siri hoặc Tìm kiếm khi thiết bị đang khóa không?";
-"SU_LOCK_SUB" = "Hoặc các tiện ích trong Chế độ xem hôm nay. Đồng hồ và thông báo không bị ảnh hưởng.";
+"SU_LOCK_SUB" = "Hoặc các tiện ích trong chế độ xem Hôm nay. Đồng hồ và thông báo không bị ảnh hưởng.";
 "SU_LOCK_YES" = "Bạn vẫn dùng được như trước.";
 "SU_LOCK_NO" = "Chỉ dùng được sau khi bạn mở khóa thiết bị.";
 "SU_RESULT" = "Mức đề xuất: %@";
@@ -215,7 +215,7 @@
 "RP_YEARS" = "Theo năm";
 "RP_YEARS_BEFORE" = "Trước năm %@";
 "RP_YEARS_NOTE" = "Các CVE mà %@ chưa có bản sửa lỗi, xếp theo năm của CVE.";
-"RP_ADDED" = "Mức %@ bổ sung";
+"RP_ADDED" = "Được xử lý tốt hơn ở mức %@";
 "RP_ADDED_NOTE" = "Trạng thái ở mức %1$@ trên %2$@, không có thay đổi trong Nâng cao.";
 "RP_NOTE" = "Đây là các lỗ hổng trong %@, không phải cuộc tấn công vào thiết bị của bạn. Chỉ bản cập nhật iOS mới sửa được tất cả.";
 "RP_SHOWN" = "Đang hiển thị: %@";
@@ -238,10 +238,10 @@
 "VD_IMPACT" = "Tác động";
 "VD_FIXED" = "Đã sửa trong";
 "VD_REPAIRED" = "Hisn sửa lỗi này trong bộ nhớ, ở các ứng dụng của bạn và các dịch vụ của iOS. Những dịch vụ không nạp tweak vẫn có lỗ hổng.";
-"VD_EXPLOITED" = "Đã bị khai thác trong thực tế theo Apple hoặc CISA. Điều này không có nghĩa là thiết bị của bạn đã bị tấn công.";
+"VD_EXPLOITED" = "Đã bị khai thác trong thực tế theo Apple, CISA hoặc các báo cáo đã công bố. Điều này không có nghĩa là thiết bị của bạn đã bị tấn công.";
 "VD_CAMPAIGN" = "Được nêu trong các báo cáo về %@.";
 "VD_PRESUMED" = "Bản sửa lỗi chỉ được liệt kê cho một phiên bản chính mới hơn. Phiên bản của bạn được cho là có lỗ hổng, nhưng điều này chưa được xác nhận.";
-"VD_UPDATE" = "Hisn không xử lý CVE này. Hãy cập nhật iOS để sửa lỗi.";
+"VD_UPDATE" = "Không mức nào chặn, vá hoặc giảm thiểu được CVE này. Chỉ bản cập nhật iOS mới sửa được.";
 "VD_COPY" = "Sao chép số CVE";
 "VD_CORRECT" = "Đề xuất đính chính";
 
@@ -256,7 +256,7 @@
 "imp.Memory disclosure" = "Lộ nội dung bộ nhớ";
 "imp.Privilege escalation" = "Leo thang đặc quyền";
 "imp.Sandbox escape" = "Thoát khỏi sandbox";
-"imp.Privacy preference bypass" = "Vượt qua quyền riêng tư";
+"imp.Privacy preference bypass" = "Vượt qua cài đặt quyền riêng tư";
 "imp.Cross-origin / script injection" = "Truy cập chéo trang hoặc chèn script";
 "imp.File system access" = "Truy cập tệp";
 "imp.Security check bypass" = "Vượt qua kiểm tra bảo mật";
@@ -278,15 +278,15 @@
 "area.other" = "Khác";
 "area.font" = "Phông chữ";
 
-"SC_INTRO" = "Tìm dấu vết của bộ công cụ khai thác Coruna và DarkSword, mật khẩu mặc định, cài đặt SSH rủi ro và quyền tệp không an toàn. Không thay đổi và không gửi gì cả.";
+"SC_INTRO" = "Tìm dấu vết của bộ công cụ khai thác Coruna và chuỗi khai thác DarkSword, mật khẩu mặc định, cài đặt SSH rủi ro và quyền tệp không an toàn. Không thay đổi và không gửi gì cả.";
 "SC_RUN" = "Bắt đầu quét";
 "SC_RERUN" = "Quét lại";
 "SC_RUNNING" = "Đang quét… Có thể mất một phút.";
-"SC_FAILED" = "Chưa hoàn tất. Hãy thử lại.";
+"SC_FAILED" = "Không thể hoàn tất. Hãy thử lại.";
 "SC_NOSERVICE" = "Hisn không phản hồi. Hãy khởi động lại userspace từ ứng dụng jailbreak rồi thử lại.";
 "SC_TRACES" = "Dấu vết phần mềm gián điệp";
 "SC_TRACES_OK" = "Không tìm thấy dấu vết đã biết";
-"SC_TRACES_OK_SUB" = "Đã kiểm tra: %1$@ đường dẫn và %2$@ mã băm tệp. Kết quả sạch không chứng minh rằng thiết bị chưa từng bị xâm nhập.";
+"SC_TRACES_OK_SUB" = "Đã tìm %1$@ đường dẫn đã biết và %2$@ mã băm tệp đã biết. Kết quả sạch không chứng minh rằng thiết bị chưa từng bị xâm nhập.";
 "SC_FIND_path" = "Tệp được nêu trong báo cáo về phần mềm gián điệp";
 "SC_FIND_file_hash" = "Tệp khớp với mẫu mã độc đã biết";
 "SC_FIND_process_name" = "Tiến trình trùng tên mã độc đã biết";
@@ -294,7 +294,7 @@
 "SC_FIND_loaded_image" = "Mã lạ trong tiến trình hệ thống";
 "SC_FIND_shutdown" = "Nhật ký tắt máy ghi tiến trình trong thư mục dữ liệu";
 "SC_FIND_other" = "Cần xem xét";
-"SC_NEXT" = "Đây là một dấu hiệu, không phải bằng chứng bị tấn công. Nếu bạn không biết nó từ đâu ra, đừng xóa và hãy chụp màn hình trang này. Cách an toàn nhất là dùng máy tính khôi phục thiết bị về iOS mới nhất, việc này sẽ gỡ jailbreak.";
+"SC_NEXT" = "Đây là một dấu hiệu, không phải bằng chứng bị tấn công. Nếu bạn không biết nó từ đâu ra, hãy chụp màn hình trang này và đừng xóa gì cả. Cách an toàn nhất là dùng máy tính khôi phục thiết bị về iOS mới nhất, việc này sẽ gỡ jailbreak.";
 "SC_NEXT_SOFT" = "Một số công cụ dành cho nhà phát triển cũng làm vậy. Nếu bạn không biết tiến trình này, hãy chụp màn hình trang này và hỏi về nó.";
 "SC_SHUTDOWN_OK" = "Nhật ký tắt máy không có gì đáng ngờ";
 "SC_SHUTDOWN_SUB" = "Số mục: %@";
@@ -306,7 +306,7 @@
 "SC_SSH_PW" = "SSH chấp nhận mật khẩu";
 "SC_SSH_PW_SUB" = "Hãy dùng khóa SSH thay cho mật khẩu, hoặc gỡ OpenSSH nếu bạn không cần.";
 "SC_SSH_ROOT" = "SSH cho phép đăng nhập root";
-"SC_SSH_ROOT_SUB" = "Tắt PermitRootLogin trong cài đặt SSH.";
+"SC_SSH_ROOT_SUB" = "Đặt PermitRootLogin thành no trong /var/jb/etc/ssh/sshd_config hoặc trong một tệp mà tệp này nạp vào (include).";
 "SC_DEBUG" = "Một trình gỡ lỗi đang chạy";
 "SC_DEBUG_SUB" = "Nó có thể điều khiển các tiến trình khác. Hãy dừng nếu bạn không dùng.";
 "SC_FILES" = "Tệp jailbreak";
@@ -317,7 +317,7 @@
 "SC_FILES_SKIP_SUB" = "Không thuộc gói đã cài đặt nào, hoặc là trường hợp đặc biệt. Hisn không thay đổi các tệp này.";
 "SC_PROFILES" = "Hồ sơ cấu hình";
 "SC_PROFILES_OK" = "Không có hồ sơ cấu hình nào được cài đặt";
-"SC_PROFILES_NOTE" = "Hãy xóa những hồ sơ mà bạn không nhận ra trong Cài đặt > Cài đặt chung > VPN & Quản lý thiết bị. Hồ sơ có thể thay đổi cài đặt, còn chứng chỉ gốc có thể cho phép chủ sở hữu của nó đọc các kết nối được mã hóa.";
+"SC_PROFILES_NOTE" = "Hãy xóa những hồ sơ mà bạn không nhận ra trong Cài đặt > Cài đặt chung > Quản lý VPN & thiết bị. Hồ sơ có thể thay đổi cài đặt, còn chứng chỉ gốc có thể cho phép chủ sở hữu của nó đọc các kết nối được mã hóa.";
 "SC_PROFILE_profile" = "Hồ sơ cấu hình";
 "SC_PROFILE_mdm" = "Quản lý thiết bị (MDM)";
 "SC_PROFILE_root_certificate" = "Chứng chỉ gốc được tin cậy";
@@ -356,15 +356,15 @@
 "WEB_MATHML" = "Công thức toán học";
 "WEB_MATHML_SUB" = "MathML: hiển thị dạng văn bản thuần khi tắt";
 "WEB_EXTRAS" = "Tính năng web ít dùng";
-"WEB_EXTRAS_SUB" = "Nhập bằng giọng nói, tải thư mục lên, xem trước 3D (AR), danh sách gợi ý trong biểu mẫu và theo dõi liên kết";
-"MSG_RARE_PREVIEWS" = "Xem trước thẻ trong iMessage";
+"WEB_EXTRAS_SUB" = "Nhập bằng giọng nói, tải thư mục lên, xem trước 3D (AR), danh sách gợi ý trong biểu mẫu, theo dõi liên kết, mã hóa đầu cuối trong một số cuộc gọi trên trình duyệt, và vài tính năng vẽ và đồng bộ tab";
+"MSG_RARE_PREVIEWS" = "Xem trước thẻ Ví trong iMessage";
 "MSG_RARE_PREVIEWS_SUB" = "Thẻ Ví, mặt đồng hồ và đơn hàng";
 "WEB_SANDBOX" = "Chặn IOKit cho trang web";
 "WEB_SANDBOX_SUB" = "Không truy cập trực tiếp trình điều khiển phần cứng. Thử nghiệm không thấy tác dụng phụ";
 "WEB_NATIVE_LOCKDOWN" = "Chế độ phong tỏa cho trang web";
 "WEB_NATIVE_LOCKDOWN_SUB" = "Chế độ nghiêm ngặt nhất của Apple, chỉ áp dụng cho trang web";
-"LOCK_SCREEN" = "Tắt Siri và Chế độ xem hôm nay khi khóa";
-"LOCK_SCREEN_SUB" = "Cả Tìm kiếm. Dùng cài đặt của chính Apple";
+"LOCK_SCREEN" = "Tắt Siri và chế độ xem Hôm nay khi khóa";
+"LOCK_SCREEN_SUB" = "Cũng tắt Tìm kiếm. Dùng cài đặt của chính Apple";
 "AIRDROP_ASK" = "AirDrop luôn hỏi";
 "AIRDROP_ASK_SUB" = "Cả với tệp từ thiết bị của chính bạn. Dùng cài đặt của chính Apple";
 "MEDIA_TYPES" = "Chỉ định dạng ảnh phổ biến";
@@ -373,7 +373,7 @@
 "MEDIA_VERIFY" = "Kiểm tra ảnh trước khi mở";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF và DNG. Ảnh bị hỏng có thể bị từ chối";
 "ADV_FIXES" = "Bản vá";
-"ADV_FIXES_FOOTER" = "Mỗi bản vá sửa một lỗ hổng đã công bố trong bộ nhớ khi ứng dụng hoặc dịch vụ đang chạy. Không tệp iOS nào bị thay đổi.";
+"ADV_FIXES_FOOTER" = "Bản vá có số CVE sửa lỗ hổng đó trong bộ nhớ khi ứng dụng hoặc dịch vụ đang chạy. Các bản vá còn lại chặn một tính năng rủi ro. Không tệp iOS nào bị thay đổi.";
 "NET_TLS_LEAF" = "Chứng chỉ TLS";
 "NET_TLS_LEAF_SUB" = "Từ chối chứng chỉ không đọc được, cả trong AirDrop (CVE-2026-114015)";
 "NET_BROTLI" = "Giải nén Brotli";
@@ -385,11 +385,11 @@
 "LOCK_USB" = "Chế độ hạn chế USB";
 "LOCK_USB_SUB" = "Không thể tắt khi thiết bị đang khóa (CVE-2025-24200)";
 "WEB_ANIMATION" = "Hoạt ảnh WebKit";
-"WEB_ANIMATION_SUB" = "Giữ phần tử trong bộ nhớ khi kiểu hoạt ảnh của nó đang được lưu (CVE-2023-32373)";
+"WEB_ANIMATION_SUB" = "Sửa một lỗi bộ nhớ trong hoạt ảnh web (CVE-2023-32373)";
 "WEB_HISTORY" = "Lịch sử WebKit";
-"WEB_HISTORY_SUB" = "Giữ trạng thái đã lưu của trang trong bộ nhớ khi quay lại và tiến tới (CVE-2022-22620)";
+"WEB_HISTORY_SUB" = "Sửa một lỗi bộ nhớ trong lịch sử trang (CVE-2022-22620)";
 "WEB_COLOR" = "Không gian màu WebGL";
-"WEB_COLOR_SUB" = "Trang web không thể thay đổi (CVE-2024-23214)";
+"WEB_COLOR_SUB" = "Trang web không thể đổi không gian màu (CVE-2024-23214)";
 "BACKUP_FILES" = "Cơ sở dữ liệu trong bản sao lưu";
 "BACKUP_FILES_SUB" = "Các tệp bạn nhận được vẫn được sao lưu nhưng không bị mở như cơ sở dữ liệu (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Chặn khôi phục bản sao lưu từ máy tính";
@@ -413,13 +413,13 @@
 "CR_GITHUB_NOTE" = "Mở một issue trên GitHub với nội dung đã điền sẵn. Mọi issue đều công khai.";
 "CR_SHARE" = "Sao chép hoặc chia sẻ";
 "CR_TEXT" = "Toàn bộ văn bản";
-"CR_NOTE" = "Không có gì được gửi tự động. Báo cáo chứa kiểu máy, phiên bản iOS và cài đặt của Hisn, nhưng không chứa ứng dụng, tài khoản hay tệp nào.";
+"CR_NOTE" = "Không có gì được gửi tự động. Báo cáo chứa kiểu máy và bộ xử lý, phiên bản iOS và jailbreak, cài đặt của Hisn và những gì hoạt động trên thiết bị của bạn, nhưng không chứa tên ứng dụng, tài khoản hay tệp nào.";
 "CR_MORE" = "Cách khác để giúp";
 "CR_VERSIONS" = "Phiên bản iOS đã xác nhận";
 "CR_WANTED" = "Cần thử nghiệm";
-"CR_VERSIONS_NOTE" = "Một phiên bản được xác nhận sau hai báo cáo từ hai người khác nhau, tính riêng cho từng loại bộ xử lý.";
+"CR_VERSIONS_NOTE" = "Một phiên bản được xác nhận bằng thử nghiệm của chính nhà phát triển hoặc bằng hai báo cáo từ hai người khác nhau, tính riêng cho từng loại bộ xử lý.";
 "CR_PROBLEM" = "Báo cáo sự cố";
-"CR_FLAW" = "Sửa hoặc thêm CVE";
+"CR_FLAW" = "Đính chính hoặc thêm CVE";
 "CR_NO_ACCOUNT" = "Không có tài khoản GitHub? Sao chép nội dung và gửi cho %@ trên X.";
 
 "AB_NAME" = "Hisn";
@@ -434,7 +434,7 @@
 "AB_DETAILS" = "Hạn chế và nguồn";
 "AB_LIMITS_BODY" = "Các lỗ hổng trong kernel và hầu hết lỗ hổng trong dịch vụ hệ thống không được xử lý. Hisn không bảo vệ trước kẻ tấn công đã có quyền root và không thay thế các bản cập nhật iOS.";
 "AB_DATA" = "Nguồn dữ liệu";
-"AB_DATA_BODY" = "Thông báo bảo mật của Apple, các commit của WebKit, danh sách CISA KEV và báo cáo của Google Threat Intelligence.";
+"AB_DATA_BODY" = "Thông báo bảo mật của Apple, các commit của WebKit, danh sách CISA KEV, cùng báo cáo của Google Threat Intelligence và Kaspersky.";
 "AB_DEVELOPER" = "Nhà phát triển";
 "AB_SOURCE" = "Mã nguồn";
 "AB_LICENSE" = "Giấy phép";

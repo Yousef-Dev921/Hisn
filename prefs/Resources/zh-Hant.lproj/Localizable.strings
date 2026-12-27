@@ -17,7 +17,7 @@
 "SAFETY" = "安全掃描";
 "SAFETY_NEVER" = "尚未執行";
 "SAFETY_CLEAR" = "未發現問題";
-"SAFETY_COUNT" = "發現問題：%@";
+"SAFETY_COUNT" = "待檢視：%@";
 "ABOUT" = "關於 Hisn";
 "SAVE_FAILED" = "無法儲存設定";
 "SAVE_FAILED_BODY" = "無法寫入設定檔案。先前的設定仍然有效。";
@@ -41,10 +41,10 @@
 "S_OLD_B" = "仍在使用舊設定：%@。";
 "S_REOPEN_B" = "請關閉並重新打開：%@。";
 "S_REBOOT_T" = "需要重新啟動使用者空間";
-"S_REBOOT_B" = "部分 iOS 服務仍在使用舊設定。請在越獄 App 中點一下「Reboot Userspace」。所有開啟中的 App 都會關閉。";
+"S_REBOOT_B" = "部分 iOS 服務執行時仍未套用修補程式，或仍在使用舊設定。請在越獄 App 中點一下「重新啟動使用者空間」。所有開啟中的 App 都會關閉。";
 "WEB_APPS" = "Safari（及其他顯示網頁的 App）";
-"S_NOTLOADED_B" = "Hisn 未在下列 App 中載入：%@。請檢查這些 App 是否停用了插件注入，例如在 Choicy 中。";
-"S_UNSUPPORTED_B" = "在 %1$@ 上無法運作：%2$@。其餘防護皆運作中。";
+"S_NOTLOADED_B" = "Hisn 未在下列 App 中載入：%@。請檢查是否在 Choicy 等工具中對這些 App 停用了插件注入。";
+"S_UNSUPPORTED_B" = "在 %1$@ 上未套用：%2$@。其餘防護皆運作中。";
 "S_FEATURES" = "網頁功能開關";
 "S_OFF_T" = "防護已關閉";
 "S_OFF_B" = "從現在起打開的 App 不再受 Hisn 保護。";
@@ -56,12 +56,12 @@
 "S_SAFE_T" = "安全模式已開啟";
 "S_SAFE_B" = "安全模式下不會載入插件（包括 Hisn）。離開安全模式即可恢復防護。";
 "S_MISSING_T" = "安裝不完整";
-"S_MISSING_B" = "缺少檔案：%@。請透過套件管理程式重新安裝 Hisn。";
+"S_MISSING_B" = "缺少檔案：%@。請透過套件管理器重新安裝 Hisn。";
 "S_APPLYING_T" = "正在套用設定⋯";
 "S_APPLYING_B" = "這需要幾秒鐘。";
 "S_NOTAPPLIED_T" = "設定未套用";
 "S_NOTAPPLIED_B" = "你的選擇已儲存，但尚未完全套用。請在越獄 App 中重新啟動使用者空間。";
-"S_UNTESTED" = "尚未在 %@ 上獲得確認。你可以透過「協助改進 Hisn」傳送報告。";
+"S_UNTESTED" = "尚未在 %@ 和你的處理器類型上獲得確認。你可以透過「協助改進 Hisn」傳送報告。";
 
 "OA_WEB" = "網頁";
 "OA_WEB_SUB" = "Safari 及顯示網頁的 App";
@@ -81,17 +81,17 @@
 "OA_REJECTED" = "已拒絕的影像：%@";
 "OA_FOOTER" = "只列出 Hisn 涵蓋且開啟中的 App。";
 "FIX_FAILED" = "修補失敗：%@";
-"FIX_OLD" = "舊設定：%@";
+"FIX_OLD" = "尚未重新啟動：%@";
 "FIX_REFUSED" = "已拒絕：%@";
 "FIX_READY" = "就緒";
-"FIX_WAITS" = "Reboot Userspace";
-"FIX_BY_APPLE" = "你的版本不需要";
+"FIX_WAITS" = "需要重新啟動使用者空間";
+"FIX_BY_APPLE" = "你的 iOS 版本不需要";
 "FIX_WITHOUT" = "未修補：%@";
 "FIX_FOOTER" = "計數包括執行中的 App 和系統服務。";
-"FIX_REBOOT" = "安裝 Hisn 時已在執行的服務，需透過越獄 App 重新啟動使用者空間（Reboot Userspace）後才會獲得修補。";
+"FIX_REBOOT" = "已在執行的服務，需透過越獄 App 重新啟動使用者空間後才會使用目前的設定。";
 "FIX_NEVER" = "少數服務不載入插件，因此不會獲得修補。";
 "LV1_SUB" = "正常使用時沒有明顯變化";
-"LV2_SUB" = "停用少用的網頁功能，速度不受影響";
+"LV2_SUB" = "停用網站上的 3D，無法透過電腦回復備份，速度不受影響";
 "LV3_SUB" = "JIT 關閉：網頁 App 變慢，少數無法使用";
 "LV4_SUB" = "網頁啟用封閉模式，鎖定時無法使用 Siri";
 "LV4_SUB_OLD" = "無法在瀏覽器中通話，鎖定時無法使用 Siri";
@@ -100,7 +100,7 @@
 
 "GAINS" = "新增內容";
 "COSTS" = "代價";
-"LV_ADDS" = "此等級新增涵蓋的 CVE";
+"LV_ADDS" = "此等級防護有提升的 CVE";
 "LV_EXPLOITED" = "已遭實際利用：%@";
 "LV_GAIN_FIXES" = "修補已知的 iOS 漏洞，其中部分已遭實際利用";
 "LV1_GAIN_1" = "Safari、「郵件」和通訊 App 只打開常見的影像格式。WebP、TIFF 和 DNG 影像會先經過檢查";
@@ -113,8 +113,8 @@
 "LV2_GAIN_3" = "不會打開來自訊息、郵件和網頁的 3D 模型";
 "LV2_GAIN_4" = "無法透過電腦回復備份，因此經過修改的備份無法載入你的裝置";
 "LV2_GAIN_5" = "AirDrop 會在接收每個檔案前詢問，即使傳送方看起來是你自己的裝置";
-"LV4_GAIN_1" = "網頁啟用 Apple 封閉模式。其實際限制比 CVE 計數所呈現的更多";
-"LV4_GAIN_2" = "裝置鎖定時，Siri、「今天」顯示方式和搜尋會關閉";
+"LV4_GAIN_1" = "網頁啟用 Apple 封閉模式。它限制的功能比 CVE 計數所呈現的更多";
+"LV4_GAIN_2" = "裝置鎖定時，Siri、「今天概覽」和搜尋會關閉";
 "LV4_GAIN_OLD" = "瀏覽器通話（WebRTC）和數學公式（MathML）已關閉。網頁封閉模式需要 iOS 16 或以上版本";
 "LV_GAIN_BELOW" = "「%@」的所有項目";
 "LV1_COST_1" = "網頁中的大量運算會慢 2 到 10 倍。一般瀏覽不受影響";
@@ -134,9 +134,9 @@
 "LV4_COST_3" = "不支援自訂網頁字體。部分圖示可能顯示為方塊";
 "LV4_COST_4" = "較少見的影片和影像格式無法載入";
 "LV4_COST_5" = "部分新式網站可能顯示不完整，數學公式會以純文字顯示";
-"LV4_COST_6" = "裝置鎖定時無法使用 Siri，鎖定畫面上無法使用「今天」顯示方式和搜尋";
+"LV4_COST_6" = "裝置鎖定時無法使用 Siri，鎖定畫面上無法使用「今天概覽」和搜尋";
 "LV4_COST_OLD" = "網站上的數學公式會以純文字顯示";
-"LV_NOTE" = "已阻擋：無法觸及含有漏洞的程式碼，或格式異常的資料事先遭到拒絕。已修補：Hisn 在記憶體中修正錯誤，少數不載入插件的服務除外。已緩解：漏洞較難利用，但仍有可能遭到利用。";
+"LV_NOTE" = "已阻擋：無法透過 Hisn 涵蓋的攻擊路徑觸及含有漏洞的程式碼，或格式異常的資料事先遭到拒絕。已修補：Hisn 在記憶體中修正錯誤，少數不載入插件的服務除外。已緩解：漏洞較難利用，但仍有可能遭到利用。";
 "LV_SOURCE" = "計數適用於 %1$@，依據 %2$@ 的 CVE 資料庫。";
 "LV_MEASURED" = "在搭載 iOS 16.5 的 iPhone 14 上測得。";
 "CLEAR_TITLE" = "要更改等級嗎？";
@@ -180,7 +180,7 @@
 "SU_RARE" = "你會在網站上使用語音輸入，或上傳整個檔案夾嗎？";
 "SU_RARE_SUB" = "或使用 AR 檢視商品，或從表單的建議列表中選擇。";
 "SU_RARE_YES" = "這些功能仍可使用。";
-"SU_RARE_NO" = "這些功能會關閉。大多數網站不使用它們，鍵盤聽寫仍可使用。";
+"SU_RARE_NO" = "這些功能會關閉，部分瀏覽器通話的端對端加密也會關閉。鍵盤聽寫仍可使用。";
 "SU_MODELS" = "你會打開訊息或郵件中的 3D 檔案嗎？";
 "SU_MODELS_SUB" = "例如，可以透過 AR 擺在你房間裡的家具（USDZ）。";
 "SU_MODELS_YES" = "3D 檔案仍可打開。";
@@ -194,7 +194,7 @@
 "SU_RESTORE_YES" = "仍可回復備份。";
 "SU_RESTORE_NO" = "透過電腦回復備份會遭到阻擋，因為經過修改的備份可能被用於攻擊。你可以隨時重新允許。";
 "SU_LOCK" = "你會在裝置鎖定時使用 Siri 或搜尋嗎？";
-"SU_LOCK_SUB" = "或「今天」顯示方式中的小工具。時鐘和通知不受影響。";
+"SU_LOCK_SUB" = "或「今天概覽」中的小工具。時鐘和通知不受影響。";
 "SU_LOCK_YES" = "它們仍可使用。";
 "SU_LOCK_NO" = "它們只有在你解鎖裝置後才能使用。";
 "SU_RESULT" = "建議的等級：%@";
@@ -215,7 +215,7 @@
 "RP_YEARS" = "依年份";
 "RP_YEARS_BEFORE" = "%@ 年之前";
 "RP_YEARS_NOTE" = "%@ 尚未修正的 CVE，依 CVE 年份排列。";
-"RP_ADDED" = "「%@」新增";
+"RP_ADDED" = "「%@」下防護提升";
 "RP_ADDED_NOTE" = "在 %2$@ 上使用「%1$@」等級，且未在「進階」中更改時的狀態。";
 "RP_NOTE" = "這些是 %@ 中的漏洞，並不是對你裝置的攻擊。只有更新 iOS 才能全部修正。";
 "RP_SHOWN" = "顯示：%@";
@@ -238,10 +238,10 @@
 "VD_IMPACT" = "影響";
 "VD_FIXED" = "修正版本";
 "VD_REPAIRED" = "Hisn 在你的 App 和 iOS 服務的記憶體中修正此錯誤。不載入插件的服務仍有此漏洞。";
-"VD_EXPLOITED" = "根據 Apple 或 CISA，此漏洞已遭實際利用。這不代表你的裝置曾遭受攻擊。";
+"VD_EXPLOITED" = "據 Apple、CISA 或公開報告指出，此漏洞已遭實際利用。這不代表你的裝置曾遭受攻擊。";
 "VD_CAMPAIGN" = "有關 %@ 的報告中曾提及此漏洞。";
 "VD_PRESUMED" = "僅在較新的主要版本中列有修正。推定你的版本含有此漏洞，但尚未獲得確認。";
-"VD_UPDATE" = "Hisn 未涵蓋此漏洞。請更新 iOS 來修正。";
+"VD_UPDATE" = "任何等級都無法阻擋、修補或緩解此漏洞。只有更新 iOS 才能修正。";
 "VD_COPY" = "拷貝 CVE 編號";
 "VD_CORRECT" = "建議更正";
 
@@ -278,7 +278,7 @@
 "area.other" = "其他";
 "area.font" = "字體";
 
-"SC_INTRO" = "尋找Coruna 和 DarkSword 漏洞攻擊套件的跡象、預設密碼、有風險的 SSH 設定和不安全的檔案權限。不會更改或傳送任何內容。";
+"SC_INTRO" = "尋找 Coruna 漏洞攻擊套件和 DarkSword 漏洞攻擊鏈的跡象、預設密碼、有風險的 SSH 設定和不安全的檔案權限。不會更改或傳送任何內容。";
 "SC_RUN" = "開始掃描";
 "SC_RERUN" = "重新掃描";
 "SC_RUNNING" = "正在掃描⋯可能需要一分鐘。";
@@ -286,7 +286,7 @@
 "SC_NOSERVICE" = "Hisn 沒有回應。請在越獄 App 中重新啟動使用者空間，然後再試一次。";
 "SC_TRACES" = "間諜軟體跡象";
 "SC_TRACES_OK" = "未發現已知跡象";
-"SC_TRACES_OK_SUB" = "已檢查：%1$@ 個路徑和 %2$@ 個檔案雜湊值。未發現跡象並不能證明裝置從未遭到入侵。";
+"SC_TRACES_OK_SUB" = "已尋找 %1$@ 個已知路徑和 %2$@ 個已知檔案雜湊值。未發現跡象並不能證明裝置從未遭到入侵。";
 "SC_FIND_path" = "間諜軟體報告中提及的檔案";
 "SC_FIND_file_hash" = "與已知惡意軟體樣本相符的檔案";
 "SC_FIND_process_name" = "與已知惡意軟體同名的程序";
@@ -294,7 +294,7 @@
 "SC_FIND_loaded_image" = "系統程序中的未知程式碼";
 "SC_FIND_shutdown" = "關機記錄列有資料檔案夾中的程序";
 "SC_FIND_other" = "需要檢視";
-"SC_NEXT" = "這是一項跡象，並不能證明遭受攻擊。如果不知道它的來源，請勿刪除，並為此頁面截圖。最保險的做法是透過電腦將裝置回復至最新版 iOS，這會移除越獄。";
+"SC_NEXT" = "這是一項跡象，並不能證明遭受攻擊。如果不知道它的來源，請為此頁面截圖，且不要刪除任何東西。最保險的做法是透過電腦將裝置回復至最新版 iOS，這會移除越獄。";
 "SC_NEXT_SOFT" = "某些開發者工具也會這樣做。如果你不認識該程序，請為此頁面截圖並向他人詢問。";
 "SC_SHUTDOWN_OK" = "關機記錄中沒有可疑內容";
 "SC_SHUTDOWN_SUB" = "項目：%@";
@@ -306,7 +306,7 @@
 "SC_SSH_PW" = "SSH 接受密碼登入";
 "SC_SSH_PW_SUB" = "請改用 SSH 金鑰；如果不需要 OpenSSH，請移除它。";
 "SC_SSH_ROOT" = "SSH 允許 root 登入";
-"SC_SSH_ROOT_SUB" = "請在 SSH 設定中停用 PermitRootLogin。";
+"SC_SSH_ROOT_SUB" = "請在 /var/jb/etc/ssh/sshd_config 或其包含的檔案中，將 PermitRootLogin 設為 no。";
 "SC_DEBUG" = "有除錯器正在執行";
 "SC_DEBUG_SUB" = "它可以控制其他程序。如果你沒有在使用，請停止它。";
 "SC_FILES" = "越獄檔案";
@@ -317,7 +317,7 @@
 "SC_FILES_SKIP_SUB" = "不屬於已安裝的套件，或屬於特殊情況。Hisn 不會更改它們。";
 "SC_PROFILES" = "描述檔";
 "SC_PROFILES_OK" = "未安裝描述檔";
-"SC_PROFILES_NOTE" = "請在「設定」>「一般」>「VPN與裝置管理」中移除你不認得的描述檔。描述檔可以更改設定，根憑證可讓其擁有者讀取加密連線。";
+"SC_PROFILES_NOTE" = "請在「設定」>「一般」>「VPN 與裝置管理」中移除你不認得的描述檔。描述檔可以更改設定，根憑證可讓其擁有者讀取加密連線。";
 "SC_PROFILE_profile" = "設定描述檔";
 "SC_PROFILE_mdm" = "裝置管理（MDM）";
 "SC_PROFILE_root_certificate" = "受信任的根憑證";
@@ -356,14 +356,14 @@
 "WEB_MATHML" = "數學公式";
 "WEB_MATHML_SUB" = "MathML：關閉時以純文字顯示";
 "WEB_EXTRAS" = "少用的網頁功能";
-"WEB_EXTRAS_SUB" = "語音輸入、檔案夾上傳、3D 預覽（AR）、表單中的建議列表和連結追蹤";
+"WEB_EXTRAS_SUB" = "語音輸入、檔案夾上傳、AR 預覽、表單中的建議列表、連結追蹤、部分瀏覽器通話的端對端加密，以及少數繪圖和分頁同步功能";
 "MSG_RARE_PREVIEWS" = "iMessage 訊息中的票卡預覽";
 "MSG_RARE_PREVIEWS_SUB" = "錢包票卡、錶面和訂單";
 "WEB_SANDBOX" = "阻擋網頁存取 IOKit";
 "WEB_SANDBOX_SUB" = "無法直接存取硬體驅動程式。測試中未發現副作用";
 "WEB_NATIVE_LOCKDOWN" = "網頁封閉模式";
 "WEB_NATIVE_LOCKDOWN_SUB" = "Apple 最嚴格的模式，僅限網頁";
-"LOCK_SCREEN" = "鎖定時關閉 Siri 和「今天」顯示方式";
+"LOCK_SCREEN" = "鎖定時關閉 Siri 和「今天概覽」";
 "LOCK_SCREEN_SUB" = "搜尋也一併關閉。使用 Apple 自己的設定";
 "AIRDROP_ASK" = "AirDrop 一律詢問";
 "AIRDROP_ASK_SUB" = "來自你自己裝置的檔案也會詢問。使用 Apple 自己的設定";
@@ -373,7 +373,7 @@
 "MEDIA_VERIFY" = "打開前檢查影像";
 "MEDIA_VERIFY_SUB" = "WebP、TIFF 和 DNG。受損的影像可能遭拒絕";
 "ADV_FIXES" = "修補程式";
-"ADV_FIXES_FOOTER" = "每個修補程式會在 App 或服務執行時，於記憶體中修正一個已公開的漏洞。不會更改任何 iOS 檔案。";
+"ADV_FIXES_FOOTER" = "附有 CVE 編號的修補程式會在 App 或服務執行時，於記憶體中修正對應的漏洞。其他修補程式則阻擋某項有風險的功能。不會更改任何 iOS 檔案。";
 "NET_TLS_LEAF" = "TLS 憑證";
 "NET_TLS_LEAF_SUB" = "拒絕無法讀取的憑證，AirDrop 也包括在內（CVE-2026-114015）";
 "NET_BROTLI" = "Brotli 解壓縮";
@@ -385,9 +385,9 @@
 "LOCK_USB" = "USB 限制模式";
 "LOCK_USB_SUB" = "裝置鎖定時無法將其關閉（CVE-2025-24200）";
 "WEB_ANIMATION" = "WebKit 動畫";
-"WEB_ANIMATION_SUB" = "儲存動畫樣式期間，將元素保留在記憶體中（CVE-2023-32373）";
+"WEB_ANIMATION_SUB" = "修正網頁動畫中的記憶體錯誤（CVE-2023-32373）";
 "WEB_HISTORY" = "WebKit 歷史記錄";
-"WEB_HISTORY_SUB" = "在上一頁與下一頁之間切換時，將已儲存的頁面狀態保留在記憶體中（CVE-2022-22620）";
+"WEB_HISTORY_SUB" = "修正頁面歷史記錄中的記憶體錯誤（CVE-2022-22620）";
 "WEB_COLOR" = "WebGL 色彩空間";
 "WEB_COLOR_SUB" = "網頁無法更改它（CVE-2024-23214）";
 "BACKUP_FILES" = "備份中的資料庫";
@@ -413,11 +413,11 @@
 "CR_GITHUB_NOTE" = "打開已填入文字的 GitHub issue。issue 是公開的。";
 "CR_SHARE" = "拷貝或分享";
 "CR_TEXT" = "完整文字";
-"CR_NOTE" = "不會自動傳送任何內容。報告包含你的裝置型號、iOS 版本和 Hisn 設定，但不包含任何 App、帳號或檔案資訊。";
+"CR_NOTE" = "不會自動傳送任何內容。報告包含你的裝置型號和處理器、iOS 和越獄版本、Hisn 設定，以及哪些功能在你的裝置上可運作，但不包含任何 App 名稱、帳號或檔案。";
 "CR_MORE" = "其他協助方式";
 "CR_VERSIONS" = "已確認的 iOS 版本";
 "CR_WANTED" = "需要測試";
-"CR_VERSIONS_NOTE" = "收到兩位不同使用者的報告後，該版本即為已確認，每類處理器分別計算。";
+"CR_VERSIONS_NOTE" = "經開發者本人測試，或收到兩位不同使用者的報告後，該版本即為已確認，每類處理器分別計算。";
 "CR_PROBLEM" = "回報問題";
 "CR_FLAW" = "更正或加入 CVE";
 "CR_NO_ACCOUNT" = "沒有 GitHub 帳號？請拷貝文字並在 X 上傳送給 %@。";
@@ -434,7 +434,7 @@
 "AB_DETAILS" = "限制與來源";
 "AB_LIMITS_BODY" = "未涵蓋核心漏洞和系統服務中的多數漏洞。Hisn 無法抵擋已取得 root 權限的攻擊者，也無法取代 iOS 更新。";
 "AB_DATA" = "資料來源";
-"AB_DATA_BODY" = "Apple 安全性公告、WebKit 提交紀錄、CISA KEV 清單和 Google 威脅情報報告。";
+"AB_DATA_BODY" = "Apple 安全性公告、WebKit 提交紀錄、CISA KEV 清單，以及 Google 威脅情報和 Kaspersky 的報告。";
 "AB_DEVELOPER" = "開發者";
 "AB_SOURCE" = "原始碼";
 "AB_LICENSE" = "授權條款";

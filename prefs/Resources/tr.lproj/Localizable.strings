@@ -6,7 +6,7 @@
 "LEVEL" = "Koruma Düzeyi";
 "LEVEL_1" = "Dengeli";
 "LEVEL_2" = "Güçlendirilmiş";
-"LEVEL_3" = "Güçlü";
+"LEVEL_3" = "Yüksek";
 "LEVEL_4" = "En Yüksek";
 "LEVEL_CUSTOM" = "%@, Özelleştirilmiş";
 "ADVANCED" = "İleri Düzey";
@@ -16,8 +16,8 @@
 "REPORT" = "Güvenlik Açığı Raporu";
 "SAFETY" = "Güvenlik Taraması";
 "SAFETY_NEVER" = "Henüz Çalıştırılmadı";
-"SAFETY_CLEAR" = "Bulgu Yok";
-"SAFETY_COUNT" = "Bulgu: %@";
+"SAFETY_CLEAR" = "Bir Şey Bulunamadı";
+"SAFETY_COUNT" = "İncelenecek: %@";
 "ABOUT" = "Hisn Hakkında";
 "SAVE_FAILED" = "Kaydedilemedi";
 "SAVE_FAILED_BODY" = "Ayar dosyası yazılamadı. Önceki ayarlarınız hâlâ etkin.";
@@ -41,10 +41,10 @@
 "S_OLD_B" = "Hâlâ eski ayarları kullananlar: %@.";
 "S_REOPEN_B" = "Kapatıp yeniden açın: %@.";
 "S_REBOOT_T" = "Userspace Yeniden Başlatılmalı";
-"S_REBOOT_B" = "Bazı iOS hizmetleri hâlâ eski ayarları kullanıyor. Jailbreak uygulamanızda “Userspace'i Yeniden Başlat” düğmesine dokunun. Açık uygulamaların tümü kapanır.";
+"S_REBOOT_B" = "Bazı iOS hizmetleri hâlâ yamalar olmadan veya eski ayarlarla çalışıyor. Jailbreak uygulamanızda “Userspace'i Yeniden Başlat” düğmesine dokunun. Açık uygulamaların tümü kapanır.";
 "WEB_APPS" = "Safari (ve web sayfası gösteren diğer uygulamalar)";
 "S_NOTLOADED_B" = "Hisn şu uygulamalara yüklenmedi: %@. Tweak enjeksiyonunun bu uygulamalar için devre dışı olup olmadığını denetleyin, örneğin Choicy'de.";
-"S_UNSUPPORTED_B" = "%1$@ sürümünde çalışmayanlar: %2$@. Geri kalan her şey etkin.";
+"S_UNSUPPORTED_B" = "%1$@ sürümünde uygulanmayanlar: %2$@. Geri kalan her şey etkin.";
 "S_FEATURES" = "Web Özelliği Anahtarları";
 "S_OFF_T" = "Koruma Kapalı";
 "S_OFF_B" = "Bundan sonra açtığınız uygulamalar Hisn olmadan çalışır.";
@@ -61,7 +61,7 @@
 "S_APPLYING_B" = "Bu birkaç saniye sürer.";
 "S_NOTAPPLIED_T" = "Ayarlar Uygulanmadı";
 "S_NOTAPPLIED_B" = "Seçiminiz kaydedildi ancak tam olarak uygulanmadı. Jailbreak uygulamanızdan userspace'i yeniden başlatın.";
-"S_UNTESTED" = "%@ sürümünde henüz doğrulanmadı. Hisn'e Katkıda Bulun sayfasından rapor gönderebilirsiniz.";
+"S_UNTESTED" = "%@ sürümünde sizin işlemci türünüzle henüz doğrulanmadı. Hisn'e Katkıda Bulun sayfasından rapor gönderebilirsiniz.";
 
 "OA_WEB" = "Web Sayfaları";
 "OA_WEB_SUB" = "Safari ve web sayfası gösteren uygulamalar";
@@ -81,17 +81,17 @@
 "OA_REJECTED" = "Reddedilen Görüntü: %@";
 "OA_FOOTER" = "Yalnızca Hisn'in kapsadığı açık uygulamalar listelenir.";
 "FIX_FAILED" = "Yama Başarısız: %@";
-"FIX_OLD" = "Eski Ayarlar: %@";
+"FIX_OLD" = "Henüz Yeniden Başlatılmadı: %@";
 "FIX_REFUSED" = "Reddedilen: %@";
 "FIX_READY" = "Hazır";
-"FIX_WAITS" = "Userspace'i Yeniden Başlat";
-"FIX_BY_APPLE" = "Sürümünüzde Gerekli Değil";
+"FIX_WAITS" = "Userspace Yeniden Başlatılmalı";
+"FIX_BY_APPLE" = "iOS Sürümünüzde Gerekli Değil";
 "FIX_WITHOUT" = "Yamalanmayan: %@";
 "FIX_FOOTER" = "Sayılara çalışan uygulamalar ve sistem hizmetleri dahildir.";
-"FIX_REBOOT" = "Hisn yüklendiğinde zaten çalışan hizmetler, jailbreak uygulamanızdan userspace'i yeniden başlattığınızda yamalanır.";
+"FIX_REBOOT" = "Zaten çalışan hizmetler, jailbreak uygulamanızdan userspace'i yeniden başlattıktan sonra geçerli ayarları kullanır.";
 "FIX_NEVER" = "Birkaç hizmet tweak yüklemez ve yamasız kalır.";
 "LV1_SUB" = "Normal kullanımda fark edilir bir değişiklik yok";
-"LV2_SUB" = "Az kullanılan web özellikleri kapalı, yavaşlama yok";
+"LV2_SUB" = "Web sitelerinde 3D yok, bilgisayardan yedek geri yüklenemez, yavaşlama yok";
 "LV3_SUB" = "JIT kapalı: web uygulamaları daha yavaş, birkaçı çalışmaz";
 "LV4_SUB" = "Web sayfaları için Kilit Modu, kilitliyken Siri yok";
 "LV4_SUB_OLD" = "Tarayıcıda görüşme yok, kilitliyken Siri yok";
@@ -100,13 +100,13 @@
 
 "GAINS" = "Ekledikleri";
 "COSTS" = "Dezavantajlar";
-"LV_ADDS" = "Bu Düzeyde Eklenen CVE'ler";
+"LV_ADDS" = "Bu Düzeyde Daha İyi Kapsanan CVE'ler";
 "LV_EXPLOITED" = "Gerçek Saldırılarda Kullanılan: %@";
 "LV_GAIN_FIXES" = "Bilinen iOS açıkları için yamalar; bu açıkların bazıları gerçek saldırılarda kullanıldı";
 "LV1_GAIN_1" = "Safari, Mail ve mesajlaşma uygulamaları yalnızca yaygın görüntü biçimlerini açar. WebP, TIFF ve DNG görüntüleri önce denetlenir";
 "LV1_GAIN_1_17" = "WebP, TIFF ve DNG görüntüleri açılmadan önce denetlenir";
 "LV1_GAIN_2" = "Web sayfalarının donanım sürücülerine (IOKit) doğrudan erişimi yoktur";
-"LV1_GAIN_3" = "İyileştirici JIT derleyicileri kapalıdır; bu, birçok WebKit güvenlik açığını engeller";
+"LV1_GAIN_3" = "Optimizasyon yapan JIT derleyicileri kapalıdır; bu, birçok WebKit güvenlik açığını engeller";
 "LV3_GAIN_1" = "JavaScript JIT tamamen kapalıdır. Birçok tarayıcı exploit'i ona dayanır";
 "LV2_GAIN_1" = "Web sayfalarında 3D grafikler (WebGL) kapalıdır. WebGL hataları gerçek saldırılarda kullanıldı";
 "LV2_GAIN_2" = "Bağlantılar artık arka planda izleme ping'leri gönderemez";
@@ -118,7 +118,7 @@
 "LV4_GAIN_OLD" = "Tarayıcıdaki görüşmeler (WebRTC) ve matematik formülleri (MathML) kapalıdır. Web sayfaları için Kilit Modu iOS 16 veya sonrasını gerektirir";
 "LV_GAIN_BELOW" = "%@ düzeyindeki her şey";
 "LV1_COST_1" = "Web sayfalarındaki ağır hesaplamalar 2 ila 10 kat yavaşlar. Normal gezinme etkilenmez";
-"LV1_COST_2" = "Web sayfalarında görüntü olarak kullanılan PDF dosyaları gösterilmez. PDF açmak yine çalışır";
+"LV1_COST_2" = "Web sayfalarında görüntü olarak kullanılan PDF dosyaları gösterilmez. PDF dosyaları yine açılabilir";
 "LV1_COST_3" = "iMessage; Cüzdan kartları, saat kadranları ve siparişler için otomatik önizleme göstermez";
 "LV1_COST_4" = "Bazı eski XML sayfaları biçimlendirmesini kaybeder (XSLT)";
 "LV2_COST_1" = "Web sitelerindeki bazı 3D oyunlar, haritalar ve ses araçları çalışmaz";
@@ -126,7 +126,7 @@
 "LV3_COST_2" = "WebAssembly kapalıdır, bu yüzden ona ihtiyaç duyan siteler çalışmaz";
 "LV2_COST_2" = "Web sayfalarında şunlar da kapalıdır: sesli giriş, klasör yükleme, 3D önizlemeler (AR), bazı formlardaki öneri listeleri, tarayıcıdaki bazı görüşmelerde uçtan uca şifreleme ve birkaç çizim ve sekme eşzamanlama özelliği";
 "LV2_COST_3" = "3D dosyaların (USDZ ve Reality) önizlemesi yok";
-"LV2_COST_4" = "Bilgisayardaki bir yedekten geri yükleme, İleri Düzey'de izin verene kadar engellenir. Yedekleme yine çalışır";
+"LV2_COST_4" = "Bilgisayardaki bir yedekten geri yükleme, İleri Düzey bölümünde izin verene kadar engellenir. Yedekleme yine çalışır";
 "LV2_COST_5" = "Kendi aygıtlarınızdan gelen AirDrop dosyalarını kabul etmeniz gerekir";
 "LV_COST_BELOW" = "%@ düzeyinin tüm dezavantajları";
 "LV4_COST_1" = "Tarayıcıda görüşme yok";
@@ -134,9 +134,9 @@
 "LV4_COST_3" = "Sitelere özel web yazı tipleri yok. Bazı simgeler kare olarak görünebilir";
 "LV4_COST_4" = "Daha az kullanılan video ve görüntü biçimleri yüklenmez";
 "LV4_COST_5" = "Bazı modern siteler eksik görünebilir ve matematik formülleri düz metin olarak gösterilir";
-"LV4_COST_6" = "Aygıt kilitliyken Siri yok, kilitli ekranda Bugün Görüntüsü ve Arama yok";
+"LV4_COST_6" = "Aygıt kilitliyken Siri yok, Kilitli Ekran'da Bugün Görüntüsü ve Arama yok";
 "LV4_COST_OLD" = "Sitelerdeki matematik formülleri düz metin olarak gösterilir";
-"LV_NOTE" = "Engellendi: güvenlik açığı bulunan koda ulaşılamaz veya bozuk biçimli veriler önceden reddedilir. Yamalandı: Hisn hatayı bellekte düzeltir; tweak yüklemeyen birkaç hizmet hariç. Zorlaştırıldı: hatanın istismar edilmesi daha zordur ancak yine de mümkün olabilir.";
+"LV_NOTE" = "Engellendi: güvenlik açığı bulunan koda Hisn'in kapsadığı saldırı yolundan ulaşılamaz veya bozuk biçimli veriler önceden reddedilir. Yamalandı: Hisn hatayı bellekte düzeltir; tweak yüklemeyen birkaç hizmet hariç. Zorlaştırıldı: hatanın istismar edilmesi daha zordur ancak yine de mümkün olabilir.";
 "LV_SOURCE" = "Sayılar %1$@ içindir ve %2$@ tarihli CVE veritabanından alınmıştır.";
 "LV_MEASURED" = "iOS 16.5 yüklü bir iPhone 14'te ölçüldü.";
 "CLEAR_TITLE" = "Düzey Değiştirilsin mi?";
@@ -180,7 +180,7 @@
 "SU_RARE" = "Web sitelerinde sesli giriş kullanıyor veya sitelere klasör yüklüyor musunuz?";
 "SU_RARE_SUB" = "Ya da ürünlere AR ile bakıyor veya formlarda öneri listelerinden seçim yapıyor musunuz?";
 "SU_RARE_YES" = "Bu özellikler çalışmaya devam eder.";
-"SU_RARE_NO" = "Bu özellikler kapatılır. Çoğu web sitesi bunları kullanmaz ve klavyedeki dikte özelliği yine çalışır.";
+"SU_RARE_NO" = "Bu özellikler kapatılır; tarayıcıdaki bazı görüşmelerde uçtan uca şifreleme de kapanır. Klavyedeki dikte özelliği yine çalışır.";
 "SU_MODELS" = "Mesajlardan veya e-postalardan 3D dosyalar açıyor musunuz?";
 "SU_MODELS_SUB" = "Örneğin AR ile odanıza yerleştirdiğiniz bir mobilya (USDZ).";
 "SU_MODELS_YES" = "3D dosyalar açılmaya devam eder.";
@@ -215,8 +215,8 @@
 "RP_YEARS" = "Yıla Göre";
 "RP_YEARS_BEFORE" = "%@ Öncesi";
 "RP_YEARS_NOTE" = "%@ sürümünde düzeltilmemiş CVE'ler, CVE yılına göre.";
-"RP_ADDED" = "%@ Düzeyinin Ekledikleri";
-"RP_ADDED_NOTE" = "İleri Düzey'de değişiklik yapılmadan, %2$@ üzerinde %1$@ düzeyindeki durum.";
+"RP_ADDED" = "%@ Düzeyinin Daha İyi Kapsadıkları";
+"RP_ADDED_NOTE" = "İleri Düzey bölümünde değişiklik yapılmadığında %1$@ düzeyinin %2$@ üzerindeki durumu.";
 "RP_NOTE" = "Bunlar %@ sürümündeki güvenlik açıklarıdır, aygıtınıza yapılan saldırılar değildir. Tümünü yalnızca bir iOS güncellemesi düzeltir.";
 "RP_SHOWN" = "Gösterilen: %@";
 "RP_SEARCH" = "CVE numarası veya bileşen";
@@ -238,10 +238,10 @@
 "VD_IMPACT" = "Etki";
 "VD_FIXED" = "Düzeltildiği Sürüm";
 "VD_REPAIRED" = "Hisn bu hatayı uygulamalarınızda ve iOS hizmetlerinde bellekte düzeltir. Tweak yüklemeyen hizmetler savunmasız kalır.";
-"VD_EXPLOITED" = "Apple'a veya CISA'ya göre gerçek saldırılarda kullanıldı. Bu, aygıtınıza saldırıldığı anlamına gelmez.";
+"VD_EXPLOITED" = "Apple'a, CISA'ya veya yayımlanmış raporlara göre gerçek saldırılarda kullanıldı. Bu, aygıtınıza saldırıldığı anlamına gelmez.";
 "VD_CAMPAIGN" = "%@ ile ilgili raporlarda adı geçiyor.";
 "VD_PRESUMED" = "Düzeltme yalnızca daha yeni bir ana sürüm için listelenmiş. Sürümünüzde de bu açığın olduğu varsayılıyor ancak bu doğrulanmadı.";
-"VD_UPDATE" = "Hisn bunu kapsamıyor. Düzeltmek için iOS'i güncelleyin.";
+"VD_UPDATE" = "Hiçbir düzey bu açığı engellemez, yamalamaz veya istismarını zorlaştırmaz. Onu yalnızca bir iOS güncellemesi düzeltir.";
 "VD_COPY" = "CVE Numarasını Kopyala";
 "VD_CORRECT" = "Düzeltme Öner";
 
@@ -278,7 +278,7 @@
 "area.other" = "Diğer";
 "area.font" = "Yazı Tipleri";
 
-"SC_INTRO" = "Coruna ve DarkSword exploit kitlerinin izlerini, varsayılan parolaları, riskli SSH ayarlarını ve güvenli olmayan dosya izinlerini arar. Hiçbir şey değiştirilmez veya gönderilmez.";
+"SC_INTRO" = "Coruna exploit kitinin ve DarkSword exploit zincirinin izlerini, varsayılan parolaları, riskli SSH ayarlarını ve güvenli olmayan dosya izinlerini arar. Hiçbir şey değiştirilmez veya gönderilmez.";
 "SC_RUN" = "Taramayı Başlat";
 "SC_RERUN" = "Yeniden Tara";
 "SC_RUNNING" = "Taranıyor… Bu bir dakika sürebilir.";
@@ -286,15 +286,15 @@
 "SC_NOSERVICE" = "Hisn yanıt vermedi. Jailbreak uygulamanızdan userspace'i yeniden başlatın, sonra yeniden deneyin.";
 "SC_TRACES" = "Casus Yazılım İzleri";
 "SC_TRACES_OK" = "Bilinen İz Bulunamadı";
-"SC_TRACES_OK_SUB" = "Denetlenen: %1$@ yol ve %2$@ dosya hash'i. Temiz bir sonuç, aygıtın hiç ele geçirilmediğini kanıtlamaz.";
+"SC_TRACES_OK_SUB" = "Aranan: %1$@ bilinen yol ve %2$@ bilinen dosya hash'i. Temiz bir sonuç, aygıtın hiç ele geçirilmediğini kanıtlamaz.";
 "SC_FIND_path" = "Casus Yazılım Raporlarında Adı Geçen Dosya";
 "SC_FIND_file_hash" = "Bilinen Bir Kötü Amaçlı Yazılım Örneğiyle Eşleşen Dosya";
 "SC_FIND_process_name" = "Bilinen Kötü Amaçlı Yazılım Adı Taşıyan İşlem";
 "SC_FIND_process_path" = "Veri Klasöründen Çalışan İşlem";
 "SC_FIND_loaded_image" = "Sistem İşleminde Bilinmeyen Kod";
-"SC_FIND_shutdown" = "Kapanma Günlüğünde Veri Klasöründeki Bir İşlem";
+"SC_FIND_shutdown" = "Kapanma Günlüğünde Veri Klasöründeki Bir İşlem Var";
 "SC_FIND_other" = "İnceleme Gerekiyor";
-"SC_NEXT" = "Bu bir göstergedir, saldırı kanıtı değildir. Nereden geldiğini bilmiyorsanız silmeyin ve bu sayfanın ekran görüntüsünü alın. En güvenli seçenek, aygıtı bir bilgisayardan en son iOS sürümüne geri yüklemektir; bu işlem jailbreak'i kaldırır.";
+"SC_NEXT" = "Bu bir göstergedir, saldırı kanıtı değildir. Nereden geldiğini bilmiyorsanız bu sayfanın ekran görüntüsünü alın ve hiçbir şeyi silmeyin. En güvenli seçenek, aygıtı bir bilgisayardan en son iOS sürümüne geri yüklemektir; bu işlem jailbreak'i kaldırır.";
 "SC_NEXT_SOFT" = "Bazı geliştirici araçları da bunu yapar. İşlemi tanımıyorsanız bu sayfanın ekran görüntüsünü alıp hakkında soru sorun.";
 "SC_SHUTDOWN_OK" = "Kapanma Günlüğünde Şüpheli Bir Şey Yok";
 "SC_SHUTDOWN_SUB" = "Kayıt: %@";
@@ -306,7 +306,7 @@
 "SC_SSH_PW" = "SSH Parola Kabul Ediyor";
 "SC_SSH_PW_SUB" = "Bunun yerine SSH anahtarları kullanın veya gerekmiyorsa OpenSSH'yi kaldırın.";
 "SC_SSH_ROOT" = "SSH, root Girişine İzin Veriyor";
-"SC_SSH_ROOT_SUB" = "SSH ayarlarında PermitRootLogin seçeneğini devre dışı bırakın.";
+"SC_SSH_ROOT_SUB" = "/var/jb/etc/ssh/sshd_config dosyasında veya onun dahil ettiği bir dosyada PermitRootLogin değerini no yapın.";
 "SC_DEBUG" = "Bir Hata Ayıklayıcı Çalışıyor";
 "SC_DEBUG_SUB" = "Diğer işlemleri kontrol edebilir. Kullanmıyorsanız durdurun.";
 "SC_FILES" = "Jailbreak Dosyaları";
@@ -324,7 +324,7 @@
 "SC_RESTART" = "Yeniden Başlatma";
 "SC_RESTART_DAYS" = "Son Yeniden Başlatmadan Beri Geçen Gün: %@";
 "SC_RESTART_SUB" = "Bazı casus yazılımlar yalnızca bellekte bulunur ve yeniden başlatınca yok olur. Ardından yeniden jailbreak yapmanız gerekir.";
-"SC_UNCHECKED" = "Denetlenmeyen";
+"SC_UNCHECKED" = "Denetlenmeyenler";
 "SC_N_not_running" = "Çalışmıyor: %@";
 "SC_N_not_inspected" = "İncelenemedi: %@";
 "SC_N_limit" = "Klasör taraması sınırına ulaşınca durdu, bu yüzden bazı dosyalar denetlenmedi.";
@@ -356,7 +356,7 @@
 "WEB_MATHML" = "Matematik Formülleri";
 "WEB_MATHML_SUB" = "MathML: kapalıyken düz metin olarak gösterilir";
 "WEB_EXTRAS" = "Az Kullanılan Web Özellikleri";
-"WEB_EXTRAS_SUB" = "Sesli giriş, klasör yükleme, 3D önizlemeler (AR), formlardaki öneri listeleri ve bağlantı izleme";
+"WEB_EXTRAS_SUB" = "Sesli giriş, klasör yükleme, 3D önizlemeler (AR), formlardaki öneri listeleri, bağlantı izleme, tarayıcıdaki bazı görüşmelerde uçtan uca şifreleme ve birkaç çizim ve sekme eşzamanlama özelliği";
 "MSG_RARE_PREVIEWS" = "iMessage'da Kart Önizlemeleri";
 "MSG_RARE_PREVIEWS_SUB" = "Cüzdan kartları, saat kadranları ve siparişler";
 "WEB_SANDBOX" = "Web Sayfaları İçin IOKit'i Engelle";
@@ -364,7 +364,7 @@
 "WEB_NATIVE_LOCKDOWN" = "Web Sayfaları İçin Kilit Modu";
 "WEB_NATIVE_LOCKDOWN_SUB" = "Apple'ın en katı modu, yalnızca web sayfaları için";
 "LOCK_SCREEN" = "Kilitliyken Siri ve Bugün Görüntüsü Yok";
-"LOCK_SCREEN_SUB" = "Arama da dahil. Apple'ın kendi ayarlarını kullanır";
+"LOCK_SCREEN_SUB" = "Arama'yı da kapatır. Apple'ın kendi ayarlarını kullanır";
 "AIRDROP_ASK" = "AirDrop Her Zaman Sorsun";
 "AIRDROP_ASK_SUB" = "Kendi aygıtlarınızdan gelen dosyalar için de. Apple'ın kendi ayarını kullanır";
 "MEDIA_TYPES" = "Yalnızca Yaygın Görüntü Biçimleri";
@@ -373,7 +373,7 @@
 "MEDIA_VERIFY" = "Açmadan Önce Görüntüleri Denetle";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF ve DNG. Hasarlı bir görüntü reddedilebilir";
 "ADV_FIXES" = "Yamalar";
-"ADV_FIXES_FOOTER" = "Her yama, yayımlanmış bir güvenlik açığını uygulama veya hizmet çalışırken bellekte düzeltir. Hiçbir iOS dosyası değiştirilmez.";
+"ADV_FIXES_FOOTER" = "CVE numarası olan bir yama, o güvenlik açığını uygulama veya hizmet çalışırken bellekte düzeltir. Diğerleri riskli bir özelliği engeller. Hiçbir iOS dosyası değiştirilmez.";
 "NET_TLS_LEAF" = "TLS Sertifikaları";
 "NET_TLS_LEAF_SUB" = "Okunamayan sertifikaları reddeder, AirDrop dahil (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli Çözücü";
@@ -385,9 +385,9 @@
 "LOCK_USB" = "USB Sınırlı Mod";
 "LOCK_USB_SUB" = "Aygıt kilitliyken kapatılamaz (CVE-2025-24200)";
 "WEB_ANIMATION" = "WebKit Animasyonları";
-"WEB_ANIMATION_SUB" = "Animasyon stilleri kaydedilirken öğeyi bellekte tutar (CVE-2023-32373)";
+"WEB_ANIMATION_SUB" = "Web animasyonlarındaki bir bellek hatasını düzeltir (CVE-2023-32373)";
 "WEB_HISTORY" = "WebKit Geçmişi";
-"WEB_HISTORY_SUB" = "Geri ve ileri giderken sayfanın kaydedilmiş durumunu bellekte tutar (CVE-2022-22620)";
+"WEB_HISTORY_SUB" = "Sayfa geçmişindeki bir bellek hatasını düzeltir (CVE-2022-22620)";
 "WEB_COLOR" = "WebGL Renk Uzayı";
 "WEB_COLOR_SUB" = "Web sayfaları bunu değiştiremez (CVE-2024-23214)";
 "BACKUP_FILES" = "Yedeklerdeki Veritabanları";
@@ -413,11 +413,11 @@
 "CR_GITHUB_NOTE" = "Metni doldurulmuş bir GitHub issue'su açar. Issue'lar herkese açıktır.";
 "CR_SHARE" = "Kopyala veya Paylaş";
 "CR_TEXT" = "Tam Metin";
-"CR_NOTE" = "Hiçbir şey otomatik olarak gönderilmez. Rapor aygıtınızın modelini, iOS sürümünü ve Hisn ayarlarını içerir; uygulamaları, hesapları veya dosyaları içermez.";
+"CR_NOTE" = "Hiçbir şey otomatik olarak gönderilmez. Rapor aygıtınızın modelini ve işlemcisini, iOS ve jailbreak sürümlerini, Hisn ayarlarını ve aygıtınızda nelerin çalıştığını içerir; uygulama adlarını, hesapları veya dosyaları içermez.";
 "CR_MORE" = "Diğer Katkı Yolları";
 "CR_VERSIONS" = "Doğrulanan iOS Sürümleri";
 "CR_WANTED" = "Test Gerekiyor";
-"CR_VERSIONS_NOTE" = "Bir sürüm, farklı kişilerden gelen iki rapordan sonra, her işlemci türü için ayrı ayrı doğrulanmış sayılır.";
+"CR_VERSIONS_NOTE" = "Bir sürüm, geliştiricinin kendi testiyle veya farklı kişilerden gelen iki raporla, her işlemci türü için ayrı ayrı doğrulanmış sayılır.";
 "CR_PROBLEM" = "Sorun Bildir";
 "CR_FLAW" = "CVE Düzelt veya Ekle";
 "CR_NO_ACCOUNT" = "GitHub hesabınız yok mu? Metni kopyalayıp X'te %@ hesabına gönderin.";
@@ -434,7 +434,7 @@
 "AB_DETAILS" = "Sınırlamalar ve Kaynaklar";
 "AB_LIMITS_BODY" = "Çekirdekteki güvenlik açıkları ve sistem hizmetlerindeki açıkların çoğu kapsanmaz. Hisn, root yetkisini zaten ele geçirmiş bir saldırgana karşı koruma sağlamaz ve iOS güncellemelerinin yerini tutmaz.";
 "AB_DATA" = "Veri Kaynakları";
-"AB_DATA_BODY" = "Apple güvenlik duyuruları, WebKit commit'leri, CISA KEV listesi ve Google Threat Intelligence raporları.";
+"AB_DATA_BODY" = "Apple güvenlik duyuruları, WebKit commit'leri, CISA KEV listesi ve Google Threat Intelligence ile Kaspersky raporları.";
 "AB_DEVELOPER" = "Geliştirici";
 "AB_SOURCE" = "Kaynak Kodu";
 "AB_LICENSE" = "Lisans";

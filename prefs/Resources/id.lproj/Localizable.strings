@@ -17,7 +17,7 @@
 "SAFETY" = "Pemindaian Keamanan";
 "SAFETY_NEVER" = "Belum Dijalankan";
 "SAFETY_CLEAR" = "Tidak Ada Temuan";
-"SAFETY_COUNT" = "Temuan: %@";
+"SAFETY_COUNT" = "Perlu Ditinjau: %@";
 "ABOUT" = "Tentang Hisn";
 "SAVE_FAILED" = "Tidak Dapat Menyimpan";
 "SAVE_FAILED_BODY" = "File pengaturan tidak dapat ditulis. Pengaturan sebelumnya masih aktif.";
@@ -41,10 +41,10 @@
 "S_OLD_B" = "Masih menggunakan pengaturan lama: %@.";
 "S_REOPEN_B" = "Tutup dan buka lagi: %@.";
 "S_REBOOT_T" = "Perlu Reboot Userspace";
-"S_REBOOT_B" = "Beberapa layanan iOS masih menggunakan pengaturan lama. Ketuk Reboot Userspace di app jailbreak Anda. Semua app yang terbuka akan ditutup.";
+"S_REBOOT_B" = "Beberapa layanan iOS masih berjalan tanpa patch atau dengan pengaturan lama. Ketuk Reboot Userspace di app jailbreak Anda. Semua app yang terbuka akan ditutup.";
 "WEB_APPS" = "Safari (dan app lain dengan halaman web)";
 "S_NOTLOADED_B" = "Hisn tidak dimuat di: %@. Periksa apakah injeksi tweak dinonaktifkan di sana, misalnya di Choicy.";
-"S_UNSUPPORTED_B" = "Tidak berfungsi di %1$@: %2$@. Selebihnya aktif.";
+"S_UNSUPPORTED_B" = "Tidak diterapkan di %1$@: %2$@. Selebihnya aktif.";
 "S_FEATURES" = "Sakelar Fitur Web";
 "S_OFF_T" = "Perlindungan Nonaktif";
 "S_OFF_B" = "App yang Anda buka mulai sekarang berjalan tanpa Hisn.";
@@ -61,7 +61,7 @@
 "S_APPLYING_B" = "Ini memerlukan beberapa detik.";
 "S_NOTAPPLIED_T" = "Pengaturan Belum Diterapkan";
 "S_NOTAPPLIED_B" = "Pilihan Anda sudah disimpan, tetapi belum sepenuhnya diterapkan. Lakukan reboot userspace dari app jailbreak Anda.";
-"S_UNTESTED" = "Belum dikonfirmasi di %@. Anda dapat mengirim laporan dari Bantu Tingkatkan Hisn.";
+"S_UNTESTED" = "Belum dikonfirmasi di %@ dengan jenis prosesor Anda. Anda dapat mengirim laporan dari Bantu Tingkatkan Hisn.";
 
 "OA_WEB" = "Halaman Web";
 "OA_WEB_SUB" = "Safari dan app yang menampilkan halaman web";
@@ -81,17 +81,17 @@
 "OA_REJECTED" = "Gambar Ditolak: %@";
 "OA_FOOTER" = "Hanya app terbuka yang dicakup Hisn yang ditampilkan.";
 "FIX_FAILED" = "Patch Gagal: %@";
-"FIX_OLD" = "Pengaturan Lama: %@";
+"FIX_OLD" = "Belum Dimulai Ulang: %@";
 "FIX_REFUSED" = "Ditolak: %@";
 "FIX_READY" = "Siap";
-"FIX_WAITS" = "Reboot Userspace";
-"FIX_BY_APPLE" = "Tidak Diperlukan di Versi Anda";
+"FIX_WAITS" = "Perlu Reboot Userspace";
+"FIX_BY_APPLE" = "Tidak Diperlukan di iOS Anda";
 "FIX_WITHOUT" = "Tidak Di-patch: %@";
 "FIX_FOOTER" = "Jumlah mencakup app dan layanan sistem yang sedang berjalan.";
-"FIX_REBOOT" = "Layanan yang sudah berjalan saat Hisn diinstal akan di-patch setelah reboot userspace dari app jailbreak Anda.";
+"FIX_REBOOT" = "Layanan yang sudah berjalan akan menggunakan pengaturan saat ini setelah reboot userspace dari app jailbreak Anda.";
 "FIX_NEVER" = "Beberapa layanan tidak memuat tweak dan tetap tidak di-patch.";
 "LV1_SUB" = "Tidak ada perubahan yang terasa dalam penggunaan biasa";
-"LV2_SUB" = "Fitur web yang jarang dipakai mati, tanpa perlambatan";
+"LV2_SUB" = "Tanpa 3D di situs web, tanpa pemulihan cadangan dari komputer, tanpa perlambatan";
 "LV3_SUB" = "JIT mati: app web lebih lambat, beberapa tidak berfungsi";
 "LV4_SUB" = "Mode Kuncitara untuk halaman web, tanpa Siri saat terkunci";
 "LV4_SUB_OLD" = "Tanpa panggilan di browser, tanpa Siri saat terkunci";
@@ -100,7 +100,7 @@
 
 "GAINS" = "Yang Ditambahkan";
 "COSTS" = "Konsekuensi";
-"LV_ADDS" = "CVE Tambahan di Tingkat Ini";
+"LV_ADDS" = "CVE dengan Cakupan Lebih Baik di Tingkat Ini";
 "LV_EXPLOITED" = "Dieksploitasi dalam Serangan Nyata: %@";
 "LV_GAIN_FIXES" = "Patch untuk kerentanan iOS yang diketahui, beberapa di antaranya pernah dieksploitasi dalam serangan nyata";
 "LV1_GAIN_1" = "Safari, Mail, dan app perpesanan hanya membuka format gambar umum. Gambar WebP, TIFF, dan DNG diperiksa terlebih dahulu";
@@ -112,11 +112,11 @@
 "LV2_GAIN_2" = "Tautan tidak dapat lagi mengirim ping pelacakan di latar belakang";
 "LV2_GAIN_3" = "Model 3D dari pesan, email, dan halaman web tidak dibuka";
 "LV2_GAIN_4" = "Cadangan tidak dapat dipulihkan dari komputer, sehingga cadangan yang dimodifikasi tidak dapat dimuat ke perangkat Anda";
-"LV2_GAIN_5" = "AirDrop bertanya sebelum setiap file, meskipun pengirimnya tampak seperti perangkat Anda sendiri";
+"LV2_GAIN_5" = "AirDrop meminta persetujuan untuk setiap file, meskipun pengirimnya tampak seperti perangkat Anda sendiri";
 "LV4_GAIN_1" = "Mode Kuncitara Apple untuk halaman web. Pembatasannya lebih luas daripada yang terlihat dari jumlah CVE";
 "LV4_GAIN_2" = "Siri, Tampilan Hari Ini, dan Pencarian mati saat perangkat terkunci";
 "LV4_GAIN_OLD" = "Panggilan di browser (WebRTC) dan rumus matematika (MathML) mati. Mode Kuncitara untuk halaman web memerlukan iOS 16 atau lebih baru";
-"LV_GAIN_BELOW" = "Semua di %@";
+"LV_GAIN_BELOW" = "Semua yang ada di tingkat %@";
 "LV1_COST_1" = "Perhitungan berat di halaman web 2 sampai 10 kali lebih lambat. Penjelajahan biasa tidak terpengaruh";
 "LV1_COST_2" = "File PDF yang dipakai sebagai gambar di halaman web tidak tampil. Membuka PDF tetap berfungsi";
 "LV1_COST_3" = "iMessage tidak menampilkan pratinjau otomatis untuk pass Dompet, wajah jam, dan pesanan";
@@ -134,9 +134,9 @@
 "LV4_COST_3" = "Tanpa font web khusus. Sebagian ikon mungkin tampil sebagai kotak";
 "LV4_COST_4" = "Format video dan gambar yang kurang umum tidak dimuat";
 "LV4_COST_5" = "Beberapa situs modern mungkin tampak tidak lengkap, dan rumus matematika tampil sebagai teks biasa";
-"LV4_COST_6" = "Tanpa Siri saat perangkat terkunci, serta tanpa Tampilan Hari Ini dan Pencarian di layar terkunci";
+"LV4_COST_6" = "Tanpa Siri saat perangkat terkunci, serta tanpa Tampilan Hari Ini dan Pencarian di Layar Terkunci";
 "LV4_COST_OLD" = "Rumus matematika di situs web tampil sebagai teks biasa";
-"LV_NOTE" = "Diblokir: kode yang rentan tidak dapat dijangkau, atau data yang cacat ditolak lebih dulu. Di-patch: Hisn memperbaiki bug di memori, kecuali di beberapa layanan yang tidak memuat tweak. Dimitigasi: bug lebih sulit dieksploitasi, tetapi eksploitasi mungkin masih bisa terjadi.";
+"LV_NOTE" = "Diblokir: kode yang rentan tidak dapat dijangkau lewat jalur serangan yang dicakup Hisn, atau data yang cacat ditolak lebih dulu. Di-patch: Hisn memperbaiki bug di memori, kecuali di beberapa layanan yang tidak memuat tweak. Dimitigasi: bug lebih sulit dieksploitasi, tetapi eksploitasi mungkin masih bisa terjadi.";
 "LV_SOURCE" = "Jumlah untuk %1$@ dari database CVE tanggal %2$@.";
 "LV_MEASURED" = "Diukur pada iPhone 14 dengan iOS 16.5.";
 "CLEAR_TITLE" = "Ubah Tingkat?";
@@ -180,7 +180,7 @@
 "SU_RARE" = "Apakah Anda memakai input suara di situs web, atau mengunggah seluruh folder ke sana?";
 "SU_RARE_SUB" = "Atau melihat produk dalam AR, atau memilih dari daftar saran di formulir.";
 "SU_RARE_YES" = "Fitur-fitur ini tetap berfungsi.";
-"SU_RARE_NO" = "Fitur-fitur ini dimatikan. Sebagian besar situs web tidak memakainya, dan dikte dengan papan ketik tetap berfungsi.";
+"SU_RARE_NO" = "Fitur-fitur ini dimatikan, begitu juga enkripsi ujung ke ujung di sebagian panggilan browser. Dikte dengan papan ketik tetap berfungsi.";
 "SU_MODELS" = "Apakah Anda membuka file 3D dari pesan atau email?";
 "SU_MODELS_SUB" = "Misalnya furnitur yang Anda tempatkan di ruangan Anda dengan AR (USDZ).";
 "SU_MODELS_YES" = "File 3D tetap dapat dibuka.";
@@ -188,7 +188,7 @@
 "SU_AIRDROP" = "Apakah Anda sering mengirim file lewat AirDrop ke perangkat ini dari Mac, iPhone, atau iPad Anda sendiri?";
 "SU_AIRDROP_SUB" = "iOS menerima file dari perangkat Anda sendiri tanpa bertanya.";
 "SU_AIRDROP_YES" = "File tetap masuk tanpa konfirmasi.";
-"SU_AIRDROP_NO" = "AirDrop bertanya sebelum setiap file.";
+"SU_AIRDROP_NO" = "AirDrop meminta persetujuan untuk setiap file.";
 "SU_RESTORE" = "Apakah Anda memulihkan cadangan dari komputer?";
 "SU_RESTORE_SUB" = "Dengan Finder, iTunes, atau program serupa. Pencadangan tidak terpengaruh.";
 "SU_RESTORE_YES" = "Pemulihan tetap berfungsi.";
@@ -215,7 +215,7 @@
 "RP_YEARS" = "Menurut Tahun";
 "RP_YEARS_BEFORE" = "Sebelum %@";
 "RP_YEARS_NOTE" = "CVE yang belum diperbaiki di %@, menurut tahun CVE.";
-"RP_ADDED" = "Ditambahkan oleh %@";
+"RP_ADDED" = "Cakupan Lebih Baik di Tingkat %@";
 "RP_ADDED_NOTE" = "Status pada tingkat %1$@ di %2$@, tanpa perubahan di Lanjutan.";
 "RP_NOTE" = "Ini adalah kerentanan di %@, bukan serangan terhadap perangkat Anda. Hanya pembaruan iOS yang memperbaiki semuanya.";
 "RP_SHOWN" = "Ditampilkan: %@";
@@ -238,10 +238,10 @@
 "VD_IMPACT" = "Dampak";
 "VD_FIXED" = "Diperbaiki di";
 "VD_REPAIRED" = "Hisn memperbaiki bug ini di memori, di app Anda dan di layanan iOS. Layanan yang tidak memuat tweak tetap rentan.";
-"VD_EXPLOITED" = "Pernah dieksploitasi dalam serangan nyata menurut Apple atau CISA. Ini tidak berarti perangkat Anda telah diserang.";
+"VD_EXPLOITED" = "Pernah dieksploitasi dalam serangan nyata menurut Apple, CISA, atau laporan yang sudah dipublikasikan. Ini tidak berarti perangkat Anda telah diserang.";
 "VD_CAMPAIGN" = "Disebut dalam laporan tentang %@.";
 "VD_PRESUMED" = "Perbaikan hanya tercantum untuk versi utama yang lebih baru. Versi Anda diduga rentan, tetapi ini belum dikonfirmasi.";
-"VD_UPDATE" = "Tidak dicakup oleh Hisn. Perbarui iOS untuk memperbaikinya.";
+"VD_UPDATE" = "Tidak ada tingkat yang memblokir, mem-patch, atau memitigasi ini. Hanya pembaruan iOS yang memperbaikinya.";
 "VD_COPY" = "Salin Nomor CVE";
 "VD_CORRECT" = "Sarankan Koreksi";
 
@@ -278,7 +278,7 @@
 "area.other" = "Lainnya";
 "area.font" = "Font";
 
-"SC_INTRO" = "Mencari jejak exploit kit Coruna dan DarkSword, kata sandi bawaan, pengaturan SSH yang berisiko, dan izin file yang tidak aman. Tidak ada yang diubah atau dikirim.";
+"SC_INTRO" = "Mencari jejak exploit kit Coruna dan exploit chain DarkSword, kata sandi bawaan, pengaturan SSH yang berisiko, dan izin file yang tidak aman. Tidak ada yang diubah atau dikirim.";
 "SC_RUN" = "Mulai Pemindaian";
 "SC_RERUN" = "Pindai Lagi";
 "SC_RUNNING" = "Memindai… Ini mungkin memerlukan satu menit.";
@@ -286,7 +286,7 @@
 "SC_NOSERVICE" = "Hisn tidak merespons. Lakukan reboot userspace dari app jailbreak Anda, lalu coba lagi.";
 "SC_TRACES" = "Jejak Spyware";
 "SC_TRACES_OK" = "Tidak Ditemukan Jejak yang Dikenal";
-"SC_TRACES_OK_SUB" = "Diperiksa: %1$@ jalur dan %2$@ hash file. Hasil bersih tidak membuktikan bahwa perangkat tidak pernah disusupi.";
+"SC_TRACES_OK_SUB" = "Yang dicari: %1$@ jalur dan %2$@ hash file yang sudah dikenal. Hasil bersih tidak membuktikan bahwa perangkat tidak pernah disusupi.";
 "SC_FIND_path" = "File yang Disebut dalam Laporan Spyware";
 "SC_FIND_file_hash" = "File Cocok dengan Sampel Malware yang Dikenal";
 "SC_FIND_process_name" = "Proses dengan Nama Malware yang Dikenal";
@@ -294,7 +294,7 @@
 "SC_FIND_loaded_image" = "Kode Tidak Dikenal di Proses Sistem";
 "SC_FIND_shutdown" = "Log Pematian Memuat Proses di Folder Data";
 "SC_FIND_other" = "Perlu Ditinjau";
-"SC_NEXT" = "Ini adalah indikator, bukan bukti serangan. Jika Anda tidak tahu asalnya, jangan hapus dan ambil tangkapan layar halaman ini. Opsi paling aman adalah memulihkan perangkat dari komputer ke iOS terbaru, yang akan menghapus jailbreak.";
+"SC_NEXT" = "Ini adalah indikator, bukan bukti serangan. Jika Anda tidak tahu asalnya, ambil tangkapan layar halaman ini dan jangan hapus apa pun. Opsi paling aman adalah memulihkan perangkat dari komputer ke iOS terbaru, yang akan menghapus jailbreak.";
 "SC_NEXT_SOFT" = "Sebagian alat pengembang juga melakukan ini. Jika Anda tidak mengenal prosesnya, ambil tangkapan layar halaman ini dan tanyakan.";
 "SC_SHUTDOWN_OK" = "Tidak Ada yang Mencurigakan di Log Pematian";
 "SC_SHUTDOWN_SUB" = "Entri: %@";
@@ -306,7 +306,7 @@
 "SC_SSH_PW" = "SSH Menerima Kata Sandi";
 "SC_SSH_PW_SUB" = "Gunakan kunci SSH, atau hapus OpenSSH jika tidak Anda perlukan.";
 "SC_SSH_ROOT" = "SSH Mengizinkan Login root";
-"SC_SSH_ROOT_SUB" = "Nonaktifkan PermitRootLogin di pengaturan SSH.";
+"SC_SSH_ROOT_SUB" = "Atur PermitRootLogin ke no di /var/jb/etc/ssh/sshd_config atau di file yang disertakan (include) olehnya.";
 "SC_DEBUG" = "Debugger Sedang Berjalan";
 "SC_DEBUG_SUB" = "Debugger dapat mengendalikan proses lain. Hentikan jika tidak Anda gunakan.";
 "SC_FILES" = "File Jailbreak";
@@ -317,7 +317,7 @@
 "SC_FILES_SKIP_SUB" = "Bukan bagian dari paket terinstal, atau merupakan kasus khusus. Hisn tidak mengubahnya.";
 "SC_PROFILES" = "Profil";
 "SC_PROFILES_OK" = "Tidak Ada Profil Terinstal";
-"SC_PROFILES_NOTE" = "Hapus profil yang tidak Anda kenal di Pengaturan > Umum > Manajemen VPN & Perangkat. Profil dapat mengubah pengaturan, dan sertifikat root dapat memungkinkan pemiliknya membaca koneksi terenkripsi.";
+"SC_PROFILES_NOTE" = "Hapus profil yang tidak Anda kenal di Pengaturan > Umum > VPN & Manajemen Perangkat. Profil dapat mengubah pengaturan, dan sertifikat root dapat memungkinkan pemiliknya membaca koneksi terenkripsi.";
 "SC_PROFILE_profile" = "Profil Konfigurasi";
 "SC_PROFILE_mdm" = "Manajemen Perangkat (MDM)";
 "SC_PROFILE_root_certificate" = "Sertifikat Root Tepercaya";
@@ -356,7 +356,7 @@
 "WEB_MATHML" = "Rumus Matematika";
 "WEB_MATHML_SUB" = "MathML: tampil sebagai teks biasa saat mati";
 "WEB_EXTRAS" = "Fitur Web yang Jarang Dipakai";
-"WEB_EXTRAS_SUB" = "Input suara, unggah folder, pratinjau 3D (AR), daftar saran di formulir, dan pelacakan tautan";
+"WEB_EXTRAS_SUB" = "Input suara, unggah folder, pratinjau 3D (AR), daftar saran di formulir, pelacakan tautan, enkripsi ujung ke ujung di sebagian panggilan browser, serta beberapa fitur menggambar dan sinkronisasi tab";
 "MSG_RARE_PREVIEWS" = "Pratinjau Pass di iMessage";
 "MSG_RARE_PREVIEWS_SUB" = "Pass Dompet, wajah jam, dan pesanan";
 "WEB_SANDBOX" = "Blokir IOKit untuk Halaman Web";
@@ -364,7 +364,7 @@
 "WEB_NATIVE_LOCKDOWN" = "Mode Kuncitara untuk Halaman Web";
 "WEB_NATIVE_LOCKDOWN_SUB" = "Mode paling ketat dari Apple, hanya untuk halaman web";
 "LOCK_SCREEN" = "Tanpa Siri dan Tampilan Hari Ini Saat Terkunci";
-"LOCK_SCREEN_SUB" = "Juga Pencarian. Menggunakan pengaturan Apple sendiri";
+"LOCK_SCREEN_SUB" = "Juga mematikan Pencarian. Menggunakan pengaturan Apple sendiri";
 "AIRDROP_ASK" = "AirDrop Selalu Bertanya";
 "AIRDROP_ASK_SUB" = "Juga untuk file dari perangkat Anda sendiri. Menggunakan pengaturan Apple sendiri";
 "MEDIA_TYPES" = "Hanya Format Gambar Umum";
@@ -373,7 +373,7 @@
 "MEDIA_VERIFY" = "Periksa Gambar sebelum Dibuka";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF, dan DNG. Gambar yang rusak mungkin ditolak";
 "ADV_FIXES" = "Patch";
-"ADV_FIXES_FOOTER" = "Setiap patch memperbaiki satu kerentanan yang sudah dipublikasikan, langsung di memori saat app atau layanan berjalan. Tidak ada file iOS yang diubah.";
+"ADV_FIXES_FOOTER" = "Patch dengan nomor CVE memperbaiki kerentanan itu di memori saat app atau layanan berjalan. Patch lainnya memblokir fitur yang berisiko. Tidak ada file iOS yang diubah.";
 "NET_TLS_LEAF" = "Sertifikat TLS";
 "NET_TLS_LEAF_SUB" = "Menolak sertifikat yang tidak dapat dibaca, juga di AirDrop (CVE-2026-114015)";
 "NET_BROTLI" = "Dekompresi Brotli";
@@ -385,9 +385,9 @@
 "LOCK_USB" = "Mode Terbatas USB";
 "LOCK_USB_SUB" = "Tidak dapat dimatikan saat perangkat terkunci (CVE-2025-24200)";
 "WEB_ANIMATION" = "Animasi WebKit";
-"WEB_ANIMATION_SUB" = "Mempertahankan elemen di memori saat gaya animasinya disimpan (CVE-2023-32373)";
+"WEB_ANIMATION_SUB" = "Memperbaiki bug memori pada animasi web (CVE-2023-32373)";
 "WEB_HISTORY" = "Riwayat WebKit";
-"WEB_HISTORY_SUB" = "Mempertahankan status halaman yang tersimpan di memori saat mundur dan maju (CVE-2022-22620)";
+"WEB_HISTORY_SUB" = "Memperbaiki bug memori pada riwayat halaman (CVE-2022-22620)";
 "WEB_COLOR" = "Ruang Warna WebGL";
 "WEB_COLOR_SUB" = "Halaman web tidak dapat mengubahnya (CVE-2024-23214)";
 "BACKUP_FILES" = "Database di Cadangan";
@@ -413,11 +413,11 @@
 "CR_GITHUB_NOTE" = "Membuka issue GitHub dengan teks yang sudah terisi. Issue bersifat publik.";
 "CR_SHARE" = "Salin atau Bagikan";
 "CR_TEXT" = "Teks Lengkap";
-"CR_NOTE" = "Tidak ada yang dikirim secara otomatis. Laporan berisi model perangkat, versi iOS, dan pengaturan Hisn, tetapi tidak berisi app, akun, atau file.";
+"CR_NOTE" = "Tidak ada yang dikirim secara otomatis. Laporan berisi model dan prosesor perangkat Anda, versi iOS dan jailbreak, pengaturan Hisn, serta apa yang berfungsi di perangkat Anda, tetapi tidak berisi nama app, akun, atau file.";
 "CR_MORE" = "Cara Lain untuk Membantu";
 "CR_VERSIONS" = "Versi iOS yang Dikonfirmasi";
 "CR_WANTED" = "Perlu Diuji";
-"CR_VERSIONS_NOTE" = "Sebuah versi dianggap dikonfirmasi setelah dua laporan dari orang berbeda, terpisah untuk setiap jenis prosesor.";
+"CR_VERSIONS_NOTE" = "Sebuah versi dianggap dikonfirmasi lewat pengujian pengembang sendiri atau lewat dua laporan dari orang berbeda, terpisah untuk setiap jenis prosesor.";
 "CR_PROBLEM" = "Laporkan Masalah";
 "CR_FLAW" = "Koreksi atau Tambahkan CVE";
 "CR_NO_ACCOUNT" = "Tidak punya akun GitHub? Salin teksnya dan kirim ke %@ di X.";
@@ -434,7 +434,7 @@
 "AB_DETAILS" = "Batasan dan Sumber";
 "AB_LIMITS_BODY" = "Kerentanan di kernel dan sebagian besar kerentanan di layanan sistem tidak dicakup. Hisn tidak melindungi dari penyerang yang sudah memiliki root, dan tidak menggantikan pembaruan iOS.";
 "AB_DATA" = "Sumber Data";
-"AB_DATA_BODY" = "Buletin keamanan Apple, commit WebKit, daftar CISA KEV, dan laporan Google Threat Intelligence.";
+"AB_DATA_BODY" = "Buletin keamanan Apple, commit WebKit, daftar CISA KEV, serta laporan dari Google Threat Intelligence dan Kaspersky.";
 "AB_DEVELOPER" = "Pengembang";
 "AB_SOURCE" = "Kode Sumber";
 "AB_LICENSE" = "Lisensi";

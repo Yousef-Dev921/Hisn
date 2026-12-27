@@ -17,7 +17,7 @@
 "SAFETY" = "Varredura de Segurança";
 "SAFETY_NEVER" = "Ainda Não Feita";
 "SAFETY_CLEAR" = "Nada Encontrado";
-"SAFETY_COUNT" = "Itens Encontrados: %@";
+"SAFETY_COUNT" = "Para Revisar: %@";
 "ABOUT" = "Sobre o Hisn";
 "SAVE_FAILED" = "Não Foi Possível Salvar";
 "SAVE_FAILED_BODY" = "Não foi possível gravar o arquivo de ajustes. Seus ajustes anteriores continuam ativos.";
@@ -41,10 +41,10 @@
 "S_OLD_B" = "Ainda com os ajustes antigos: %@.";
 "S_REOPEN_B" = "Feche e reabra: %@.";
 "S_REBOOT_T" = "É Preciso Reiniciar o Userspace";
-"S_REBOOT_B" = "Alguns serviços do iOS ainda usam os ajustes antigos. Toque em “Reiniciar 'Userspace'” no seu app de jailbreak. Todos os apps abertos serão fechados.";
+"S_REBOOT_B" = "Alguns serviços do iOS ainda estão em execução sem os patches ou com os ajustes antigos. Toque em “Reiniciar 'Userspace'” no seu app de jailbreak. Todos os apps abertos serão fechados.";
 "WEB_APPS" = "Safari (e outros apps com páginas web)";
 "S_NOTLOADED_B" = "O Hisn não foi carregado em: %@. Verifique se a injeção de tweaks está desativada ali, por exemplo no Choicy.";
-"S_UNSUPPORTED_B" = "Não funciona no %1$@: %2$@. Todo o resto está ativo.";
+"S_UNSUPPORTED_B" = "Não aplicado no %1$@: %2$@. Todo o resto está ativo.";
 "S_FEATURES" = "Chaves de Recursos Web";
 "S_OFF_T" = "A Proteção Está Desativada";
 "S_OFF_B" = "Os apps que você abrir a partir de agora funcionam sem o Hisn.";
@@ -61,7 +61,7 @@
 "S_APPLYING_B" = "Isso leva alguns segundos.";
 "S_NOTAPPLIED_T" = "Ajustes Não Aplicados";
 "S_NOTAPPLIED_B" = "Sua escolha foi salva, mas não foi totalmente aplicada. Reinicie o userspace pelo seu app de jailbreak.";
-"S_UNTESTED" = "Ainda não confirmado no %@. Você pode enviar um relatório em “Ajudar a Melhorar o Hisn”.";
+"S_UNTESTED" = "Ainda não confirmado no %@ com o seu tipo de processador. Você pode enviar um relatório em “Ajudar a Melhorar o Hisn”.";
 
 "OA_WEB" = "Páginas Web";
 "OA_WEB_SUB" = "Safari e apps que mostram páginas web";
@@ -81,17 +81,17 @@
 "OA_REJECTED" = "Imagens Rejeitadas: %@";
 "OA_FOOTER" = "Só aparecem os apps abertos que o Hisn cobre.";
 "FIX_FAILED" = "Falha no Patch: %@";
-"FIX_OLD" = "Com Ajustes Antigos: %@";
+"FIX_OLD" = "Ainda Não Reiniciados: %@";
 "FIX_REFUSED" = "Rejeitados: %@";
 "FIX_READY" = "Pronto";
-"FIX_WAITS" = "Reiniciar 'Userspace'";
-"FIX_BY_APPLE" = "Desnecessário na Sua Versão";
+"FIX_WAITS" = "Precisa Reiniciar o Userspace";
+"FIX_BY_APPLE" = "Desnecessário no Seu iOS";
 "FIX_WITHOUT" = "Sem Patch: %@";
 "FIX_FOOTER" = "Os números incluem os apps e serviços do sistema em execução.";
-"FIX_REBOOT" = "Os serviços que já estavam em execução quando o Hisn foi instalado recebem os patches depois que você reinicia o userspace pelo seu app de jailbreak.";
+"FIX_REBOOT" = "Os serviços que já estavam em execução passam a usar os ajustes atuais depois que você reinicia o userspace pelo seu app de jailbreak.";
 "FIX_NEVER" = "Alguns poucos serviços não carregam tweaks e ficam sem patch.";
 "LV1_SUB" = "Nenhuma mudança perceptível no uso normal";
-"LV2_SUB" = "Sem recursos web pouco usados, nada fica mais lento";
+"LV2_SUB" = "Sem 3D em sites, sem restaurar backups pelo computador, nada fica mais lento";
 "LV3_SUB" = "Sem JIT: apps web ficam mais lentos, e alguns poucos não funcionam";
 "LV4_SUB" = "Modo de Isolamento para páginas web, sem Siri com o dispositivo bloqueado";
 "LV4_SUB_OLD" = "Sem chamadas no navegador, sem Siri com o dispositivo bloqueado";
@@ -100,7 +100,7 @@
 
 "GAINS" = "O Que Acrescenta";
 "COSTS" = "Desvantagens";
-"LV_ADDS" = "CVEs Acrescentadas Neste Nível";
+"LV_ADDS" = "CVEs Mais Bem Cobertas Neste Nível";
 "LV_EXPLOITED" = "Com Exploração Ativa: %@";
 "LV_GAIN_FIXES" = "Patches para vulnerabilidades conhecidas do iOS, algumas delas exploradas ativamente";
 "LV1_GAIN_1" = "O Safari, o Mail e os apps de mensagens abrem apenas formatos de imagem comuns. Imagens WebP, TIFF e DNG são verificadas antes";
@@ -119,7 +119,7 @@
 "LV_GAIN_BELOW" = "Tudo do nível %@";
 "LV1_COST_1" = "Cálculos pesados em páginas web ficam de 2 a 10 vezes mais lentos. A navegação normal não é afetada";
 "LV1_COST_2" = "Arquivos PDF usados como imagens em páginas web não aparecem. Abrir um PDF continua funcionando";
-"LV1_COST_3" = "O iMessage não mostra prévias automáticas de cartões da Carteira, mostradores e pedidos";
+"LV1_COST_3" = "O iMessage não mostra prévias automáticas de tíquetes da Carteira, mostradores e pedidos";
 "LV1_COST_4" = "Algumas páginas XML antigas perdem a formatação (XSLT)";
 "LV2_COST_1" = "Alguns jogos 3D, mapas e ferramentas de áudio em sites não funcionam";
 "LV3_COST_1" = "Apps web ficam cerca de 30% mais lentos";
@@ -136,7 +136,7 @@
 "LV4_COST_5" = "Alguns sites modernos podem parecer incompletos, e fórmulas aparecem como texto simples";
 "LV4_COST_6" = "Sem Siri com o dispositivo bloqueado, e sem Visualização Hoje nem Busca na Tela Bloqueada";
 "LV4_COST_OLD" = "Fórmulas matemáticas em sites aparecem como texto simples";
-"LV_NOTE" = "Bloqueada: não é possível alcançar o código vulnerável, ou os dados malformados são rejeitados antes. Com Patch: o Hisn corrige o bug na memória, exceto em alguns poucos serviços que não carregam tweaks. Mitigada: o bug é mais difícil de explorar, mas a exploração ainda pode ser possível.";
+"LV_NOTE" = "Bloqueada: não é possível alcançar o código vulnerável pelo caminho de ataque que o Hisn cobre, ou os dados malformados são rejeitados antes. Com Patch: o Hisn corrige o bug na memória, exceto em alguns poucos serviços que não carregam tweaks. Mitigada: o bug é mais difícil de explorar, mas a exploração ainda pode ser possível.";
 "LV_SOURCE" = "Contagens para o %1$@ segundo o banco de dados de CVEs de %2$@.";
 "LV_MEASURED" = "Medido em um iPhone 14 com iOS 16.5.";
 "CLEAR_TITLE" = "Mudar de Nível?";
@@ -180,7 +180,7 @@
 "SU_RARE" = "Você usa entrada por voz em sites ou envia pastas inteiras para eles?";
 "SU_RARE_SUB" = "Ou vê produtos em realidade aumentada (RA), ou escolhe em listas de sugestões em formulários?";
 "SU_RARE_YES" = "Esses recursos continuam funcionando.";
-"SU_RARE_NO" = "Esses recursos são desativados. A maioria dos sites não os usa, e o ditado do teclado continua funcionando.";
+"SU_RARE_NO" = "Esses recursos são desativados, e também a criptografia de ponta a ponta em algumas chamadas no navegador. O ditado do teclado continua funcionando.";
 "SU_MODELS" = "Você abre arquivos 3D de mensagens ou e-mails?";
 "SU_MODELS_SUB" = "Por exemplo, um móvel que você posiciona no seu ambiente com RA (USDZ).";
 "SU_MODELS_YES" = "Os arquivos 3D continuam abrindo.";
@@ -215,7 +215,7 @@
 "RP_YEARS" = "Por Ano";
 "RP_YEARS_BEFORE" = "Antes de %@";
 "RP_YEARS_NOTE" = "CVEs para as quais o %@ não tem correção, por ano da CVE.";
-"RP_ADDED" = "Acrescentadas por %@";
+"RP_ADDED" = "Mais Bem Cobertas pelo Nível %@";
 "RP_ADDED_NOTE" = "Status no nível %1$@ no %2$@, sem alterações em Avançado.";
 "RP_NOTE" = "Estas são vulnerabilidades do %@, não ataques ao seu dispositivo. Só uma atualização do iOS corrige todas.";
 "RP_SHOWN" = "Exibidas: %@";
@@ -238,10 +238,10 @@
 "VD_IMPACT" = "Impacto";
 "VD_FIXED" = "Corrigida no";
 "VD_REPAIRED" = "O Hisn corrige este bug na memória, nos seus apps e em serviços do iOS. Serviços que não carregam tweaks continuam vulneráveis.";
-"VD_EXPLOITED" = "Explorada ativamente, segundo a Apple ou a CISA. Isso não significa que seu dispositivo foi atacado.";
+"VD_EXPLOITED" = "Explorada ativamente, segundo a Apple, a CISA ou relatórios publicados. Isso não significa que seu dispositivo foi atacado.";
 "VD_CAMPAIGN" = "Citada em relatórios sobre %@.";
 "VD_PRESUMED" = "Há correção listada apenas para uma versão principal mais nova. Presume-se que sua versão seja vulnerável, mas isso não está confirmado.";
-"VD_UPDATE" = "Não coberta pelo Hisn. Atualize o iOS para corrigi-la.";
+"VD_UPDATE" = "Nenhum nível a bloqueia, corrige com patch ou mitiga. Só uma atualização do iOS a corrige.";
 "VD_COPY" = "Copiar Número da CVE";
 "VD_CORRECT" = "Sugerir uma Correção";
 
@@ -278,15 +278,15 @@
 "area.other" = "Outros";
 "area.font" = "Fontes";
 
-"SC_INTRO" = "Procura vestígios dos kits de exploits Coruna e DarkSword, senhas padrão, ajustes de SSH arriscados e permissões de arquivo inseguras. Nada é alterado nem enviado.";
+"SC_INTRO" = "Procura vestígios do kit de exploits Coruna e da cadeia de exploits DarkSword, senhas padrão, ajustes de SSH arriscados e permissões de arquivo inseguras. Nada é alterado nem enviado.";
 "SC_RUN" = "Iniciar Varredura";
 "SC_RERUN" = "Repetir Varredura";
 "SC_RUNNING" = "Varredura em andamento… Isso pode levar um minuto.";
 "SC_FAILED" = "Não foi possível concluir. Tente novamente.";
 "SC_NOSERVICE" = "O Hisn não respondeu. Reinicie o userspace pelo seu app de jailbreak e tente novamente.";
 "SC_TRACES" = "Vestígios de Spyware";
-"SC_TRACES_OK" = "Nenhum Vestígio Conhecido";
-"SC_TRACES_OK_SUB" = "Verificados: %1$@ caminhos e %2$@ hashes de arquivos. Um resultado limpo não prova que o dispositivo nunca foi comprometido.";
+"SC_TRACES_OK" = "Nenhum Vestígio Conhecido Encontrado";
+"SC_TRACES_OK_SUB" = "Foram procurados %1$@ caminhos conhecidos e %2$@ hashes de arquivos conhecidos. Um resultado limpo não prova que o dispositivo nunca foi comprometido.";
 "SC_FIND_path" = "Arquivo Citado em Relatórios de Spyware";
 "SC_FIND_file_hash" = "Arquivo Corresponde a uma Amostra Conhecida de Malware";
 "SC_FIND_process_name" = "Processo com Nome de Malware Conhecido";
@@ -294,7 +294,7 @@
 "SC_FIND_loaded_image" = "Código Desconhecido em um Processo do Sistema";
 "SC_FIND_shutdown" = "Registro de Desligamento Lista um Processo em uma Pasta de Dados";
 "SC_FIND_other" = "Precisa de Revisão";
-"SC_NEXT" = "Isto é um indício, não a prova de um ataque. Se você não sabe de onde veio, não apague e faça uma captura desta tela. A opção mais segura é restaurar o dispositivo por um computador com o iOS mais recente, o que remove o jailbreak.";
+"SC_NEXT" = "Isto é um indício, não a prova de um ataque. Se você não sabe de onde veio, faça uma captura desta tela e não apague nada. A opção mais segura é restaurar o dispositivo por um computador com o iOS mais recente, o que remove o jailbreak.";
 "SC_NEXT_SOFT" = "Algumas ferramentas de desenvolvedor também fazem isso. Se você não conhece o processo, faça uma captura desta tela e pergunte sobre ele.";
 "SC_SHUTDOWN_OK" = "Nada Suspeito no Registro de Desligamento";
 "SC_SHUTDOWN_SUB" = "Entradas: %@";
@@ -306,7 +306,7 @@
 "SC_SSH_PW" = "O SSH Aceita Senhas";
 "SC_SSH_PW_SUB" = "Use chaves SSH, ou remova o OpenSSH se não precisar dele.";
 "SC_SSH_ROOT" = "O SSH Permite Login como root";
-"SC_SSH_ROOT_SUB" = "Desative PermitRootLogin nos ajustes do SSH.";
+"SC_SSH_ROOT_SUB" = "Defina PermitRootLogin como “no” em /var/jb/etc/ssh/sshd_config ou em um arquivo que ele inclua.";
 "SC_DEBUG" = "Há um Depurador em Execução";
 "SC_DEBUG_SUB" = "Ele pode controlar outros processos. Encerre-o se não o estiver usando.";
 "SC_FILES" = "Arquivos do Jailbreak";
@@ -317,9 +317,9 @@
 "SC_FILES_SKIP_SUB" = "Não fazem parte de um pacote instalado ou são um caso especial. O Hisn não os altera.";
 "SC_PROFILES" = "Perfis";
 "SC_PROFILES_OK" = "Nenhum Perfil Instalado";
-"SC_PROFILES_NOTE" = "Em Ajustes > Geral > VPN e Gerenciamento de Dispositivo, remova os perfis que você não reconhece. Um perfil pode mudar ajustes, e um certificado raiz pode permitir que o dono leia conexões criptografadas.";
+"SC_PROFILES_NOTE" = "Em Ajustes > Geral > Gerenciamento de VPN e Dispositivos, remova os perfis que você não reconhece. Um perfil pode mudar ajustes, e um certificado raiz pode permitir que o dono leia conexões criptografadas.";
 "SC_PROFILE_profile" = "Perfil de Configuração";
-"SC_PROFILE_mdm" = "Gerenciamento de Dispositivo (MDM)";
+"SC_PROFILE_mdm" = "Gerenciamento de Dispositivos (MDM)";
 "SC_PROFILE_root_certificate" = "Certificado Raiz Confiável";
 "SC_RESTART" = "Reinício";
 "SC_RESTART_DAYS" = "Dias Desde o Último Reinício: %@";
@@ -356,15 +356,15 @@
 "WEB_MATHML" = "Fórmulas Matemáticas";
 "WEB_MATHML_SUB" = "MathML: exibido como texto simples quando desativado";
 "WEB_EXTRAS" = "Recursos Web Pouco Usados";
-"WEB_EXTRAS_SUB" = "Entrada por voz, envio de pastas, prévias 3D (RA), listas de sugestões em formulários e rastreamento de links";
-"MSG_RARE_PREVIEWS" = "Prévias de Cartões no iMessage";
-"MSG_RARE_PREVIEWS_SUB" = "Cartões da Carteira, mostradores e pedidos";
+"WEB_EXTRAS_SUB" = "Entrada por voz, envio de pastas, prévias em RA, sugestões em formulários, rastreamento de links, criptografia de ponta a ponta em algumas chamadas no navegador e alguns recursos de desenho e de sincronização entre abas";
+"MSG_RARE_PREVIEWS" = "Prévias de Tíquetes no iMessage";
+"MSG_RARE_PREVIEWS_SUB" = "Tíquetes da Carteira, mostradores e pedidos";
 "WEB_SANDBOX" = "Bloquear IOKit em Páginas Web";
 "WEB_SANDBOX_SUB" = "Sem acesso direto aos drivers de hardware. Nenhum efeito colateral encontrado nos testes";
 "WEB_NATIVE_LOCKDOWN" = "Modo de Isolamento para a Web";
 "WEB_NATIVE_LOCKDOWN_SUB" = "O modo mais rígido da Apple, limitado a páginas web";
-"LOCK_SCREEN" = "Sem Siri nem Hoje na Tela Bloqueada";
-"LOCK_SCREEN_SUB" = "Busca também. Usa os ajustes da própria Apple";
+"LOCK_SCREEN" = "Sem Siri nem Visualização Hoje Quando Bloqueado";
+"LOCK_SCREEN_SUB" = "Também desativa a Busca. Usa os ajustes da própria Apple";
 "AIRDROP_ASK" = "AirDrop Sempre Pergunta";
 "AIRDROP_ASK_SUB" = "Também para arquivos dos seus próprios dispositivos. Usa o ajuste da própria Apple";
 "MEDIA_TYPES" = "Só Formatos de Imagem Comuns";
@@ -373,7 +373,7 @@
 "MEDIA_VERIFY" = "Verificar Imagens Antes de Abrir";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF e DNG. Uma imagem danificada pode ser recusada";
 "ADV_FIXES" = "Patches";
-"ADV_FIXES_FOOTER" = "Enquanto um app ou serviço está em execução, cada patch corrige na memória uma vulnerabilidade publicada. Nenhum arquivo do iOS é alterado.";
+"ADV_FIXES_FOOTER" = "Um patch com número de CVE corrige essa vulnerabilidade na memória enquanto um app ou serviço está em execução. Os outros bloqueiam um recurso arriscado. Nenhum arquivo do iOS é alterado.";
 "NET_TLS_LEAF" = "Certificados TLS";
 "NET_TLS_LEAF_SUB" = "Rejeita certificados ilegíveis, também no AirDrop (CVE-2026-114015)";
 "NET_BROTLI" = "Descompressão Brotli";
@@ -385,9 +385,9 @@
 "LOCK_USB" = "Modo Restrito de USB";
 "LOCK_USB_SUB" = "Não pode ser desativado com o dispositivo bloqueado (CVE-2025-24200)";
 "WEB_ANIMATION" = "Animações do WebKit";
-"WEB_ANIMATION_SUB" = "Mantém um elemento na memória enquanto os estilos da animação dele são salvos (CVE-2023-32373)";
+"WEB_ANIMATION_SUB" = "Corrige um bug de memória nas animações web (CVE-2023-32373)";
 "WEB_HISTORY" = "Histórico do WebKit";
-"WEB_HISTORY_SUB" = "Mantém na memória o estado salvo da página ao voltar e avançar (CVE-2022-22620)";
+"WEB_HISTORY_SUB" = "Corrige um bug de memória no histórico das páginas (CVE-2022-22620)";
 "WEB_COLOR" = "Espaço de Cores do WebGL";
 "WEB_COLOR_SUB" = "Páginas web não podem alterá-lo (CVE-2024-23214)";
 "BACKUP_FILES" = "Bancos de Dados em Backups";
@@ -413,11 +413,11 @@
 "CR_GITHUB_NOTE" = "Abre uma issue no GitHub com o texto preenchido. As issues são públicas.";
 "CR_SHARE" = "Copiar ou Compartilhar";
 "CR_TEXT" = "Texto Completo";
-"CR_NOTE" = "Nada é enviado automaticamente. O relatório contém o modelo do dispositivo, a versão do iOS e os ajustes do Hisn, mas nenhum app, conta ou arquivo.";
+"CR_NOTE" = "Nada é enviado automaticamente. O relatório contém o modelo e o processador do dispositivo, as versões do iOS e do jailbreak, os ajustes do Hisn e o que funciona no seu dispositivo, mas nenhuma conta, nenhum arquivo e nenhum nome de app.";
 "CR_MORE" = "Outras Formas de Ajudar";
 "CR_VERSIONS" = "Versões do iOS Confirmadas";
 "CR_WANTED" = "Faltam Testes";
-"CR_VERSIONS_NOTE" = "Uma versão é confirmada após dois relatórios de pessoas diferentes, separadamente para cada tipo de processador.";
+"CR_VERSIONS_NOTE" = "Uma versão é confirmada pelo teste do próprio desenvolvedor ou por dois relatórios de pessoas diferentes, separadamente para cada tipo de processador.";
 "CR_PROBLEM" = "Relatar um Problema";
 "CR_FLAW" = "Corrigir ou Adicionar uma CVE";
 "CR_NO_ACCOUNT" = "Não tem conta no GitHub? Copie o texto e envie para %@ no X.";
@@ -434,7 +434,7 @@
 "AB_DETAILS" = "Limitações e Fontes";
 "AB_LIMITS_BODY" = "As vulnerabilidades do kernel e a maioria das que afetam os serviços do sistema não são cobertas. O Hisn não protege contra um invasor que já tem root e não substitui as atualizações do iOS.";
 "AB_DATA" = "Fontes de Dados";
-"AB_DATA_BODY" = "Avisos de segurança da Apple, commits do WebKit, a lista KEV da CISA e relatórios do Google Threat Intelligence.";
+"AB_DATA_BODY" = "Avisos de segurança da Apple, commits do WebKit, a lista KEV da CISA e relatórios do Google Threat Intelligence e da Kaspersky.";
 "AB_DEVELOPER" = "Desenvolvedor";
 "AB_SOURCE" = "Código-fonte";
 "AB_LICENSE" = "Licença";
