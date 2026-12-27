@@ -9,7 +9,7 @@ usage: python3 tests/compat/reports.py check [FILE]        what does this report
 A report is untrusted input: only known lines with known words are read, and nothing changes db/devices.json but
 `add`, which a maintainer runs after reading the report. Two reports from different people without a problem confirm a
 version for one processor type, and one report of a problem withdraws that. The developer's own test stays, and the
-problem is shown next to it. A confirmation belongs to the Hisn version that was tried and stays when a newer one comes. An issue with text besides the
+problem is shown next to it. A report with a missing file of Hisn is not counted. A confirmation belongs to the Hisn version that was tried and stays when a newer one comes. An issue with text besides the
 report, in its field for problems or anywhere else, is counted only with --notes-read, after the maintainer has read it.
 A report never changes the status of a CVE.
 Exit codes: 0 read, 3 the report cannot be read or counted (the text says why), 2 wrong use.
@@ -174,6 +174,8 @@ def believable(r):
 
 def uncounted(r):
     """Why a report cannot confirm a version, regardless of its result. None: it can."""
+    if "library" in {*r["not"].values(), *r["higher"].values()}:   # a broken installation says nothing about this iOS version
+        return "A file of Hisn is missing on this device, so the report cannot be counted. Reinstall Hisn and create the report again."
     ios, old = vkey(r["ios"][0]), generation(r) <= A13
     who = next((who for lo, hi, who in SUPPORTED if vkey(lo) <= ios <= vkey(hi)), None)
     if not (who == "all" or (who and old and (who == "up to A13" or r["device"][1] == "arm64e"))):
@@ -295,6 +297,11 @@ def describe(r, devices):
         w += ["", uncounted(r)]
     elif vkey(r["hisn"][0]) < vkey(VERSION):
         w += ["", "This report is from an older Hisn. Only reports of Hisn %s can confirm a version; after an update, send a new report." % VERSION]
+    elif known and known["problems"] and known["hisn"] == r["hisn"][0]:
+        if known["confirmed"]:   # only the developer's test stays with a problem
+            w += ["", "The developer's test confirms this version with Hisn %s, and a problem is recorded for it." % known["hisn"]]
+        else:
+            w += ["", "A problem is recorded for this version and processor with Hisn %s, so reports cannot confirm it." % known["hisn"]]
     elif known and known["confirmed"] and known["hisn"] == r["hisn"][0]:
         w += ["", "This version is already confirmed on %s with Hisn %s." % (", ".join(known["models"]), known["hisn"])]
     elif known and known["hisn"] == r["hisn"][0]:

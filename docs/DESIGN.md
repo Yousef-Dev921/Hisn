@@ -149,7 +149,7 @@ Only install apps that you trust, especially with TrollStore, whose apps can hav
 
 - Nothing is sent automatically and there is no server. The text contains the device model, versions, settings and names of Hisn's components, but no app names, accounts, files or serial numbers.
 - A report may be wrong or made up. `tests/compat/reports.py` accepts only known lines with known words, rejects combinations that no device can have, and detects missing lines. Only a maintainer can count a report, in `db/devices.json`.
-- A version is confirmed by the developer's own test or by two complete reports from different people, separately for each processor type, because arm64 and arm64e run different code. A confirmation belongs to the Hisn version that was tried; after a new version it stays and is named with that version. One report of a problem withdraws a confirmation by reports; the developer's own test stays, with the problem shown next to it. Settings and [VERSIONS.md](VERSIONS.md) show the result.
+- A version is confirmed by the developer's own test or by two complete reports from different people, separately for each processor type, because arm64 and arm64e run different code. A confirmation belongs to the Hisn version that was tried; after a new version it stays and is named with that version. One report of a problem withdraws a confirmation by reports; the developer's own test stays, with the problem shown next to it. A report with a missing file of Hisn is not counted. Settings and [VERSIONS.md](VERSIONS.md) show the result.
 - Reports do not change the status of a CVE. They show that a component is active, not that an exploit fails.
 
 ## Differences between iOS versions

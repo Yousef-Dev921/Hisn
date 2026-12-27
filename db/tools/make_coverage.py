@@ -345,7 +345,8 @@ def render_devices(p, devices):
         for cpu in ("arm64", "arm64e"):
             here = [d for d in devices if d["cpu"] == cpu and band(d) == i]
             text = ["**%s confirmed** with Hisn %s (%s, %s %s%s)" % (d["ios"], d["hisn"], ", ".join(d["models"]), "level" if len(d["levels"]) == 1 else "levels", ", ".join(map(str, d["levels"])), by(d)) if d["confirmed"]
-                    else ("%s: %d of 2 reports with Hisn %s" if d["works"] < 2 else "%s: %d reports without a problem with Hisn %s") % (d["ios"], d["works"], d["hisn"]) for d in here]
+                    else ("%s: %d of 2 reports with Hisn %s" if d["works"] < 2 and not d["problems"] else "%s: %d report" + ("" if d["works"] == 1 else "s") + " without a problem with Hisn %s") % (d["ios"], d["works"], d["hisn"])
+                    for d in here if d["confirmed"] or d["works"] or not d["problems"]]   # with a problem, two reports would not confirm
             text += ["%s: known problems: %d" % (d["ios"], len(d["problems"])) for d in here if d["problems"]]
             text += ["%s has no switch for %s" % (d["ios"], ", ".join("`%s`" % x for x in d["lacks"])) for d in here if d.get("lacks")]
             thanks = sorted({n for d in here for n in d["from"]})

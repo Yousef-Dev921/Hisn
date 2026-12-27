@@ -5,8 +5,10 @@ E="$J/etc/hisn"
 [ -e "$E/policy.conf" ] || new=1   # `remove` deletes it
 mkdir -p "$E" && chown root:wheel "$E" && chmod 755 "$E"
 rm -f "$E/symbols.conf"   # a new version may need other symbols
-# Clears a shut-off by the crash guard of an earlier version, but not one set by the user.
-grep -q '^automatic:' "$E/disabled" 2>/dev/null && rm -f "$E/disabled"
+# Clears a shut-off by the crash guard of an earlier version, but not one set by the user. $2 is the version before this
+# one. A revision of it (1.0.0-1) is the same code with newer data, which would crash again.
+code=$("$J/usr/bin/hisnctl" version 2>/dev/null); code=${code#hisnctl }
+[ -n "$2" ] && [ "${2%%-*}" = "$code" ] || { grep -q '^automatic:' "$E/disabled" 2>/dev/null && rm -f "$E/disabled"; }
 "$J/usr/bin/hisnctl" apply || echo "Hisn: the settings could not be applied. Run as root: hisnctl apply"
 touch -c "$E/policy.conf"    # the guard ignores crashes from before this moment
 for n in apply guard respond; do

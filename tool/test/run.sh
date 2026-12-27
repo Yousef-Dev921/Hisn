@@ -602,11 +602,15 @@ case \$1 in
 esac
 exit 0
 X
-printf '#!/bin/sh\necho "hisnctl $*" >>"%s/calls"\n[ -e "%s/fail" ] && exit 1\nexit 0\n' "$T" "$T" >"$J/usr/bin/hisnctl"; chmod +x "$T/bin/chown" "$J"/usr/bin/*
+printf '#!/bin/sh\necho "hisnctl $*" >>"%s/calls"\n[ "$1" = version ] && echo "hisnctl 1.0.0"\n[ -e "%s/fail" ] && exit 1\nexit 0\n' "$T" "$T" >"$J/usr/bin/hisnctl"; chmod +x "$T/bin/chown" "$J"/usr/bin/*
 s() { rc=0; PATH="$T/bin:$PATH" sh "$T/$1" $2 >"$T/out" 2>&1 || rc=$?; }
 mkdir -p "$E"; echo "automatic: x" >"$E/disabled"; echo old >"$E/symbols.conf"
 s postinst configure; ok "postinst waits for the new jobs" '[ $rc = 0 ] && [ "$(grep -c "^bootstrap" "$T/calls")" = 6 ] && ! grep -q "did not start" "$T/out" && [ ! -e "$E/disabled" ] && [ ! -e "$E/symbols.conf" ]'
-echo mine >"$E/disabled"; touch "$T/dead"; sed -i '' 's/sleep 1/:/' "$T/postinst"; s postinst configure
+echo "automatic: x" >"$E/disabled"; s postinst "configure 1.0.0-1"; ok "postinst keeps the crash guard's shut-off for the same code" '[ $rc = 0 ] && [ -e "$E/disabled" ]'
+s postinst "configure 1.0.0"; ok "postinst keeps it on a reinstall" '[ -e "$E/disabled" ]'
+s postinst "configure 0.9.0-2"; ok "postinst clears it for another version" '[ ! -e "$E/disabled" ]'
+echo mine >"$E/disabled"; s postinst "configure 0.9.0"; ok "postinst keeps the user's shut-off" '[ -e "$E/disabled" ]'
+touch "$T/dead"; sed -i '' 's/sleep 1/:/' "$T/postinst"; s postinst configure
 ok "postinst reports a dead job" '[ $rc = 0 ] && [ "$(grep -c "did not start" "$T/out")" = 3 ] && [ -e "$E/disabled" ]'; rm "$T/dead"
 : >"$T/calls"; s prerm upgrade; ok "prerm: nothing on upgrade" '[ ! -s "$T/calls" ]'
 s prerm remove; ok "prerm stops all jobs" '[ "$(grep -c "^bootout" "$T/calls")" = 3 ] && grep -q "hisnctl cleanup" "$T/calls"'

@@ -221,6 +221,18 @@ r.add(users, r.parse(HERE), 23)
 r.add(users, r.parse(HERE), 24)
 check("one problem report withdraws the confirmation by reports", not r.add(users, r.parse(FAILS), 25)["confirmed"])
 
+said = r.describe(r.parse(HERE), mine)
+check("the answer to a tested version with a problem says both", "developer's test" in said and "a problem is recorded" in said and "already confirmed" not in said)
+broken = copy.deepcopy(empty)
+for n, text in enumerate((FAILS, HERE, HERE, HERE), 40):
+    r.add(broken, r.parse(text), n)
+said = r.describe(r.parse(HERE), broken)
+check("no count towards two after a problem", "of 2" not in said and "reports cannot confirm" in said)
+MISSING = HERE.replace("not WEB_ANIMATION=ios", "not WEB_XSLT_OFF=library WEB_ANIMATION=ios").replace(" WEB_XSLT_OFF\n", "\n")
+missing = r.parse(MISSING)
+check("a missing file of Hisn is not counted", "Reinstall" in refused(r.add, copy.deepcopy(users), missing, 45) and "Reinstall" in r.describe(missing, empty))
+check("nor one that only a higher level needs", "Reinstall" in refused(r.add, copy.deepcopy(empty), r.parse(HERE.replace("missing ", "higher WEB_WEBRTC_OFF=library\nmissing ")), 46))
+
 def page(devices):
     out = []
     mc.render_devices(out.append, devices["devices"])
@@ -228,6 +240,10 @@ def page(devices):
 check("the page shows the developer's test and the problem", "**16.5 confirmed** with Hisn 1.0.0" in page(mine) and "tested by the developer" in page(mine) and "16.5: known problems: 1" in page(mine))
 check("a model from a report is not shown as tested by the developer", "tested by the developer" not in page(both) and "the developer's test and 1 report)" in page(both))
 check("the page shows withdrawn reports without a wrong total", "16.5: 2 reports without a problem with Hisn 1.0.0" in page(users) and "16.5 confirmed" not in page(users))
+check("the page promises no count after a problem", "of 2" not in page(broken).split("### Most")[0] and "16.5: 3 reports without a problem" in page(broken))
+only = copy.deepcopy(empty)
+r.add(only, r.parse(FAILS), 47)
+check("the page names only the problem when there is nothing else", "reports without a problem with" not in page(only) and "16.5: known problems: 1" in page(only))
 one = copy.deepcopy(empty)
 r.add(one, r.parse(HERE), 26)
 check("the page names the version of one report", "16.5: 1 of 2 reports with Hisn 1.0.0" in page(one))
