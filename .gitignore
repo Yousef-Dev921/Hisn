@@ -6,3 +6,10 @@ tests/libraries/build/
 .DS_Store
 __pycache__/
 *.pyc
+# built by hand as tests/device/README.md says
+tests/device/transcoder
+tests/device/previews
+tests/device/blastdoor
+tests/device/tls
+tests/device/c.pem
+tests/device/c.der
