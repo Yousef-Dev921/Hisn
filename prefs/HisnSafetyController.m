@@ -104,7 +104,7 @@ static HisnRow *unknown(NSString *title) {
         if ([n.kind isEqual:@"not_running"] && n.subject) [missing addObject:HisnLatin(n.subject)];
         else if ([n.kind isEqual:@"not_inspected"] && n.subject) [closed addObject:HisnLatin(n.subject)];
         else if ([n.kind isEqual:@"limit"] || [n.kind isEqual:@"markers_not_searched"]) [rows addObject:unknown(HisnL([@"SC_N_" stringByAppendingString:n.kind]))];
-        else other = YES;
+        else if (![n.kind isEqual:@"shutdown_log_unreadable"]) other = YES; // the line about the shutdown log says it
     }
     if (missing.count) [rows insertObject:unknown([NSString stringWithFormat:HisnL(@"SC_N_not_running"), [missing componentsJoinedByString:@", "]]) atIndex:0];
     if (closed.count) [rows insertObject:unknown([NSString stringWithFormat:HisnL(@"SC_N_not_inspected"), [closed componentsJoinedByString:@", "]]) atIndex:0];

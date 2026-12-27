@@ -290,6 +290,8 @@ static void testSafety(void) {
     CHECK(s && !s.hasScan && !s.hasHarden && !s.hasProfiles && !s.shutdownChecked);
     s = HisnParseSafety(@{@"findings": @{}, @"checks": @5, @"device": @[]}, @{@"summary": @{}, @"access_risks": @5});
     CHECK(s && !s.hasScan && !s.hasHarden && !s.hasProfiles);
+    s = HisnParseSafety(@{@"device": @{@"profiles": @[]}, @"note_items": @[@{@"code": @"profiles_unreadable"}]}, nil);
+    CHECK(s && !s.hasProfiles); // the empty list means "not read" then, not "none installed"
     for (id junk in @[@5, @[], NSNull.null, @"x"]) CHECK(!HisnParseSafety(junk, junk) && !HisnParseVerify(junk));
     CHECK(!HisnParseSafety(nil, nil) && !HisnParseVerify(nil));
 }

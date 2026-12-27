@@ -151,9 +151,10 @@ HisnSafety *HisnParseSafety(id scanJSON, id hardenJSON) {
     s.findings = found;
     s.shutdownChecked = HisnInt(shutdown[@"checked"]) != 0;
     s.shutdownEntries = HisnInt(shutdown[@"entries"]);
-    s.hasProfiles = [device[@"profiles"] isKindOfClass:NSArray.class];
     s.profiles = findings(device[@"profiles"], @"kind", @"name");
     s.notes = findings(scan[@"note_items"], @"code", @"subject");
+    // When the profiles could not be read, hisnctl sends an empty list and says so in a note.
+    s.hasProfiles = [device[@"profiles"] isKindOfClass:NSArray.class] && ![[s.notes valueForKey:@"kind"] containsObject:@"profiles_unreadable"];
     NSDictionary *summary = HisnDict(harden[@"summary"]);
     s.hasHarden = summary && [harden[@"access_risks"] isKindOfClass:NSArray.class];
     s.fixableFiles = HisnInt(summary[@"fixable"]); s.manualFiles = HisnInt(summary[@"manual"]);
