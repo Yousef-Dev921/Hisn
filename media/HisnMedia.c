@@ -14,11 +14,12 @@ __attribute__((used, visibility("default"))) volatile char hisn_media_state[112]
 // no preview, so a rejected file is treated like a zip file: it still arrives and can be opened manually.
 static Class (*o_pick)(id, SEL, CFURLRef);
 static Class c_none, c_rare[3];
+static bool check_files;   // media.verify
 
 static Class h_pick(id self, SEL cmd, CFURLRef url) {
     Class c = o_pick(self, cmd, url);
     for (int i = 0; i < 3; i++) if (c && c == c_rare[i]) return c_none;
-    return c && c != c_none && hisn_imageio_bad_url(url) ? c_none : c;
+    return c && c != c_none && check_files && hisn_imageio_bad_url(url) ? c_none : c;
 }
 
 static int guard_previews(const hisn_policy *p) {
@@ -27,6 +28,7 @@ static int guard_previews(const hisn_policy *p) {
     const char *enc = pick ? method_getTypeEncoding(pick) : NULL;
     c_none = objc_getClass("IMPreviewGenerator");
     if (!c_none || !enc || strcmp(enc, "#24@0:8@16")) return -1;
+    check_files = p->media_verify;
     if (!p->msg_rare) {
         c_rare[0] = objc_getClass("IMPassPreviewGenerator");
         c_rare[1] = objc_getClass("IMWatchfacePreviewGenerator");

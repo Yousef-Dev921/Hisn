@@ -59,6 +59,8 @@ int main(void) { @autoreleasepool {
     for (NSString *f in @[@"/a/x.pkpass", @"/a/x.watchface", @"/a/x.order"]) CHECK([pick(f) isEqual:@"IMPreviewGenerator"]);
     start(kService, 1); given.msg_rare = true; hisn_media_init();
     SAME(said(), "types=2;hooks=7;msg=1;policy=default"); CHECK([pick(@"/a/x.pkpass") isEqual:@"IMPassPreviewGenerator"] && [pick(@"/a/malformed.webp") isEqual:@"IMPreviewGenerator"]);
+    start(kService, 1); given.media_verify = false; hisn_media_init();   // switched off: no file is checked
+    CHECK([pick(@"/a/malformed.webp") isEqual:@"IMImagePreviewGenerator"] && [pick(@"/a/x.pkpass") isEqual:@"IMPreviewGenerator"]);
     // a method of another form is left alone, and the text says so
     start(kService, 1); form = "#32@0:8@16@24"; hisn_media_init(); form = NULL;
     SAME(said(), "types=2;hooks=7;msg=-1;policy=default"); CHECK(method_getImplementation(method()) == apple);
