@@ -20,6 +20,11 @@ enum { PATIENCE = 30 }; // seconds; the page itself gives up on a single answer 
     if (done) done(lines);
 }
 
+- (void)stop {
+    [_page removeFromSuperview];
+    _page = nil;
+}
+
 // WebKit is loaded only here, so the other pages of Hisn do not need its memory.
 - (void)runIn:(UIView *)view done:(void (^)(NSArray<NSString *> *))done {
     _done = [done copy];

@@ -28,6 +28,7 @@
 
 - (void)probe {
     _probing = YES;
+    [_probe stop]; // else the web pages of failed checks pile up, hidden, on this page
     _probe = [HisnProbe new];
     __weak HisnCompatController *weakSelf = self;
     [_probe runIn:self.view done:^(NSArray<NSString *> *lines) {
