@@ -158,8 +158,9 @@ int HLockEtc(void) {
     if (!ensureEtc(&e)) { HErr(@"%@", e); return -1; }
     int fd = open([H_ETC stringByAppendingString:@"/.lock"].fileSystemRepresentation, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOEXEC, 0600);
     if (fd < 0) { HErr(@"cannot lock %@: %s", H_ETC, strerror(errno)); return -1; }
-    for (int i = 0; flock(fd, LOCK_EX | LOCK_NB); i++) {
-        if ((errno != EWOULDBLOCK && errno != EINTR) || i >= 50) {
+    uint64_t end = clock_gettime_nsec_np(CLOCK_UPTIME_RAW) + 5 * NSEC_PER_SEC; // by the clock: a sleep can last far longer than asked
+    while (flock(fd, LOCK_EX | LOCK_NB)) {
+        if ((errno != EWOULDBLOCK && errno != EINTR) || clock_gettime_nsec_np(CLOCK_UPTIME_RAW) >= end) {
             HErr(errno == EWOULDBLOCK ? @"another hisnctl is still working; try again in a moment" : @"cannot lock the settings folder");
             close(fd);
             return -1;
@@ -171,9 +172,12 @@ int HLockEtc(void) {
 
 int HWaitChild(pid_t pid, int milliseconds) {
     int st = 0; pid_t r = 0;
-    for (int i = 0; i <= milliseconds / 20; i++) {
+    // by the clock, not by the number of turns
+    uint64_t end = clock_gettime_nsec_np(CLOCK_UPTIME_RAW) + milliseconds * NSEC_PER_MSEC;
+    for (;;) {
+        BOOL last = clock_gettime_nsec_np(CLOCK_UPTIME_RAW) >= end; // read before asking: one look comes after the limit
         r = waitpid(pid, &st, WNOHANG);
-        if (r == pid || (r < 0 && errno != EINTR)) break;
+        if (r == pid || (r < 0 && errno != EINTR) || last) break;
         usleep(20000);
     }
     if (r != pid) { kill(pid, SIGKILL); while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} return -1; } // also ends a stopped child

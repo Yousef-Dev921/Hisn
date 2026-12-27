@@ -17,7 +17,8 @@ mkdir -p "$L" "$D" "$X" "$I" "$J/etc" "$J/basebin"
 sed -i '' "s#/var/jb/#$J/#g; s#\"/var/jb\"#\"$J\"#g; s#/var/mobile/#$T/m/#g" "$T"/tool/*.[mh] "$T"/shared/hisn_policy.h
 sed -i '' "s#@\"/var/containers/Shared/.*#@\"$T/dev\"#; s#@\"/private/var/protected/.*/#@\"$T/dev/#; s#@\"/private/var/db/diagnostics/#@\"$T/dev/#" "$T/tool/HDevice.m"
 sed -i '' "s#@\"/private/var/tmp\", @\"/tmp\"#@\"$T/tmp\"#; s#HPathInside(path, @\"/private/var\")#HPathInside(path, @\"$T/run\")#; s#@\"/System\", @\"/usr\"#@\"$T/sys\", @\"/System\", @\"/usr\"#" "$T/tool/HScan.m"; mkdir "$T/caches" "$T/run" "$T/sys"; sed -i '' "s#@\"/private$T/m/Library/Caches\"#@\"$T/caches\"#" "$T/tool/HScan.m"
-sed -i '' 's#sysctlString("kern.osproductversion")#(getenv("HISN_OS") ? @(getenv("HISN_OS")) : sysctlString("kern.osproductversion"))#' "$T/tool/HUtil.m"
+# without HISN_OS the answer is fixed: the version of the Mac that runs the tests must not change what they see
+sed -i '' 's#sysctlString("kern.osproductversion")#(getenv("HISN_OS") ? @(getenv("HISN_OS")) : @"27.0")#' "$T/tool/HUtil.m"
 # the build and the model of the Mac say nothing about an iPhone (and a build of a macOS beta would count as a beta)
 sed -i '' 's#sysctlString("kern.osversion")#(getenv("HISN_BUILD") ? @(getenv("HISN_BUILD")) : @"20F66")#; s#sysctlString("hw.machine")#(getenv("HISN_MODEL") ? @(getenv("HISN_MODEL")) : @"iPhone14,7")#' "$T/tool/HUtil.m"
 # only the processes that this part starts: the Mac's own (the web pages of an open Safari, a debug server) and those of the
@@ -38,9 +39,11 @@ sub(r'static id globalPref\(.*?\n}\n', '''static const char *prefFile(NSString *
 static id globalPref(CFStringRef k) { return access(prefFile((__bridge NSString *)k), F_OK) ? nil : @YES; }
 ''' % (T, T))
 sub(r'    CFPreferencesSetValue\([^;]*;', '    if (on) close(open(prefFile(key), O_CREAT | O_WRONLY, 0644)); else unlink(prefFile(key));')
-sub(r'if \(!CFPreferencesSynchronize[^;]*;', 'if (!access("%s/hang-after", F_OK)) raise(SIGSTOP);' % T)
+# A helper that stops itself leaves our process group first: a stopped member can get the whole group a SIGHUP,
+# which on GitHub's runners is also the group of the runner itself.
+sub(r'if \(!CFPreferencesSynchronize[^;]*;', 'if (!access("%s/hang-after", F_OK)) { setpgid(0, 0); raise(SIGSTOP); }' % T)
 sub(r'if \(setgroups\(1[^;]*;', '')
-sub(r'if \(getuid\(\) != H_MOBILE[^}]*}', 'if (!access("%s/hang", F_OK)) raise(SIGSTOP);' % T)
+sub(r'if \(getuid\(\) != H_MOBILE[^}]*}', 'if (!access("%s/hang", F_OK)) { setpgid(0, 0); raise(SIGSTOP); }' % T)
 assert 'CFPreferencesSetValue' not in s
 open(f, 'w').write(s)
 f = T + '/tool/HLockScreen.m'; s = open(f).read()   # one file for each setting that is off

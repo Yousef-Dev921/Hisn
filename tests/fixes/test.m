@@ -363,7 +363,7 @@ static NSData *unpack(stream_functions f, NSData *packed, compression_algorithm 
     size_t at = 0, idle = 0;
     s.src_size = 0;
     do {
-        if (!s.src_size) { size_t n = MIN(in, packed.length - at); s.src_ptr = (const uint8_t *)packed.bytes + at; s.src_size = n; at += n; }
+        if (!s.src_size) { size_t n = MIN(in, packed.length - at); s.src_ptr = at ? (const uint8_t *)packed.bytes + at : packed.bytes; s.src_size = n; at += n; }
         s.dst_ptr = room.mutableBytes; s.dst_size = out;
         size_t before = s.src_size;
         *last = f.process(&s, at == packed.length ? COMPRESSION_STREAM_FINALIZE : 0);
@@ -381,7 +381,7 @@ static NSData *until_not_ok(stream_functions f, NSData *packed, size_t in, size_
     if (f.init(&s, COMPRESSION_STREAM_DECODE, COMPRESSION_BROTLI) != COMPRESSION_STATUS_OK) return nil;
     s.src_size = 0; s.src_ptr = packed.bytes;
     do {
-        if (!s.src_size) { size_t n = MIN(in, packed.length - at); s.src_ptr = (const uint8_t *)packed.bytes + at; s.src_size = n; at += n; }
+        if (!s.src_size) { size_t n = MIN(in, packed.length - at); s.src_ptr = at ? (const uint8_t *)packed.bytes + at : packed.bytes; s.src_size = n; at += n; }
         s.dst_ptr = room.mutableBytes; s.dst_size = out;
         *last = f.process(&s, at == packed.length ? COMPRESSION_STREAM_FINALIZE : 0);
         [all appendBytes:room.bytes length:out - s.dst_size];
