@@ -3,8 +3,7 @@
 // Brotli is an open-source format for compressed web pages and web fonts. iOS has version 1.0.9 of Google's decoder
 // inside libcompression; versions 1.0.3 to 1.2.0 are vulnerable. Instead of patching the old decoder, this uses the
 // fixed one: brotli/ is the decoder of Google's release 1.2.1, unchanged. It takes over the system's stream functions for
-// this format in apps, in their extensions and services, and in the processes of web pages; the one-call function only in
-// the processes of web pages.
+// this format, and its one-call function, in apps, in their extensions and services, and in the processes of web pages.
 //
 // Data in other formats is handed on after one test.
 #include "fix.h"
@@ -68,6 +67,8 @@ static compression_status destroy(compression_stream *s) {
     return COMPRESSION_STATUS_OK;
 }
 
+// Answers as the system's function does for Brotli: 0 unless the whole stream fits (its header says the size of the room,
+// which is true for other formats), and no large windows.
 static size_t decode_buffer(uint8_t *restrict out, size_t room, const uint8_t *restrict in, size_t size, void *restrict scratch, compression_algorithm algorithm) {
     if (algorithm != COMPRESSION_BROTLI) return orig_buffer(out, room, in, size, scratch, algorithm);
     return BrotliDecoderDecompress(size, in, &room, out) == BROTLI_DECODER_RESULT_SUCCESS ? room : 0;
@@ -82,9 +83,9 @@ static bool install(void) {
     MSHookFunction(p, (void *)process, (void **)&orig_process);
     if (orig_process) MSHookFunction(d, (void *)destroy, (void **)&orig_destroy);
     if (orig_destroy) MSHookFunction(i, (void *)init, (void **)&orig_init);
-    bool web = strncmp(hisn_fix_program(), "com.apple.WebKit.", 17) == 0;   // only web pages load untrusted fonts
-    if (orig_init && web) MSHookFunction(b, (void *)decode_buffer, (void **)&orig_buffer);
-    return orig_init && (!web || orig_buffer);
+    // Apps need this one too: CoreText unpacks WOFF2 fonts with it, and any app may call it itself.
+    if (orig_init) MSHookFunction(b, (void *)decode_buffer, (void **)&orig_buffer);
+    return orig_init && orig_buffer;
 }
 
 // Every hook costs a process 64 to 112 KB, so plain system services are left out: they talk to Apple's servers only.

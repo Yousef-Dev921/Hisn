@@ -393,6 +393,19 @@ static void test_brotli(void) {
     program = "locationd"; CHECK(!hisn_fix_BROTLI.here() && !hisn_fix_GLYPH.here());
     program = "nsurlsessiond"; CHECK(hisn_fix_BROTLI.here() && !hisn_fix_GLYPH.here());
     in_bundle = true; program = "AnyApp"; CHECK(hisn_fix_BROTLI.here() && hisn_fix_GLYPH.here());
+    // an ordinary app: the one call is taken over too (CoreText unpacks WOFF2 fonts with it in any program)
+    CHECK(hisn_fix_BROTLI.install() && hooked((void *)compression_decode_buffer));
+    if (hooked((void *)compression_decode_buffer)) {
+        __typeof__(&compression_decode_buffer) one = (__typeof__(one))hooked((void *)compression_decode_buffer);
+        uint8_t packed[64], out[64]; size_t n = compression_encode_buffer(packed, sizeof packed - 1, (const uint8_t *)"hello", 5, NULL, COMPRESSION_BROTLI);
+        packed[n] = 0x42;
+        static const uint8_t large[] = {0x11, 0x1a, 0x08, 0x00, 0x02, 'h', 'e', 'l', 'l', 'o', 0x03};   // "hello" with a large window
+        // same answers as the system: whole input, exact room, too little room, no room, cut off, a byte too many, large window
+        struct { const uint8_t *in; size_t size, room, want; } t[] = {
+            {packed, n, 64, 5}, {packed, n, 5, 5}, {packed, n, 4, 0}, {packed, n, 0, 0}, {packed, n - 1, 64, 0}, {packed, n + 1, 64, 5}, {large, sizeof large, 64, 0}};
+        for (unsigned i = 0; i < sizeof t / sizeof *t; i++)
+            CHECK(one(out, t[i].room, t[i].in, t[i].size, NULL, COMPRESSION_BROTLI) == t[i].want && compression_decode_buffer(out, t[i].room, t[i].in, t[i].size, NULL, COMPRESSION_BROTLI) == t[i].want);
+    }
     program = "com.apple.WebKit.WebContent";
     CHECK(hisn_fix_BROTLI.install());
     stream_functions apple = {compression_stream_init, compression_stream_process, compression_stream_destroy};

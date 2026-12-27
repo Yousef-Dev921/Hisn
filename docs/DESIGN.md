@@ -107,7 +107,7 @@ Apple's sandbox profile for WebContent has more switches than the one that denie
 | CVE | What the patch does | Where |
 |---|---|---|
 | CVE-2026-114015, TLS certificates | The first certificate must still be the one the server sent first, as in Apple's fix | Every process that uses TLS |
-| CVE-2026-111497, Brotli | Google's fixed decoder 1.2.1 replaces Apple's older copy | Apps, extensions, web pages; the one-call function `compression_decode_buffer` in web pages only |
+| CVE-2026-111497, Brotli | Google's fixed decoder 1.2.1 replaces Apple's older copy | Apps, extensions, web pages |
 | CVE-2026-86950, font rendering | An outline with a point more than 65536 pixels away is drawn as an empty glyph | Apps, extensions, web pages |
 | CVE-2025-43200, iMessage | A message is only resent if it was sent from this device, as in Apple's fix | `imagent` |
 | CVE-2025-24200, USB Restricted Mode | The setting cannot be changed while the device is locked, as in Apple's fix | `profiled` |
