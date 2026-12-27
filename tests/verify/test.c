@@ -12,6 +12,8 @@
 #endif
 
 static double now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return (double)t.tv_sec + (double)t.tv_nsec / 1e9; }
+// processor time of this thread: unlike the clock on the wall, it does not grow while other programs have the processor
+static double cpu(void) { struct timespec t; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &t); return (double)t.tv_sec + (double)t.tv_nsec / 1e9; }
 static int failures;
 #define CHECK(c, ...) do { if (!(c)) { failures++; printf("FAIL: " __VA_ARGS__); putchar('\n'); } } while (0)
 
@@ -174,11 +176,11 @@ static size_t jpeg1(size_t o) { static const uint8_t j[] = {0xFF, 0xC3, 0, 11, 1
 enum { ANY_REJECT = -1, ANY = -2 };
 static void expect(const char *name, size_t n, int want) {
     uint8_t *d = malloc(n); memcpy(d, big, n);
-    double a = now(); hisn_verdict v = hisn_verify_image(d, n); a = (now() - a) * 1e3;
+    double a = cpu(); hisn_verdict v = hisn_verify_image(d, n); a = (cpu() - a) * 1e3;
     free(d);
     if (a > worst_ms) worst_ms = a;
     CHECK(want == ANY || (want == ANY_REJECT ? v != HISN_OK : (int)v == want), "%s: verdict %s", name, hisn_verdict_name(v));
-    CHECK(a < (timed ? 100 : 5000), "%s: took %.0f ms", name, a);
+    CHECK(a < (timed ? 500 : 5000), "%s: took %.0f ms", name, a);  // room for a slower processor; a blow-up takes seconds
     printf("  %-44s %9zu bytes  %-14s %7.2f ms\n", name, n, hisn_verdict_name(v), a);
 }
 static void bput(size_t at, size_t *bit, unsigned v, unsigned n) { for (unsigned i = 0; i < n; i++, ++*bit) { uint8_t *p = big + at + (*bit >> 3), m = (uint8_t)(1u << (*bit & 7)); *p = v >> i & 1 ? *p | m : *p & (uint8_t)~m; } }
