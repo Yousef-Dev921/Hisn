@@ -261,7 +261,9 @@ static NSInteger count(NSArray<HisnEntry *> *entries, HisnStatus status) {
     NSDictionary *policy = setup.policy, *level = HLevelDefaults(HisnNearestLevel(policy));
     NSString *name = HisnLevelName(HisnNearestLevel(policy));
     for (NSString *k in HisnChoiceKeys()) if (![policy[k] isEqual:level[k]]) { name = [NSString stringWithFormat:HisnL(@"LEVEL_CUSTOM"), name]; break; }
-    HisnRow *head = [HisnRow title:[NSString stringWithFormat:HisnL(@"SU_RESULT"), name] sub:HisnL(HisnMonitor.shared.state <= HisnStateKilled ? @"RP_OFF" : @"SU_RESULT_SUB") value:nil];
+    NSString *next = HisnL(@"SU_RESULT_SUB");
+    if (HisnMonitor.shared.state <= HisnStateKilled) next = [NSString stringWithFormat:@"%@\n%@", HisnL(@"RP_OFF"), next];
+    HisnRow *head = [HisnRow title:[NSString stringWithFormat:HisnL(@"SU_RESULT"), name] sub:next value:nil];
     head.big = YES; head.symbol = @"fort.check"; head.color = UIColor.systemGreenColor;
     NSMutableArray *sections = [NSMutableArray arrayWithObject:[HisnSection header:nil footer:nil rows:@[head]]];
     if (_is) {
