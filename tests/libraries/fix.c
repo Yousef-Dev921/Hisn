@@ -41,7 +41,7 @@ static void start(int level) {   // a new process that needs only four patches, 
     hisn_policy_defaults(&given, level);
     version = "16.5"; added = NULL;
 }
-static void settle(void) { for (int i = 0; i < 300 && strstr(said(), "usb=wait"); i++) usleep(10000); }
+static void settle(void) { for (int i = 0; i < 300 && strstr((const char *)hisn_fix_state, "usb=wait"); i++) usleep(10000); }
 
 int main(void) {
     start(1); hisn_fix_init();
