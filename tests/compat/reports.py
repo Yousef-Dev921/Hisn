@@ -9,8 +9,9 @@ usage: python3 tests/compat/reports.py check [FILE]        what does this report
 A report is untrusted input: only known lines with known words are read, and nothing changes db/devices.json but
 `add`, which a maintainer runs after reading the report. Two reports from different people without a problem confirm a
 version for one processor type, and one report of a problem withdraws that. The developer's own test stays, and the
-problem is shown next to it. A confirmation belongs to the Hisn version that was tried. An issue with text in its field
-for problems is counted only with --notes-read, after the maintainer has read it. A report never changes the status of a CVE.
+problem is shown next to it. A confirmation belongs to the Hisn version that was tried. An issue with text besides the
+report, in its field for problems or anywhere else, is counted only with --notes-read, after the maintainer has read it.
+A report never changes the status of a CVE.
 Exit codes: 0 read, 3 the report cannot be read or counted (the text says why), 2 wrong use.
 """
 import json
@@ -38,6 +39,9 @@ OFF = {"wasm": ("web.jit", "off", "15.0"), "webgl": ("web.webgl", "0", "15.0"), 
 SEEN = {"active", "native_lockdown", "partial", "not_loaded", "rwx", "rwx_unknown", "unknown"}   # a process that shows whether Hisn works; the others only have to be opened again
 EVERYWHERE = ("net.tls_leaf", "text.glyphs")   # patches that every page and app has
 BUILD = {15: 19, 16: 20, 17: 21, 18: 22, 26: 23}   # iOS version: first number of its builds
+REPORT = re.compile(r"^[ \t]*Hisn report (\d{1,4})[ \t]*$(.*?)^[ \t]*end[ \t]*$", re.M | re.S)
+# what an issue from the compatibility form contains around the report, if nothing was typed; GitHub writes "_No response_" for an empty field
+FORM = {"", "### Report", "```text", "```", "### Problems", "_No response_"}
 SHORTENED = "words or lines are missing; copy the complete text again, from \"Hisn report 1\" to \"end\""
 
 
@@ -95,7 +99,7 @@ def parse(text):
     """{line name: [words]} of the first report in `text`."""
     if len(text) > MAX_TEXT:
         raise Bad("the text is too long")
-    found = re.search(r"^[ \t]*Hisn report (\d{1,4})[ \t]*$(.*?)^[ \t]*end[ \t]*$", text.replace("\r", ""), re.M | re.S)
+    found = REPORT.search(text.replace("\r", ""))
     if not found:
         raise Bad("the text contains no complete report. A report starts with \"Hisn report 1\" and ends with \"end\"")
     if found[1] != "1":
@@ -172,12 +176,8 @@ def uncounted(r):
 
 
 def noted(text):
-    """Does the issue describe a problem in words? GitHub writes "_No response_" for a field that was left empty."""
-    text = text.replace("\r", "")
-    if re.search(r"^### What happens", text, re.M):   # the bug report form, where this field is required
-        return True
-    found = re.search(r"^### Problems[ \t]*$(.*)", text, re.M | re.S)   # the last field of the compatibility form
-    return bool(found) and found[1].strip() not in ("", "_No response_")
+    """Does the issue say anything beside the report? People also type a problem above or below it, or change a heading."""
+    return any(line.strip() not in FORM for line in REPORT.sub("", text.replace("\r", ""), count=1).split("\n"))
 
 
 def shortened(r):
@@ -269,7 +269,7 @@ def confirmed(devices, ios=None, cpu=None):
 def describe(r, devices):
     bad, open_, known = problems(r), gaps(r), cell(devices, r)
     w = ["**iOS %s (%s), %s, %s** with Hisn %s at level %s" % (*r["ios"], *r["device"], r["hisn"][0], r["policy"]["level"]), ""]
-    w.append("No problems found." if not bad else "Problems:")
+    w.append("Problems:" if bad else "No problems found in the report itself." if r["notes"] else "No problems found.")
     w += ["- " + b for b in bad]
     if open_:
         w += ["", "Missing for a complete report:"] + ["- " + g for g in open_]
@@ -281,9 +281,11 @@ def describe(r, devices):
     if r.get("missing"):
         w += ["", "WebKit functions not found by name (some of these are expected): " + ", ".join("`%s`" % m for m in r["missing"])]
     if r["notes"]:
-        w += ["", "The field for problems has text. A maintainer reads it before the report is counted."]
+        w += ["", "The issue has text besides the report; only the first report in it is read. A maintainer reads the text before the report is counted."]
     if uncounted(r):
         w += ["", uncounted(r)]
+    elif vkey(r["hisn"][0]) < vkey(VERSION):
+        w += ["", "This report is from an older Hisn. Only reports of Hisn %s can confirm a version; after an update, send a new report." % VERSION]
     elif known and known["confirmed"]:
         w += ["", "This version is already confirmed on %s with Hisn %s." % (", ".join(known["models"]), known["hisn"])]
     elif known and known["hisn"] == r["hisn"][0]:
@@ -304,7 +306,7 @@ def add(devices, r, number, notes_read=False):
     if open_ and (not bad or r["state"][0] not in ("on", "stopped")):
         raise Bad("the report is not complete: " + "; ".join(open_))
     if r["notes"] and not notes_read:
-        raise Bad("the field for problems has text; read it first (see CONTRIBUTING.md), then add --notes-read")
+        raise Bad("the issue has text besides the report; read it first (see CONTRIBUTING.md), then add --notes-read")
     d = cell(devices, r)
     if not d:
         d = {"ios": r["ios"][0], "build": r["ios"][1], "cpu": r["device"][1], "models": [], "hisn": r["hisn"][0], "levels": [], "works": 0, "confirmed": False, "problems": [], "from": []}

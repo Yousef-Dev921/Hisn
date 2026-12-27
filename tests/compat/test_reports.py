@@ -71,7 +71,7 @@ def refused(what, *args):
 
 good, empty = r.parse(GOOD), {"schema": 1, "devices": []}
 check("a good report", not r.problems(good) and not r.gaps(good))
-check("inside a form, with Windows line ends", r.parse("### Report\r\n\r\n```text\r\n" + GOOD.replace("\n", "\r\n") + "```\r\n### Notes\r\n_No response_") == good)
+check("inside a form, with Windows line ends", r.parse("### Report\r\n\r\n```text\r\n" + GOOD.replace("\n", "\r\n") + "```\r\n### Problems\r\n_No response_") == good)
 for name, text in {
     "empty": "", "cut": GOOD.replace("end\n", ""), "other form": GOOD.replace("report 1", "report 2"), "line twice": GOOD.replace("state on", "state on\nstate on"),
     "unknown line": GOOD.replace("state on", "state on\nhello you"), "a mention": GOOD.replace("state on", "state @everyone"), "a link": GOOD.replace("state on", "state [a](http://x)"),
@@ -178,12 +178,17 @@ real = r.load()
 check("db/devices.json", r.dump(real) == open(r.DEVICES, encoding="utf8").read() and all(set(x) - {"lacks", "developer"} == {"ios", "build", "cpu", "models", "hisn", "levels", "works", "confirmed", "problems", "from"} for x in real["devices"]))
 check("the developer's test is recorded", any("developer" in x for x in real["devices"] if (x["ios"], x["cpu"]) == ("16.5", "arm64e")))
 check("nothing is confirmed for an older Hisn than this one", all(x["hisn"] == RELEASED for x in r.confirmed(real)))
+check("every confirmation in db/devices.json has its evidence", all(x.get("developer") == x["hisn"] or (x["works"] >= r.ENOUGH and not x["problems"]) for x in r.confirmed(real)))
+# Else the page shows a test of the developer without a model or level, and the next report erases what was written by hand.
+check("hisn is not older than the developer's test", all(r.vkey(x.get("developer", "0")) <= r.vkey(x["hisn"]) for x in real["devices"]))
 
 # A confirmation belongs to the Hisn version that was tried.
 two = copy.deepcopy(empty)
 r.VERSION = "1.1.0"
 r.add(two, good, 1)
 check("reports of an older Hisn do not confirm", not r.add(two, r.parse(GOOD.replace("iPhone12,1", "iPhone11,8")), 2)["confirmed"])
+older = r.describe(good, two)
+check("the answer says that an older Hisn cannot confirm", "older" in older and "Hisn 1.1.0" in older and "First report" not in older and "of 2" not in older)
 newer = r.describe(with_("hisn 1.0.0", "hisn 1.1.0"), two)
 check("the answer does not count reports of another version", "of 2" not in newer and "First report" in newer and "Hisn 1.1.0" in newer)
 r.VERSION = "1.0.0"
@@ -224,9 +229,14 @@ check("also not when the report shows a problem itself", "read it first" in refu
 check("a heading inside the field does not hide the text", r.parse(form("### Safari\n\ncrashes"))["notes"])
 check("counted after reading", r.add(copy.deepcopy(empty), noted, 27, True)["works"] == 1)
 check("a bug report describes a problem", r.parse("### What happens, and what did you expect?\n\nA site is blank\n\n### Report\n\n```text\n%s\n```\n" % GOOD)["notes"])
+for name, body in {"above the report": form("_No response_", "Safari crashes\n" + GOOD), "below the report": form("_No response_", GOOD + "Safari crashes"),
+                   "above the form": "Safari crashes\n\n" + form("_No response_"), "without the form": "Safari crashes\n\n" + GOOD,
+                   "under a changed heading": form("Safari crashes").replace("### Problems", "## Problems"), "in a second report": form("_No response_", GOOD + GOOD)}.items():
+    check("text " + name + " is read first", r.parse(body)["notes"] and "read it first" in refused(r.add, copy.deepcopy(empty), r.parse(body), 29))
+check("a report alone needs no reading", not good["notes"] and not r.parse(form("_No response_").replace("\n", "\r\n"))["notes"])
+check("the answer does not hide that there is text", "No problems found.\n" not in r.describe(noted, empty))
 version_form = r.source(".github", "ISSUE_TEMPLATE", "version.yml")
-check("the fields have these names in the forms", 'label: "Problems"' in version_form and version_form.rfind("label:") == version_form.find('label: "Problems"')
-      and 'label: "What happens, and what did you expect?"' in r.source(".github", "ISSUE_TEMPLATE", "problem.yml"))
+check("the fields have these names in the form", all('label: "%s"' % n in version_form for n in ("Report", "Problems")))
 with tempfile.TemporaryDirectory() as tmp:
     real_path, r.DEVICES = r.DEVICES, os.path.join(tmp, "devices.json")
     with open(r.DEVICES, "w", encoding="utf8") as f:

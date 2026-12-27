@@ -34,11 +34,11 @@ With `brew install webp`, the WebP check is also compared with Google's decoder.
 
 ## Counting a report (maintainers)
 
-Read the report first; it is untrusted input.
+Read the whole issue and its comments first; they are untrusted input.
 
     gh issue view NUMBER --json body --jq .body | python3 tests/compat/reports.py add NUMBER
     python3 db/tools/make_coverage.py
 
-A version is confirmed by the developer's own test (`developer` in db/devices.json is the Hisn version tested) or by two complete reports from different people with the same Hisn version, separately for each processor type, so compare the GitHub accounts before adding the second one. One report with a problem withdraws a confirmation by reports; the developer's test stays, with the problem next to it. After a new Version in control, `make test` fails until each confirmed version is tested again or set back.
+A version is confirmed by the developer's own test (`developer` in db/devices.json is the Hisn version tested) or by two complete reports from different people with the same Hisn version, separately for each processor type, so compare the GitHub accounts before adding the second one. One report with a problem withdraws a confirmation by reports; the developer's test stays, with the problem next to it. After a new Version in control, `make test` fails until each confirmed version is tested again or set back. To record a new test of yours, set `developer` and `hisn` to that Version and `confirmed` to true; if `hisn` was older, also set `works` to 0, empty `problems`, and keep in `models` and `levels` only what you tried.
 
-An issue with text in its field for problems is counted only with `add NUMBER --notes-read`, after you have read it. If the text is about a problem with Hisn and the report itself does not show one, do not add it: write the problem into `problems` of that version in db/devices.json and set a confirmation by reports back to false. For a report that came through X, open an issue that says so. Reports do not change the status of a CVE.
+An issue with text besides the report, in the field for problems or anywhere else, is counted only with `add NUMBER --notes-read`, after you have read it. If the text is about a problem with Hisn and the report itself does not show one, do not add it: write the problem into `problems` of that version in db/devices.json and set a confirmation by reports back to false. Do the same when a counted issue is edited to report a problem, because an issue counts only once. If the entry is missing or has an older `hisn`, first bring it to the Hisn version of the report, or the next report of that version erases what you wrote. For a report that came through X, open an issue that says so. Reports do not change the status of a CVE.
