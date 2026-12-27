@@ -369,7 +369,7 @@ int HCmdStatus(BOOL json) {
         id made = db[@"generated"], cves = db[@"cves"];
         HPrintJSON(@{@"version": @HISN_VERSION, @"kill_switch": @(killed), @"safe_mode": safe ? @YES : @NO, @"safe_mode_marker": safe ?: @"", @"policy_file_valid": @(valid), @"policy": p,
                      @"dylibs": @{@"HisnWeb": @(web), @"HisnMedia": @(media), @"HisnFix": @(fix)}, @"ios": HOSVersion(), @"model": HModel(),
-                     @"confirmed": confirmed() ? @YES : @NO, @"applied": applied ? @YES : @NO, @"kill_reason": !killed ? @"" : [why hasPrefix:@"automatic:"] ? @"automatic" : @"manual",
+                     @"tested": confirmed() ? @YES : @NO, @"applied": applied ? @YES : @NO, @"kill_reason": !killed ? @"" : [why hasPrefix:@"automatic:"] ? @"automatic" : @"manual",
                      @"database": @{@"generated": [made isKindOfClass:NSString.class] ? made : @"", @"entries": @([cves isKindOfClass:NSArray.class] ? [cves count] : 0)},
                      @"native_lockdown_set_by_hisn": @(isTrue(HReadPlist(H_STATE)[kSetByUs]))});
         return H_OK;

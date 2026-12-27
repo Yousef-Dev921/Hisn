@@ -268,7 +268,7 @@ touch "$T/air"; h level 2; h level 1; h cleanup; ok "airdrop: what the user sets
 # levels and settings that differ from them
 set_() { python3 -I -c 'import plistlib, sys; plistlib.dump(eval(sys.argv[2]), open(sys.argv[1], "wb"))' "$S.plist" "$1"; }
 set_ '{"level": 1, "web_webgl": False, "exclude": "a.b", "web_future": 1}'; h apply
-hj status; ok "status: applied" 'js "$T/out" "d[\"applied\"] and d[\"kill_reason\"] == \"\" and d[\"ios\"] and d[\"model\"] and not d[\"confirmed\"] and d[\"dylibs\"][\"HisnFix\"] is False and d[\"version\"] == \"$version\""'
+hj status; ok "status: applied" 'js "$T/out" "d[\"applied\"] and d[\"kill_reason\"] == \"\" and d[\"ios\"] and d[\"model\"] and not d[\"tested\"] and d[\"dylibs\"][\"HisnFix\"] is False and d[\"version\"] == \"$version\""'
 set_ '{"level": 2, "web_webgl": True, "exclude": "a.b", "web_future": 1}'
 hj status; ok "status: settings not applied yet" 'js "$T/out" "not d[\"applied\"]"'; h status; ok "status says so" 'grep -q "NOT up to date with your settings" "$T/out"'
 h level 2; ok "level names what it removed" '[ $rc = 0 ] && grep -q "web\.webgl=1 was removed" "$T/out" && ! grep -q "exclude.*was removed" "$T/out"'

@@ -19,7 +19,7 @@ static void printUsage(FILE *f) {
           "  respond                    answer a request from Settings (used by launchd)\n"
           "  help, --help, -h           print this text\n"
           "  version, --version         print the version\n\n"
-          "status, audit and check work without root; the other commands need sudo.\n"
+          "status, audit, check, help and version work without root; the other commands need sudo.\n"
           "Exit codes: 0 ok, 1 error, 2 wrong usage, 3 findings\n", f);
 }
 
