@@ -61,17 +61,7 @@
         r.symbol = symbol; r.color = color; r.tile = r.opens = YES; r.tap = tap;
         return r;
     };
-    NSMutableArray *rows = [NSMutableArray arrayWithObject:row(@"CR_VERSIONS", @"phone.check", UIColor.systemBlueColor, ^{
-        NSMutableArray *versions = [NSMutableArray array];
-        for (NSNumber *major in @[@15, @16, @17, @18, @26]) { // what Dopamine supports
-            NSArray *known = [m confirmedIn:major.integerValue];
-            HisnRow *r = [HisnRow title:HisnIOS(major.stringValue) sub:nil value:known.count ? HisnLatin([known componentsJoinedByString:@", "]) : HisnL(@"CR_WANTED")];
-            r.symbol = known.count ? @"checkmark.circle.fill" : @"circle.dashed";
-            r.color = known.count ? UIColor.systemGreenColor : UIColor.systemGrayColor;
-            [versions addObject:r];
-        }
-        [weakSelf open:[[HisnFixedController alloc] initWithTitle:HisnL(@"CR_VERSIONS") sections:@[[HisnSection header:nil footer:HisnL(@"CR_VERSIONS_NOTE") rows:versions]]]];
-    })];
+    NSMutableArray *rows = [NSMutableArray arrayWithObject:row(@"SP_OTHERS", @"phone.check", UIColor.systemBlueColor, ^{ [weakSelf open:HisnVersionsPage()]; })];
     if (HISN_SOURCE_URL.length) {
         NSMutableDictionary *fields = [@{@"device": [NSString stringWithFormat:@"%@, iOS %@", m.model, m.version]} mutableCopy];
         if (report) fields[@"report"] = report;
@@ -81,13 +71,31 @@
     return [HisnSection header:HisnL(@"CR_MORE") footer:nil rows:rows];
 }
 
+// Why this report would not count, or not confirm the version: the rules of tests/compat/reports.py. Nothing is disabled.
+- (NSArray<HisnRow *> *)warnings {
+    HisnMonitor *m = HisnMonitor.shared;
+    NSMutableArray<NSString *> *texts = [NSMutableArray array];
+    if (m.state == HisnStateStoppedItself) [texts addObject:HisnL(@"CR_STOPPED")];
+    else if (m.state == HisnStateMissing || m.state == HisnStateSafeMode || m.state == HisnStateKilled || m.state == HisnStateOff) [texts addObject:HisnL(@"CR_OFF")];
+    else {
+        if (HisnWeakerThanLevel1(m.store.policy)) [texts addObject:HisnL(@"CR_WEAKER")];
+        if (m.verify.rebootFor.count) [texts addObject:HisnL(@"CR_REBOOT")];
+    }
+    NSMutableArray *rows = [NSMutableArray array];
+    for (NSString *t in texts) {
+        HisnRow *r = [HisnRow title:t sub:nil value:nil];
+        r.symbol = @"exclamationmark.triangle.fill"; r.color = UIColor.systemOrangeColor;
+        [rows addObject:r];
+    }
+    return rows;
+}
+
 - (NSArray<HisnSection *> *)sections {
     HisnMonitor *m = HisnMonitor.shared;
     __weak HisnCompatController *weakSelf = self;
-    NSString *ios = HisnIOS(m.version);
-    HisnRow *head = [HisnRow title:HisnL(@"CR_HEAD") sub:[NSString stringWithFormat:HisnL(m.tested ? @"CR_KNOWN" : @"CR_NEW"), ios] value:nil];
+    HisnRow *head = [HisnRow title:HisnSupportTitle(m.support) sub:HisnL(m.confirmed ? @"CR_ABOUT_OK" : @"CR_ABOUT_NEW") value:nil];
     head.big = YES; head.symbol = @"summary"; head.color = UIColor.systemTealColor;
-    HisnSection *top = [HisnSection header:nil footer:nil rows:@[head]];
+    HisnSection *top = [HisnSection header:nil footer:nil rows:[@[head] arrayByAddingObjectsFromArray:[self warnings]]];
 
     BOOL early = _probing || !_answered || (m.verify && [m.verify.finished compare:_answered] == NSOrderedAscending);
     NSString *text = early && ![m errorFor:@"verify"] ? nil : [m reportWith:_web];

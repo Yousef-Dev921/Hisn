@@ -28,6 +28,18 @@ REPO = "https://github.com/Yousef-Dev921/Hisn"
 REPORT = REPO + "/issues/new?template=version.yml"   # the form for a compatibility report
 TESTED = "16.5"
 LEVELS = range(1, len(b.LEVELS) + 1)
+
+
+def shared(name):
+    with open(os.path.join(b.DB, "..", "shared", name), encoding="utf8") as f:
+        return f.read()
+
+
+# The ranges of shared/hisn_support.h: (first, last, processors)
+SUPPORTED = tuple((lo, hi, {("0", "2"): "all", ("0", "1"): "up to A13", ("1", "1"): "A12 and A13"}[first, last])
+                  for lo, hi, first, last in re.findall(r'X\("([\d.]+)", "([\d.]+)", (\d), (\d)\)', shared("hisn_support.h")))
+# mitigation of a patch: (first vulnerable version, the versions with Apple's fix), from shared/hisn_fixes.h
+PATCHES = {m: (since, fixed) for m, since, fixed in re.findall(r'X\(\w+,\s*"[^"]*",\s*"[^"]+",\s*"([A-Z_]+)",\s*\d,\s*"[^"]*",\s*"([^"]*)",\s*"([^"]*)"', shared("hisn_fixes.h"))}
 VERSIONS = ("15.4.1", "15.8.6", "16.5", "16.6.1", "17.0", "17.3.1", "18.7.1", "26.0.1")
 WORD = {"blocked": "Blocked", "repaired": "Patched", "reduced": "Mitigated", "general": "General hardening", "detect": "Detection Only", "none": "–"}
 RANK = {s: i for i, s in enumerate(b.STATUS)}
@@ -225,8 +237,6 @@ def render(db):
     return "\n".join(w) + "\n"
 
 
-# What Dopamine 3 supports according to its README of November 2026: (first, last, processors)
-SUPPORTED = (("15.0", "17.3.1", "all"), ("17.4", "18.7.1", "up to A13"), ("26.0", "26.0.1", "A12 and A13"))
 BANDS = ("15.0–15.3", "15.4–15.8", "16.0–16.3", "16.4–16.7", "17.0–17.1", "17.2–17.3", "17.4–18.7", "26.0")
 MOST_WANTED = (
     "A8 to A11 on 16.7.x (iPhone 8, iPhone X) and on 15.8.x (iPhone 6s, iPhone 7, the first iPhone SE)",
@@ -236,33 +246,80 @@ MOST_WANTED = (
     "17.0 to 17.3.1 on A14 and later",
     "iPads, on any version",
 )
-WORKS = (  # protection, level, one cell for each band
-    ("Patch: TLS certificates", 1, "yes " * 6 + "check " * 2),
-    ("Patch: Brotli decompression", 1, "yes " * 8),
-    ("Patch: font rendering", 1, "yes " * 8),
-    ("Patch: WebKit animations", 1, "yes yes yes yes " + "iOS " * 4),
-    ("Patch: WebKit history", 1, "yes " + "iOS " * 7),
-    ("Patch: WebGL color space", 1, "– – – yes yes yes iOS iOS"),
-    ("Patch: backup databases", 1, "check " * 3 + "yes " + "check " * 4),
-    ("Patch: iMessage resend", 1, "check " * 3 + "yes " + "check " * 3 + "iOS"),
-    ("Patch: USB Restricted Mode", 1, "check " * 3 + "yes " + "check " * 3 + "iOS"),
-    ("Optimizing JIT compilers off", 1, "yes " * 8),
-    ("XSLT off", 1, "yes " * 8),
-    ("WebP and DNG structure checks", 1, "yes " * 8),
-    ("No automatic previews of passes in iMessage", 1, "check " * 3 + "yes " + "check " * 4),
-    ("Common image formats only", 1, "yes " * 5 + "web " * 3),
-    ("No PDF images in web pages", 1, "– – " + "yes " * 6),
-    ("IOKit blocked for web pages", 1, "– – yes yes " + "iOS " * 4),
-    ("WebGL, WebGPU, Web Audio and rarely used web features off", 2, "pages " + "yes " * 7),
-    ("Restoring from a computer blocked", 2, "check " * 3 + "yes " + "check " * 4),
-    ("USDZ and Reality previews blocked", 2, "check " * 3 + "yes " + "check " * 4),
-    ("AirDrop asks before every file", 2, "check " * 3 + "yes " + "check " * 4),
-    ("JIT and WebAssembly off", 3, "yes " * 8),
-    ("WebRTC off", 4, "yes " * 8),
-    ("MathML off", 4, "– " + "yes " * 7),
-    ("Apple's Lockdown Mode for web pages", 4, "– – " + "yes " * 6),
-    ("No Siri, Today View or Search on the Lock Screen", 4, "yes " * 8),
+# "Protections by version": the name of a row and the ids of its protections. The cells are computed with the rules of
+# HisnProtectionHere in prefs/HisnLogic.m, and prefs/tests/host_test.m compares every cell with that function.
+ROWS = (
+    ("Patch: TLS certificates", "NET_TLS_LEAF"),
+    ("Patch: Brotli decompression", "NET_BROTLI"),
+    ("Patch: font rendering", "TEXT_GLYPHS"),
+    ("Patch: WebKit animations", "WEB_ANIMATION"),
+    ("Patch: WebKit history", "WEB_HISTORY"),
+    ("Patch: WebGL color space", "WEB_COLOR"),
+    ("Patch: backup databases", "BACKUP_FILES"),
+    ("Patch: iMessage resend", "MSG_RESEND"),
+    ("Patch: USB Restricted Mode", "LOCK_USB"),
+    ("Optimizing JIT compilers off", "WEB_JIT_OPT_OFF"),
+    ("XSLT off", "WEB_XSLT_OFF"),
+    ("WebP and DNG structure checks", "IMG_VERIFY_WEBP IMG_VERIFY_DNG"),
+    ("No automatic previews of passes in iMessage", "MSG_RARE_PREVIEW_OFF"),
+    ("Common image formats only", "IMG_TYPE_ALLOWLIST"),
+    ("No PDF images in web pages", "WEB_PDF_OFF"),
+    ("IOKit blocked for web pages", "WEB_SANDBOX_IOKIT"),
+    ("WebGL, WebGPU, Web Audio and rarely used web features off", "WEB_WEBGL_OFF WEB_WEBAUDIO_OFF WEB_EXTRAS_OFF"),
+    ("Restoring from a computer blocked", "BACKUP_RESTORE_OFF"),
+    ("USDZ and Reality previews blocked", "MODEL_PREVIEW_OFF"),
+    ("AirDrop asks before every file", "AIRDROP_ASK"),
+    ("JIT and WebAssembly off", "WEB_JIT_OFF WEB_WASM_OFF"),
+    ("WebRTC off", "WEB_WEBRTC_OFF"),
+    ("MathML off", "web.mathml"),
+    ("Apple's Lockdown Mode for web pages", "WEB_LDM_NATIVE"),
+    ("No Siri, Today View or Search on the Lock Screen", "LOCK_SCREEN_OFF"),
 )
+# What the rules cannot know: in these bands a "yes" rests on one internal detail that was only confirmed elsewhere,
+# and in "pages" workers lack the feature anyway.
+NOT_16_4 = ("15.0–15.3", "15.4–15.8", "16.0–16.3", "17.0–17.1", "17.2–17.3", "17.4–18.7", "26.0")
+CHECK = {"NET_TLS_LEAF": ("17.4–18.7", "26.0"), "BACKUP_FILES": NOT_16_4, "MSG_RESEND": NOT_16_4, "LOCK_USB": NOT_16_4,
+         "MSG_RARE_PREVIEW_OFF": NOT_16_4, "BACKUP_RESTORE_OFF": NOT_16_4, "MODEL_PREVIEW_OFF": NOT_16_4, "AIRDROP_ASK": NOT_16_4}
+IN_PAGES_ONLY = {"WEB_WEBGL_OFF": ("15.0–15.3",)}
+
+
+def fix_needed(since, fixed, version):
+    """The same as hisn_fix_needed in shared/hisn_fixes.h."""
+    v = b.vkey(version)
+    if since and v < b.vkey(since):
+        return False
+    same = [f for f in fixed.split() if b.vkey(f)[0] == v[0]]
+    return v < b.vkey(same[0]) if same else not fixed or any(b.vkey(f)[0] > v[0] for f in fixed.split())
+
+
+def here(name, version):
+    """What a protection does on a version: yes, iOS (nothing to do), web (only iOS's own list) or – (not possible)."""
+    if name in PATCHES:
+        return "yes" if fix_needed(*PATCHES[name], version) else "iOS"
+    v = b.vkey(version)
+    if name == "WEB_SANDBOX_IOKIT":
+        return "iOS" if v >= b.vkey("17.0") else "yes" if v >= b.vkey("16.0") else "–"
+    if name == "IMG_TYPE_ALLOWLIST":
+        return "web" if v >= b.vkey("17.2") else "yes"
+    first = {"WEB_PDF_OFF": "16.0", "WEB_LDM_NATIVE": "16.0", "web.mathml": "15.4"}.get(name, "15.0")
+    return "yes" if v >= b.vkey(first) else "–"
+
+
+def band_cell(ids, band):
+    """"yes", or "yes, iOS from 16.5" when it changes inside the band."""
+    start, end = band.split("–")[0], b.vkey(band.split("–")[-1])[:2] + (99,)
+    changes = {"15.4", "16.0", "17.0", "17.2", "18.0"} | {v for since, fixed in PATCHES.values() for v in [since] + fixed.split() if v}
+    points = [start] + sorted((v for v in changes if b.vkey(start) < b.vkey(v) <= end and in_scope(v)), key=b.vkey)
+    words = []
+    for v in points:
+        said = {here(name, v) for name in ids}
+        assert len(said) == 1, "the protections of one row differ on %s: %s" % (v, ids)
+        word = said.pop()
+        if word == "yes":
+            word = "check" if band in CHECK.get(ids[0], ()) else "pages" if band in IN_PAGES_ONLY.get(ids[0], ()) else word
+        if not words or words[-1][0] != word:
+            words.append((word, v))
+    return ", ".join([words[0][0]] + ["%s from %s" % w for w in words[1:]])
 
 
 def in_scope(v):
@@ -281,7 +338,7 @@ def render_devices(p, devices):
     starts = [b.vkey(x.split("–")[0]) for x in BANDS]
     band = lambda d: max(i for i, s in enumerate(starts) if b.vkey(d["ios"]) >= s)
     p("## Confirmed on devices\n")
-    p("iOS internals differ by version and processor type. Two complete reports without a problem, from two different people, confirm a version for one processor type, and one report of a problem withdraws that. The developer's own test also counts and stays, with any reported problem next to it. A confirmation belongs to the Hisn version named with it. [How to send a report](../README.md#compatibility-reports).\n")
+    p("iOS internals differ by version and processor type. Two complete reports without a problem, from two different people, confirm a version for one processor type, and one report of a problem withdraws that. The developer's own test also counts and stays, with any reported problem next to it. A confirmation belongs to the Hisn version named with it and stays, so named, after a new version. [How to send a report](../README.md#compatibility-reports).\n")
     p("| iOS | A8 to A11 (arm64) | A12 and later (arm64e) |\n|---|---|---|")
     for i, name in enumerate(BANDS):
         cells = []
@@ -318,12 +375,13 @@ def render_versions(db):
         render_devices(p, json.load(f)["devices"])
     p("## Protections by version\n")
     p("| Protection | From level | %s |\n|---|---|%s" % (" | ".join(BANDS), "---|" * len(BANDS)))
-    for name, level, cells in WORKS:
-        cells = cells.split()
-        assert len(cells) == len(BANDS), name
-        p("| %s | %d | %s |" % (name, level, " | ".join(cells)))
+    for name, ids in ROWS:
+        ids = ids.split()
+        level = MITIGATIONS[ids[0]][1] if ids[0] in MITIGATIONS else {"WEB_SANDBOX_IOKIT": 1, "web.mathml": 4}[ids[0]]   # no line of their own
+        p("| %s <!--%s--> | %d | %s |" % (name, " ".join(ids), level, " | ".join(band_cell(ids, band) for band in BANDS)))
     p("\n- yes: all functions and switches that the protection needs exist in this version.")
-    p("- iOS: this version already has its own fix, format list or sandbox rule, so Hisn does nothing. Every patch is also skipped from the first version with Apple's fix, for example from 15.8.4, 16.7.11, 17.7.5 and 18.3.1 for iMessage and USB.")
+    p("- iOS: this version does not have the vulnerable code, has Apple's fix or does the same by itself, so Hisn does nothing.")
+    p("- \"yes, iOS from 16.5\": yes before iOS 16.5, and iOS from that version on.")
     p("- web: WebKit has its own format list for web pages; other apps are not limited.")
     p("- pages: off in pages; workers have no Web Audio or WebGL in these versions anyway.")
     p("- WebGPU can be turned off from iOS 17.0 on. Link pings cannot be turned off on iOS 26.")

@@ -225,8 +225,6 @@ static void testStates(void) {
     CHECK(m.state == HisnStateNotApplied); // the libraries take no file that others can change
     chmod(at(@"/var/jb/etc/hisn/policy.conf").fileSystemRepresentation, 0644); [m refresh];
     CHECK(m.state != HisnStateNotApplied);
-    put(@"/var/jb/usr/share/hisn/devices.json", @{@"devices": @[@{@"ios": @"16.7.10", @"cpu": @"arm64", @"confirmed": @YES}, @{@"ios": @"16.5", @"cpu": @"arm64e", @"confirmed": @YES}, @{@"ios": @"16.4", @"cpu": @"arm64e", @"confirmed": @NO}, @{@"ios": @"16.5", @"cpu": @"arm64", @"confirmed": @YES}]});
-    CHECK([[[m confirmedIn:16] componentsJoinedByString:@" "] isEqual:@"16.5 16.7.10"] && ![m confirmedIn:17].count);
 }
 
 static void testRequests(void) {
@@ -305,7 +303,7 @@ static void testSafety(void) {
 static void testReport(void) {
     HisnMonitor *m = installed();
     CHECK(![m reportWith:nil]); // nothing without a check
-    put(@"/var/jb/usr/share/hisn/devices.json", [NSJSONSerialization dataWithJSONObject:@{@"devices": @[@{@"ios": @"16.5", @"cpu": HProcessor(), @"confirmed": @YES}]} options:0 error:NULL]);
+    put(@"/var/jb/usr/share/hisn/devices.json", @{@"devices": @[@{@"ios": @"16.5", @"cpu": HProcessor(), @"hisn": @HISN_VERSION, @"developer": @HISN_VERSION, @"confirmed": @YES, @"levels": @[@1, @2]}]});
     HisnVerify *v = HisnParseVerify(@{@"processes": @[], @"report": @[@"Hisn report 1", @"ios 16.5 20F66", @5, @"", @"<b>", @"two\nlines", @"settings level=1 web.webgl=0"]});
     CHECK([v.report isEqual:(@[@"Hisn report 1", @"ios 16.5 20F66", @"settings level=1 web.webgl=0"])]);
     CHECK([HisnProbeLines(@"{\"on\":[\"wasm\",\"webgl\",5,\"<b>\"],\"off\":[],\"odd\":[]}") isEqual:(@[@"web-off none", @"web-odd none"])]); // the line with <b> is not plain
@@ -322,7 +320,89 @@ static void testReport(void) {
     [m refresh]; CHECK([m isChecking:@"verify"] && ![request()[@"id"] isEqual:first]);
     answer(@"verify", @{@"verify": @{@"processes": @[], @"report": @[@"Hisn report 1", @"ios 16.5 20F66"]}});
     [m refresh]; CHECK(![m isChecking:@"verify"]);
-    CHECK(m.tested && ![[[HisnMonitor alloc] initWithRoot:root version:@"17.0" clock:^{ return now; }] tested]);
+    HisnMonitor *(^device)(NSString *) = ^(NSString *version) {
+        HisnMonitor *d = [[HisnMonitor alloc] initWithRoot:root version:version clock:^{ return now; }];
+        d.model = @"iPhone14,7"; d.build = @"20F66"; // not those of the Mac
+        return d;
+    };
+    HisnMonitor *here = device(@"16.5"), *other = device(@"17.0");
+    CHECK(here.support.state == HSupportTested && here.support.level == 2 && here.confirmed && other.support.state == HSupportUnconfirmed && !other.confirmed && device(@"17.4").support.state == HSupportOutside);
+    CHECK(here.otherJailbreak);
+    put(@"/var/jb/basebin/.version", @"3.0.13");
+    CHECK(!here.otherJailbreak);
+}
+
+// "name=value" for every line of "What differs on your iOS"
+static NSArray *differs(NSString *version, BOOL airdrop) {
+    NSMutableArray *out = [NSMutableArray array];
+    for (NSArray<NSString *> *line in HisnExceptions(version, airdrop)) [out addObject:[NSString stringWithFormat:@"%@=%@", line[0], line[1]]];
+    return out;
+}
+
+static void testExceptions(void) {
+    CHECK([differs(@"16.5", YES) isEqual:(@[@"WEB_ANIMATION=SP_NOT_NEEDED", @"WEB_HISTORY=SP_NOT_NEEDED"])]);
+    CHECK([differs(@"15.0", NO) isEqual:(@[@"WEB_MATHML=SP_UNAVAILABLE", @"WEB_SANDBOX=SP_UNAVAILABLE", @"WEB_NATIVE_LOCKDOWN=SP_UNAVAILABLE", @"AIRDROP_ASK=SP_UNAVAILABLE", @"SP_PDF=SP_UNAVAILABLE", @"WEB_COLOR=SP_NOT_NEEDED"])]);
+    CHECK([differs(@"17.2", YES) containsObject:@"WEB_SANDBOX=SP_BY_IOS"] && [differs(@"17.2", YES) containsObject:@"MEDIA_TYPES=SP_PARTLY"] && ![differs(@"17.1", YES) containsObject:@"MEDIA_TYPES=SP_PARTLY"]);
+    CHECK(HisnProtectionHere(@"web.mathml", @"15.3.1", YES) == HisnHereUnavailable && HisnProtectionHere(@"web.mathml", @"15.4", YES) == HisnHereYes);
+    CHECK(HisnProtectionHere(@"WEB_COLOR", @"16.3", YES) == HisnHereNotNeeded && HisnProtectionHere(@"WEB_COLOR", @"16.4", YES) == HisnHereYes && HisnProtectionHere(@"NET_TLS_LEAF", @"18.7.1", YES) == HisnHereYes);
+    // The same settings as "weaker than level 1" in tests/compat/test_reports.py.
+    NSDictionary *(^with)(NSString *, NSString *) = ^(NSString *key, NSString *value) { NSMutableDictionary *p = [HLevelDefaults(1) mutableCopy]; p[key] = value; return p; };
+    CHECK(!HisnWeakerThanLevel1(HLevelDefaults(1)) && !HisnWeakerThanLevel1(HLevelDefaults(4)) && !HisnWeakerThanLevel1(with(@"web.webgl", @"0")) && !HisnWeakerThanLevel1(with(@"web.jit", @"off")) && !HisnWeakerThanLevel1(with(@"web.webgl", @"1")));
+    CHECK(HisnWeakerThanLevel1(with(@"text.glyphs", @"0")) && HisnWeakerThanLevel1(with(@"web.jit", @"full")) && !HisnWeakerThanLevel1(with(@"airdrop.ask", @"1")));
+    // Every switch that the Advanced page hides on a version is named here as well.
+    for (NSString *v in @[@"15.0", @"15.4", @"16.0", @"16.5", @"17.0", @"17.2", @"18.3.1", @"26.0"])
+        for (NSUInteger i = 0; i < HisnSwitchCount; i++) {
+            NSString *key = HisnSwitches[i].key;
+            if (HisnSwitchHere(key, v) && HisnFixNeeded(key, v)) continue;
+            CHECK([[differs(v, HAirDropCanAsk()) componentsJoinedByString:@" "] containsString:[HisnTitleKey(key) stringByAppendingString:@"="]]);
+        }
+}
+
+// docs/VERSIONS.md "Protections by version" says for each release what the app says. A cell is "yes" or "yes, iOS from 16.5".
+static NSComparisonResult release(NSString *a, NSString *b) { return HVersionCompare(a, b); }
+static void testVersionsTable(void) {
+    NSString *doc = [NSString stringWithContentsOfFile:@"../docs/VERSIONS.md" encoding:NSUTF8StringEncoding error:NULL];
+    NSRange start = [doc rangeOfString:@"## Protections by version\n\n"];
+    CHECK(start.length);
+    if (!start.length) return;
+    NSString *table = [[doc substringFromIndex:NSMaxRange(start)] componentsSeparatedByString:@"\n\n"][0];
+    NSArray<NSString *> *lines = [table componentsSeparatedByString:@"\n"];
+    NSArray<NSString *> *bands = [lines[0] componentsSeparatedByString:@"|"];
+    NSDictionary *words = @{@"yes": @(HisnHereYes), @"check": @(HisnHereYes), @"pages": @(HisnHereYes), @"web": @(HisnHerePartly), @"iOS": @(HisnHereByIOS), @"–": @(HisnHereUnavailable)};
+    NSMutableSet *seen = [NSMutableSet set];
+    for (NSString *line in [lines subarrayWithRange:NSMakeRange(2, lines.count - 2)]) {
+        NSArray<NSString *> *cells = [line componentsSeparatedByString:@"|"];
+        NSRange a = [line rangeOfString:@"<!--"], b = [line rangeOfString:@"-->"];
+        CHECK(a.length && b.length && cells.count == bands.count);
+        if (!a.length || !b.length || cells.count != bands.count) continue;
+        NSArray<NSString *> *ids = [[line substringWithRange:NSMakeRange(NSMaxRange(a), b.location - NSMaxRange(a))] componentsSeparatedByString:@" "];
+        [seen addObjectsFromArray:ids];
+        for (NSUInteger i = 3; i + 1 < cells.count; i++) {
+            NSArray<NSString *> *ends = [[bands[i] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet] componentsSeparatedByString:@"–"];
+            NSArray<NSString *> *parts = [[cells[i] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet] componentsSeparatedByString:@", "];
+            NSString *first = ends[0], *after = [ends.lastObject stringByAppendingString:@".99"];
+            NSUInteger releases = 0;
+            for (NSNumber *major in @[@15, @16, @17, @18, @26]) for (int minor = 0; minor < 9; minor++) for (int patch = 0; patch < 14; patch++) {
+                NSString *v = [NSString stringWithFormat:@"%@.%d.%d", major, minor, patch];
+                if (release(v, first) == NSOrderedAscending || release(v, after) != NSOrderedAscending || !HSupportCovers(v, @"", @"arm64e")) continue;
+                releases++;
+                NSString *word = parts[0];
+                for (NSUInteger k = 1; k < parts.count; k++) {
+                    NSArray<NSString *> *p = [parts[k] componentsSeparatedByString:@" from "];
+                    if (p.count == 2 && release(v, p[1]) != NSOrderedAscending) word = p[0];
+                }
+                for (NSString *name in ids) {
+                    HisnHere is = HisnProtectionHere(name, v, YES);
+                    if (is == HisnHereNotNeeded) is = HisnHereByIOS; // the table has one word for both
+                    if (![words[word] isEqual:@(is)]) { CHECK(!"cell"); printf("  %s on %s: table says %s, app says %ld\n", name.UTF8String, v.UTF8String, word.UTF8String, (long)is); goto next; }
+                }
+            }
+            CHECK(releases);
+        next:;
+        }
+    }
+    // every protection with a switch or a patch has a row
+    for (NSUInteger i = 0; i < HisnSwitchCount; i++) for (NSString *m in [(HisnSwitches[i].mitigations ?: HisnSwitches[i].key) componentsSeparatedByString:@" "]) CHECK([seen containsObject:m]);
 }
 
 static void testAutomaticChecks(void) {
@@ -570,6 +650,8 @@ int main(void) { @autoreleasepool {
     char dir[] = "/tmp/hisnXXXXXX";
     if (!mkdtemp(dir)) return 1;
     root = [@(dir) stringByAppendingString:@"/root"];
+    testExceptions();
+    testVersionsTable();
     testVersionsAndReport();
     testStore();
     testStates();

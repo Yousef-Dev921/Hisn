@@ -16,7 +16,7 @@ Hisn was tested on an iPhone 14 with iOS 16.5. The other entries on this page ar
 
 ## Confirmed on devices
 
-iOS internals differ by version and processor type. Two complete reports without a problem, from two different people, confirm a version for one processor type, and one report of a problem withdraws that. The developer's own test also counts and stays, with any reported problem next to it. A confirmation belongs to the Hisn version named with it. [How to send a report](../README.md#compatibility-reports).
+iOS internals differ by version and processor type. Two complete reports without a problem, from two different people, confirm a version for one processor type, and one report of a problem withdraws that. The developer's own test also counts and stays, with any reported problem next to it. A confirmation belongs to the Hisn version named with it and stays, so named, after a new version. [How to send a report](../README.md#compatibility-reports).
 
 | iOS | A8 to A11 (arm64) | A12 and later (arm64e) |
 |---|---|---|
@@ -44,34 +44,35 @@ On iOS 17 and 18, A8 to A11 only exist in iPads.
 
 | Protection | From level | 15.0–15.3 | 15.4–15.8 | 16.0–16.3 | 16.4–16.7 | 17.0–17.1 | 17.2–17.3 | 17.4–18.7 | 26.0 |
 |---|---|---|---|---|---|---|---|---|---|
-| Patch: TLS certificates | 1 | yes | yes | yes | yes | yes | yes | check | check |
-| Patch: Brotli decompression | 1 | yes | yes | yes | yes | yes | yes | yes | yes |
-| Patch: font rendering | 1 | yes | yes | yes | yes | yes | yes | yes | yes |
-| Patch: WebKit animations | 1 | yes | yes | yes | yes | iOS | iOS | iOS | iOS |
-| Patch: WebKit history | 1 | yes | iOS | iOS | iOS | iOS | iOS | iOS | iOS |
-| Patch: WebGL color space | 1 | – | – | – | yes | yes | yes | iOS | iOS |
-| Patch: backup databases | 1 | check | check | check | yes | check | check | check | check |
-| Patch: iMessage resend | 1 | check | check | check | yes | check | check | check | iOS |
-| Patch: USB Restricted Mode | 1 | check | check | check | yes | check | check | check | iOS |
-| Optimizing JIT compilers off | 1 | yes | yes | yes | yes | yes | yes | yes | yes |
-| XSLT off | 1 | yes | yes | yes | yes | yes | yes | yes | yes |
-| WebP and DNG structure checks | 1 | yes | yes | yes | yes | yes | yes | yes | yes |
-| No automatic previews of passes in iMessage | 1 | check | check | check | yes | check | check | check | check |
-| Common image formats only | 1 | yes | yes | yes | yes | yes | web | web | web |
-| No PDF images in web pages | 1 | – | – | yes | yes | yes | yes | yes | yes |
-| IOKit blocked for web pages | 1 | – | – | yes | yes | iOS | iOS | iOS | iOS |
-| WebGL, WebGPU, Web Audio and rarely used web features off | 2 | pages | yes | yes | yes | yes | yes | yes | yes |
-| Restoring from a computer blocked | 2 | check | check | check | yes | check | check | check | check |
-| USDZ and Reality previews blocked | 2 | check | check | check | yes | check | check | check | check |
-| AirDrop asks before every file | 2 | check | check | check | yes | check | check | check | check |
-| JIT and WebAssembly off | 3 | yes | yes | yes | yes | yes | yes | yes | yes |
-| WebRTC off | 4 | yes | yes | yes | yes | yes | yes | yes | yes |
-| MathML off | 4 | – | yes | yes | yes | yes | yes | yes | yes |
-| Apple's Lockdown Mode for web pages | 4 | – | – | yes | yes | yes | yes | yes | yes |
-| No Siri, Today View or Search on the Lock Screen | 4 | yes | yes | yes | yes | yes | yes | yes | yes |
+| Patch: TLS certificates <!--NET_TLS_LEAF--> | 1 | yes | yes | yes | yes | yes | yes | check, iOS from 17.7.12, check from 18.0 | check |
+| Patch: Brotli decompression <!--NET_BROTLI--> | 1 | yes | yes | yes | yes | yes | yes | yes | yes |
+| Patch: font rendering <!--TEXT_GLYPHS--> | 1 | yes | yes | yes | yes | yes | yes | yes | yes |
+| Patch: WebKit animations <!--WEB_ANIMATION--> | 1 | yes | yes, iOS from 15.7.6 | yes | yes, iOS from 16.5 | iOS | iOS | iOS | iOS |
+| Patch: WebKit history <!--WEB_HISTORY--> | 1 | yes, iOS from 15.3.1 | iOS | iOS | iOS | iOS | iOS | iOS | iOS |
+| Patch: WebGL color space <!--WEB_COLOR--> | 1 | iOS | iOS | iOS | yes, iOS from 16.7.5 | yes | yes, iOS from 17.3 | iOS | iOS |
+| Patch: backup databases <!--BACKUP_FILES--> | 1 | check | check | check | yes | check | check | check | check |
+| Patch: iMessage resend <!--MSG_RESEND--> | 1 | check | check, iOS from 15.8.4 | check | yes, iOS from 16.7.11 | check | check | check, iOS from 17.7.5, check from 18.0, iOS from 18.3.1 | iOS |
+| Patch: USB Restricted Mode <!--LOCK_USB--> | 1 | check | check, iOS from 15.8.4 | check | yes, iOS from 16.7.11 | check | check | check, iOS from 17.7.5, check from 18.0, iOS from 18.3.1 | iOS |
+| Optimizing JIT compilers off <!--WEB_JIT_OPT_OFF--> | 1 | yes | yes | yes | yes | yes | yes | yes | yes |
+| XSLT off <!--WEB_XSLT_OFF--> | 1 | yes | yes | yes | yes | yes | yes | yes | yes |
+| WebP and DNG structure checks <!--IMG_VERIFY_WEBP IMG_VERIFY_DNG--> | 1 | yes | yes | yes | yes | yes | yes | yes | yes |
+| No automatic previews of passes in iMessage <!--MSG_RARE_PREVIEW_OFF--> | 1 | check | check | check | yes | check | check | check | check |
+| Common image formats only <!--IMG_TYPE_ALLOWLIST--> | 1 | yes | yes | yes | yes | yes | web | web | web |
+| No PDF images in web pages <!--WEB_PDF_OFF--> | 1 | – | – | yes | yes | yes | yes | yes | yes |
+| IOKit blocked for web pages <!--WEB_SANDBOX_IOKIT--> | 1 | – | – | yes | yes | iOS | iOS | iOS | iOS |
+| WebGL, WebGPU, Web Audio and rarely used web features off <!--WEB_WEBGL_OFF WEB_WEBAUDIO_OFF WEB_EXTRAS_OFF--> | 2 | pages | yes | yes | yes | yes | yes | yes | yes |
+| Restoring from a computer blocked <!--BACKUP_RESTORE_OFF--> | 2 | check | check | check | yes | check | check | check | check |
+| USDZ and Reality previews blocked <!--MODEL_PREVIEW_OFF--> | 2 | check | check | check | yes | check | check | check | check |
+| AirDrop asks before every file <!--AIRDROP_ASK--> | 2 | check | check | check | yes | check | check | check | check |
+| JIT and WebAssembly off <!--WEB_JIT_OFF WEB_WASM_OFF--> | 3 | yes | yes | yes | yes | yes | yes | yes | yes |
+| WebRTC off <!--WEB_WEBRTC_OFF--> | 4 | yes | yes | yes | yes | yes | yes | yes | yes |
+| MathML off <!--web.mathml--> | 4 | – | yes | yes | yes | yes | yes | yes | yes |
+| Apple's Lockdown Mode for web pages <!--WEB_LDM_NATIVE--> | 4 | – | – | yes | yes | yes | yes | yes | yes |
+| No Siri, Today View or Search on the Lock Screen <!--LOCK_SCREEN_OFF--> | 4 | yes | yes | yes | yes | yes | yes | yes | yes |
 
 - yes: all functions and switches that the protection needs exist in this version.
-- iOS: this version already has its own fix, format list or sandbox rule, so Hisn does nothing. Every patch is also skipped from the first version with Apple's fix, for example from 15.8.4, 16.7.11, 17.7.5 and 18.3.1 for iMessage and USB.
+- iOS: this version does not have the vulnerable code, has Apple's fix or does the same by itself, so Hisn does nothing.
+- "yes, iOS from 16.5": yes before iOS 16.5, and iOS from that version on.
 - web: WebKit has its own format list for web pages; other apps are not limited.
 - pages: off in pages; workers have no Web Audio or WebGL in these versions anyway.
 - WebGPU can be turned off from iOS 17.0 on. Link pings cannot be turned off on iOS 26.

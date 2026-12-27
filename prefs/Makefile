@@ -9,7 +9,7 @@ endif
 
 LOGIC = ../tool/HCore.m HisnLogic.m HisnStore.m HisnSetup.m HisnMonitor.m
 BUNDLE_NAME = HisnPrefs
-HisnPrefs_FILES = $(LOGIC) HisnIcons.m HisnUI.m HisnRootController.m HisnLevelController.m HisnSetupController.m HisnAdvancedController.m HisnAppsController.m HisnReportController.m HisnSafetyController.m HisnAboutController.m HisnCompatController.m HisnProbe.m
+HisnPrefs_FILES = $(LOGIC) HisnIcons.m HisnUI.m HisnRootController.m HisnLevelController.m HisnSetupController.m HisnAdvancedController.m HisnAppsController.m HisnReportController.m HisnSafetyController.m HisnAboutController.m HisnCompatController.m HisnSupportController.m HisnProbe.m
 HisnPrefs_RESOURCE_FILES = ../LICENSE
 HisnPrefs_INSTALL_PATH = /Library/PreferenceBundles
 HisnPrefs_FRAMEWORKS = UIKit Foundation

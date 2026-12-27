@@ -1,5 +1,26 @@
 #import "HisnUI.h"
 
+NSString *HisnStateTitleKey(HisnState state) {
+    switch (state) {
+        case HisnStateMissing: return @"S_MISSING_T";
+        case HisnStateSafeMode: return @"S_SAFE_T";
+        case HisnStateStoppedItself: return @"S_AUTO_T";
+        case HisnStateKilled: return @"S_KILL_T";
+        case HisnStateApplying: return @"S_APPLYING_T";
+        case HisnStateNotApplied: return @"S_NOTAPPLIED_T";
+        case HisnStateOff: return @"S_OFF_T";
+        case HisnStateChecking:
+        case HisnStateCheckFailed:
+        case HisnStateNothingOpen: return @"S_IDLE_T";
+        case HisnStateWorking: return @"S_ON_T";
+        case HisnStateReboot: return @"S_REBOOT_T";
+        case HisnStateReopen: return @"S_REOPEN_T";
+        case HisnStateNotLoaded:
+        case HisnStateUnsupported: break;
+    }
+    return @"S_PART_T";
+}
+
 @implementation HisnRootController {
     BOOL _checking, _asked;
     HisnReport *_report;
@@ -51,31 +72,31 @@
 
 - (HisnRow *)header {
     HisnMonitor *m = HisnMonitor.shared;
-    NSString *ios = HisnIOS(m.version), *title, *body, *symbol;
+    NSString *ios = HisnIOS(m.version), *title = HisnStateTitleKey(m.state), *body, *symbol;
     UIColor *color;
     switch (m.state) {
         case HisnStateMissing: {
             NSMutableArray *names = [NSMutableArray array];
             for (NSString *f in m.missing) [names addObject:HisnLatin(f)];
-            title = @"S_MISSING_T"; body = [NSString stringWithFormat:HisnL(@"S_MISSING_B"), HisnList(names)];
+            body = [NSString stringWithFormat:HisnL(@"S_MISSING_B"), HisnList(names)];
             symbol = @"fort.broken"; color = UIColor.systemRedColor;
             break;
         }
-        case HisnStateSafeMode: title = @"S_SAFE_T"; body = HisnL(@"S_SAFE_B"); symbol = @"fort.off"; color = UIColor.systemGrayColor; break;
-        case HisnStateStoppedItself: title = @"S_AUTO_T"; body = HisnL(@"S_AUTO_B"); symbol = @"fort.stop"; color = UIColor.systemRedColor; break;
-        case HisnStateKilled: title = @"S_KILL_T"; body = HisnL(@"S_KILL_B"); symbol = @"fort.stop"; color = UIColor.systemRedColor; break;
-        case HisnStateApplying: title = @"S_APPLYING_T"; body = HisnL(@"S_APPLYING_B"); symbol = @"fort.wait"; color = UIColor.systemGrayColor; break;
-        case HisnStateNotApplied: title = @"S_NOTAPPLIED_T"; body = HisnL(@"S_NOTAPPLIED_B"); symbol = @"fort.warn"; color = UIColor.systemOrangeColor; break;
-        case HisnStateOff: title = @"S_OFF_T"; body = HisnL(@"S_OFF_B"); symbol = @"fort.off"; color = UIColor.systemGrayColor; break;
-        case HisnStateChecking: title = @"S_IDLE_T"; body = HisnL(@"S_CHECKING_B"); symbol = @"fort"; color = UIColor.systemBlueColor; break;
-        case HisnStateCheckFailed: title = @"S_IDLE_T"; body = HisnL(@"S_CHECKFAIL_B"); symbol = @"fort"; color = UIColor.systemBlueColor; break;
-        case HisnStateNothingOpen: title = @"S_IDLE_T"; body = HisnL(@"S_IDLE_B"); symbol = @"fort"; color = UIColor.systemBlueColor; break;
-        case HisnStateWorking: title = @"S_ON_T"; body = HisnL(@"S_ON_B"); symbol = @"fort.check"; color = UIColor.systemGreenColor; break;
-        case HisnStateReboot: title = @"S_REBOOT_T"; body = HisnL(@"S_REBOOT_B"); symbol = @"fort.wait"; color = UIColor.systemOrangeColor; break;
-        case HisnStateReopen: title = @"S_REOPEN_T"; body = [self oldApps:m.verify]; symbol = @"fort.warn"; color = UIColor.systemOrangeColor; break;
+        case HisnStateSafeMode: body = HisnL(@"S_SAFE_B"); symbol = @"fort.off"; color = UIColor.systemGrayColor; break;
+        case HisnStateStoppedItself: body = HisnL(@"S_AUTO_B"); symbol = @"fort.stop"; color = UIColor.systemRedColor; break;
+        case HisnStateKilled: body = HisnL(@"S_KILL_B"); symbol = @"fort.stop"; color = UIColor.systemRedColor; break;
+        case HisnStateApplying: body = HisnL(@"S_APPLYING_B"); symbol = @"fort.wait"; color = UIColor.systemGrayColor; break;
+        case HisnStateNotApplied: body = HisnL(@"S_NOTAPPLIED_B"); symbol = @"fort.warn"; color = UIColor.systemOrangeColor; break;
+        case HisnStateOff: body = HisnL(@"S_OFF_B"); symbol = @"fort.off"; color = UIColor.systemGrayColor; break;
+        case HisnStateChecking: body = HisnL(@"S_CHECKING_B"); symbol = @"fort"; color = UIColor.systemBlueColor; break;
+        case HisnStateCheckFailed: body = HisnL(@"S_CHECKFAIL_B"); symbol = @"fort"; color = UIColor.systemBlueColor; break;
+        case HisnStateNothingOpen: body = HisnL(@"S_IDLE_B"); symbol = @"fort"; color = UIColor.systemBlueColor; break;
+        case HisnStateWorking: body = HisnL(@"S_ON_B"); symbol = @"fort.check"; color = UIColor.systemGreenColor; break;
+        case HisnStateReboot: body = HisnL(@"S_REBOOT_B"); symbol = @"fort.wait"; color = UIColor.systemOrangeColor; break;
+        case HisnStateReopen: body = [self oldApps:m.verify]; symbol = @"fort.warn"; color = UIColor.systemOrangeColor; break;
         case HisnStateNotLoaded:
         case HisnStateUnsupported: {
-            title = @"S_PART_T"; symbol = @"fort.warn"; color = UIColor.systemOrangeColor;
+            symbol = @"fort.warn"; color = UIColor.systemOrangeColor;
             if (m.state == HisnStateNotLoaded) body = [NSString stringWithFormat:HisnL(@"S_NOTLOADED_B"), HisnList([self appsWithResults:@[@"not_loaded"]])];
             else {
                 NSMutableOrderedSet *parts = [NSMutableOrderedSet orderedSet];
@@ -86,7 +107,6 @@
             break;
         }
     }
-    if (!m.tested && m.running) body = [NSString stringWithFormat:@"%@\n%@", body, [NSString stringWithFormat:HisnL(@"S_UNTESTED"), ios]];
     HisnRow *r = [HisnRow title:HisnL(title) sub:body value:nil];
     r.big = YES; r.symbol = symbol; r.color = color;
     return r;
@@ -132,6 +152,16 @@
     HisnRow *header = [self header];
     NSMutableArray *top = [NSMutableArray arrayWithObject:header];
     NSString *footer = nil;
+
+    // Right under the status, also while protection is off: whether this iOS version is confirmed.
+    HSupport *support = m.support;
+    if (!support.confirmed) {
+        BOOL open = support.state == HSupportUnconfirmed || support.state == HSupportOlder;
+        HisnRow *r = [HisnRow title:HisnSupportTitle(support) sub:open ? HisnL(@"SP_TRY") : HisnSupportBody(support) value:nil];
+        r.symbol = @"phone.check"; r.color = UIColor.systemOrangeColor; r.tile = r.opens = YES;
+        r.tap = ^{ [weakSelf open:[HisnSupportController new]]; };
+        [top addObject:r];
+    }
 
     // While nothing can run, a switch that says "on" would be wrong.
     if (m.state > HisnStateKilled) {

@@ -1,6 +1,9 @@
 // Pure logic: no iOS-only API, also compiled by the macOS host test.
 #import <Foundation/Foundation.h>
 #include "../shared/hisn_policy.h"
+#include "../shared/hisn_support.h"
+
+#define HISN_VERSION "1.0.0"
 
 // Dotted numeric versions; missing parts are 0 (16.5 == 16.5.0).
 NSComparisonResult HVersionCompare(NSString *a, NSString *b);
@@ -54,6 +57,33 @@ NSString *HStateProblem(NSDictionary *policy, NSString *state, NSString *os, BOO
 NSArray<NSString *> *HReportLines(NSDictionary *facts);
 NSString *HProcessor(void);                                // "arm64" or "arm64e"
 // Is Hisn confirmed to work on this iOS version and processor type? `devices`: db/devices.json.
-BOOL HConfirmed(id devices, NSString *os, NSString *cpu);
-NSArray<NSString *> *HConfirmedVersions(id devices, NSInteger major); // of iOS 16, for example, on any processor
+
+// The processor groups of shared/hisn_support.h.
+typedef NS_ENUM(NSInteger, HChip) { HChipA11, HChipA13, HChipNewer };
+HChip HChipOf(NSString *model, NSString *cpu);                            // ("iPhone14,7", "arm64e")
+BOOL HSupportCovers(NSString *os, NSString *model, NSString *cpu);        // a model that cannot be read: only the version decides
+NSArray<NSString *> *HSupportRanges(HChip chip);                          // "15.0–18.7.1"
+
+// What is known about this package on one iOS version and processor type. The first state that applies counts.
+typedef NS_ENUM(NSInteger, HSupportState) {
+    HSupportOutside,     // the package does not cover this version on this processor
+    HSupportBeta,        // no report can confirm a beta
+    HSupportProblem,     // a problem with this version of Hisn was reported
+    HSupportTested,      // confirmed, the developer's test
+    HSupportReported,    // confirmed by reports
+    HSupportOlder,       // confirmed with an older Hisn only
+    HSupportUnconfirmed,
+};
+@interface HSupport : NSObject
+@property (nonatomic) HSupportState state;
+@property (nonatomic) NSInteger level;          // the highest level behind a confirmation, 0: none
+@property (nonatomic, copy) NSString *older;    // the Hisn version of HSupportOlder
+@property (nonatomic) BOOL chipConfirmed;       // some iOS version is confirmed on this processor type
+@property (nonatomic, readonly) BOOL confirmed; // this version of Hisn is confirmed here
+@end
+// `devices` is the content of db/devices.json, of any shape. `build` may be nil.
+HSupport *HSupportOf(id devices, NSString *os, NSString *build, NSString *model, NSString *cpu, NSString *hisn);
+NSString *HSupportText(HSupport *s);            // for `hisnctl status`
+// The confirmed versions for a processor group, oldest first; "16.5 (Hisn 1.0.0)" when only that older Hisn was confirmed.
+NSArray<NSString *> *HSupportConfirmed(id devices, HChip chip, NSString *hisn);
 #define H_REPORT_END @"end"                                // the last line, so a cut text is noticed

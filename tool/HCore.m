@@ -412,19 +412,119 @@ NSString *HProcessor(void) {
     return !sysctlbyname("hw.cpusubtype", &sub, &n, NULL, 0) && (sub & ~CPU_SUBTYPE_MASK) == CPU_SUBTYPE_ARM64E ? @"arm64e" : @"arm64";
 }
 
-static NSArray<NSDictionary *> *confirmed(id devices) {
-    id cells = [devices isKindOfClass:NSDictionary.class] ? devices[@"devices"] : nil;
-    if (![cells isKindOfClass:NSArray.class]) return @[];
-    NSMutableArray *out = [NSMutableArray array];
-    for (id c in cells) if ([c isKindOfClass:NSDictionary.class] && [c[@"ios"] isKindOfClass:NSString.class] && [c[@"confirmed"] isEqual:@YES]) [out addObject:c];
-    return out;
+// MARK: what the package covers, and where it is confirmed
+
+static const struct { const char *first, *last; HChip from, to; } kSupport[] = {
+#define X(first, last, from, to) {first, last, from, to},
+    HISN_SUPPORT_LIST(X)
+#undef X
+};
+enum { SUPPORTED = sizeof kSupport / sizeof *kSupport };
+
+static NSInteger modelNumber(NSString *model) { // 14 for iPhone14,7; 0: not the name of an iPhone, iPad or iPod
+    NSRange digits = [model rangeOfCharacterFromSet:NSCharacterSet.decimalDigitCharacterSet];
+    BOOL device = [model hasPrefix:@"iPhone"] || [model hasPrefix:@"iPad"] || [model hasPrefix:@"iPod"];
+    return device && digits.location != NSNotFound ? [model substringFromIndex:digits.location].integerValue : 0;
 }
-BOOL HConfirmed(id devices, NSString *os, NSString *cpu) {
-    for (NSDictionary *c in confirmed(devices)) if ([c[@"cpu"] isEqual:cpu] && HVersionCompare(c[@"ios"], os) == NSOrderedSame) return YES;
+
+HChip HChipOf(NSString *model, NSString *cpu) {
+    if (![cpu isEqual:@"arm64e"]) return HChipA11;
+    NSInteger n = modelNumber(model);
+    return n && n <= HISN_A13_MODEL ? HChipA13 : HChipNewer;
+}
+
+static BOOL inRange(NSString *os, int i) {
+    return HVersionCompare(os, @(kSupport[i].first)) != NSOrderedAscending && HVersionCompare(os, @(kSupport[i].last)) != NSOrderedDescending;
+}
+
+static BOOL covered(NSString *os, HChip chip) {
+    for (int i = 0; i < SUPPORTED; i++) if (inRange(os, i) && chip >= kSupport[i].from && chip <= kSupport[i].to) return YES;
     return NO;
 }
-NSArray<NSString *> *HConfirmedVersions(id devices, NSInteger major) {
-    NSMutableSet *out = [NSMutableSet set];
-    for (NSDictionary *c in confirmed(devices)) if ([c[@"ios"] integerValue] == major) [out addObject:c[@"ios"]];
-    return [out.allObjects sortedArrayUsingComparator:^(id a, id b) { return HVersionCompare(a, b); }];
+
+BOOL HSupportCovers(NSString *os, NSString *model, NSString *cpu) {
+    if ([cpu isEqual:@"arm64e"] && !modelNumber(model)) return covered(os, HChipA13) || covered(os, HChipNewer);
+    return covered(os, HChipOf(model, cpu));
+}
+
+NSArray<NSString *> *HSupportRanges(HChip chip) {
+    NSMutableArray<NSArray<NSString *> *> *spans = [NSMutableArray array];
+    for (int i = 0; i < SUPPORTED; i++) {
+        if (chip < kSupport[i].from || chip > kSupport[i].to) continue;
+        NSArray<NSString *> *last = spans.lastObject;
+        if (last && last[1].integerValue == @(kSupport[i].first).integerValue) spans[spans.count - 1] = @[last[0], @(kSupport[i].last)]; // goes on in the same major version
+        else [spans addObject:@[@(kSupport[i].first), @(kSupport[i].last)]];
+    }
+    NSMutableArray *out = [NSMutableArray array];
+    for (NSArray *span in spans) [out addObject:[span componentsJoinedByString:@"–"]];
+    return out;
+}
+
+// The lines of db/devices.json that have a version and a processor type.
+static NSArray<NSDictionary *> *cells(id devices) {
+    id all = [devices isKindOfClass:NSDictionary.class] ? devices[@"devices"] : nil;
+    NSMutableArray *out = [NSMutableArray array];
+    for (id d in [all isKindOfClass:NSArray.class] ? all : @[])
+        if ([d isKindOfClass:NSDictionary.class] && [d[@"ios"] isKindOfClass:NSString.class] && [d[@"cpu"] isKindOfClass:NSString.class]) [out addObject:d];
+    return out;
+}
+static BOOL isConfirmed(NSDictionary *d) { return [d[@"confirmed"] isEqual:@YES]; }
+static NSString *hisnOf(NSDictionary *d) { return [d[@"hisn"] isKindOfClass:NSString.class] ? d[@"hisn"] : nil; }
+static NSInteger topLevel(NSDictionary *d) {
+    NSInteger top = 0;
+    for (id n in [d[@"levels"] isKindOfClass:NSArray.class] ? d[@"levels"] : @[]) if ([n isKindOfClass:NSNumber.class]) top = MAX(top, [n integerValue]);
+    return top;
+}
+
+@implementation HSupport
+- (BOOL)confirmed { return _state == HSupportTested || _state == HSupportReported; }
+@end
+
+HSupport *HSupportOf(id devices, NSString *os, NSString *build, NSString *model, NSString *cpu, NSString *hisn) {
+    HSupport *s = [HSupport new];
+    NSDictionary *now = nil, *before = nil; // the line of this Hisn, and the newest confirmation of another one
+    for (NSDictionary *d in cells(devices)) {
+        if (![d[@"cpu"] isEqual:cpu]) continue;
+        if (isConfirmed(d)) s.chipConfirmed = YES;
+        if (HVersionCompare(d[@"ios"], os) != NSOrderedSame) continue;
+        if ([hisnOf(d) isEqual:hisn]) now = d;
+        else if (isConfirmed(d) && hisnOf(d) && (!before || HVersionCompare(hisnOf(d), hisnOf(before)) == NSOrderedDescending)) before = d;
+    }
+    BOOL problem = [now[@"problems"] isKindOfClass:NSArray.class] && [now[@"problems"] count];
+    if (!HSupportCovers(os, model, cpu)) s.state = HSupportOutside;
+    else if (build && [[NSPredicate predicateWithFormat:@"SELF MATCHES %@", @HISN_BETA_BUILD] evaluateWithObject:build]) s.state = HSupportBeta;
+    else if (problem) s.state = HSupportProblem;
+    else if (isConfirmed(now)) s.state = [now[@"developer"] isEqual:hisn] ? HSupportTested : HSupportReported;
+    else if (before) s.state = HSupportOlder;
+    else s.state = HSupportUnconfirmed;
+    if (s.state == HSupportOlder) s.older = hisnOf(before);
+    if (s.confirmed || s.state == HSupportOlder) s.level = topLevel(s.state == HSupportOlder ? before : now);
+    return s;
+}
+
+NSString *HSupportText(HSupport *s) {
+    switch (s.state) {
+        case HSupportOutside: return @"not covered by this Hisn";
+        case HSupportBeta: return @"a beta, which cannot be confirmed";
+        case HSupportProblem: return @"a problem was reported";
+        case HSupportTested: return @"confirmed, tested by the developer";
+        case HSupportReported: return @"confirmed by users with this processor type";
+        case HSupportOlder: return [NSString stringWithFormat:@"confirmed with Hisn %@, not with this version", s.older];
+        case HSupportUnconfirmed: break;
+    }
+    return @"not confirmed";
+}
+
+NSArray<NSString *> *HSupportConfirmed(id devices, HChip chip, NSString *hisn) {
+    NSString *cpu = chip == HChipA11 ? @"arm64" : @"arm64e";
+    NSMutableDictionary<NSString *, NSString *> *with = [NSMutableDictionary dictionary]; // iOS version: the Hisn confirmed on it
+    for (NSDictionary *d in cells(devices)) {
+        NSString *v = d[@"ios"], *by = hisnOf(d), *have = with[v];
+        if (!isConfirmed(d) || !by || ![d[@"cpu"] isEqual:cpu] || !covered(v, chip)) continue;
+        if (!have || [by isEqual:hisn] || (![have isEqual:hisn] && HVersionCompare(by, have) == NSOrderedDescending)) with[v] = by;
+    }
+    NSMutableArray *out = [NSMutableArray array];
+    for (NSString *v in [with.allKeys sortedArrayUsingComparator:^(NSString *a, NSString *b) { return HVersionCompare(a, b); }])
+        [out addObject:[with[v] isEqual:hisn] ? v : [NSString stringWithFormat:@"%@ (Hisn %@)", v, with[v]]];
+    return out;
 }

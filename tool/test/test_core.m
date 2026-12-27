@@ -203,8 +203,44 @@ int main(void) { @autoreleasepool {
     lines = HReportLines(facts);
     for (NSString *l in @[@"services old=2", @"unapplied lock.screen", @"higher WEB_EXTRAS_OFF=symbols WEB_WEBGL_OFF=symbols", @"pages none", @"messages active=1", @"apps outdated=1"]) if (![lines containsObject:l]) { fails++; printf("FAIL report line %s\n", l.UTF8String); }
     T(![[lines componentsJoinedByString:@" "] containsString:@"whatsapp"]);
-    NSDictionary *tried = @{@"devices": @[@{@"ios": @"16.5", @"cpu": @"arm64e", @"confirmed": @YES}, @{@"ios": @"17.0", @"cpu": @"arm64e", @"confirmed": @NO}, @5]};
-    T(HConfirmed(tried, @"16.5.0", @"arm64e") && !HConfirmed(tried, @"16.5", @"arm64") && !HConfirmed(tried, @"17.0", @"arm64e") && !HConfirmed(@[], @"16.5", @"arm64e") && !HConfirmed(nil, @"16.5", @"arm64e"));
+    // The range of this package: the list in shared/hisn_support.h, the same rule as tests/compat/reports.py.
+    T(HSupportCovers(@"15.0", @"iPhone14,7", @"arm64e") && HSupportCovers(@"17.3.1", @"iPhone16,1", @"arm64e") && !HSupportCovers(@"17.4", @"iPhone13,2", @"arm64e"));
+    T(HSupportCovers(@"18.7.1", @"iPhone12,1", @"arm64e") && !HSupportCovers(@"18.7.2", @"iPhone12,1", @"arm64e") && HSupportCovers(@"18.0", @"iPad7,11", @"arm64"));
+    T(HSupportCovers(@"26.0", @"iPad8,9", @"arm64e") && !HSupportCovers(@"26.0", @"iPad7,11", @"arm64") && !HSupportCovers(@"26.0", @"iPhone14,7", @"arm64e") && !HSupportCovers(@"26.1", @"iPhone12,1", @"arm64e"));
+    T(!HSupportCovers(@"14.8", @"iPhone12,1", @"arm64e") && HSupportCovers(@"18.0", @"arm64", @"arm64e")); // an unknown model: only the version decides
+    T(HChipOf(@"iPhone10,3", @"arm64") == HChipA11 && HChipOf(@"iPhone11,2", @"arm64e") == HChipA13 && HChipOf(@"iPad12,1", @"arm64e") == HChipA13 && HChipOf(@"iPad13,1", @"arm64e") == HChipNewer);
+    T([HSupportRanges(HChipA11) isEqual:@[@"15.0–18.7.1"]] && [HSupportRanges(HChipA13) isEqual:(@[@"15.0–18.7.1", @"26.0–26.0.1"])] && [HSupportRanges(HChipNewer) isEqual:@[@"15.0–17.3.1"]]);
+
+    // Who confirmed this version, and with which Hisn.
+    NSDictionary *(^cell)(NSString *, NSString *, NSString *, BOOL, NSArray *) = ^(NSString *ios, NSString *cpu, NSString *hisn, BOOL confirmed, NSArray *problems) {
+        return @{@"ios": ios, @"cpu": cpu, @"hisn": hisn, @"confirmed": @(confirmed), @"problems": problems, @"levels": @[@1, @2]};
+    };
+    NSMutableDictionary *mine = [cell(@"16.5", @"arm64e", @"1.0.0", YES, @[]) mutableCopy];
+    mine[@"developer"] = @"1.0.0";
+    NSDictionary *tried = @{@"devices": @[mine, cell(@"16.6", @"arm64e", @"1.0.0", YES, @[]), cell(@"16.7", @"arm64e", @"1.0.0", NO, @[@"x"]), cell(@"17.0", @"arm64e", @"1.0.0", NO, @[]), @5, @{@"ios": @7}]};
+    HSupport *(^on)(id, NSString *, NSString *) = ^(id devices, NSString *os, NSString *hisn) { return HSupportOf(devices, os, @"20F66", @"iPhone14,7", @"arm64e", hisn); };
+    HSupport *s = on(tried, @"16.5.0", @"1.0.0");
+    T(s.state == HSupportTested && s.level == 2 && !s.older && s.chipConfirmed);
+    T(on(tried, @"16.6", @"1.0.0").state == HSupportReported);
+    T(on(tried, @"16.7", @"1.0.0").state == HSupportProblem && on(tried, @"17.0", @"1.0.0").state == HSupportUnconfirmed);
+    s = on(tried, @"16.5", @"1.0.1"); // after a new Hisn the older confirmation stays, named with its version
+    T(s.state == HSupportOlder && [s.older isEqual:@"1.0.0"] && s.level == 2);
+    T(on(tried, @"16.7", @"1.0.1").state == HSupportUnconfirmed); // a problem of another Hisn is not shown
+    NSDictionary *upgrades = @{@"devices": @[cell(@"16.5", @"arm64e", @"1.0.0", YES, @[]), cell(@"16.5", @"arm64e", @"1.0.1", YES, @[]), cell(@"16.5", @"arm64e", @"1.0.2", NO, @[])]};
+    T([on(upgrades, @"16.5", @"1.0.2").older isEqual:@"1.0.1"] && on(upgrades, @"16.5", @"1.0.1").state == HSupportReported);
+    T(HSupportOf(tried, @"16.5", @"20F66", @"iPhone10,3", @"arm64", @"1.0.0").state == HSupportUnconfirmed && !HSupportOf(tried, @"16.5", @"20F66", @"iPhone10,3", @"arm64", @"1.0.0").chipConfirmed);
+    T(HSupportOf(tried, @"17.4", @"21E219", @"iPhone14,7", @"arm64e", @"1.0.0").state == HSupportOutside);
+    T(HSupportOf(tried, @"16.5", @"20F5028e", @"iPhone14,7", @"arm64e", @"1.0.0").state == HSupportBeta && HSupportOf(tried, @"16.5", nil, @"iPhone14,7", @"arm64e", @"1.0.0").state == HSupportTested);
+    for (id junk in @[@[], @{}, @{@"devices": @5}]) T(on(junk, @"16.5", @"1.0.0").state == HSupportUnconfirmed);
+    T(on(nil, @"16.5", @"1.0.0").state == HSupportUnconfirmed && on(@{@"devices": @[@{@"ios": @"16.5", @"cpu": @"arm64e", @"hisn": @"1.0.0", @"confirmed": @YES, @"levels": @7, @"problems": @"x"}]}, @"16.5", @"1.0.0").state == HSupportReported);
+    T([HSupportText(on(tried, @"16.5", @"1.0.0")) isEqual:@"confirmed, tested by the developer"] && [HSupportText(on(tried, @"16.5", @"1.0.1")) isEqual:@"confirmed with Hisn 1.0.0, not with this version"]);
+
+    // The versions that Other Versions names, inside the ranges of that chip.
+    NSDictionary *many = @{@"devices": @[cell(@"18.0", @"arm64e", @"1.0.1", YES, @[]), cell(@"16.5", @"arm64e", @"1.0.0", YES, @[]), cell(@"16.5", @"arm64e", @"1.0.1", YES, @[]), cell(@"15.8", @"arm64e", @"1.0.0", YES, @[]), cell(@"16.7", @"arm64", @"1.0.1", YES, @[]), cell(@"17.0", @"arm64e", @"1.0.1", NO, @[])]};
+    T([HSupportConfirmed(many, HChipNewer, @"1.0.1") isEqual:(@[@"15.8 (Hisn 1.0.0)", @"16.5"])]);
+    T([HSupportConfirmed(many, HChipA13, @"1.0.1") isEqual:(@[@"15.8 (Hisn 1.0.0)", @"16.5", @"18.0"])] && [HSupportConfirmed(many, HChipA11, @"1.0.1") isEqual:@[@"16.7"]]);
+    T(!HSupportConfirmed(nil, HChipA11, @"1.0.1").count);
+
     T([HProcessor() hasPrefix:@"arm64"]);
     T(HPathInside(@"/a/b/c", @"/a/b/") && !HPathInside(@"/a/bc", @"/a/b"));
     printf(fails ? "%d test(s) failed\n" : "all tests passed\n", fails);

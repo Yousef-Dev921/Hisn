@@ -2,7 +2,6 @@
 #import <sys/types.h>
 #import "HCore.h"
 
-#define HISN_VERSION "1.0.0"
 #define H_DB      @"/var/jb/usr/share/hisn/hisn-db.json"
 #define H_DEVICES @"/var/jb/usr/share/hisn/devices.json"    // where Hisn is confirmed to work
 #define H_IOC     @"/var/jb/usr/share/hisn/ioc.json"

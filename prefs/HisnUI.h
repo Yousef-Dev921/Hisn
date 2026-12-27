@@ -16,6 +16,10 @@ NSString *HisnTime(NSDate *date);
 NSString *HisnList(NSArray<NSString *> *items);    // "a, b and c" in the language of the device
 NSString *HisnShortList(NSArray<NSString *> *items); // "a, b, c, +5"
 NSString *HisnLevelName(NSInteger level);
+NSString *HisnStateTitleKey(HisnState state);      // the title of the main page in this state
+NSString *HisnSupportTitle(HSupport *s);           // whether this iOS version is confirmed, as a title
+NSString *HisnSupportBody(HSupport *s);            // the sentence under it, or nil
+PSViewController *HisnVersionsPage(void);          // "Other Versions"
 void HisnOpenIssue(NSString *form, NSDictionary<NSString *, NSString *> *fields); // a new report on GitHub, filled in; `form` is a file of .github/ISSUE_TEMPLATE
 NSString *HisnStatusName(HisnStatus status);
 NSString *HisnStatusSymbol(HisnStatus status);
@@ -97,6 +101,8 @@ void HisnPresentSetup(HisnPage *from, void (^saved)(BOOL ok));
 @property (nonatomic) BOOL planned; // of an answer that is not in use yet: no status of this device
 @end
 @interface HisnCompatController : HisnPage
+@end
+@interface HisnSupportController : HisnPage
 @end
 @interface HisnAboutController : HisnPage
 @end

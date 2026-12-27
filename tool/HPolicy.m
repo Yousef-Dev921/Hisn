@@ -342,7 +342,7 @@ static NSString *killReason(void) {
     return [s stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet] ?: @"";
 }
 
-static BOOL confirmed(void) { return HConfirmed(HReadJSON(H_DEVICES, NULL), HOSVersion(), HProcessor()); }
+static HSupport *support(void) { return HSupportOf(HReadJSON(H_DEVICES, NULL), HOSVersion(), HBuild(), HModel(), HProcessor(), @HISN_VERSION); }
 
 BOOL HLockdownMissing(NSDictionary *p) {
     if (![p[@"enabled"] isEqual:@"1"] || ![p[@"web.native_lockdown"] isEqual:@"1"] || !HHasLockdown(HOSVersion()) || !access(H_KILL.fileSystemRepresentation, F_OK)) return NO;
@@ -369,12 +369,13 @@ int HCmdStatus(BOOL json) {
         id made = db[@"generated"], cves = db[@"cves"];
         HPrintJSON(@{@"version": @HISN_VERSION, @"kill_switch": @(killed), @"safe_mode": safe ? @YES : @NO, @"safe_mode_marker": safe ?: @"", @"policy_file_valid": @(valid), @"policy": p,
                      @"dylibs": @{@"HisnWeb": @(web), @"HisnMedia": @(media), @"HisnFix": @(fix)}, @"ios": HOSVersion(), @"model": HModel(),
-                     @"tested": confirmed() ? @YES : @NO, @"applied": applied ? @YES : @NO, @"kill_reason": !killed ? @"" : [why hasPrefix:@"automatic:"] ? @"automatic" : @"manual",
+                     @"tested": support().confirmed ? @YES : @NO, @"applied": applied ? @YES : @NO, @"kill_reason": !killed ? @"" : [why hasPrefix:@"automatic:"] ? @"automatic" : @"manual",
                      @"database": @{@"generated": [made isKindOfClass:NSString.class] ? made : @"", @"entries": @([cves isKindOfClass:NSArray.class] ? [cves count] : 0)},
                      @"native_lockdown_set_by_hisn": @(isTrue(HReadPlist(H_STATE)[kSetByUs]))});
         return H_OK;
     }
     HOut(@"Hisn %s on %@, iOS %@", HISN_VERSION, HModel(), HOSVersion());
+    HOut(@"iOS %@ %@: %@", HOSVersion(), HProcessor(), HSupportText(support()));
     HOut(@"Kill switch: %@", killed ? [NSString stringWithFormat:@"ON, %@ exists (nothing is active). %@", H_KILL, why] : @"off");
     HOut(@"Safe mode: %@", safe ? [safe stringByAppendingString:@" exists, so Hisn is not loaded"] : @"off");
     HOut(@"Policy: %@", valid ? H_POLICY : @"missing or invalid; built-in level 1 defaults are used");

@@ -4,7 +4,7 @@
 # The parts do not depend on each other and run at the same time: sh run.sh [part...]
 cd "$(dirname "$0")" || exit 1
 src="$(cd .. && pwd -P)"
-version="$(sed -n "s/^Version: //p" "$src/../control")"
+version="$(sed -n "s/^Version: \([0-9.]*\).*/\1/p" "$src/../control")"
 CC="xcrun --sdk macosx clang -fobjc-arc -framework Foundation"
 
 # Folder and program of one part. The paths are compiled in, so every part builds its own.
@@ -18,6 +18,8 @@ sed -i '' "s#/var/jb/#$J/#g; s#\"/var/jb\"#\"$J\"#g; s#/var/mobile/#$T/m/#g" "$T
 sed -i '' "s#@\"/var/containers/Shared/.*#@\"$T/dev\"#; s#@\"/private/var/protected/.*/#@\"$T/dev/#; s#@\"/private/var/db/diagnostics/#@\"$T/dev/#" "$T/tool/HDevice.m"
 sed -i '' "s#@\"/private/var/tmp\", @\"/tmp\"#@\"$T/tmp\"#; s#HPathInside(path, @\"/private/var\")#HPathInside(path, @\"$T/run\")#; s#@\"/System\", @\"/usr\"#@\"$T/sys\", @\"/System\", @\"/usr\"#" "$T/tool/HScan.m"; mkdir "$T/caches" "$T/run" "$T/sys"; sed -i '' "s#@\"/private$T/m/Library/Caches\"#@\"$T/caches\"#" "$T/tool/HScan.m"
 sed -i '' 's#sysctlString("kern.osproductversion")#(getenv("HISN_OS") ? @(getenv("HISN_OS")) : sysctlString("kern.osproductversion"))#' "$T/tool/HUtil.m"
+# the build and the model of the Mac say nothing about an iPhone (and a build of a macOS beta would count as a beta)
+sed -i '' 's#sysctlString("kern.osversion")#(getenv("HISN_BUILD") ? @(getenv("HISN_BUILD")) : @"20F66")#; s#sysctlString("hw.machine")#(getenv("HISN_MODEL") ? @(getenv("HISN_MODEL")) : @"iPhone14,7")#' "$T/tool/HUtil.m"
 # only the processes that this part starts: the Mac's own (the web pages of an open Safari, a debug server) and those of the
 # other parts, which run at the same time, would be counted
 sed -i '' "s#^        if (p) out\[#        if (p \&\& [p hasPrefix:@\"$T/\"]) out[#" "$T/tool/HUtil.m"; grep -q 'if (p && ' "$T/tool/HUtil.m"
@@ -269,6 +271,14 @@ touch "$T/air"; h level 2; h level 1; h cleanup; ok "airdrop: what the user sets
 set_() { python3 -I -c 'import plistlib, sys; plistlib.dump(eval(sys.argv[2]), open(sys.argv[1], "wb"))' "$S.plist" "$1"; }
 set_ '{"level": 1, "web_webgl": False, "exclude": "a.b", "web_future": 1}'; h apply
 hj status; ok "status: applied" 'js "$T/out" "d[\"applied\"] and d[\"kill_reason\"] == \"\" and d[\"ios\"] and d[\"model\"] and not d[\"tested\"] and d[\"dylibs\"][\"HisnFix\"] is False and d[\"version\"] == \"$version\""'
+# whether this version is confirmed: the same function as in Settings
+devices() { mkdir -p "$J/usr/share/hisn"; c=''; for cpu in arm64 arm64e; do c="$c{\"ios\": \"16.5\", \"cpu\": \"$cpu\", \"hisn\": \"$1\", \"developer\": \"$1\", \"confirmed\": true},"; done; echo "{\"devices\": [${c%,}]}" >"$J/usr/share/hisn/devices.json"; }
+support() { h status; ok "status: $1" "grep -qE '^iOS 16\.5 arm64e?: $2\$' \"\$T/out\""; hj status; ok "status: tested when $1" "js \"\$T/out\" \"d['tested'] is $3\""; }
+export HISN_OS=16.5
+devices "$version"; support "confirmed by the developer" "confirmed, tested by the developer" True
+devices 0.9; support "confirmed with an older Hisn" "confirmed with Hisn 0\.9, not with this version" False
+rm "$J/usr/share/hisn/devices.json"; support "not confirmed" "not confirmed" False
+unset HISN_OS
 set_ '{"level": 2, "web_webgl": True, "exclude": "a.b", "web_future": 1}'
 hj status; ok "status: settings not applied yet" 'js "$T/out" "not d[\"applied\"]"'; h status; ok "status says so" 'grep -q "NOT up to date with your settings" "$T/out"'
 h level 2; ok "level names what it removed" '[ $rc = 0 ] && grep -q "web\.webgl=1 was removed" "$T/out" && ! grep -q "exclude.*was removed" "$T/out"'

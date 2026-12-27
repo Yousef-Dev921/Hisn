@@ -42,12 +42,51 @@ BOOL HisnFixNeeded(NSString *policyKey, NSString *version) {
     return YES;
 }
 
+HisnHere HisnProtectionHere(NSString *name, NSString *version, BOOL airDropCanAsk) {
+#define X(id, label, key, mitigation, first, cve, since, fixed, program) if ([name isEqual:@mitigation]) return hisn_fix_needed(since, fixed, version.UTF8String ?: "") ? HisnHereYes : HisnHereNotNeeded;
+    HISN_FIX_LIST(X)
+#undef X
+    BOOL (^from)(NSString *) = ^BOOL(NSString *first) { return HVersionCompare(version, first) != NSOrderedAscending; };
+    if ([name isEqual:@"WEB_SANDBOX_IOKIT"]) return from(@"17.0") ? HisnHereByIOS : from(@"16.0") ? HisnHereYes : HisnHereUnavailable;
+    if ([name isEqual:@"IMG_TYPE_ALLOWLIST"]) return from(@"17.2") ? HisnHerePartly : HisnHereYes;
+    if ([name isEqual:@"WEB_PDF_OFF"]) return from(@"16.0") ? HisnHereYes : HisnHereUnavailable;
+    if ([name isEqual:@"WEB_LDM_NATIVE"]) return HHasLockdown(version) ? HisnHereYes : HisnHereUnavailable;
+    if ([name isEqual:@"web.mathml"]) return from(@"15.4") ? HisnHereYes : HisnHereUnavailable;
+    if ([name isEqual:@"AIRDROP_ASK"]) return airDropCanAsk ? HisnHereYes : HisnHereUnavailable;
+    return HisnHereYes;
+}
+
+NSArray<NSArray<NSString *> *> *HisnExceptions(NSString *version, BOOL airDropCanAsk) {
+    NSMutableArray *out = [NSMutableArray array];
+    void (^line)(NSString *, NSString *, NSString *) = ^(NSString *title, NSString *name, NSString *note) {
+        NSString *value = @{@(HisnHereNotNeeded): @"SP_NOT_NEEDED", @(HisnHereByIOS): @"SP_BY_IOS", @(HisnHerePartly): @"SP_PARTLY",
+                            @(HisnHereUnavailable): @"SP_UNAVAILABLE"}[@(HisnProtectionHere(name, version, airDropCanAsk))];
+        if (value) [out addObject:@[title, value, note]];
+    };
+    for (NSUInteger i = 0; i < HisnSwitchCount; i++) {
+        NSString *key = HisnSwitches[i].key;
+        if ([key isEqual:@"media.types"]) { // two things under one switch
+            line(HisnTitleKey(key), @"IMG_TYPE_ALLOWLIST", @"MEDIA_TYPES_SUB_17");
+            line(@"SP_PDF", @"WEB_PDF_OFF", @"SP_PDF_SUB");
+        } else line(HisnTitleKey(key), HisnSwitches[i].mitigations ?: key, @"");
+    }
+    return out;
+}
+
+// The same rule as gaps() in tests/compat/reports.py: a setting that is the same at every level is off, or the JIT is full.
+BOOL HisnWeakerThanLevel1(NSDictionary *policy) {
+    NSDictionary *low = HLevelDefaults(1), *high = HLevelDefaults(HISN_LEVELS);
+    for (NSString *key in HisnChoiceKeys()) {
+        if ([key isEqual:@"airdrop.ask"]) continue; // off at level 1, so it cannot be weaker; without iOS's switch it is off everywhere
+        NSString *value = policy[key] ?: low[key];
+        if (![value isEqual:low[key]] && ([low[key] isEqual:high[key]] || [value isEqual:@"full"])) return YES;
+    }
+    return NO;
+}
+
 BOOL HisnSwitchHere(NSString *key, NSString *version) {
-    if ([key isEqual:@"web.native_lockdown"]) return HHasLockdown(version);
-    if ([key isEqual:@"web.sandbox"]) return HVersionCompare(version, @"16.0") != NSOrderedAscending && HVersionCompare(version, @"17.0") == NSOrderedAscending;
-    if ([key isEqual:@"web.mathml"]) return HVersionCompare(version, @"15.4") != NSOrderedAscending;
-    if ([key isEqual:@"airdrop.ask"]) return HAirDropCanAsk();
-    return YES;
+    NSString *name = @{@"web.sandbox": @"WEB_SANDBOX_IOKIT", @"web.native_lockdown": @"WEB_LDM_NATIVE", @"web.mathml": @"web.mathml", @"airdrop.ask": @"AIRDROP_ASK"}[key];
+    return !name || HisnProtectionHere(name, version, HAirDropCanAsk()) == HisnHereYes;
 }
 
 NSString *HisnIconFor(NSString *key) {

@@ -78,10 +78,13 @@ static void openAddress(NSString *address) { [UIApplication.sharedApplication op
         all.code = YES;
         [more addObject:[self icon:@"license" color:UIColor.systemGrayColor title:@"AB_LICENSE" sections:@[[HisnSection header:nil footer:nil rows:@[all]]]]];
     }
+    __weak HisnAboutController *weakSelf = self;
+    HisnRow *supported = [self icon:@"phone.check" color:UIColor.systemBlueColor title:@"AB_SUPPORTED" value:nil];
+    supported.opens = YES;
+    supported.tap = ^{ [weakSelf open:HisnVersionsPage()]; };
     return @[[HisnSection header:nil footer:nil rows:@[head]],
              [HisnSection header:nil footer:nil rows:@[
-                 [self icon:@"phone.check" color:UIColor.systemBlueColor title:@"AB_SUPPORTED" value:HisnList(@[HisnLatin(HISN_IOS_BEFORE_26), HisnLatin(HISN_IOS_26)])],
-                 data, [self icon:@"calendar" color:UIColor.systemRedColor title:@"AB_YEARS" value:_report.years ? HisnLatin(_report.years) : wait]]],
+                 supported, data, [self icon:@"calendar" color:UIColor.systemRedColor title:@"AB_YEARS" value:_report.years ? HisnLatin(_report.years) : wait]]],
              [HisnSection header:nil footer:nil rows:people], [HisnSection header:nil footer:nil rows:more]];
 }
 @end

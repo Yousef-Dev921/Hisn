@@ -82,9 +82,13 @@ typedef NS_ENUM(NSInteger, HisnState) { // the first one that is true wins
 - (instancetype)initWithRoot:(NSString *)root version:(NSString *)version clock:(NSTimeInterval (^)(void))clock; // for tests
 
 @property (nonatomic, readonly) HisnStore *store;
-@property (nonatomic, readonly) NSString *version, *model;      // "16.5", "iPhone14,7"
-@property (nonatomic, readonly) BOOL tested;                    // Hisn is confirmed to work on this iOS version and processor type
-- (NSArray<NSString *> *)confirmedIn:(NSInteger)major;        // versions of iOS 16, for example, on any processor
+@property (nonatomic, readonly) NSString *version;             // "16.5"
+@property (nonatomic, copy) NSString *model, *build;            // "iPhone14,7", "20F66"; a test sets those of an iPhone
+@property (nonatomic, readonly) HSupport *support;              // what is known about Hisn on this version
+@property (nonatomic, readonly) BOOL confirmed;                 // this Hisn is confirmed on this iOS version and processor type
+@property (nonatomic, readonly) HChip chip;
+- (NSArray<NSString *> *)confirmedFor:(HChip)chip;              // iOS versions
+@property (nonatomic, readonly) BOOL otherJailbreak;            // not Dopamine
 @property (nonatomic, readonly) BOOL hasLockdownMode;           // iOS 16 and later
 @property (nonatomic, readonly) NSInteger daysSinceRestart;
 

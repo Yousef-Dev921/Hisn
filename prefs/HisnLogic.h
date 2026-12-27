@@ -21,6 +21,20 @@ NSString *HisnIconFor(NSString *policyKey);            // a name of HisnIcons.m
 NSString *HisnTitleKey(NSString *policyKey);           // "web.webgl" -> "WEB_WEBGL"
 NSString *HisnTitleKeyForFailure(NSString *failure);   // nil when unknown
 
+// What a protection does on an iOS version, as far as the version alone can tell. `name` is a mitigation id of the
+// database, or "web.mathml", which has none. docs/VERSIONS.md "Protections by version" says the same (host_test.m).
+typedef NS_ENUM(NSInteger, HisnHere) {
+    HisnHereYes,
+    HisnHereNotNeeded,   // the vulnerable code is not there, or Apple fixed it
+    HisnHereByIOS,       // iOS does it by itself
+    HisnHerePartly,
+    HisnHereUnavailable,
+};
+HisnHere HisnProtectionHere(NSString *name, NSString *version, BOOL airDropCanAsk);
+BOOL HisnWeakerThanLevel1(NSDictionary *policy); // YES: a report cannot confirm a version with these settings
+// The protections that differ on this version: {string key of the name, string key of the value, key of a note or ""}.
+NSArray<NSArray<NSString *> *> *HisnExceptions(NSString *version, BOOL airDropCanAsk);
+
 // Checked reads from files that may be damaged or newer than this version: nil when the type is wrong.
 NSDictionary *HisnDict(id v);
 NSArray *HisnArray(id v);                              // empty, never nil
@@ -40,10 +54,6 @@ typedef NS_ENUM(NSInteger, HisnStatus) { HisnStatusBlocked, HisnStatusRepaired, 
 - (HisnStatus)statusAtLevel:(NSInteger)level;              // with the plain values of the level
 - (BOOL)isAddedByLevel:(NSInteger)level;                   // closed or made harder there, and better than one level below
 @end
-
-// The versions that Dopamine supports, for the About page. db/tools/test_db.py compares them with make_coverage.py.
-#define HISN_IOS_BEFORE_26 @"15.0–18.7.1"
-#define HISN_IOS_26 @"26.0–26.0.1"
 
 // CVEs by year, the newest first. The few from before HISN_FIRST_YEAR come last, as year 0.
 enum { HISN_FIRST_YEAR = 2021 };

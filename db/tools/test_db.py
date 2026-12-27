@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks for hisn-db.json, ioc.json and the version logic. Run: python3 db/tools/test_db.py"""
 import collections
+import glob
 import json
 import os
 import re
@@ -108,17 +109,21 @@ assert "presumed open" in db["note"], "NOTE in build_db.py must say that an earl
 # fixes/ in the library and in the database: same CVE, same first fixed versions, same first level
 import make_coverage as cov  # noqa: E402
 
-# the About page names the supported versions, one range before iOS 26 and one from it on
-spans = []
-for lo, hi, _ in cov.SUPPORTED:
-    if spans and lo.split(".")[0] == spans[-1][1].split(".")[0]:
-        spans[-1][1] = hi
-    else:
-        spans.append([lo, hi])
-header = open(os.path.join(b.DB, "..", "prefs", "HisnLogic.h"), encoding="utf8").read()
-assert len(spans) == 2, "the About page shows two ranges; prefs/HisnLogic.h and prefs/HisnAboutController.m have to follow make_coverage.SUPPORTED"
-for name, (lo, hi) in zip(("HISN_IOS_BEFORE_26", "HISN_IOS_26"), spans):
-    assert '#define %s @"%s–%s"' % (name, lo, hi) in header, "prefs/HisnLogic.h: %s must be %s–%s, as in make_coverage.SUPPORTED" % (name, lo, hi)
+# What this package runs on is written once, in shared/hisn_support.h; the README files show the same ranges.
+assert cov.SUPPORTED, "no ranges read from shared/hisn_support.h"
+root = os.path.join(b.DB, "..")
+chips = {"all": [], "up to A13": ["A13"], "A12 and A13": ["A12", "A13"]}
+want = [(lo, hi, chips[who]) for lo, hi, who in cov.SUPPORTED]
+readmes = [os.path.join(root, "README.md")] + sorted(glob.glob(os.path.join(root, "docs", "i18n", "README.*.md")))
+assert len(readmes) == 16, "expected 16 README files, found %d" % len(readmes)
+for path in readmes:
+    with open(path, encoding="utf8") as f:
+        table = re.findall(r"^\| [^|\d]{0,12}(\d+\.\d+)[^|\d]+(\d+\.\d+(?:\.\d+)?)[^|\d]*\| ([^|]*) \|$", f.read(), re.M)
+    got = [(lo, hi, re.findall(r"A\d\d", who)) for lo, hi, who in table]
+    assert got == want, "%s: the table of supported versions says %s, shared/hisn_support.h says %s" % (os.path.relpath(path, root), got, want)
+for name in ("HisnLogic.h", "HisnAboutController.m"):
+    with open(os.path.join(root, "prefs", name), encoding="utf8") as f:
+        assert not re.search(r"\d\d\.\d(\.\d)?–\d\d\.\d", f.read()), "prefs/%s: write no version range here; use shared/hisn_support.h" % name
 
 rows = re.findall(r'^ *X\([A-Z]+, *"([a-z]+)", *"([a-z_.]+)", *"([A-Z_]+)", *([1-4]), *"([^"]*)", *"([^"]*)", *"([^"]*)", *"[^"]*"\)', open(os.path.join(b.DB, "..", "shared", "hisn_fixes.h"), encoding="utf8").read(), re.M)
 assert len(rows) >= 11, "only %d patches read from shared/hisn_fixes.h; its layout may have changed, see the pattern above" % len(rows)

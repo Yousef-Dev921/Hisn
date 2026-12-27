@@ -181,7 +181,7 @@ HisnSafety *HisnParseSafety(id scanJSON, id hardenJSON) {
     NSMutableArray<NSString *> *_queue;
     NSMutableDictionary<NSString *, NSString *> *_errors;
     HisnVerify *_lastVerify;
-    NSNumber *_tested;
+    HSupport *_support;
 }
 
 static NSString *sysctlText(const char *name) {
@@ -202,6 +202,7 @@ static NSString *sysctlText(const char *name) {
         _root = [root copy];
         _version = [version copy];
         _model = sysctlText("hw.machine") ?: @"";
+        _build = sysctlText("kern.osversion") ?: @"";
         _clock = [clock copy];
         _store = [[HisnStore alloc] initWithPath:[self path:SHARED_FOLDER @".plist"]];
         _queue = [NSMutableArray array];
@@ -214,14 +215,15 @@ static NSString *sysctlText(const char *name) {
     return self;
 }
 
-- (BOOL)tested {
-    if (!_tested) _tested = @(HConfirmed([self json:@"/var/jb/usr/share/hisn/devices.json"], _version, HProcessor()));
-    return _tested.boolValue;
+static NSString *const DEVICES = @"/var/jb/usr/share/hisn/devices.json";
+- (HSupport *)support {
+    if (!_support) _support = HSupportOf([self json:DEVICES], _version, _build, _model, HProcessor(), @HISN_VERSION);
+    return _support;
 }
-
-- (NSArray<NSString *> *)confirmedIn:(NSInteger)major {
-    return HConfirmedVersions([self json:@"/var/jb/usr/share/hisn/devices.json"], major);
-}
+- (BOOL)confirmed { return self.support.confirmed; }
+- (HChip)chip { return HChipOf(_model, HProcessor()); }
+- (NSArray<NSString *> *)confirmedFor:(HChip)chip { return HSupportConfirmed([self json:DEVICES], chip, @HISN_VERSION); }
+- (BOOL)otherJailbreak { return ![NSFileManager.defaultManager fileExistsAtPath:[self path:@"/var/jb/basebin/.version"]]; } // Dopamine writes it
 
 - (BOOL)hasLockdownMode { return HHasLockdown(_version); }
 
