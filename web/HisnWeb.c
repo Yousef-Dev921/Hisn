@@ -7,7 +7,8 @@
 //     reach of web pages. Pages see an ordinary "stylesheet could not be compiled" failure.
 //  4. iOS 16 has a sandbox switch that denies IOKit to WebContent but leaves it off. It is turned on here. The kernel
 //     enforces it, so code running in WebContent cannot turn it off again. From iOS 17 on, IOKit is always denied.
-//  5. Images on web pages go through the same allow-list and validators as in HisnMedia.
+//  5. Images on web pages go through the same allow-list and validators as in HisnMedia, and from iOS 16 on PDF files
+//     used as images are not decoded.
 #include "../shared/hisn_policy.h"
 #include "../shared/hisn_symcache.h"
 #include "../shared/hisn_imageio.h"

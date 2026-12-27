@@ -41,7 +41,8 @@ HExposure HExposureOf(NSDictionary *cve, NSString *os) {
 }
 
 // One row per setting: its value at levels 1 to 4, and the mitigation that is on while it has the value `when`.
-// A new switch needs a row here, a field in shared/hisn_policy.c and a line in docs/DESIGN.md; the fixes of HisnFix come from their own list.
+// A new switch needs a row here, a field in shared/hisn_policy.h with its default and reader in shared/hisn_policy.c, a row
+// in HisnSwitches (prefs/HisnLogic.m) and a line in docs/DESIGN.md; the fixes of HisnFix come from their own list.
 typedef struct { __unsafe_unretained NSString *key, *at[HISN_LEVELS], *when, *mitigation; HLib lib; } Setting;
 static const Setting kSettings[] = {
     {@"web.jit",             {@"baseline", @"baseline", @"off", @"off"}, nil, nil, 0}, // three mitigations, see HMitigationStates
@@ -195,8 +196,8 @@ static NSSet *alwaysAvailable(void) {
 
 static BOOL oneWebGL(NSString *os) { return HVersionCompare(os, @"17.0") != NSOrderedAscending; } // one switch for both versions, and one for WebGPU
 
-// The functions that web/HisnWeb.c needs, by their names in shared/hisn_symcache.c. For the extras all of them count: a
-// missing one may only have another name on this iOS, and then its feature is still there.
+// The functions that HisnWeb and HisnFix need, by their names in shared/hisn_symcache.c (the backup ones: tool/HSymbols.m).
+// For the extras all of them count: a missing one may only have another name on this iOS, and then its feature is still there.
 HLib HFunctionsIn(NSData *symbols, NSString *os) {
     NSString *t = symbols ? [[NSString alloc] initWithData:symbols encoding:NSASCIIStringEncoding] : nil;
     BOOL (^has)(NSString *) = ^(NSString *names) {

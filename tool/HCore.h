@@ -47,8 +47,8 @@ NSArray<NSString *> *HStateFailures(NSDictionary *policy, NSString *state, BOOL 
 NSString *HStateProblem(NSDictionary *policy, NSString *state, NSString *os, BOOL web, BOOL on);
 // The compatibility report: short lines that a user reads before sending them, and tests/compat/reports.py reads
 // afterwards. No app names, no names of files, nothing that belongs to one device only. `facts`: hisn, os, build, model, cpu,
-// jailbreak, state (on, off, disabled, safe-mode, stopped), policy, installed, missing (function names), fixes and rows (as in
-// `verify`), services (a number).
+// jailbreak, state (on, off, disabled, safe-mode, stopped), policy, installed, missing (function names), unapplied (setting keys,
+// or "policy"), fixes and rows (as in `verify`), services (a number).
 NSArray<NSString *> *HReportLines(NSDictionary *facts);
 NSString *HProcessor(void);                                // "arm64" or "arm64e"
 // Is Hisn confirmed to work on this iOS version and processor type? `devices`: db/devices.json.
