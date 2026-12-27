@@ -13,7 +13,6 @@ env:
   BRANCH: database-update
 jobs:
   update:
-    if: ${{ !github.event.repository.private }} # skipped while the repository is private
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
