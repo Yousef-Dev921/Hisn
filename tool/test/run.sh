@@ -174,6 +174,8 @@ h check "$T/plain" "$T/bad.ttf"; ok "check: bad font rejected" '[ $rc = 3 ] && g
 h check "$T/plain.link"; ok "check: link refused" '[ $rc = 1 ] && grep -q "plain.link is a symbolic link" "$T/out"'
 h check "$T/none"; ok "check: missing file" '[ $rc = 1 ]'
 h check; ok "check: usage" '[ $rc = 2 ]'
+h --help; ok "help is not an error" '[ $rc = 0 ] && grep -q "^Exit codes" "$T/out"'
+h version; ok "version alone" '[ $rc = 0 ] && grep -qx "hisnctl [0-9.]*" "$T/out"'
 e="$T/$(printf 'x\033[2Jy')"; cp "$T/plain" "$e"; h check "$e"; ok "check: no escape byte from a file name" '[ $rc = 0 ] && grep -qF "x?[2Jy: " "$T/out" && ! grep -q "$(printf "\033")" "$T/out"'
 }
 

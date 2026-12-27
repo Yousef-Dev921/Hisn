@@ -1,8 +1,8 @@
 #import "HUtil.h"
 #import <sys/stat.h>
 
-static int usage(void) {
-    fputs("hisnctl " HISN_VERSION " - iOS hardening for rootless jailbreaks\n\n"
+static void printUsage(FILE *f) {
+    fputs("hisnctl " HISN_VERSION " - patches and mitigations for known iOS vulnerabilities\n\n"
           "  status [--json]            version, settings, kill switch, installed components\n"
           "  apply                      validate the settings and write policy.conf\n"
           "  level 1|2|3|4              set the protection level\n"
@@ -16,8 +16,15 @@ static int usage(void) {
           "  harden --check|--fix|--undo [--json]   check or fix file permissions, report SSH risks\n"
           "  cleanup                    undo changes outside Hisn's own files (used on removal)\n"
           "  guard                      turn Hisn off after repeated crashes at startup (used by launchd)\n"
-          "  respond                    answer a request from Settings (used by launchd)\n\n"
-          "Exit codes: 0 ok, 1 error, 2 wrong usage, 3 findings\n", stderr);
+          "  respond                    answer a request from Settings (used by launchd)\n"
+          "  help, --help, -h           print this text\n"
+          "  version, --version         print the version\n\n"
+          "status, audit and check work without root; the other commands need sudo.\n"
+          "Exit codes: 0 ok, 1 error, 2 wrong usage, 3 findings\n", f);
+}
+
+static int usage(void) {
+    printUsage(stderr);
     return H_USAGE;
 }
 
@@ -29,6 +36,8 @@ int main(int argc, char **argv) {
         if (!a.count) return usage();
         NSString *cmd = a[0];
         [a removeObjectAtIndex:0];
+        if (!a.count && [@[@"help", @"--help", @"-h"] containsObject:cmd]) { printUsage(stdout); return H_OK; }
+        if (!a.count && [@[@"version", @"--version"] containsObject:cmd]) { puts("hisnctl " HISN_VERSION); return H_OK; }
         if ([cmd isEqual:@"_mobile"]) return HCmdMobileHelper(a);
         if ([cmd isEqual:@"_symbols"]) return HCmdSymbolsHelper();
         if ([cmd isEqual:@"level"])
