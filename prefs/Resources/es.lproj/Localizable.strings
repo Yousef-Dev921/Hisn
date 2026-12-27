@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "Todos los inconvenientes del nivel %@";
 "LV4_COST_1" = "Sin llamadas en el navegador";
 "LV4_COST_2" = "Las apps web no tienen almacenamiento sin conexión, y los sitios no pueden leer los archivos que eliges o arrastras";
-"LV4_COST_3" = "Sin tipos de letra web personalizados. Algunos iconos pueden verse como cuadrados";
+"LV4_COST_3" = "La mayoría de los tipos de letra web personalizados no se cargan. Algunos iconos pueden verse como cuadrados";
 "LV4_COST_4" = "Los formatos de vídeo e imagen menos comunes no se cargan";
 "LV4_COST_5" = "Algunos sitios modernos pueden verse incompletos, y las fórmulas aparecen como texto sin formato";
 "LV4_COST_6" = "Sin Siri con el dispositivo bloqueado, y sin visualización Hoy ni búsqueda en la pantalla bloqueada";

@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "Toutes les contreparties du niveau %@";
 "LV4_COST_1" = "Pas d’appels dans le navigateur";
 "LV4_COST_2" = "Pas de stockage hors ligne pour les apps web, et les sites ne peuvent pas lire les fichiers que vous choisissez ou déposez";
-"LV4_COST_3" = "Pas de polices web personnalisées. Certaines icônes peuvent apparaître sous forme de carrés";
+"LV4_COST_3" = "La plupart des polices web personnalisées ne se chargent pas. Certaines icônes peuvent apparaître sous forme de carrés";
 "LV4_COST_4" = "Les formats vidéo et image peu courants ne se chargent pas";
 "LV4_COST_5" = "Certains sites modernes peuvent sembler incomplets, et les formules mathématiques s’affichent en texte brut";
 "LV4_COST_6" = "Pas de Siri quand l’appareil est verrouillé, ni d’affichage du jour ou de recherche sur l’écran verrouillé";

@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "Mọi đánh đổi của mức %@";
 "LV4_COST_1" = "Không gọi được trong trình duyệt";
 "LV4_COST_2" = "Ứng dụng web không có lưu trữ ngoại tuyến, và trang web không đọc được tệp bạn chọn hoặc kéo thả vào";
-"LV4_COST_3" = "Không có phông chữ web tùy chỉnh. Một số biểu tượng có thể hiện thành ô vuông";
+"LV4_COST_3" = "Hầu hết phông chữ web tùy chỉnh không tải được. Một số biểu tượng có thể hiện thành ô vuông";
 "LV4_COST_4" = "Các định dạng video và hình ảnh ít phổ biến không tải được";
 "LV4_COST_5" = "Một số trang web hiện đại có thể hiển thị thiếu, và công thức toán hiện dưới dạng văn bản thuần";
 "LV4_COST_6" = "Không có Siri khi thiết bị đang khóa, không có chế độ xem Hôm nay và Tìm kiếm trên Màn hình khóa";

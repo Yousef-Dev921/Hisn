@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "%@ düzeyinin tüm dezavantajları";
 "LV4_COST_1" = "Tarayıcıda görüşme yok";
 "LV4_COST_2" = "Web uygulamaları için çevrimdışı depolama yok ve siteler seçtiğiniz ya da sürüklediğiniz dosyaları okuyamaz";
-"LV4_COST_3" = "Sitelere özel web yazı tipleri yok. Bazı simgeler kare olarak görünebilir";
+"LV4_COST_3" = "Sitelere özel web yazı tiplerinin çoğu yüklenmez. Bazı simgeler kare olarak görünebilir";
 "LV4_COST_4" = "Daha az kullanılan video ve görüntü biçimleri yüklenmez";
 "LV4_COST_5" = "Bazı modern siteler eksik görünebilir ve matematik formülleri düz metin olarak gösterilir";
 "LV4_COST_6" = "Aygıt kilitliyken Siri yok, Kilitli Ekran'da Bugün Görüntüsü ve Arama yok";

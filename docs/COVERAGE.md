@@ -351,7 +351,7 @@ From level 4. Tested on the iPhone: `RTCPeerConnection` does not exist.
 
 ### Apple's Lockdown Mode for web pages (iOS 16 and later)
 
-From level 4. Tested on the iPhone: IndexedDB, WebCodecs, media capture, shared and service workers are off, and web fonts other than the files on Apple's Lockdown Mode list are refused, also inside SVG pictures.
+From level 4. Tested on the iPhone: IndexedDB, WebCodecs, media capture, shared and service workers are off, and web fonts other than the files on Apple's Lockdown Mode list are refused, on iOS 16 also inside SVG pictures.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|

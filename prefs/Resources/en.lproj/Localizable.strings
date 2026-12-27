@@ -171,7 +171,7 @@
 "LV_COST_BELOW" = "All trade-offs of %@";
 "LV4_COST_1" = "No calls in the browser";
 "LV4_COST_2" = "No offline storage for web apps, and sites cannot read files you choose or drag in";
-"LV4_COST_3" = "No custom web fonts. Some icons may show as squares";
+"LV4_COST_3" = "Most custom web fonts do not load. Some icons may show as squares";
 "LV4_COST_4" = "Less common video and image formats do not load";
 "LV4_COST_5" = "Some modern sites may look incomplete, and math formulas show as plain text";
 "LV4_COST_6" = "No Siri while the device is locked, and no Today View or Search on the Lock Screen";

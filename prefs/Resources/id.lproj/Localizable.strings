@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "Semua konsekuensi tingkat %@";
 "LV4_COST_1" = "Tanpa panggilan di browser";
 "LV4_COST_2" = "Tanpa penyimpanan offline untuk app web, dan situs tidak dapat membaca file yang Anda pilih atau seret";
-"LV4_COST_3" = "Tanpa font web khusus. Sebagian ikon mungkin tampil sebagai kotak";
+"LV4_COST_3" = "Sebagian besar font web khusus tidak dimuat. Sebagian ikon mungkin tampil sebagai kotak";
 "LV4_COST_4" = "Format video dan gambar yang kurang umum tidak dimuat";
 "LV4_COST_5" = "Beberapa situs modern mungkin tampak tidak lengkap, dan rumus matematika tampil sebagai teks biasa";
 "LV4_COST_6" = "Tanpa Siri saat perangkat terkunci, serta tanpa Tampilan Hari Ini dan Pencarian di Layar Terkunci";

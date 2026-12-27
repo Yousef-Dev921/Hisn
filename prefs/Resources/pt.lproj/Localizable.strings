@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "Todas as desvantagens do nível %@";
 "LV4_COST_1" = "Sem chamadas no navegador";
 "LV4_COST_2" = "Sem armazenamento offline para apps web, e os sites não conseguem ler arquivos que você escolhe ou arrasta";
-"LV4_COST_3" = "Sem fontes web personalizadas. Alguns ícones podem aparecer como quadrados";
+"LV4_COST_3" = "A maioria das fontes web personalizadas não carrega. Alguns ícones podem aparecer como quadrados";
 "LV4_COST_4" = "Formatos de vídeo e imagem menos comuns não carregam";
 "LV4_COST_5" = "Alguns sites modernos podem parecer incompletos, e fórmulas aparecem como texto simples";
 "LV4_COST_6" = "Sem Siri com o dispositivo bloqueado, e sem Visualização Hoje nem Busca na Tela Bloqueada";

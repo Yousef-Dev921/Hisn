@@ -132,7 +132,7 @@
 "LV_COST_BELOW" = "Alle Einschränkungen von „%@“";
 "LV4_COST_1" = "Keine Anrufe im Browser";
 "LV4_COST_2" = "Kein Offline-Speicher für Web-Apps, und Websites können ausgewählte oder hineingezogene Dateien nicht lesen";
-"LV4_COST_3" = "Keine eigenen Webschriften. Manche Symbole erscheinen eventuell als Quadrate";
+"LV4_COST_3" = "Die meisten eigenen Webschriften werden nicht geladen. Manche Symbole erscheinen eventuell als Quadrate";
 "LV4_COST_4" = "Weniger verbreitete Video- und Bildformate werden nicht geladen";
 "LV4_COST_5" = "Manche modernen Websites erscheinen eventuell unvollständig, und mathematische Formeln werden als reiner Text angezeigt";
 "LV4_COST_6" = "Kein Siri bei gesperrtem Gerät sowie keine Ansicht „Heute“ und keine Suche auf dem Sperrbildschirm";
