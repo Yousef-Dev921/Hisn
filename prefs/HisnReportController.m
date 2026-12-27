@@ -274,7 +274,8 @@
         [levels addObject:[self status:s title:HisnLevelName(l)]];
     }
     if (e.status == HisnStatusRepaired) [notes addObject:HisnL(@"VD_REPAIRED")];
-    if (general) [notes addObject:HisnL(@"VD_GENERAL")];
+    // not under Blocked, Patched or Mitigated, which its "does not count as protection" would seem to deny
+    if (general && e.status > HisnStatusReduced) [notes addObject:HisnL(@"VD_GENERAL")];
     if (e.exploited) [notes addObject:HisnL(@"VD_EXPLOITED")];
     NSMutableArray *names = [NSMutableArray array];
     for (NSString *c in e.campaigns) [names addObject:HisnLatin(@{@"coruna": @"Coruna", @"darksword": @"DarkSword", @"triangulation": @"Operation Triangulation"}[c] ?: c)];
