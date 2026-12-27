@@ -269,6 +269,13 @@ def in_scope(v):
     return any(b.vkey(lo) <= b.vkey(v) <= b.vkey(hi) for lo, hi, _ in SUPPORTED)
 
 
+def by(d):
+    """Says whose evidence confirms a version: the models and levels of reports are not ones that the developer tried."""
+    if d.get("developer") != d["hisn"]:
+        return ""
+    return ", from the developer's test and %d report%s" % (d["works"], "" if d["works"] == 1 else "s") if d["works"] else ", tested by the developer"
+
+
 def render_devices(p, devices):
     """What compatibility reports (tests/compat/reports.py) have confirmed, and what is still wanted."""
     starts = [b.vkey(x.split("–")[0]) for x in BANDS]
@@ -280,7 +287,7 @@ def render_devices(p, devices):
         cells = []
         for cpu in ("arm64", "arm64e"):
             here = [d for d in devices if d["cpu"] == cpu and band(d) == i]
-            text = ["**%s confirmed** with Hisn %s (%s, %s %s%s)" % (d["ios"], d["hisn"], ", ".join(d["models"]), "level" if len(d["levels"]) == 1 else "levels", ", ".join(map(str, d["levels"])), ", tested by the developer" if d.get("developer") == d["hisn"] else "") if d["confirmed"]
+            text = ["**%s confirmed** with Hisn %s (%s, %s %s%s)" % (d["ios"], d["hisn"], ", ".join(d["models"]), "level" if len(d["levels"]) == 1 else "levels", ", ".join(map(str, d["levels"])), by(d)) if d["confirmed"]
                     else ("%s: %d of 2 reports with Hisn %s" if d["works"] < 2 else "%s: %d reports without a problem with Hisn %s") % (d["ios"], d["works"], d["hisn"]) for d in here]
             text += ["%s: known problems: %d" % (d["ios"], len(d["problems"])) for d in here if d["problems"]]
             text += ["%s has no switch for %s" % (d["ios"], ", ".join("`%s`" % x for x in d["lacks"])) for d in here if d.get("lacks")]
