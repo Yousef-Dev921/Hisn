@@ -20,7 +20,7 @@
 
 | 涵蓋的 CVE | 已阻擋或已修補 | 涵蓋且已遭實際利用 |
 |:---:|:---:|:---:|
-| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
+| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
 
 </div>
 
@@ -88,15 +88,15 @@ Hisn 需要具備 ElleKit 和 PreferenceLoader 的 rootless 越獄。
 | | 1 均衡 | 2 加強 | 3 強力 | 4 最高 |
 |---|---|---|---|---|
 | 可察覺的變化 | 一般網站沒有變化 | 網站上的 3D 和音訊工具停用，AirDrop 一律詢問，無法透過電腦回復備份 | 網頁 App 約慢 30% | 網站外觀較簡單 |
-| 已阻擋的 CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
-| 已修補的 CVE | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| 已緩解的 CVE | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
-| 已遭實際利用：已阻擋 + 已修補 + 已緩解 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
+| 已阻擋的 CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| 已修補的 CVE | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
+| 已緩解的 CVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
+| 已遭實際利用：已阻擋 + 已修補 + 已緩解 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | 測試的 24 項網頁功能中可用的項數 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0（未安裝 Hisn 時為 15.4）¹ | 15.4 | JIT 與等級 1 相同 | 10.5 | 8.8 |
 
-計數適用於 iOS 16.5。該版本缺少 Apple 對 <!--16.5:open-->1639<!----> 個已知 CVE 的修正，其中 <!--16.5:xopen-->37<!----> 個已遭實際利用。
+計數適用於 iOS 16.5。該版本缺少 Apple 對 <!--16.5:open-->1641<!----> 個已知 CVE 的修正，其中 <!--16.5:xopen-->37<!----> 個已遭實際利用。
 
 ¹ 不含使用 Web 元件的子測試，這些子測試無法在封閉模式下執行。
 
@@ -120,8 +120,6 @@ Hisn 需要具備 ElleKit 和 PreferenceLoader 的 rootless 越獄。
 | Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
 | General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
-CVE-2024-23214 在等級 1 為已修補，從等級 2 起為已阻擋。
-
 關閉某個元件也可能防範其中尚未公開的漏洞。[CVE 清單](../COVERAGE.md) 列出了 Hisn 涵蓋或能偵測的每個 CVE 在各等級的狀態及其依據，以及它在 iOS 16.5 上未涵蓋但已遭實際利用的 CVE。`hisnctl audit --all` 會列出你的 iOS 版本未修正的所有 CVE。
 
 <details><summary><b>Hisn 阻擋或修補的已遭實際利用的 CVE</b></summary>
@@ -131,9 +129,9 @@ CVE-2024-23214 在等級 1 為已修補，從等級 2 起為已阻擋。
 | 狀態 | CVE |
 |---|---|
 | 從等級 1 起阻擋 | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
-| 從等級 3 起阻擋 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
+| 從等級 3 起阻擋 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435<!----> |
 | 在等級 4 阻擋 | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
-| 在所有等級修補 | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
+| 在所有等級修補 | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373<!----> |
 
 </details>
 

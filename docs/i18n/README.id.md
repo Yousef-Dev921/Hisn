@@ -20,7 +20,7 @@ Jumlah CVE yang dicakup Hisn di seluruh versi iOS yang didukung dan semua tingka
 
 | CVE yang dicakup | Diblokir atau di-patch | Dicakup dan pernah dieksploitasi |
 |:---:|:---:|:---:|
-| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
+| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
 
 </div>
 
@@ -88,15 +88,15 @@ Hapus Hisn di Sileo atau Zebra, lalu lakukan reboot userspace. Menghapusnya juga
 | | 1 Seimbang | 2 Ditingkatkan | 3 Kuat | 4 Maksimum |
 |---|---|---|---|---|
 | Perubahan yang terasa | Tidak ada di situs biasa | Grafis 3D dan alat audio di situs web mati, AirDrop selalu bertanya, tanpa pemulihan dari komputer | App web sekitar 30% lebih lambat | Situs web tampak lebih sederhana |
-| CVE diblokir | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
-| CVE di-patch | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| CVE dimitigasi | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
-| Dieksploitasi dalam serangan nyata: diblokir + di-patch + dimitigasi | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
+| CVE diblokir | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| CVE di-patch | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
+| CVE dimitigasi | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
+| Dieksploitasi dalam serangan nyata: diblokir + di-patch + dimitigasi | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | Fitur web yang berfungsi, dari 24 yang diuji | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (15.4 tanpa Hisn)¹ | 15.4 | JIT sama dengan tingkat 1 | 10.5 | 8.8 |
 
-Jumlah ini untuk iOS 16.5, yang tidak memiliki perbaikan Apple untuk <!--16.5:open-->1639<!----> CVE yang diketahui, <!--16.5:xopen-->37<!----> di antaranya pernah dieksploitasi dalam serangan nyata.
+Jumlah ini untuk iOS 16.5, yang tidak memiliki perbaikan Apple untuk <!--16.5:open-->1641<!----> CVE yang diketahui, <!--16.5:xopen-->37<!----> di antaranya pernah dieksploitasi dalam serangan nyata.
 
 ¹ Tanpa subtes yang memakai komponen web, yang tidak berjalan dalam Mode Kuncitara.
 
@@ -120,8 +120,6 @@ Jumlah ini untuk iOS 16.5, yang tidak memiliki perbaikan Apple untuk <!--16.5:op
 | Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
 | General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
-CVE-2024-23214 di-patch di tingkat 1 dan diblokir mulai tingkat 2.
-
 Mematikan komponen juga dapat melindungi dari bug di dalamnya yang belum diketahui publik. [Daftar CVE](../COVERAGE.md) mencantumkan setiap CVE yang dicakup atau bisa dideteksi Hisn, beserta statusnya di setiap tingkat dan buktinya, serta CVE yang pernah dieksploitasi dalam serangan nyata tetapi tidak dicakupnya di iOS 16.5. `hisnctl audit --all` mencantumkan setiap CVE yang belum diperbaiki versi iOS Anda.
 
 <details><summary><b>CVE yang pernah dieksploitasi dalam serangan nyata yang diblokir atau di-patch Hisn</b></summary>
@@ -131,9 +129,9 @@ Di versi yang didukung. **Laporan Kerentanan** di Pengaturan menampilkan CVE yan
 | Status | CVE |
 |---|---|
 | Diblokir mulai tingkat 1 | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
-| Diblokir mulai tingkat 3 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
+| Diblokir mulai tingkat 3 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435<!----> |
 | Diblokir di tingkat 4 | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
-| Di-patch di setiap tingkat | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
+| Di-patch di setiap tingkat | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373<!----> |
 
 </details>
 

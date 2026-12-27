@@ -19,7 +19,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "An SVG font could still be used after it was removed from the page. Apple names only a crash. No setting changes this",
+  "why": "A removed SVG font could still be used; Apple says this may crash or disclose memory. No setting changes this",
   "conf": "high"
  },
  "CVE-2022-0108": {
@@ -406,10 +406,10 @@
   "s": {
    "1": "none",
    "2": "none",
-   "3": "blocked",
-   "4": "blocked"
+   "3": "general",
+   "4": "general"
   },
-  "why": "The fix is in the exception handling of WebAssembly, but it only removes a debug check, so the exact bug is not visible. WebAssembly is off from level 3",
+  "why": "The commit cited for this bug only removes a check of debug builds, so what was fixed is not known. WebAssembly is off from level 3; nothing shows that this is enough",
   "conf": "medium"
  },
  "CVE-2022-32891": {
@@ -620,7 +620,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "A page could learn too much about files while an image was dragged over it. No setting changes this",
+  "why": "A logic bug of dragging an image over the page could disclose data. No Hisn setting changes this",
   "conf": "high"
  },
  "CVE-2022-42856": {
@@ -1410,7 +1410,9 @@
    "4": "reduced"
   },
   "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Recompute length properly when resize happens during TypedArray#copyWithin]",
-  "conf": "high"
+  "conf": "high",
+  "absent": "16.3.1",
+  "absent_why": "copyWithin does not compute the length again before 16.4"
  },
  "CVE-2023-38611": {
   "bz": 258058,
@@ -1489,7 +1491,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Logic/policy/privacy fix in webrtc; no setting changes it [Remove duplicate DNS lookup implementation]",
+  "why": "The fix removes a duplicate DNS lookup used with WebRTC. No Hisn setting is counted [Remove duplicate DNS lookup implementation]",
   "conf": "high"
  },
  "CVE-2023-40397": {
@@ -1562,7 +1564,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "No setting changes this: the vulnerable code runs in the browser, not in the web process [heap-use-after-free in WebKit::AudioSessionRoutingArbitratorProxy::logger]",
+  "why": "The cited fix is in audio routing code that WebKit builds only for macOS. No Hisn setting is counted [heap-use-after-free in WebKit::AudioSessionRoutingArbitratorProxy::logger]",
   "conf": "high"
  },
  "CVE-2023-41074": {
@@ -1596,16 +1598,14 @@
   "tiers": [
    "other"
   ],
-  "m": [
-   "WEB_JIT_OFF"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
-   "3": "reduced",
-   "4": "reduced"
+   "3": "none",
+   "4": "none"
   },
-  "why": "Memory bug in other; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Use-after-free under WebCore::Scrollbar::supportsUpdateOnSecondaryThread]",
+  "why": "The cited fix changes macOS-only scrollbar code, although Apple lists this CVE for iOS. No Hisn setting is counted [Use-after-free under WebCore::Scrollbar::supportsUpdateOnSecondaryThread]",
   "conf": "high"
  },
  "CVE-2023-41983": {
@@ -1625,7 +1625,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Logic/policy/privacy fix in other; no setting changes it [WebContent may get killed due to invalid RemoteLayerTreeDrawingAreaProxy_CommitLayerTree IPC message]",
+  "why": "Apple calls this a memory handling bug that causes denial of service. No Hisn setting is counted [WebContent may get killed due to invalid RemoteLayerTreeDrawingAreaProxy_CommitLayerTree IPC message]",
   "conf": "high"
  },
  "CVE-2023-41993": {
@@ -1734,7 +1734,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Memory bug in other; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Crash in GraphicsLayerCA::computeVisibleAndCoverageRect() caused by data detector highlights]",
+  "why": "The cited fix changes macOS-only code, although Apple lists this CVE for iOS. The JIT off is only general hardening [Crash in GraphicsLayerCA::computeVisibleAndCoverageRect() caused by data detector highlights]",
   "conf": "high"
  },
  "CVE-2023-42875": {
@@ -1784,7 +1784,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Logic/policy/privacy fix in svg; no setting changes it [Deeply nested SVG patterns can take log time to invalidate the target element]",
+  "why": "Apple calls this a memory handling bug that causes denial of service. No Hisn setting is counted [Deeply nested SVG patterns can take log time to invalidate the target element]",
   "conf": "high"
  },
  "CVE-2023-42890": {
@@ -1899,7 +1899,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Logic/policy/privacy fix in css/layout; no setting changes it [Applying wavy underline text decoration on <del> text will hang if the font size is zero]",
+  "why": "Apple calls this a memory handling bug that causes denial of service. No Hisn setting is counted [Applying wavy underline text decoration on <del> text will hang if the font size is zero]",
   "conf": "high"
  },
  "CVE-2023-42970": {
@@ -1967,11 +1967,12 @@
   "s": {
    "1": "none",
    "2": "none",
-   "3": "blocked",
-   "4": "blocked"
+   "3": "reduced",
+   "4": "reduced"
   },
-  "why": "WebAssembly code was fixed; wasm still runs at levels 1 and 2 and is unavailable at 3+ [WasmSectionParser should use tryReserveInitialCapacity instead of tryReserveCapacity.]",
-  "conf": "high"
+  "why": "The commit for this bug changes how WebAssembly modules are read but shows no flaw. WebAssembly is off from level 3; take the protection as partial [WasmSectionParser should use tryReserveInitialCapacity instead of tryReserveCapacity.]",
+  "conf": "medium",
+  "specific": "The public commit for Apple's bug 260913 changes the parser of WebAssembly modules, which is off from level 3"
  },
  "CVE-2024-4558": {
   "bz": 274165,
@@ -1991,7 +1992,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebGL/ANGLE code; WebGL contexts cannot be created []",
+  "why": "The bug is in WebGL or in ANGLE, the library that runs it. WebGL is off from level 2",
   "conf": "high"
  },
  "CVE-2024-23206": {
@@ -2057,12 +2058,12 @@
    "WEB_WEBGL_OFF"
   ],
   "s": {
-   "1": "repaired",
+   "1": "blocked",
    "2": "blocked",
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "Web pages can no longer change the color space of WebGL, which led to the vulnerable code in the GPU process. WebGL is off from level 2 [GraphicsContextGLCocoa::setDrawingBufferColorSpace is missing makeContextCurrent()]",
+  "why": "Hisn drops the change of color space that web pages send to the vulnerable code in the GPU process; the bug itself is not corrected. WebGL is off from level 2 [GraphicsContextGLCocoa::setDrawingBufferColorSpace is missing makeContextCurren]",
   "conf": "high",
   "absent": "16.3.1",
   "absent_why": "no setDrawingBufferColorSpace"
@@ -2171,7 +2172,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Logic/policy/privacy fix in dom; no setting changes it [Cross-origin <embed> elements can request media permission, and prompts show main-frame URL]",
+  "why": "The fix limits permission requests of cross-origin <embed> elements. No Hisn setting is counted [Cross-origin <embed> elements can request media permission, and prompts show main-frame URL]",
   "conf": "high"
  },
  "CVE-2024-23280": {
@@ -2191,7 +2192,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Folder upload is off from level 2, but pages reach the same code through DataTransferItem.webkitGetAsEntry(), which stays on (tested on iOS 16.5)",
+  "why": "Folder upload is off from level 2, but pages reach this code through drag and drop too, so nothing is counted",
   "conf": "high"
  },
  "CVE-2024-23284": {
@@ -2391,7 +2392,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "Fingerprinting through AudioBuffer; WebAudio is off [AudioBuffer noise injection in Private Browsing can be negated using a looping audio buffer source]",
+  "why": "A page could undo the audio noise of Private Browsing against fingerprinting. Web Audio is off from level 2 [AudioBuffer noise injection in Private Browsing can be negated using a looping audio buffer source]",
   "conf": "high",
   "absent": "16.7.2",
   "absent_why": "no noise injection"
@@ -2487,7 +2488,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebAudio code; AudioContext is unavailable [Always copy all audio channels to the AudioBus to guarantee data lifetime.]",
+  "why": "The bug is in Web Audio, which is off from level 2 [Always copy all audio channels to the AudioBus to guarantee data lifetime.]",
   "conf": "high"
  },
  "CVE-2024-40779": {
@@ -2508,7 +2509,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebAudio code; AudioContext is unavailable [HeapBufferOverflow in computeSampleUsingLinearInterpolation]",
+  "why": "The bug is in Web Audio, which is off from level 2 [HeapBufferOverflow in computeSampleUsingLinearInterpolation]",
   "conf": "high"
  },
  "CVE-2024-40780": {
@@ -2529,7 +2530,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebAudio code; AudioContext is unavailable [Add check in AudioBufferSourceNode::renderFromBuffer() when detune is set to large negative value]",
+  "why": "The bug is in Web Audio, which is off from level 2 [Add check in AudioBufferSourceNode::renderFromBuffer() when detune is set to large negative value]",
   "conf": "high"
  },
  "CVE-2024-40782": {
@@ -3006,7 +3007,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Logic/policy/privacy fix in media; no setting changes it [Add support for CancellableTasks to PlatformMediaSessionManager]",
+  "why": "Apple calls this a memory handling bug that causes denial of service. No Hisn setting is counted [Add support for CancellableTasks to PlatformMediaSessionManager]",
   "conf": "high"
  },
  "CVE-2024-54658": {
@@ -3062,7 +3063,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "Public CVE record names ANGLE Metal out-of-bounds access; WebKit commit not found",
+  "why": "The CVE record names ANGLE Metal. WebGL off closes only direct use by a page; the reported escape from a taken-over web process is not stopped below level 4",
   "specific": "The public CVE record names ANGLE Metal, the engine behind WebGL. From level 2 a page cannot use WebGL directly",
   "conf": "medium",
   "absent": "17.3.1",
@@ -3133,9 +3134,7 @@
    "4": "blocked"
   },
   "why": "WebAssembly code was fixed; wasm still runs at levels 1 and 2 and is unavailable at 3+ [[WASM GC] Reference instructions should consume arguments even when operand is constant null]",
-  "conf": "high",
-  "absent": "18.1",
-  "absent_why": "WebAssembly GC option false"
+  "conf": "high"
  },
  "CVE-2025-24162": {
   "bz": 284159,
@@ -3195,16 +3194,17 @@
    "webgl/angle"
   ],
   "m": [
-   "WEB_WEBGL_OFF"
+   "WEB_LDM_NATIVE"
   ],
   "s": {
    "1": "none",
-   "2": "reduced",
-   "3": "reduced",
+   "2": "none",
+   "3": "none",
    "4": "reduced"
   },
-  "why": "WebGL primitive-restart state reachable from WebContent; not reachable without a WebGL context (a compromised WebContent could still send the IPC)",
-  "conf": "high"
+  "why": "Pages cannot reach the state, a taken-over web process can. WebGL off in pages does not stop that; Lockdown Mode (level 4, iOS 16+) makes the GPU process refuse WebGL",
+  "conf": "medium",
+  "specific": "The GPU process refuses a WebGL context under Lockdown Mode (WebKit source of iOS 16.5), and the fixed code is reached through one"
  },
  "CVE-2025-24208": {
   "bz": 286381,
@@ -3269,7 +3269,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebAudio code; AudioContext is unavailable [Enable Denormal Disabling on ARM platforms]",
+  "why": "The bug is in Web Audio, which is off from level 2 [Enable Denormal Disabling on ARM platforms]",
   "conf": "medium"
  },
  "CVE-2025-24216": {
@@ -3495,7 +3495,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebGL/ANGLE code; WebGL contexts cannot be created [WebGL: Generating mipmaps for 3D textures with depth greater than width, height causes crash]",
+  "why": "The bug is in WebGL or in ANGLE, the library that runs it. WebGL is off from level 2 [WebGL: Generating mipmaps for 3D textures with depth greater than width, height causes crash]",
   "conf": "high"
  },
  "CVE-2025-31223": {
@@ -3517,7 +3517,9 @@
    "4": "reduced"
   },
   "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Check overflow of escaped string length in FastStringifier]",
-  "conf": "high"
+  "conf": "high",
+  "absent": "15.8.8",
+  "absent_why": "no FastStringifier on iOS 15"
  },
  "CVE-2025-31238": {
   "bz": 289653,
@@ -3529,16 +3531,14 @@
   "tiers": [
    "dom"
   ],
-  "m": [
-   "WEB_JIT_OFF"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
-   "3": "reduced",
-   "4": "reduced"
+   "3": "none",
+   "4": "none"
   },
-  "why": "Memory bug in dom; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Apple Safari Scrollbar Animation Use-After-Free Remote Code Execution Vulnerability]",
+  "why": "The only public fix found changes macOS-only scrollbar code, although Apple lists this CVE for iOS. No Hisn setting is counted [Apple Safari Scrollbar Animation Use-After-Free Remote Code Execution Vulnerability]",
   "conf": "high"
  },
  "CVE-2025-31257": {
@@ -3606,8 +3606,8 @@
   },
   "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC]ASSERTION FAILED: !needsSlowPutIndexing() at ensureArrayStorageSlow]",
   "conf": "high",
-  "absent": "18.4",
-  "absent_why": "no tryCreateContiguousArrayWithPattern"
+  "absent": "18.3.2",
+  "absent_why": "no tryCreateContiguousArrayWithPattern up to 18.3.2; 18.4 has it without the check"
  },
  "CVE-2025-31278": {
   "bz": 291742,
@@ -3752,7 +3752,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebAudio code; AudioContext is unavailable [CRASH: HRTFDatabaseLoader::createAndLoadAsynchronouslyIfNecessary() crashes in HRTFDatabaseLoader::ref()]",
+  "why": "The bug is in Web Audio, which is off from level 2 [CRASH: HRTFDatabaseLoader::createAndLoadAsynchronouslyIfNecessary() crashes in HRTFDatabaseLoader::ref()]",
   "conf": "high"
  },
  "CVE-2025-43227": {
@@ -4016,7 +4016,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebGL/ANGLE code; WebGL contexts cannot be created [Update ANGLE to 2025-05-30 (b1359277066648c3577ea8b57cc5e0bccee7b6cc)]",
+  "why": "The bug is in WebGL or in ANGLE, the library that runs it. WebGL is off from level 2 [Update ANGLE to 2025-05-30 (b1359277066648c3577ea8b57cc5e0bccee7b6cc)]",
   "conf": "high"
  },
  "CVE-2025-43421": {
@@ -4063,8 +4063,8 @@
   },
   "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] Fix DFG node cloning to properly copy mutable data structures]",
   "conf": "high",
-  "absent": "18.4",
-  "absent_why": "no DFG loop unrolling"
+  "absent": "18.3.2",
+  "absent_why": "no DFG loop unrolling up to 18.3.2; the WebKit of 18.4 has no public tag to show it is absent"
  },
  "CVE-2025-43427": {
   "bz": 298628,
@@ -4089,7 +4089,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Have m_isList flag separately in UnlinkedSimpleJumpTable]",
+  "why": "Apple calls this a state management issue and names only a crash. Nothing is counted [[JSC] Have m_isList flag separately in UnlinkedSimpleJumpTable]",
   "conf": "high"
  },
  "CVE-2025-43429": {
@@ -4664,7 +4664,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Don't set attributes on private fields when sealing/freezing]",
+  "why": "Apple calls this a state management issue and names only a crash. Nothing is counted [[JSC] Don't set attributes on private fields when sealing/freezing]",
   "conf": "high"
  },
  "CVE-2026-20635": {
@@ -4761,16 +4761,14 @@
   "tiers": [
    "webaudio"
   ],
-  "m": [
-   "WEB_WEBAUDIO_OFF"
-  ],
+  "m": [],
   "s": {
    "1": "none",
-   "2": "blocked",
-   "3": "blocked",
-   "4": "blocked"
+   "2": "none",
+   "3": "none",
+   "4": "none"
   },
-  "why": "WebAudio code; AudioContext is unavailable [Integer underflow in AudioResamplerKernel::getSourceSpan()]",
+  "why": "The fixed audio resampler has no caller in the WebKit sources read, so nothing shows that Web Audio leads to it. Nothing is counted [Integer underflow in AudioResamplerKernel::getSourceSpan()]",
   "conf": "high"
  },
  "CVE-2026-20664": {
@@ -5103,7 +5101,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "Bug lives in DFG/FTL allocation sinking/OSR even though the changed file is shared [[JSC] Fix incorrect handling of unwritten slots in operationPopulateObjectInOSR for PhantomNewArrayWithButterf]",
+  "why": "The bug is in rebuilding arrays when optimized code exits (DFG and FTL). Both are off at every level [[JSC] Fix incorrect handling of unwritten slots in operationPopulateObjectInOSR for PhantomNewArrayWithButterf]",
   "conf": "medium",
   "absent": "18.5",
   "absent_why": "no NewArrayWithButterfly/NewArrayWithConstantSize sinking in dfg/"
@@ -5146,7 +5144,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebGL/ANGLE code; WebGL contexts cannot be created [ANGLE: cherry-pick upstream \"Metal: Fix pitch computation for compressed textures in PBOs.\"]",
+  "why": "The bug is in WebGL or in ANGLE, the library that runs it. WebGL is off from level 2 [ANGLE: cherry-pick upstream \"Metal: Fix pitch computation for compressed textures in PBOs.\"]",
   "conf": "high"
  },
  "CVE-2026-28917": {
@@ -5167,7 +5165,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebGL/ANGLE code; WebGL contexts cannot be created [ANGLE: REGRESSION(305413.478@safari-7624-branch) Drawing large amount of indices causes validation failure aga]",
+  "why": "The bug is in WebGL or in ANGLE, the library that runs it. WebGL is off from level 2 [ANGLE: REGRESSION(305413.478@safari-7624-branch) Drawing large amount of indices causes validation failure aga]",
   "conf": "high"
  },
  "CVE-2026-28942": {
@@ -5285,7 +5283,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Two different fixes cite this bug id (style/inspector and DtlsTransport), so the component is ambiguous [Style resolver crash with Inspector attach]",
+  "why": "The cited fix is in the style code of Web Inspector. A second fix with this bug number was not confirmed, so the component is uncertain [Style resolver crash with Inspector attach]",
   "conf": "low"
  },
  "CVE-2026-28958": {
@@ -5417,7 +5415,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebAudio code; AudioContext is unavailable [[WebCore] Store WaveShaperProcessor curve as Vector<float> to avoid cross-thread RefCounted race]",
+  "why": "The bug is in Web Audio, which is off from level 2 [[WebCore] Store WaveShaperProcessor curve as Vector<float> to avoid cross-thread RefCounted race]",
   "conf": "high"
  },
  "CVE-2026-43658": {
@@ -5441,8 +5439,8 @@
   },
   "why": "WebAssembly code was fixed; wasm still runs at levels 1 and 2 and is unavailable at 3+ [[JSC] BBQCallee should be kept alive between callsite collection and repatch]",
   "conf": "high",
-  "absent": "18.4",
-  "absent_why": "BBQCallee is held strongly and never retired"
+  "absent": "18.3.2",
+  "absent_why": "BBQCallee is held strongly up to 18.3; the 18.4 source retires it"
  },
  "CVE-2026-43660": {
   "bz": 308906,
@@ -5619,7 +5617,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Memory bug in webkit-ipc/gpu-process; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Extension WebContent process UAF via WebExtension port listener iterator invalidation.]",
+  "why": "Reached by a malicious Safari web extension, not by a web page. Apple names only a crash. No Hisn setting is counted [Extension WebContent process UAF via WebExtension port listener iterator invalidation.]",
   "conf": "high",
   "absent": "17.6.1",
   "absent_why": "no WebExtensionAPIDevToolsExtensionPanelCocoa.mm"
@@ -5709,7 +5707,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebGL/ANGLE code; WebGL contexts cannot be created [ANGLE: Metal: Dangling mOcclusionQuery pointer if visibility buffer allocation fails]",
+  "why": "The bug is in WebGL or in ANGLE, the library that runs it. WebGL is off from level 2 [ANGLE: Metal: Dangling mOcclusionQuery pointer if visibility buffer allocation fails]",
   "conf": "high"
  },
  "CVE-2026-43712": {
@@ -5735,8 +5733,8 @@
   },
   "why": "WebAssembly code was fixed; wasm still runs at levels 1 and 2 and is unavailable at 3+ [[JSC] Wasm Table and Global Missing Transitive TypeDefinition Retention]",
   "conf": "high",
-  "absent": "18.1",
-  "absent_why": "WebAssembly GC option false"
+  "absent": "17.6.1",
+  "absent_why": "no type can refer to another type before typed function references (on in 18.x)"
  },
  "CVE-2026-43713": {
   "bz": 314806,
@@ -5939,7 +5937,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebAudio code; AudioContext is unavailable [[WebCore] Unconditionally pin AudioBuffer data in AudioBufferSourceNode::setBufferForBindings]",
+  "why": "The bug is in Web Audio, which is off from level 2 [[WebCore] Unconditionally pin AudioBuffer data in AudioBufferSourceNode::setBufferForBindings]",
   "conf": "high"
  },
  "CVE-2026-43727": {
@@ -6032,28 +6030,20 @@
  },
  "CVE-2026-43735": {
   "bz": 313357,
-  "commit": "7e660535f175",
-  "files": [
-   "Source/WebCore/Modules/WebGPU/GPUDevice.cpp"
-  ],
+  "commit": null,
+  "files": [],
   "tiers": [
-   "policy",
-   "webkit-ipc/gpu-process"
+   "other"
   ],
-  "m": [
-   "WEB_WEBGL_OFF",
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
-   "2": "blocked",
-   "3": "blocked",
-   "4": "blocked"
+   "2": "none",
+   "3": "none",
+   "4": "none"
   },
-  "why": "WebGPU only; from level 2 on it is turned off together with WebGL",
-  "conf": "medium",
-  "absent": "16.7.2",
-  "absent_why": "no WebGPUEnabled preference; later off by default up to 18.5, but Apple listed a fix"
+  "why": "Apple says only that a website may read data of other origins. The commit recorded before does not exist, and no feature or fix is known, so nothing is counted",
+  "conf": "low"
  },
  "CVE-2026-43740": {
   "bz": 308046,
@@ -6099,7 +6089,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebGL/ANGLE code; WebGL contexts cannot be created [[WebGL] Missing objectGraphLock on WebGL context restore races with GC]",
+  "why": "The bug is in WebGL or in ANGLE, the library that runs it. WebGL is off from level 2 [[WebGL] Missing objectGraphLock on WebGL context restore races with GC]",
   "conf": "high"
  },
  "CVE-2026-43745": {
@@ -6303,7 +6293,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "Only isPointInStroke of the 2D canvas reaches the bug, and it needs a second thread, which requires OffscreenCanvas in workers (off from level 2) [PathCG::strokeContains() is not thread safe]",
+  "why": "Only isPointInStroke() on canvases in worker threads reaches the bug; OffscreenCanvas in workers is off from level 2 [PathCG::strokeContains() is not thread safe]",
   "conf": "high"
  },
  "CVE-2026-64719": {
@@ -6762,7 +6752,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Memory bug in baseline; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] Do not attempt to link a CallLinkInfo after handleHostCall]",
+  "why": "Apple calls this a state management issue and names only a crash. Nothing is counted [[JSC] Do not attempt to link a CallLinkInfo after handleHostCall]",
   "conf": "high"
  },
  "CVE-2026-65338": {
@@ -6873,7 +6863,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Logic/policy/privacy fix in webrtc; no setting changes it [[cocoa] WebTransport is not marking connections]",
+  "why": "The fix is in the network code of WebTransport, not WebRTC. No Hisn setting is counted [[cocoa] WebTransport is not marking connections]",
   "conf": "high",
   "absent": "18.7.1",
   "absent_why": "WebTransportEnabled is false by default in 18.0, 18.4 and 18.5"
@@ -6924,7 +6914,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Memory bug in jsc-runtime; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [[JSC] TypedArray `[[Set]]` should check receiver before writing to typed array]",
+  "why": "Apple calls this a logic issue that ends the process. Nothing is counted [[JSC] TypedArray `[[Set]]` should check receiver before writing to typed array]",
   "conf": "high"
  },
  "CVE-2026-86898": {
@@ -7135,8 +7125,8 @@
   },
   "why": "WebAssembly code was fixed; wasm still runs at levels 1 and 2 and is unavailable at 3+ [[JSC] Reuse retired BBQCallee in epilogue OSR]",
   "conf": "high",
-  "absent": "18.4",
-  "absent_why": "BBQCallee is held strongly and never retired"
+  "absent": "18.3.2",
+  "absent_why": "BBQCallee is held strongly and never retired up to 18.3; 18.4 retires it"
  },
  "CVE-2026-112626": {
   "bz": 328141,
@@ -7349,8 +7339,8 @@
   },
   "why": "Only DFG/FTL code was fixed, and both tiers are off [[JSC] Reallocate cloned tuple nodes' slots in DFG]",
   "conf": "high",
-  "absent": "18.4",
-  "absent_why": "no DFG loop unrolling"
+  "absent": "18.3.2",
+  "absent_why": "no DFG loop unrolling up to 18.3.2; the WebKit of 18.4 has no public tag to show it is absent"
  },
  "CVE-2026-112666": {
   "bz": 321669,
@@ -7392,7 +7382,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Memory bug in media; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [TOCTOU Race Condition in RemoteImageDecoderAVFProxy]",
+  "why": "A race condition; Apple names only a crash, so nothing is counted [TOCTOU Race Condition in RemoteImageDecoderAVFProxy]",
   "conf": "high"
  },
  "CVE-2026-112673": {
@@ -7486,7 +7476,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Memory bug in css/layout; the vulnerable code stays reachable, level 3+ only removes the RWX JIT region [Make Style::Calculation::ValueMap thread-safe]",
+  "why": "A race condition; Apple names only a crash, so nothing is counted [Make Style::Calculation::ValueMap thread-safe]",
   "conf": "high"
  },
  "CVE-2026-112693": {
@@ -7645,7 +7635,7 @@
    "3": "none",
    "4": "blocked"
   },
-  "why": "Audio capture and speech input; both are off at level 4",
+  "why": "Audio capture and speech input: on iOS 16 or later, level 4 (Lockdown Mode) turns them off",
   "conf": "high"
  },
  "CVE-2026-113903": {
@@ -7672,7 +7662,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "WebAssembly code was fixed; wasm still runs at levels 1 and 2 and is unavailable at 3+ [JSC] Wasm tail call to a same-instance JS import should use a restore frame]",
+  "why": "A WebAssembly tail call bug. WebAssembly runs at levels 1 and 2 and does not exist from level 3 [JSC] Wasm tail call to a same-instance JS import should use a restore frame]",
   "conf": "high",
   "absent": "18.1",
   "absent_why": "WebAssembly tail call option false"

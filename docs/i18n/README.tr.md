@@ -20,7 +20,7 @@ Desteklenen tüm iOS sürümleri ve koruma düzeylerinin toplamında Hisn'in kap
 
 | Kapsanan CVE'ler | Engellenen veya yamalanan | Kapsanan ve gerçek saldırılarda kullanılan |
 |:---:|:---:|:---:|
-| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
+| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
 
 </div>
 
@@ -88,15 +88,15 @@ Hisn'i Sileo veya Zebra ile kaldırın, sonra userspace'i yeniden başlatın. Ka
 | | 1 Dengeli | 2 Güçlendirilmiş | 3 Yüksek | 4 En Yüksek |
 |---|---|---|---|---|
 | Fark edilir değişiklik | Normal sitelerde yok | Sitelerde 3D ve ses araçları kapalı, AirDrop her zaman sorar, bilgisayardan geri yükleme yok | Web uygulamaları yaklaşık %30 daha yavaş | Web siteleri daha sade görünür |
-| Engellenen CVE'ler | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
-| Yamalanan CVE'ler | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| İstismarı zorlaştırılan CVE'ler | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
-| Gerçek saldırılarda kullanılan: engellenen + yamalanan + zorlaştırılan | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
+| Engellenen CVE'ler | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| Yamalanan CVE'ler | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
+| İstismarı zorlaştırılan CVE'ler | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
+| Gerçek saldırılarda kullanılan: engellenen + yamalanan + zorlaştırılan | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | Test edilen 24 web özelliğinden çalışanlar | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (Hisn olmadan 15.4)¹ | 15.4 | 1. düzeyle aynı JIT | 10.5 | 8.8 |
 
-Sayılar iOS 16.5 içindir. Bu sürümde bilinen <!--16.5:open-->1639<!----> CVE için Apple'ın düzeltmesi yoktur; bunların <!--16.5:xopen-->37<!----> tanesi gerçek saldırılarda kullanıldı.
+Sayılar iOS 16.5 içindir. Bu sürümde bilinen <!--16.5:open-->1641<!----> CVE için Apple'ın düzeltmesi yoktur; bunların <!--16.5:xopen-->37<!----> tanesi gerçek saldırılarda kullanıldı.
 
 ¹ Kilit Modu'nda çalışmayan web bileşenlerini kullanan alt testler hariç.
 
@@ -120,8 +120,6 @@ Sayılar iOS 16.5 içindir. Bu sürümde bilinen <!--16.5:open-->1639<!----> CVE
 | Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
 | General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
-CVE-2024-23214, 1. düzeyde yamalanır, 2. düzeyden itibaren engellenir.
-
 Bileşenleri kapatmak, bunlardaki henüz herkese açıklanmamış hatalara karşı da koruyabilir. [CVE listesi](../COVERAGE.md), Hisn'in kapsadığı veya tespit edebildiği her CVE'yi her düzeydeki durumu ve dayanağıyla birlikte, ayrıca gerçek saldırılarda kullanılıp iOS 16.5'te kapsamadığı CVE'leri listeler. `hisnctl audit --all`, iOS sürümünüzde düzeltilmemiş tüm CVE'leri listeler.
 
 <details><summary><b>Gerçek saldırılarda kullanılan ve Hisn'in engellediği veya yamaladığı CVE'ler</b></summary>
@@ -131,9 +129,9 @@ Desteklenen sürümlerde. Sizin sürümünüzü etkileyenleri Ayarlar'daki **Gü
 | Durum | CVE |
 |---|---|
 | 1. düzeyden itibaren engellendi | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
-| 3. düzeyden itibaren engellendi | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
+| 3. düzeyden itibaren engellendi | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435<!----> |
 | 4. düzeyde engellendi | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
-| Her düzeyde yamalandı | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
+| Her düzeyde yamalandı | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373<!----> |
 
 </details>
 

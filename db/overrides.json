@@ -9,66 +9,58 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "BLASTPASS used Wallet pass attachments that iMessage processed by itself. Hisn stops the preview service from sending passes to BlastDoor (tested on iOS 16.5). A pass you open yourself is not covered",
+  "why": "BLASTPASS used Wallet passes that iMessage processed by itself. Hisn stops the preview service from sending passes to BlastDoor. Opening or showing the chat may still process a received pass",
   "specific": "Citizen Lab and Project Zero describe passes that iMessage processed by itself; that preview is blocked",
   "aka": "BLASTPASS",
   "conf": "high"
  },
  "CVE-2023-41064": {
-  "why": "The WebP tables are checked before iOS decodes the image, in web pages, Messages, WhatsApp, Telegram, Signal, Mail and the iMessage attachment service. Other apps are not covered",
+  "why": "WebP tables are checked before iOS decodes an image, in web pages and the covered messaging apps. Apple does not name WebP for this CVE; it is widely taken to be CVE-2023-4863",
   "aka": "BLASTPASS",
   "conf": "high"
  },
  "CVE-2024-44240": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2024-44302": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2024-54486": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2025-24182": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2025-24200": {
@@ -76,25 +68,24 @@
    "LOCK_USB"
   ],
   "s": {
-   "1": "repaired",
-   "2": "repaired",
-   "3": "repaired",
-   "4": "repaired"
+   "1": "reduced",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
   },
-  "why": "HisnFix adds the check from Apple's fix to profiled: USB Restricted Mode cannot be changed while the device is locked. The check is missing in iOS 16.5",
-  "conf": "high"
+  "why": "HisnFix adds to profiled the locked-device check that Quarkslab found in Apple's fix. A second change of that fix, in Accessibility, is not mirrored. Not tested on a locked device",
+  "conf": "high",
+  "specific": "Quarkslab's analysis of iOS 18.3.1 shows this locked-device check in profiled; Apple's fix also changes Accessibility, which the patch does not"
  },
  "CVE-2025-24244": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Apple names a font, the reporter (ZDI-25-188) a WAV file. Level 4 limits web fonts only, and from iOS 16.4 not those inside SVG images. Not counted",
   "conf": "medium"
  },
  "CVE-2025-31200": {
@@ -105,7 +96,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "The bug is in the APAC audio decoder, which iOS 16.5 does not have (decoder list read on the device)",
+  "why": "Outside research places this bug in the APAC audio decoder. An iPhone 14 on iOS 16.5 lists no APAC decoder; earlier versions are taken to lack it too. Apple names no codec",
   "conf": "high",
   "absent": "16.5"
  },
@@ -114,29 +105,28 @@
    "MSG_RESEND"
   ],
   "s": {
-   "1": "repaired",
-   "2": "repaired",
-   "3": "repaired",
-   "4": "repaired"
+   "1": "reduced",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
   },
-  "why": "HisnFix adds the check from Apple's fix to imagent: only messages sent from this account are resent. The check is missing in iOS 16.5",
-  "conf": "high"
+  "why": "HisnFix makes imagent resend only messages sent from this device, a check known from an independent analysis of Apple's fix. Not confirmed by Apple or tested against the attack",
+  "conf": "high",
+  "specific": "One researcher's comparison of iOS 18.3.1 (jaybird1291) found this check in imagent; Apple does not describe it"
  },
  "CVE-2025-43300": {
-  "why": "The DNG values that must match are compared before iOS decodes the image, in web pages, Messages, WhatsApp, Telegram, Signal, Mail and the iMessage attachment service. Other apps are not covered",
+  "why": "Two DNG values that must match are compared before iOS decodes an image, in web pages and the covered messaging apps. Apple names no format; DNG comes from outside analysis",
   "conf": "high"
  },
  "CVE-2025-43400": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2025-7425": {
@@ -144,28 +134,30 @@
    "WEB_XSLT_OFF"
   ],
   "s": {
-   "1": "blocked",
-   "2": "blocked",
-   "3": "blocked",
-   "4": "blocked"
+   "1": "reduced",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
   },
-  "why": "The public CVE record names libxslt (key() and result tree fragments). Web pages compile stylesheets through three functions, which Hisn blocks. Other apps that use libxslt are not covered",
+  "why": "The CVE record names libxslt, which web pages can no longer use. Apple names processing a file: other apps that use libxslt are not covered",
   "conf": "medium",
-  "surface": "web"
+  "surface": "web",
+  "specific": "The public CVE record names libxslt, and web pages cannot compile a stylesheet at any level"
  },
  "CVE-2026-111497": {
   "m": [
    "NET_BROTLI"
   ],
   "s": {
-   "1": "repaired",
-   "2": "repaired",
-   "3": "repaired",
-   "4": "repaired"
+   "1": "reduced",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
   },
-  "why": "HisnFix decompresses Brotli data of web connections and web fonts with the fixed decoder 1.2.1. Processes without tweaks and apps with their own decoder stay vulnerable. iOS 16.5 has the vulnerable version 1.0.9",
+  "why": "HisnFix decodes Brotli with the fixed 1.2.1: streams in apps and web pages, one-call decoding only in web pages. Other one-call decoding, processes without tweaks and own decoders stay vulnerable",
   "surface": "web",
-  "conf": "high"
+  "conf": "high",
+  "specific": "HisnFix replaces the streaming decoder in apps and web pages and the one-call decoder in web pages only (checked on iOS 16.5)"
  },
  "CVE-2026-112610": {
   "m": [
@@ -177,7 +169,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Web pages can no longer open PDF files as images. A PDF that the user opens is not covered",
+  "why": "On iOS 16 or later, web pages can no longer show a PDF file as an image. A PDF shown as a document, even one that a page opens by itself, is not covered",
   "specific": "Apple names a crafted PDF file; web pages can no longer load a PDF as an image (iOS 16 and later)",
   "conf": "high"
  },
@@ -191,60 +183,52 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Web pages can no longer open PDF files as images. A PDF that the user opens is not covered",
+  "why": "On iOS 16 or later, web pages can no longer show a PDF file as an image. A PDF shown as a document, even one that a page opens by itself, is not covered",
   "specific": "Apple names a crafted PDF file; web pages can no longer load a PDF as an image (iOS 16 and later)",
   "conf": "high"
  },
  "CVE-2026-112642": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2026-112656": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2026-112683": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2026-113950": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2026-114015": {
@@ -257,21 +241,19 @@
    "3": "repaired",
    "4": "repaired"
   },
-  "why": "HisnFix adds the check from Apple's fix to every process that loads tweaks, including AirDrop. Processes without tweaks stay vulnerable. Reproduced and patched on iOS 16.5 (tests/device/tls.m)",
+  "why": "HisnFix rejects an unreadable first certificate (cause found by outside researchers) in every process that loads tweaks, also AirDrop's. Reproduced and patched on iOS 16.5; no AirDrop transfer tested",
   "conf": "high",
   "aka": "AirDrop"
  },
  "CVE-2026-114026": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2026-125350": {
@@ -288,42 +270,36 @@
   "conf": "high"
  },
  "CVE-2026-84524": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2026-84596": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2026-84597": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2026-86950": {
@@ -331,25 +307,24 @@
    "TEXT_GLYPHS"
   ],
   "s": {
-   "1": "repaired",
-   "2": "repaired",
-   "3": "repaired",
-   "4": "repaired"
+   "1": "reduced",
+   "2": "reduced",
+   "3": "reduced",
+   "4": "reduced"
   },
-  "why": "HisnFix does not draw glyphs with extremely distant points. Processes without tweaks stay vulnerable. The vulnerable code was found in iOS 16.5",
-  "conf": "high"
+  "why": "HisnFix skips glyphs with extremely distant points. Web page text is likely drawn in the GPU process, which Hisn does not reach, and very large glyphs take another path (untested)",
+  "conf": "high",
+  "specific": "The patch checks glyph outlines in apps and web processes (checked on iOS 16.5); not the GPU process, and not the path of very large glyphs"
  },
  "CVE-2026-86970": {
-  "m": [
-   "WEB_LDM_NATIVE"
-  ],
+  "m": [],
   "s": {
    "1": "none",
    "2": "none",
    "3": "none",
-   "4": "reduced"
+   "4": "none"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
   "conf": "high"
  },
  "CVE-2026-145459": {
@@ -362,7 +337,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "Received files are copied into the backup without being opened as databases, and triggers and views in other databases do not run. Apple's fix also limits which files are opened",
+  "why": "Files in the usual folders of received files are copied without being opened as databases. Received files kept elsewhere, such as in app data, are still opened. Apple's fix is not fully mirrored",
   "specific": "Apple's fix limits the folders whose databases the backup opens; the patch does that for the folders of received files",
   "conf": "high"
  },
@@ -446,7 +421,7 @@
    "3": "none",
    "4": "reduced"
   },
-  "why": "On iOS 16 or later, level 4 turns on Lockdown Mode for web pages, which refuses most web fonts (iOS 18+ may use a safer parser instead). Fonts inside documents are not covered",
+  "why": "Only iOS 16.0 to 16.3 lack Apple's fix and have Lockdown Mode, which limits web fonts there; fonts inside SVG images may not be covered. Fonts in documents are not covered. Not tested",
   "conf": "high"
  },
  "CVE-2022-22620": {
@@ -459,51 +434,216 @@
    "3": "repaired",
    "4": "repaired"
   },
-  "why": "Hisn retains the history state for the duration of the call, like Apple's fix. Not tested on a device, because iOS 16.5 no longer has the vulnerable function",
+  "why": "Hisn keeps the page's history state object alive while WebKit uses it. Not tested on a device, because iOS 16.5 no longer has the vulnerable function",
   "conf": "high"
  },
  "CVE-2026-28940": {
   "s": {
    "1": "none",
-   "2": "reduced",
-   "3": "reduced",
-   "4": "reduced"
+   "2": "general",
+   "3": "general",
+   "4": "general"
   },
-  "why": "The reporter's advisory places this bug in the USD library. From level 2 iOS shows no preview of 3D files; apps that read them are not covered",
-  "specific": "ZDI-26-314 (the reporter) places the flaw in the USD library, which the blocked Quick Look previews use for USD files. ZDI describes macOS; the path was not tested on iOS",
+  "why": "The reporter places this bug in the USD library on macOS. From level 2 USDZ previews are blocked, but nothing shows that a preview on iOS reaches this code",
   "conf": "medium"
  },
  "CVE-2026-28941": {
   "s": {
    "1": "none",
-   "2": "reduced",
-   "3": "reduced",
-   "4": "reduced"
+   "2": "general",
+   "3": "general",
+   "4": "general"
   },
-  "why": "The reporter's advisory places this bug in the USD library. From level 2 iOS shows no preview of 3D files; apps that read them are not covered",
-  "specific": "ZDI-26-315 (the reporter) places the flaw in the USD library, which the blocked Quick Look previews use for USD files. ZDI describes macOS; the path was not tested on iOS",
+  "why": "The reporter places this bug in the USD library on macOS. From level 2 USDZ previews are blocked, but nothing shows that a preview on iOS reaches this code",
   "conf": "medium"
  },
  "CVE-2026-43729": {
   "s": {
    "1": "none",
-   "2": "reduced",
-   "3": "reduced",
-   "4": "reduced"
+   "2": "general",
+   "3": "general",
+   "4": "general"
   },
-  "why": "The reporter's advisory places this bug in the USD library. From level 2 iOS shows no preview of 3D files; apps that read them are not covered",
-  "specific": "ZDI-26-494 (the reporter) places the flaw in the USD library, which the blocked Quick Look previews use for USD files. ZDI describes macOS; the path was not tested on iOS",
+  "why": "The reporter places this bug in the USD library on macOS. From level 2 USDZ previews are blocked, but nothing shows that a preview on iOS reaches this code",
   "conf": "medium"
  },
  "CVE-2026-43733": {
   "s": {
    "1": "none",
-   "2": "reduced",
-   "3": "reduced",
-   "4": "reduced"
+   "2": "general",
+   "3": "general",
+   "4": "general"
   },
-  "why": "The reporter's advisory places this bug in the USD library. From level 2 iOS shows no preview of 3D files; apps that read them are not covered",
-  "specific": "ZDI-26-493 (the reporter) places the flaw in the USD library, which the blocked Quick Look previews use for USD files. ZDI describes macOS; the path was not tested on iOS",
+  "why": "The reporter places this bug in the USD library on macOS. From level 2 USDZ previews are blocked, but nothing shows that a preview on iOS reaches this code",
+  "conf": "medium"
+ },
+ "CVE-2021-30910": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "The reporter (ZDI-21-1369) names an Alembic file. Hisn blocks the previews of USDZ, Reality and object capture files, none of which an Alembic file is",
+  "conf": "medium"
+ },
+ "CVE-2026-20616": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "The reporter (ZDI-26-176) names Alembic files. Hisn blocks the previews of USDZ, Reality and object capture files, none of which an Alembic file is",
+  "conf": "medium"
+ },
+ "CVE-2021-31009": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "Apple names issues in HDF5. A USDZ file cannot contain HDF5, and nothing shows that a 3D preview reads it",
+  "conf": "medium"
+ },
+ "CVE-2022-22579": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "Apple and the reporter name an STL file, which Hisn's block of 3D previews does not touch",
+  "conf": "medium"
+ },
+ "CVE-2023-27950": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "Apple says processing an image. Hisn blocks only previews of 3D models",
+  "conf": "medium"
+ },
+ "CVE-2023-5841": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "An OpenEXR bug, reached by processing an image. Hisn blocks only previews of 3D models, and nothing shows that the bug is reached through them",
+  "conf": "medium"
+ },
+ "CVE-2026-132551": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "The reporter (ZDI-26-1278) names PTX files, which Hisn's block of 3D previews does not touch",
+  "conf": "medium"
+ },
+ "CVE-2026-113962": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "Apple names web content. Hisn's block covers Quick Look previews of 3D files, not web pages",
+  "conf": "medium"
+ },
+ "CVE-2026-64768": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "Apple names only a remote attacker, no file. Nothing links this bug to previews of 3D files",
+  "conf": "medium"
+ },
+ "CVE-2026-64769": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "Apple names only a remote attacker, no file. Nothing links this bug to previews of 3D files",
+  "conf": "medium"
+ },
+ "CVE-2026-64770": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "Apple names only a remote attacker, no file. Nothing links this bug to previews of 3D files",
+  "conf": "medium"
+ },
+ "CVE-2026-64771": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "Apple names only a remote attacker, no file. Nothing links this bug to previews of 3D files",
+  "conf": "medium"
+ },
+ "CVE-2026-64772": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "Apple names only a remote attacker, no file. Nothing links this bug to previews of 3D files",
+  "conf": "medium"
+ },
+ "CVE-2026-64774": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "Apple names only a remote attacker, no file. Nothing links this bug to previews of 3D files",
+  "conf": "medium"
+ },
+ "CVE-2023-28201": {
+  "m": [],
+  "s": {
+   "1": "none",
+   "2": "none",
+   "3": "none",
+   "4": "none"
+  },
+  "why": "A Web Inspector bug of a remote user. Nothing shows that turning the JIT off in web pages affects it",
+  "conf": "medium"
+ },
+ "CVE-2026-84627": {
+  "why": "Common image formats only: up to iOS 17.1, and not in the iMessage attachment service. Other apps are not covered",
   "conf": "medium"
  }
 }

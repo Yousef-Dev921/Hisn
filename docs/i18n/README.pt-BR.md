@@ -20,7 +20,7 @@ Veja quantas CVEs o Hisn cobre no conjunto das versões do iOS compatíveis e do
 
 | CVEs cobertas | Bloqueadas ou com patch | Cobertas e exploradas ativamente |
 |:---:|:---:|:---:|
-| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
+| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
 
 </div>
 
@@ -88,15 +88,15 @@ Remova o Hisn no Sileo ou no Zebra e depois reinicie o userspace. A remoção ta
 | | 1 Equilibrado | 2 Reforçado | 3 Forte | 4 Máximo |
 |---|---|---|---|---|
 | Mudança perceptível | Nenhuma em sites normais | 3D e ferramentas de áudio em sites desativados, AirDrop sempre pergunta, sem restauração pelo computador | Apps web cerca de 30% mais lentos | Sites com visual mais simples |
-| CVEs bloqueadas | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
-| CVEs com patch | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| CVEs mitigadas | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
-| Com exploração ativa: bloqueadas + com patch + mitigadas | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
+| CVEs bloqueadas | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| CVEs com patch | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
+| CVEs mitigadas | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
+| Com exploração ativa: bloqueadas + com patch + mitigadas | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | Recursos web que funcionam, de 24 testados | 24 | 22 | 21 | 16 |
 | Speedometer 3.0 (15.4 sem o Hisn)¹ | 15.4 | mesmo JIT do nível 1 | 10.5 | 8.8 |
 
-As contagens são para o iOS 16.5, que não tem a correção da Apple para <!--16.5:open-->1639<!----> CVEs conhecidas, <!--16.5:xopen-->37<!----> delas exploradas ativamente.
+As contagens são para o iOS 16.5, que não tem a correção da Apple para <!--16.5:open-->1641<!----> CVEs conhecidas, <!--16.5:xopen-->37<!----> delas exploradas ativamente.
 
 ¹ Sem os subtestes que usam componentes web, que não funcionam no Modo de Isolamento.
 
@@ -120,8 +120,6 @@ As contagens são para o iOS 16.5, que não tem a correção da Apple para <!--1
 | Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
 | General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
-CVE-2024-23214 tem patch no nível 1 e é bloqueada a partir do nível 2.
-
 Desativar componentes também pode proteger contra bugs neles que ainda não são públicos. A [lista de CVEs](../COVERAGE.md) traz cada CVE que o Hisn cobre ou consegue detectar, com seu status em cada nível e as evidências que o sustentam, além das exploradas ativamente que ele não cobre no iOS 16.5. `hisnctl audit --all` lista cada CVE que a sua versão do iOS não corrige.
 
 <details><summary><b>CVEs exploradas ativamente que o Hisn bloqueia ou corrige com patch</b></summary>
@@ -131,9 +129,9 @@ Nas versões compatíveis. O **Relatório de Vulnerabilidades**, em Ajustes, mos
 | Status | CVE |
 |---|---|
 | Bloqueada a partir do nível 1 | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
-| Bloqueada a partir do nível 3 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
+| Bloqueada a partir do nível 3 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435<!----> |
 | Bloqueada no nível 4 | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
-| Com patch em todos os níveis | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
+| Com patch em todos os níveis | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373<!----> |
 
 </details>
 

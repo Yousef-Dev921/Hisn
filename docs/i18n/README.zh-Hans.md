@@ -20,7 +20,7 @@
 
 | 覆盖的CVE | 已阻断或已修补 | 覆盖且已遭在野利用 |
 |:---:|:---:|:---:|
-| **<!--covered-->196<!---->** | **<!--stopped-->159<!---->** | **<!--xcovered-->28<!---->** |
+| **<!--covered-->190<!---->** | **<!--stopped-->150<!---->** | **<!--xcovered-->29<!---->** |
 
 </div>
 
@@ -88,15 +88,15 @@ Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。
 | | 1 均衡 | 2 增强 | 3 强力 | 4 最高 |
 |---|---|---|---|---|
 | 可察觉的变化 | 普通网站无变化 | 网站上的3D和音频工具停用，隔空投送始终询问，无法通过电脑恢复备份 | 网页应用慢约30% | 网站外观更简单 |
-| 已阻断的CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->67<!----> | <!--16.5:3:blocked-->79<!----> | <!--16.5:4:blocked-->83<!----> |
-| 已修补的CVE | <!--16.5:1:repaired-->6<!----> | <!--16.5:2:repaired-->5<!----> | <!--16.5:3:repaired-->5<!----> | <!--16.5:4:repaired-->5<!----> |
-| 已缓解的CVE | <!--16.5:1:reduced-->9<!----> | <!--16.5:2:reduced-->19<!----> | <!--16.5:3:reduced-->20<!----> | <!--16.5:4:reduced-->32<!----> |
-| 已遭在野利用：已阻断 + 已修补 + 已缓解 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->4<!----> + <!--16.5:1:xreduced-->4<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->4<!----> + <!--16.5:2:xreduced-->5<!----> | <!--16.5:3:xblocked-->9<!----> + <!--16.5:3:xrepaired-->4<!----> + <!--16.5:3:xreduced-->6<!----> | <!--16.5:4:xblocked-->10<!----> + <!--16.5:4:xrepaired-->4<!----> + <!--16.5:4:xreduced-->6<!----> |
-| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->43<!----> | <!--16.5:3:general-->80<!----> | <!--16.5:4:general-->112<!----> |
+| 已阻断的CVE | <!--16.5:1:blocked-->42<!----> | <!--16.5:2:blocked-->65<!----> | <!--16.5:3:blocked-->77<!----> | <!--16.5:4:blocked-->81<!----> |
+| 已修补的CVE | <!--16.5:1:repaired-->1<!----> | <!--16.5:2:repaired-->1<!----> | <!--16.5:3:repaired-->1<!----> | <!--16.5:4:repaired-->1<!----> |
+| 已缓解的CVE | <!--16.5:1:reduced-->14<!----> | <!--16.5:2:reduced-->20<!----> | <!--16.5:3:reduced-->22<!----> | <!--16.5:4:reduced-->35<!----> |
+| 已遭在野利用：已阻断 + 已修补 + 已缓解 | <!--16.5:1:xblocked-->8<!----> + <!--16.5:1:xrepaired-->0<!----> + <!--16.5:1:xreduced-->8<!----> | <!--16.5:2:xblocked-->8<!----> + <!--16.5:2:xrepaired-->0<!----> + <!--16.5:2:xreduced-->9<!----> | <!--16.5:3:xblocked-->8<!----> + <!--16.5:3:xrepaired-->0<!----> + <!--16.5:3:xreduced-->11<!----> | <!--16.5:4:xblocked-->9<!----> + <!--16.5:4:xrepaired-->0<!----> + <!--16.5:4:xreduced-->12<!----> |
+| CVEs with general hardening only (not counted) | <!--16.5:1:general-->0<!----> | <!--16.5:2:general-->36<!----> | <!--16.5:3:general-->71<!----> | <!--16.5:4:general-->88<!----> |
 | 测试的24项网页功能中可用的项数 | 24 | 22 | 21 | 16 |
 | Speedometer 3.0（未安装Hisn时为15.4）¹ | 15.4 | JIT与级别1相同 | 10.5 | 8.8 |
 
-计数适用于iOS 16.5。该版本缺少Apple对<!--16.5:open-->1639<!---->个已知CVE的修复，其中<!--16.5:xopen-->37<!---->个已遭在野利用。
+计数适用于iOS 16.5。该版本缺少Apple对<!--16.5:open-->1641<!---->个已知CVE的修复，其中<!--16.5:xopen-->37<!---->个已遭在野利用。
 
 ¹ 不含使用Web组件的子测试，这些子测试无法在锁定模式下运行。
 
@@ -120,8 +120,6 @@ Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。
 | Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
 | General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
 
-CVE-2024-23214在级别1为已修补，从级别2起为已阻断。
-
 关闭某个组件还可能防范其中尚未公开的漏洞。[CVE列表](../COVERAGE.md)列出了Hisn能覆盖或检测的每个CVE在各级别的状态及其依据，以及它在iOS 16.5上未覆盖的已遭在野利用的CVE。`hisnctl audit --all` 列出你的iOS版本未修复的所有CVE。
 
 <details><summary><b>Hisn阻断或修补的已遭在野利用的CVE</b></summary>
@@ -131,9 +129,9 @@ CVE-2024-23214在级别1为已修补，从级别2起为已阻断。
 | 状态 | CVE |
 |---|---|
 | 从级别1起阻断 | <!--used:1:blocked-->CVE-2022-42856, CVE-2023-23529, CVE-2023-32439, CVE-2023-37450, CVE-2023-41993, CVE-2023-42917, CVE-2024-23222, CVE-2024-44308, CVE-2025-43529, CVE-2026-125350<!----> |
-| 从级别3起阻断 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435, CVE-2023-43010<!----> |
+| 从级别3起阻断 | <!--used:3:blocked-->CVE-2022-48503, CVE-2023-32435<!----> |
 | 在级别4阻断 | <!--used:4:blocked-->CVE-2022-2294, CVE-2023-5217<!----> |
-| 在所有级别修补 | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373, CVE-2025-24200, CVE-2025-43200, CVE-2026-86950, CVE-2026-111497<!----> |
+| 在所有级别修补 | <!--used:1:repaired-->CVE-2022-22620, CVE-2023-32373<!----> |
 
 </details>
 

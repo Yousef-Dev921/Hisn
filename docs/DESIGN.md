@@ -108,14 +108,14 @@ Apple's sandbox profile for WebContent has more switches than the one that denie
 |---|---|---|
 | CVE-2026-114015, TLS certificates | The first certificate must still be the one the server sent first, as in Apple's fix | Every process that uses TLS |
 | CVE-2026-111497, Brotli | Google's fixed decoder 1.2.1 replaces Apple's older copy | Apps, extensions, web pages; the one-call function `compression_decode_buffer` in web pages only |
-| CVE-2026-86950, font rendering | An outline with a point more than 65536 pixels away is drawn as an empty glyph | Apps, extensions, web pages |
+| CVE-2026-86950, font rendering | An outline with a point more than 65536 pixels away is drawn as an empty glyph | Apps, extensions, web processes; not WebKit's GPU process, which likely draws the text of web pages |
 | CVE-2025-43200, iMessage | A message is only resent if it was sent from this device, as in Apple's fix | `imagent` |
 | CVE-2025-24200, USB Restricted Mode | The setting cannot be changed while the device is locked, as in Apple's fix | `profiled` |
 | CVE-2023-32373, animations | WebKit's own check of the animation runs first, and its element is retained until the work is done | Web pages, up to iOS 16.4 |
 | CVE-2022-22620, history | The saved state is retained until the page has navigated | Web pages, up to iOS 15.3 |
 | CVE-2024-23214, WebGL | A change of the color space is ignored, so the drawing keeps the default colors | Web pages, iOS 16.4 to 17.2 |
 | CVE-2026-145459, backups | Files in folders for received files are copied like photos, and triggers and views in other databases do not run while they are copied | The backup service |
-| 3D models, dozens of CVEs | Quick Look returns "not supported" before it opens the file (from level 2; counted as general hardening, and as mitigated only where a source places the bug in the 3D file parsers) | Quick Look's two extensions for 3D files |
+| 3D models, dozens of CVEs | Quick Look returns "not supported" before it opens the file (from level 2; counted only as general hardening, and not at all where the bug is in a format that these previews do not read) | Quick Look's two extensions for 3D files (USDZ, Reality and object capture) |
 
 All patches together take about 0.4 ms and 390 KB in an app, and 0.1 ms and 190 KB in a system service.
 

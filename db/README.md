@@ -26,7 +26,7 @@ Optional: `absent` last iOS version known not to have the vulnerable code, `bz` 
 
 | Result | Rule |
 |---|---|
-| `absent` | The code did not exist, or Apple kept it disabled, up to this version. Set manually and only where checked: in the WebKit source, or because iOS does not have the component at all (CVE-2025-31200: iOS 16.5 has no APAC decoder); `absent_why` in `webkit-evidence.json` says what was missing. If Apple lists a fix for code that the source shows as disabled, Apple's advisory counts |
+| `absent` | The code did not exist, or Apple kept it disabled, up to this version. Set manually and only where checked: in the WebKit source, or because iOS does not have the component at all (CVE-2025-31200: an iPhone 14 on iOS 16.5 lists no APAC decoder; that the bug is in that decoder comes from outside research, and earlier versions are taken to lack it too); `absent_why` in `webkit-evidence.json` says what was missing. If Apple lists a fix for code that the source shows as disabled, Apple's advisory counts |
 | `fixed` / `open` | The device's major branch has a fix: compare versions number by number (16.7.10 > 16.7.9) |
 | `presumed-open` | No fix on this major, but a newer major has one |
 | `fixed` | Only older majors have a fix, at least one in the main line (x.0 to x.6) |
@@ -69,12 +69,18 @@ Everything else that would be `reduced` is `general`, also a `reduced` in an evi
 - ImageIO without a named format: `none` with `maybe: true`. The allow-list (56 -> 13 formats) may help, but Apple's text does not confirm it.
 - Patches (`fixes/`) count only for the CVE in `shared/hisn_fixes.h`. `repaired` means that Hisn corrects the bug, as Apple's fix does, in the
   processes that load tweaks; other processes stay vulnerable. It needs Apple's published fix or the vulnerable code as evidence. Where Apple's fix does more
-  than the patch (CVE-2026-145459), the status stays `reduced`.
+  than the patch (CVE-2026-145459), where the patch does not reach every place that has the bug (CVE-2026-111497, CVE-2026-86950), or
+  where it rests only on an outside analysis of Apple's fix and the bug was not reproduced (CVE-2025-43200, CVE-2025-24200),
+  the status stays `reduced`.
 - Model I/O, RealityKit and ARKit: `general` from level 2, because Quick Look no longer opens 3D models but Apple does not say that
-  a preview reaches the bug; not when Apple says that an app is the attacker.
+  a preview reaches the bug; not when Apple says that an app is the attacker. `none`, set in `overrides.json`, where Apple or the
+  reporter names something that the blocked previews (USDZ, Reality and object capture files) do not read, or only a remote
+  attacker or web content.
+- From iOS 16.4, Lockdown Mode's limit on web fonts does not apply to fonts inside SVG images, so it is not counted for font
+  bugs fixed after 16.4.
 - Siri, Spotlight and others when Apple's text names the Lock Screen or physical access: at level 4, `reduced` when the text names
   Siri, otherwise `general`.
-- The WebP and DNG checks count only for CVE-2023-41064 (the WebP bug, which Google lists as CVE-2023-4863) and CVE-2025-43300. The TrueType check for CVE-2023-41990 exists only
+- The WebP and DNG checks count only for CVE-2023-41064 (widely taken to be the same WebP bug as CVE-2023-4863; Apple does not say so) and CVE-2025-43300. The TrueType check for CVE-2023-41990 exists only
   as a command (`hisnctl check`), so it does not count at any level.
 - Kernel, driver and other system bugs: `none`.
 - `detect` instead of `none` for every CVE of a campaign that has a path, file hash or process name in `ioc.json` (Coruna and DarkSword). It means that known
