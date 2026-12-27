@@ -38,7 +38,7 @@ Where Hisn only turns a feature or a compiler off and nothing shows that this af
 | 분야 | Hisn이 하는 일 |
 |---|---|
 | **WebKit 강화** | 최적화 JIT 컴파일러는 모든 수준에서, JIT는 수준 3부터 완전히 꺼집니다. WebGL, Web Audio, WebRTC, XSLT 등의 기능은 수준에 따라 꺼집니다 |
-| **패치** | TLS 인증서(CVE-2026-114015), Brotli(CVE-2026-111497), 서체 렌더링(CVE-2026-86950), iMessage(CVE-2025-43200) 등 Apple 라이브러리의 취약점에 대한 메모리 패치 |
+| **패치** | TLS 인증서(CVE-2026-114015), Brotli(CVE-2026-111497), 서체 렌더링(CVE-2026-86950), iMessage(CVE-2025-43200) 등 Apple 라이브러리의 취약점에 대한 메모리 패치. Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
 | **이미지** | 웹 페이지, Mail, 메시지, WhatsApp, Telegram, Signal에서는 iOS가 디코딩하기 전에 WebP, TIFF, DNG 파일을 검사합니다. iOS 17.1까지는 이곳에서 일반적인 이미지 포맷만 열립니다 |
 | **취약점 보고서** | 사용 중인 iOS 버전에서 수정되지 않은 각 CVE의 상태를 보여 주는 보고서. Apple 보안 권고에 실린 CVE <!--total-->2205<!---->개(대부분 2021년 이후)의 데이터베이스를 사용합니다 |
 | **보안 검사** | 익스플로잇 키트 Coruna와 익스플로잇 체인 DarkSword의 공개된 흔적, 기본 암호, SSH 설정, 파일 권한 검사 |
@@ -105,9 +105,9 @@ Sileo 또는 Zebra에서 Hisn을 제거한 다음 Userspace를 재시작합니�
 | 수준 | 보호 | 단점 |
 |---|---|---|
 | 1 균형 | 모든 패치. 최적화 JIT 컴파일러 꺼짐. 일반적인 이미지 포맷만 허용(iOS 17.1까지), WebP, TIFF, DNG 검사. 웹 페이지의 IOKit 접근 불가(iOS 16 이상). XSLT 없음 | 웹 페이지의 무거운 계산이 2~10배 느려집니다. 웹 페이지에서 PDF 파일이 이미지로 표시되지 않고(iOS 16 이상), iMessage에서 지갑 패스, 시계 페이스, 주문의 미리보기가 자동으로 표시되지 않습니다. 일부 오래된 XML 페이지의 스타일이 사라집니다(XSLT) |
-| 2 강화 | WebGL, WebGPU, Web Audio, 드물게 쓰는 웹 기능 꺼짐. 3D 모델 미리보기 없음. 컴퓨터에서 백업 복원 불가. AirDrop이 파일마다 수락 여부를 물음 | 웹 사이트의 일부 3D 게임, 지도, 오디오 도구, 폴더 업로드가 작동하지 않고, 일부 브라우저 통화에 종단간 암호화가 적용되지 않습니다. 복원하려면 먼저 허용해야 하며, 백업은 계속 할 수 있습니다 |
+| 2 강화 | WebGL, WebGPU, Web Audio, 드물게 쓰는 웹 기능 꺼짐. 3D 모델(USDZ, Reality) 미리보기 없음. 컴퓨터에서 백업 복원 불가. AirDrop이 파일마다 수락 여부를 물음 | 웹 사이트의 일부 3D 게임, 지도, 오디오 도구, 폴더 업로드가 작동하지 않고, 일부 브라우저 통화에 종단간 암호화가 적용되지 않습니다. 복원하려면 먼저 허용해야 하며, 백업은 계속 할 수 있습니다 |
 | 3 강력 | JIT 및 WebAssembly 꺼짐 | 무거운 계산이 4~50배 느려지고, 일부 웹 앱이 작동하지 않습니다 |
-| 4 최대 | 웹 페이지에 Apple의 차단 모드 적용(iOS 16 이상). WebRTC 꺼짐. 기기가 잠긴 동안 Siri, 오늘 보기, 검색 사용 불가 | 브라우저 통화, 웹 서체, 오프라인 저장 공간을 사용할 수 없고, 일부 파일 업로드가 작동하지 않습니다. 수식은 일반 텍스트로 표시되고, 흔하지 않은 비디오 및 이미지 포맷은 로드되지 않습니다. 일부 최신 사이트가 불완전하게 보입니다. 일부 계산은 최대 100배 느려집니다 |
+| 4 최대 | 웹 페이지에 Apple의 차단 모드 적용(iOS 16 이상). WebRTC 꺼짐. 기기가 잠긴 동안 Siri, 오늘 보기, 검색 사용 불가 | 브라우저 통화, 대부분의 웹 서체(SVG 이미지 안의 서체는 로드됨), 오프라인 저장 공간을 사용할 수 없고, 일부 파일 업로드가 작동하지 않습니다. 수식은 일반 텍스트로 표시되고, 흔하지 않은 비디오 및 이미지 포맷은 로드되지 않습니다. 일부 최신 사이트가 불완전하게 보입니다. 일부 계산은 최대 100배 느려집니다 |
 
 </details>
 
@@ -117,8 +117,8 @@ Sileo 또는 Zebra에서 Hisn을 제거한 다음 Userspace를 재시작합니�
 |---|---|
 | 차단됨 | Hisn이 대응하는 공격 경로로는 취약한 코드에 도달할 수 없거나, 형식이 잘못된 데이터가 도달하기 전에 거부됩니다 |
 | 패치됨 | Hisn이 앱, 웹 페이지, 대부분의 시스템 서비스의 메모리에서 버그를 바로잡습니다. 트윅을 로드하지 않는 서비스는 여전히 취약합니다 |
-| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
-| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
+| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
+| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 구성요소를 끄면 그 안에 있는 아직 공개되지 않은 버그로부터도 보호될 수 있습니다. [CVE 목록](../COVERAGE.md)에는 Hisn이 대응하거나 탐지할 수 있는 모든 CVE의 수준별 상태와 근거, 그리고 iOS 16.5에서 대응하지 않는, 실제 공격에 악용된 CVE가 정리되어 있습니다. `hisnctl audit --all`은 사용 중인 iOS 버전에서 수정되지 않은 모든 CVE를 보여 줍니다.
 
@@ -141,6 +141,8 @@ Sileo 또는 Zebra에서 Hisn을 제거한 다음 Userspace를 재시작합니�
 - 이미 앱 샌드박스 밖에서 코드를 실행하고 있거나 root 또는 커널 접근 권한을 가진 공격자는 Hisn을 끌 수 있습니다.
 - 안전 모드에서는, 그리고 재시동한 뒤 다시 탈옥할 때까지는 보호되지 않습니다.
 - iMessage를 해석하는 샌드박스 프로세스인 BlastDoor는 트윅을 로드하지 않으므로, Hisn이 그 안에서 실행되지 않습니다.
+- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
+- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
 - 이미지 검사는 WhatsApp, Telegram, Signal의 알림 및 공유 확장 프로그램 같은 앱 확장 프로그램에서는 실행되지 않습니다.
 - 아직 UIWebView를 사용하거나 자체 이미지 디코더를 포함한 앱에서는 해당 부분에 대응하지 않습니다.
 - AirDrop: Hisn은 인증서 버그(CVE-2026-114015)를 패치하지만, 알 수 없는 발신자도 사용할 수 있는 두 번째 방법(2026년 12월 기준 Apple의 수정 없음)에는 대응하지 않으며, AirDrop 키를 이미 도난당한 경우에는 도움이 되지 않습니다. 사용하지 않을 때는 AirDrop을 ‘수신 끔’으로 설정하십시오([자세한 내용](../DESIGN.md#airdrop)).

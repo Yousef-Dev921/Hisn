@@ -38,7 +38,7 @@ Where Hisn only turns a feature or a compiler off and nothing shows that this af
 | 分野 | Hisnがすること |
 |---|---|
 | **WebKitの強化** | 最適化JITコンパイラはすべてのレベルでオフ、JITはレベル3から完全にオフ。WebGL、Web Audio、WebRTC、XSLTなどの機能はレベルに応じてオフになります |
-| **パッチ** | Appleのライブラリの脆弱性に対する、メモリ上のパッチ。TLS証明書（CVE-2026-114015）、Brotli（CVE-2026-111497）、フォントのレンダリング（CVE-2026-86950）、iMessage（CVE-2025-43200）などです |
+| **パッチ** | Appleのライブラリの脆弱性に対する、メモリ上のパッチ。TLS証明書（CVE-2026-114015）、Brotli（CVE-2026-111497）、フォントのレンダリング（CVE-2026-86950）、iMessage（CVE-2025-43200）などです。 Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
 | **画像** | Webページ、「メール」、「メッセージ」、WhatsApp、Telegram、Signalでは、WebP、TIFF、DNGのファイルを、iOSがデコードする前に検査します。iOS 17.1までは、これらの場所では一般的な画像形式だけを開きます |
 | **脆弱性レポート** | お使いのiOSバージョンで修正されていない各CVEの状況を示すレポート。Appleのセキュリティアドバイザリに掲載された<!--total-->2205<!---->件のCVE（主に2021年以降）のデータベースに基づきます |
 | **セキュリティスキャン** | エクスプロイトキットCorunaとエクスプロイトチェーンDarkSwordの公開されている痕跡、初期パスワード、SSH設定、ファイルアクセス権のスキャン |
@@ -105,9 +105,9 @@ SileoまたはZebraでHisnを削除してから、Userspaceを再起動します
 | レベル | 保護 | デメリット |
 |---|---|---|
 | 1 バランス | すべてのパッチ。最適化JITコンパイラはオフ。一般的な画像形式のみ（iOS 17.1まで）、WebP、TIFF、DNGは検査。WebページからIOKitへのアクセスなし（iOS 16以降）。XSLTなし | Webページ内の重い計算は2〜10倍遅くなります。Webページ内で画像として使われているPDFは表示されず（iOS 16以降）、iMessageでウォレットのパス、文字盤、注文は自動的にプレビューされません。一部の古いXMLページでスタイルが失われます（XSLT） |
-| 2 強化 | WebGL、WebGPU、Web Audio、あまり使われないWeb機能をオフ。3Dモデルのプレビューなし。コンピュータからのバックアップの復元なし。AirDropはファイルごとに受け入れの確認が必要 | Webサイトの一部の3Dゲーム、地図、オーディオツール、フォルダのアップロードは動作せず、ブラウザでの一部の通話はエンドツーエンドで暗号化されません。復元するには先に許可が必要です。バックアップの作成は引き続きできます |
+| 2 強化 | WebGL、WebGPU、Web Audio、あまり使われないWeb機能をオフ。3Dモデル（USDZ、Reality）のプレビューなし。コンピュータからのバックアップの復元なし。AirDropはファイルごとに受け入れの確認が必要 | Webサイトの一部の3Dゲーム、地図、オーディオツール、フォルダのアップロードは動作せず、ブラウザでの一部の通話はエンドツーエンドで暗号化されません。復元するには先に許可が必要です。バックアップの作成は引き続きできます |
 | 3 強力 | JITとWebAssemblyをオフ | 重い計算は4〜50倍遅くなり、一部のWeb Appは動作しません |
-| 4 最大 | WebページにAppleのロックダウンモードを適用（iOS 16以降）。WebRTCをオフ。デバイスのロック中はSiri、今日の表示、検索なし | ブラウザでの通話、Webフォント、オフラインストレージは使えず、一部のアップロードは動作しません。数式はプレーンテキストで表示され、あまり一般的でないビデオと画像の形式は読み込まれません。最新の技術を使う一部のサイトは表示が不完全になります。一部の計算は最大100倍遅くなります |
+| 4 最大 | WebページにAppleのロックダウンモードを適用（iOS 16以降）。WebRTCをオフ。デバイスのロック中はSiri、今日の表示、検索なし | ブラウザでの通話、ほとんどのWebフォント（SVG画像内のフォントは読み込まれます）、オフラインストレージは使えず、一部のアップロードは動作しません。数式はプレーンテキストで表示され、あまり一般的でないビデオと画像の形式は読み込まれません。最新の技術を使う一部のサイトは表示が不完全になります。一部の計算は最大100倍遅くなります |
 
 </details>
 
@@ -117,8 +117,8 @@ SileoまたはZebraでHisnを削除してから、Userspaceを再起動します
 |---|---|
 | ブロック済み | Hisnが対応する攻撃経路からは脆弱なコードに到達できないか、不正な形式のデータが到達前に拒否されます |
 | パッチ適用済み | App、Webページ、ほとんどのシステムサービスで、Hisnがメモリ上でバグを修正します。Tweakを読み込まないサービスは脆弱なままです |
-| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
-| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
+| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
+| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 コンポーネントをオフにすると、その中にあるまだ公開されていないバグからも保護できる場合があります。[CVE一覧](../COVERAGE.md)には、Hisnが対応または検出できるすべてのCVEについて各レベルでの状況とその根拠を記載し、iOS 16.5で対応していない悪用確認済みのCVEも掲載しています。`hisnctl audit --all` を実行すると、お使いのiOSバージョンで修正されていないすべてのCVEが一覧表示されます。
 
@@ -141,6 +141,8 @@ SileoまたはZebraでHisnを削除してから、Userspaceを再起動します
 - すでにAppのサンドボックス外でコードを実行している攻撃者、またはrootやカーネルへのアクセス権を持つ攻撃者は、Hisnをオフにできます。
 - セーフモード中と、再起動後にもう一度脱獄するまでの間は保護されません。
 - iMessageを解析するサンドボックス化されたプロセス、BlastDoorはTweakを読み込まないため、Hisnはそこでは動作しません。
+- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
+- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
 - 画像の検査は、WhatsApp、Telegram、Signalの通知や共有の機能拡張など、Appの機能拡張の中では動作しません。
 - 今もUIWebViewを使っているAppや、独自の画像デコーダを持つAppでは、その部分は対象外です。
 - AirDrop：Hisnは証明書のバグ（CVE-2026-114015）にはパッチを適用しますが、見知らぬ送信者でも使える2つ目の手法（2026年12月の時点でAppleの修正なし）には対応していません。また、AirDropの鍵がすでに盗まれている場合は、防ぐことができません。使わないときは、AirDropを「受信しない」に設定してください（[詳細](../DESIGN.md#airdrop)）。

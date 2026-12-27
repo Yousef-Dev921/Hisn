@@ -38,7 +38,7 @@ Where Hisn only turns a feature or a compiler off and nothing shows that this af
 | 領域 | Hisn 的作用 |
 |---|---|
 | **WebKit 強化** | 所有等級皆關閉 JIT 最佳化編譯器，從等級 3 起完全關閉 JIT，並依等級關閉 WebGL、Web Audio、WebRTC、XSLT 等功能 |
-| **修補程式** | 在記憶體中修補 Apple 系統函式庫的漏洞，例如 TLS 憑證（CVE-2026-114015）、Brotli（CVE-2026-111497）、字體渲染（CVE-2026-86950）和 iMessage（CVE-2025-43200） |
+| **修補程式** | 在記憶體中修補 Apple 系統函式庫的漏洞，例如 TLS 憑證（CVE-2026-114015）、Brotli（CVE-2026-111497）、字體渲染（CVE-2026-86950）和 iMessage（CVE-2025-43200）。 Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
 | **影像** | 在網頁、「郵件」、「訊息」、WhatsApp、Telegram 和 Signal 中，WebP、TIFF 和 DNG 檔案會在 iOS 解碼前先經過檢查。在 iOS 17.1 及更早版本上，這些地方只能打開常見的影像格式 |
 | **漏洞報告** | 漏洞報告列出你的 iOS 版本未修正的每個 CVE 的狀態，資料庫包含 Apple 安全性公告中的 <!--total-->2205<!----> 個 CVE（大多為 2021 年起） |
 | **安全掃描** | 掃描 Coruna 漏洞攻擊套件和 DarkSword 漏洞攻擊鏈的已公開跡象、預設密碼、SSH 設定和檔案權限 |
@@ -105,9 +105,9 @@ Hisn 需要具備 ElleKit 和 PreferenceLoader 的 rootless 越獄。
 | 等級 | 防護 | 代價 |
 |---|---|---|
 | 1 均衡 | 所有修補程式。關閉 JIT 最佳化編譯器。僅限常見影像格式（iOS 17.1 及更早版本），並檢查 WebP、TIFF 和 DNG。網頁無法存取 IOKit（iOS 16 或以上版本）。關閉 XSLT | 網頁中的大量運算慢 2 到 10 倍。網頁中無法將 PDF 檔案當作圖片使用（iOS 16 或以上版本），iMessage 不會自動預覽錢包票卡、錶面和訂單。部分舊 XML 網頁會失去樣式（XSLT） |
-| 2 加強 | 關閉 WebGL、WebGPU、Web Audio 和少用的網頁功能。不預覽 3D 模型。無法透過電腦回復備份。AirDrop 在接收每個檔案前詢問 | 網站上的部分 3D 遊戲、地圖、音訊工具和檔案夾上傳無法使用，部分瀏覽器通話沒有端對端加密。回復備份前需先允許；仍可照常備份 |
+| 2 加強 | 關閉 WebGL、WebGPU、Web Audio 和少用的網頁功能。不預覽 3D 模型（USDZ、Reality）。無法透過電腦回復備份。AirDrop 在接收每個檔案前詢問 | 網站上的部分 3D 遊戲、地圖、音訊工具和檔案夾上傳無法使用，部分瀏覽器通話沒有端對端加密。回復備份前需先允許；仍可照常備份 |
 | 3 強力 | 關閉 JIT 和 WebAssembly | 大量運算慢 4 到 50 倍，少數網頁 App 無法使用 |
-| 4 最高 | 為網頁啟用 Apple 封閉模式（iOS 16 或以上版本）。關閉 WebRTC。裝置鎖定時關閉 Siri、「今天概覽」和搜尋 | 無法在瀏覽器中通話，沒有網頁字體，沒有離線儲存空間，部分上傳功能無法使用。數學公式會以純文字顯示，較少見的影片和影像格式無法載入。部分新式網站顯示不完整。部分運算最多慢 100 倍 |
+| 4 最高 | 為網頁啟用 Apple 封閉模式（iOS 16 或以上版本）。關閉 WebRTC。裝置鎖定時關閉 Siri、「今天概覽」和搜尋 | 無法在瀏覽器中通話，大多數網頁字體無法載入（SVG 影像內的字體仍會載入），沒有離線儲存空間，部分上傳功能無法使用。數學公式會以純文字顯示，較少見的影片和影像格式無法載入。部分新式網站顯示不完整。部分運算最多慢 100 倍 |
 
 </details>
 
@@ -117,8 +117,8 @@ Hisn 需要具備 ElleKit 和 PreferenceLoader 的 rootless 越獄。
 |---|---|
 | 已阻擋 | 無法透過 Hisn 涵蓋的攻擊路徑觸及含有漏洞的程式碼，或格式異常的資料在到達該程式碼之前就遭到拒絕 |
 | 已修補 | Hisn 在 App、網頁和多數系統服務的記憶體中修正錯誤。不載入插件的服務仍有漏洞 |
-| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
-| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
+| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
+| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 關閉某個元件也可能防範其中尚未公開的漏洞。[CVE 清單](../COVERAGE.md) 列出了 Hisn 涵蓋或能偵測的每個 CVE 在各等級的狀態及其依據，以及它在 iOS 16.5 上未涵蓋但已遭實際利用的 CVE。`hisnctl audit --all` 會列出你的 iOS 版本未修正的所有 CVE。
 
@@ -141,6 +141,8 @@ Hisn 需要具備 ElleKit 和 PreferenceLoader 的 rootless 越獄。
 - 已能在 App 沙盒之外執行程式碼，或已取得 root 或核心權限的攻擊者，可以關閉 Hisn。
 - 在安全模式下，以及重新開機後到重新越獄之前，沒有任何防護。
 - BlastDoor（解析 iMessage 訊息的沙盒程序）不載入插件，因此 Hisn 不在其中執行。
+- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
+- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
 - 影像檢查不會在 App 延伸功能中執行，例如 WhatsApp、Telegram 和 Signal 的通知與分享延伸功能。
 - 仍在使用 UIWebView 或自帶影像解碼器的 App，其相應部分不在涵蓋範圍內。
 - AirDrop：Hisn 修補了憑證漏洞（CVE-2026-114015），但沒有處理另一種陌生傳送者也能使用的攻擊手法（截至 2026 年 12 月 Apple 尚未修正）；如果你的 AirDrop 金鑰已經遭竊，Hisn 也無能為力。不使用 AirDrop 時，請設為「關閉接收」（[詳細資訊](../DESIGN.md#airdrop)）。

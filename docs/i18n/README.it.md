@@ -38,7 +38,7 @@ Quattro livelli di protezione, da nessun cambiamento percepibile nell’uso norm
 | Ambito | Cosa fa Hisn |
 |---|---|
 | **Rafforzamento di WebKit** | Compilatori JIT ottimizzanti disattivati a ogni livello, JIT completamente disattivato dal livello 3, e WebGL, Web Audio, WebRTC, XSLT e altre funzioni disattivate a seconda del livello |
-| **Patch** | Patch in memoria per vulnerabilità nelle librerie di Apple, come certificati TLS (CVE-2026-114015), Brotli (CVE-2026-111497), rendering dei font (CVE-2026-86950) e iMessage (CVE-2025-43200) |
+| **Patch** | Patch in memoria per vulnerabilità nelle librerie di Apple, come certificati TLS (CVE-2026-114015), Brotli (CVE-2026-111497), rendering dei font (CVE-2026-86950) e iMessage (CVE-2025-43200). Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
 | **Immagini** | Nelle pagine web, in Mail, Messaggi, WhatsApp, Telegram e Signal, i file WebP, TIFF e DNG vengono controllati prima che iOS li decodifichi. Fino a iOS 17.1, lì si aprono solo i formati di immagine comuni |
 | **Rapporto vulnerabilità** | Un rapporto con lo stato di ogni CVE che la tua versione di iOS non corregge, da un database di <!--total-->2205<!----> CVE tratte dagli avvisi di sicurezza di Apple, per lo più dal 2021 in poi |
 | **Scansione di sicurezza** | Una scansione che cerca le tracce pubblicate dell’exploit kit Coruna e della catena di exploit DarkSword, password predefinite, impostazioni SSH e permessi dei file |
@@ -105,9 +105,9 @@ I conteggi valgono per iOS 16.5, che non ha la correzione di Apple per <!--16.5:
 | Livello | Protezione | Svantaggi |
 |---|---|---|
 | 1 Bilanciato | Tutte le patch. Compilatori JIT ottimizzanti disattivati. Solo formati di immagine comuni (fino a iOS 17.1), con controllo di WebP, TIFF e DNG. Nessun accesso a IOKit per le pagine web (iOS 16 e successivi). Niente XSLT | I calcoli pesanti nelle pagine web sono da 2 a 10 volte più lenti. Niente file PDF come immagini nelle pagine web (iOS 16 e successivi), niente anteprime automatiche di biglietti di Wallet, quadranti e ordini in iMessage. Alcune vecchie pagine XML perdono la formattazione (XSLT) |
-| 2 Rafforzato | WebGL, WebGPU, Web Audio e funzioni web poco usate disattivati. Niente anteprime dei modelli 3D. Niente ripristino di backup da un computer. AirDrop chiede conferma prima di ogni file | Alcuni giochi 3D, mappe, strumenti audio e caricamenti di cartelle sui siti web non funzionano, e alcune chiamate nel browser non hanno la crittografia end-to-end. Il ripristino va prima consentito; puoi comunque eseguire i backup |
+| 2 Rafforzato | WebGL, WebGPU, Web Audio e funzioni web poco usate disattivati. Niente anteprime dei modelli 3D (USDZ, Reality). Niente ripristino di backup da un computer. AirDrop chiede conferma prima di ogni file | Alcuni giochi 3D, mappe, strumenti audio e caricamenti di cartelle sui siti web non funzionano, e alcune chiamate nel browser non hanno la crittografia end-to-end. Il ripristino va prima consentito; puoi comunque eseguire i backup |
 | 3 Forte | JIT e WebAssembly disattivati | I calcoli pesanti sono da 4 a 50 volte più lenti, e alcune app web non funzionano |
-| 4 Massimo | La modalità di isolamento di Apple per le pagine web (iOS 16 e successivi). WebRTC disattivato. Niente Siri, vista Oggi o ricerca a dispositivo bloccato | Niente chiamate nel browser, niente font web, niente archiviazione offline, alcuni caricamenti di file non funzionano. Le formule matematiche appaiono come testo semplice, e i formati video e immagine meno comuni non vengono caricati. Alcuni siti moderni appaiono incompleti. Alcuni calcoli sono fino a 100 volte più lenti |
+| 4 Massimo | La modalità di isolamento di Apple per le pagine web (iOS 16 e successivi). WebRTC disattivato. Niente Siri, vista Oggi o ricerca a dispositivo bloccato | Niente chiamate nel browser, la maggior parte dei font web non viene caricata (quelli nelle immagini SVG sì), niente archiviazione offline, alcuni caricamenti di file non funzionano. Le formule matematiche appaiono come testo semplice, e i formati video e immagine meno comuni non vengono caricati. Alcuni siti moderni appaiono incompleti. Alcuni calcoli sono fino a 100 volte più lenti |
 
 </details>
 
@@ -117,8 +117,8 @@ I conteggi valgono per iOS 16.5, che non ha la correzione di Apple per <!--16.5:
 |---|---|
 | Bloccata | Il codice vulnerabile non è raggiungibile attraverso il percorso di attacco coperto da Hisn, oppure i dati malformati vengono rifiutati prima di arrivarci |
 | Patchata | Hisn corregge il bug in memoria, nelle app, nelle pagine web e nella maggior parte dei servizi di sistema. I servizi che non caricano tweak restano vulnerabili |
-| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
-| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
+| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
+| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 Disattivare i componenti può proteggere anche da bug al loro interno non ancora pubblici. L’[elenco delle CVE](../COVERAGE.md) riporta ogni CVE che Hisn copre o può rilevare, con il suo stato a ogni livello e le prove su cui si basa, e quelle sfruttate attivamente che non copre su iOS 16.5. `hisnctl audit --all` elenca ogni CVE che la tua versione di iOS non corregge.
 
@@ -141,6 +141,8 @@ Nelle versioni supportate. Il **Rapporto vulnerabilità** in Impostazioni mostra
 - Un aggressore che esegue già codice fuori dalla sandbox delle app, o che ha accesso root o accesso al kernel, può disattivare Hisn.
 - Non c’è protezione in modalità sicura né, dopo un riavvio, finché non esegui di nuovo il jailbreak.
 - BlastDoor, il processo in sandbox che analizza gli iMessage, non carica tweak, quindi Hisn non è attivo al suo interno.
+- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
+- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
 - I controlli sulle immagini non vengono eseguiti nelle estensioni delle app, per esempio le estensioni di notifica e di condivisione di WhatsApp, Telegram e Signal.
 - Le app che usano ancora UIWebView o che includono propri decodificatori di immagini non sono coperte in quelle parti.
 - AirDrop: Hisn applica la patch al bug dei certificati (CVE-2026-114015), ma non a un secondo metodo per mittenti sconosciuti per il quale a dicembre 2026 non c’era una correzione di Apple, e non può aiutare se le tue chiavi AirDrop sono già state rubate. Quando non usi AirDrop, impostalo su «Ricezione non attiva» ([dettagli](../DESIGN.md#airdrop)).

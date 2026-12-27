@@ -38,7 +38,7 @@ Four protection levels, from no noticeable change in normal use to Apple's Lockd
 | Area | What Hisn does |
 |---|---|
 | **WebKit hardening** | Optimizing JIT compilers off at every level, JIT completely off from level 3, and WebGL, Web Audio, WebRTC, XSLT and other features off depending on the level |
-| **Patches** | In-memory patches for vulnerabilities in Apple's libraries, such as TLS certificates (CVE-2026-114015), Brotli (CVE-2026-111497), font rendering (CVE-2026-86950) and iMessage (CVE-2025-43200) |
+| **Patches** | In-memory patches for vulnerabilities in Apple's libraries, such as TLS certificates (CVE-2026-114015), Brotli (CVE-2026-111497), font rendering (CVE-2026-86950) and iMessage (CVE-2025-43200). Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
 | **Images** | In web pages, Mail, Messages, WhatsApp, Telegram and Signal, WebP, TIFF and DNG files are checked before iOS decodes them. Up to iOS 17.1, only common image formats open there |
 | **Vulnerability report** | A report with the status of each CVE that your iOS version does not fix, from a database of <!--total-->2205<!----> CVEs in Apple's security advisories, mostly from 2021 on |
 | **Security scan** | A scan for published traces of the Coruna exploit kit and the DarkSword exploit chain, default passwords, SSH settings and file permissions |
@@ -105,9 +105,9 @@ The counts are for iOS 16.5, which lacks Apple's fix for <!--16.5:open-->1641<!-
 | Level | Protection | Trade-offs |
 |---|---|---|
 | 1 Balanced | All patches. Optimizing JIT compilers off. Common image formats only (up to iOS 17.1), with checks for WebP, TIFF and DNG. No IOKit access for web pages (iOS 16 and later). No XSLT | Heavy calculations in web pages are 2 to 10 times slower. No PDF files as images in web pages (iOS 16 and later), no automatic previews of Wallet passes, watch faces and orders in iMessage. Some old XML pages lose their styling (XSLT) |
-| 2 Enhanced | WebGL, WebGPU, Web Audio and rarely used web features off. No 3D model previews. No restoring of backups from a computer. AirDrop asks before every file | Some 3D games, maps, audio tools and folder uploads on websites do not work, and some browser calls have no end-to-end encryption. Restoring has to be allowed first; backing up still works |
+| 2 Enhanced | WebGL, WebGPU, Web Audio and rarely used web features off. No previews of USDZ and Reality 3D files. No restoring of backups from a computer. AirDrop asks before every file | Some 3D games, maps, audio tools and folder uploads on websites do not work, and some browser calls have no end-to-end encryption. Restoring has to be allowed first; backing up still works |
 | 3 Strong | JIT and WebAssembly off | Heavy calculations are 4 to 50 times slower, and a few web apps do not work |
-| 4 Maximum | Apple's Lockdown Mode for web pages (iOS 16 and later). WebRTC off. No Siri, Today View or Search while the device is locked | No calls in the browser, no web fonts, no offline storage, some uploads do not work. Math formulas show as plain text, and less common video and image formats do not load. Some modern sites look incomplete. Some calculations are up to 100 times slower |
+| 4 Maximum | Apple's Lockdown Mode for web pages (iOS 16 and later). WebRTC off. No Siri, Today View or Search while the device is locked | No calls in the browser, most web fonts do not load (a font inside an SVG image still does), no offline storage, some uploads do not work. Math formulas show as plain text, and less common video and image formats do not load. Some modern sites look incomplete. Some calculations are up to 100 times slower |
 
 </details>
 
@@ -117,8 +117,8 @@ The counts are for iOS 16.5, which lacks Apple's fix for <!--16.5:open-->1641<!-
 |---|---|
 | Blocked | The vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected before it gets there |
 | Patched | Hisn corrects the bug in memory, in apps, web pages and most system services. Services that do not load tweaks stay vulnerable |
-| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
-| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
+| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
+| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 Turning components off can also protect against bugs in them that are not public yet. The [CVE list](docs/COVERAGE.md) has every CVE that Hisn covers or can detect, with its status at each level and the evidence, and the exploited ones that it does not cover on iOS 16.5. `hisnctl audit --all` lists every CVE that your iOS version does not fix.
 
@@ -141,6 +141,8 @@ On supported versions. **Vulnerability Report** in Settings shows the ones that 
 - An attacker who already runs code outside the app sandbox, or has root or kernel access, can turn Hisn off.
 - There is no protection in safe mode, or after a reboot until you jailbreak again.
 - BlastDoor, the sandboxed process that parses iMessages, does not load tweaks, so Hisn does not run there.
+- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
+- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
 - The image checks do not run in app extensions, such as the notification and share extensions of WhatsApp, Telegram and Signal.
 - Apps that still use UIWebView or bring their own image decoders are not covered in those parts.
 - AirDrop: Hisn patches the certificate bug (CVE-2026-114015), but not a second method for unknown senders that had no fix from Apple in December 2026, and it cannot help if your AirDrop keys were already stolen. Set AirDrop to Receiving Off when you do not use it ([details](docs/DESIGN.md#airdrop)).

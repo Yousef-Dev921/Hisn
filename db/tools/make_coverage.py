@@ -36,12 +36,12 @@ PAGES = (("CVE list", "COVERAGE.md"), ("Supported versions", "VERSIONS.md"), ("D
 # id: (heading, first level, what was tested on the iPhone 14 with iOS 16.5)
 MITIGATIONS = collections.OrderedDict([
     ("NET_TLS_LEAF", ("Patch: TLS certificates", 1, "An unreadable first certificate is rejected; ten HTTPS sites work as before")),
-    ("NET_BROTLI", ("Patch: Brotli decompression", 1, "Google's fixed decoder is active in apps, for streamed data, and in web pages; downloads are identical with and without it")),
-    ("TEXT_GLYPHS", ("Patch: font rendering", 1, "The check is active; 16 texts in four fonts and four sizes are identical with and without it. Hisn does not run in WebKit's GPU process, which likely draws the text of web pages")),
+    ("NET_BROTLI", ("Patch: Brotli decompression", 1, "Google's fixed decoder takes over streamed decompression in apps, and also the one-call function under the name of a web process; three downloads are identical with and without it. One-call decompression in apps keeps Apple's decoder")),
+    ("TEXT_GLYPHS", ("Patch: font rendering", 1, "In apps, outlines with a point beyond 65536 pixels are rejected, also after a text matrix or transform; 16 texts in four fonts and four sizes are identical with and without the patch. Very large glyphs are drawn another way, which was not tested. Hisn does not run in WebKit's GPU process, which likely draws the text of web pages")),
     ("WEB_ANIMATION", ("Patch: WebKit animations (up to iOS 16.4)", 1, "iOS 16.5 has Apple's fix, so a test build of the patch treated the iPhone as iOS 16.4: it was active, and 21 ordinary uses of animations gave the same results with and without it")),
     ("WEB_HISTORY", ("Patch: WebKit history (iOS 15.0 to 15.3)", 1, "Not tested on a device, because iOS 16.5 no longer has the vulnerable function. Its logic was tested on a Mac")),
     ("WEB_COLOR", ("Patch: WebGL color space (iOS 16.4 to 17.2)", 1, "The patch is active, and 15 drawings are identical with and without it. Two of them change the color space, which the patch caught every time")),
-    ("BACKUP_FILES", ("Patch: backup databases", 1, "Active in the iOS backup service. In a test program, Apple's backup code copies 24 ordinary databases with the same content, no longer opens received files as databases, and still leaves out deleted rows. A complete backup was not compared")),
+    ("BACKUP_FILES", ("Patch: backup databases", 1, "Active in the iOS backup service. In a test program, Apple's backup code copies 24 ordinary databases with the same content, no longer opens received files in the folders that Hisn lists as databases, and still leaves out deleted rows. Received files in other folders are still opened. A complete backup was not compared")),
     ("MSG_RESEND", ("Patch: iMessage resend", 1, "The check is active in `imagent`; its logic was tested on a Mac")),
     ("LOCK_USB", ("Patch: USB Restricted Mode", 1, "The check is active in `profiled`, and other settings can still be changed; its logic for a locked device was tested on a Mac")),
     ("WEB_JIT_OPT_OFF", ("Optimizing JIT compilers off (DFG and FTL for JavaScript, OMG for WebAssembly)", 1, "Loops take 2 to 10 times as long in JavaScript and twice as long in WebAssembly, which shows that the compilers are off")),
@@ -49,19 +49,19 @@ MITIGATIONS = collections.OrderedDict([
     ("WEB_XSLT_OFF", ("XSLT off", 1, "Stylesheets from scripts, from external files and inside the page are all rejected")),
     ("WEB_WEBGL_OFF", ("WebGL and WebGPU off", 2, "No WebGL context in pages; on iOS 16.5, workers have none even without Hisn. WebGPU came with a later iOS version and was not tested")),
     ("WEB_WEBAUDIO_OFF", ("Web Audio off", 2, "`AudioContext` and `OfflineAudioContext` do not exist")),
-    ("WEB_EXTRAS_OFF", ("Rarely used web features off", 2, "BroadcastChannel, OffscreenCanvas, suggestion lists, speech input, folder upload and link pings are off, also in workers. Link pings stay on iOS 26, where WebKit no longer has a switch for them")),
+    ("WEB_EXTRAS_OFF", ("Rarely used web features off", 2, "BroadcastChannel, OffscreenCanvas, suggestion lists, speech input, folder upload in forms and link pings are off, and BroadcastChannel and OffscreenCanvas also in workers. Folders can still be dragged and dropped into a page. Link pings stay on iOS 26, where WebKit no longer has a switch for them")),
     ("WEB_WEBRTC_OFF", ("WebRTC off", 4, "`RTCPeerConnection` does not exist")),
-    ("WEB_LDM_NATIVE", ("Apple's Lockdown Mode for web pages (iOS 16 and later)", 4, "IndexedDB, WebCodecs, media capture, shared and service workers and most web fonts are off")),
-    ("IMG_VERIFY_WEBP", ("WebP structure check", 1, "Files with malformed tables are rejected; 1696 valid files pass (on a Mac)")),
+    ("WEB_LDM_NATIVE", ("Apple's Lockdown Mode for web pages (iOS 16 and later)", 4, "IndexedDB, WebCodecs, media capture, shared and service workers and web fonts loaded by a page are off. A font inside an SVG image still loads")),
+    ("IMG_VERIFY_WEBP", ("WebP structure check", 1, "A malformed test file is rejected; 1696 valid files pass (on a Mac)")),
     ("IMG_VERIFY_DNG", ("DNG structure check", 1, "A file with the mismatch gets no preview in iMessage, a good one does")),
     ("MSG_RARE_PREVIEW_OFF", ("No automatic previews of passes in iMessage", 1, "A received pass is not sent to BlastDoor automatically; without Hisn it is. Photos, movies and contacts still get previews")),
-    ("WEB_PDF_OFF", ("No PDF images in web pages", 1, "`<img src=file.pdf>` fails; opening a PDF still works")),
-    ("IMG_TYPE_ALLOWLIST", ("Common image formats only (up to iOS 17.1)", 1, "13 formats instead of 56 (web pages at levels 1 and 2 also keep JPEG 2000). The list is set in web pages, Messages, Mail, WhatsApp, Telegram and Signal; Signal and Mail were not installed on the test device")),
+    ("WEB_PDF_OFF", ("No PDF images in web pages", 1, "PDF files as images fail, also from `data:` and `blob:` addresses. Opening a PDF as a document was not tested")),
+    ("IMG_TYPE_ALLOWLIST", ("Common image formats only (up to iOS 17.1)", 1, "In a test program with Hisn's media library, 13 formats decode instead of 56 (web pages at levels 1 and 2 also keep JPEG 2000). The list is meant for web pages, Messages, Mail, WhatsApp, Telegram and Signal; inside these apps it was not tried with such files, and Signal and Mail were not installed on the test device")),
     ("BACKUP_RESTORE_OFF", ("Restoring from a computer blocked", 2, "Apple's backup service rejects the request before it reads anything. No restore was started")),
-    ("MODEL_PREVIEW_OFF", ("3D model previews blocked", 2, "Quick Look's two extensions for 3D files return \"not supported\" before the file is opened")),
+    ("MODEL_PREVIEW_OFF", ("USDZ and Reality previews blocked", 2, "Quick Look's two extensions for 3D files, which take USDZ, Reality and object capture files, return \"not supported\" before the file is opened. A thumbnail of a USDZ file was refused; the full-screen viewer was not tried. Other 3D formats do not go through these extensions")),
     ("AIRDROP_ASK", ("AirDrop asks before every file", 2, "Apple's own setting is on, and the iPhone asked before accepting an image from a Mac with the same Apple Account. Not counted for any CVE")),
-    ("LOCK_SCREEN_OFF", ("No Siri, Today View or Search on the Lock Screen", 4, "Apple's own two settings are off, the same as turning them off in Settings")),
-    ("WEB_REGEX_JIT_OFF", ("JIT off: bugs in JIT code only", 3, "The web process has no RWX memory, so no JIT runs. Each of these bugs is in code that only a JIT runs or creates; the interpreter used instead does not have it")),
+    ("LOCK_SCREEN_OFF", ("No Siri, Today View or Search on the Lock Screen", 4, "Apple's own two settings are off, the same as turning them off in Settings. What a locked iPhone then offers was not tried")),
+    ("WEB_REGEX_JIT_OFF", ("JIT off: bugs in JIT code only", 3, "The web process has no RWX memory, so no JIT runs. That each of these bugs is only in code that a JIT runs or creates, which the interpreter does not have, comes from the fix commits, not from a test")),
     ("WEB_JIT_OFF", ("No JIT and no RWX memory", 3, "The web process has no RWX memory. Exploits commonly use it, but that shows nothing about a particular bug: unless there is evidence about the CVE, this counts only as general hardening")),
     ("SCAN_IOC", ("Traces only (`hisnctl scan`)", 1, "Not tested on a device with planted traces; the search for file paths and file hashes is tested on a Mac. Published domains and text markers are not searched")),
 ])
@@ -113,8 +113,8 @@ def fixed(c):
     return ", ".join(c["fix"][k] for k in sorted(c["fix"], key=int))
 
 
-# The bug itself or a file with exactly its malformed structure was tested on the iPhone.
-TESTED_CVES = {"CVE-2026-114015", "CVE-2023-4863"}
+# The bug itself was reproduced on the iPhone and then stopped by Hisn.
+TESTED_CVES = {"CVE-2026-114015"}
 
 
 def only_jit(c):
@@ -170,15 +170,15 @@ def render(db):
     p("The database has %d CVEs from %d Apple security advisories. Hisn covers %d of them on at least one supported iOS version and level: %d are blocked or patched, %d are mitigated. For %d more there is only general hardening, which is not counted: nothing shows that it affects them. For %d more, only published traces can be detected. All others need an iOS update.\n" % (len(cves), len(db["sources"]), len(cover), sum(s != "reduced" for s in cover.values()), sum(s == "reduced" for s in cover.values()), len(general), sum(best(c) == "detect" for c in handled)))
     p("| Status | Meaning |\n|---|---|")
     p("| Blocked | The vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected before it gets there |")
-    p("| Patched | Hisn corrects the bug in memory in the apps and services that load tweaks. Other services stay vulnerable |")
-    p("| Mitigated | The bug is still there. Something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it |")
-    p("| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. Not counted as mitigated or covered |")
+    p("| Patched | Hisn corrects the bug itself, in the memory of the programs that load the patch. Programs that do not load it stay vulnerable |")
+    p("| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |")
+    p("| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It does not count: treat the CVE as open |")
     p("| Detection Only | No protection. `hisnctl scan` looks for published traces of the exploit chains that used the CVE |")
     p("| ⚠️ | Exploited in the wild according to Apple, CISA or the published reports on Coruna, DarkSword and Triangulation |\n")
     p("| Evidence | Meaning |\n|---|---|")
-    p("| Tested | The bug itself, or a file with exactly its malformed structure, was tested on an iPhone 14 with iOS %s and rejected |" % TESTED)
+    p("| Tested | The bug was reproduced on an iPhone 14 with iOS %s without Hisn, and Hisn stopped it there. No real attack was used |" % TESTED)
     p("| Feature off | iOS %s is affected, and the feature with the vulnerable code was not available when tested on that iPhone. That the bug is in this feature comes from Apple's advisory and, where one is recorded, the fix commit |" % TESTED)
-    p("| Patch active | iOS %s is affected, and the patch was active on that iPhone. Valid data gave the same results as before. The bug itself was not triggered |" % TESTED)
+    p("| Patch active | iOS %s is affected, and the patch was active on that iPhone. What else was tried is written above the table. The bug itself was not triggered |" % TESTED)
     p("| Source | This CVE was not tested on a device. Based on Apple's advisory and WebKit's public fix commit |")
     p("| Advisory | This CVE was not tested on a device. Based on Apple's advisory; no fix commit is recorded |\n")
     p("An empty cell means detection only, or only general hardening: there is no evidence that Hisn affects the bug.\n")
@@ -255,7 +255,7 @@ WORKS = (  # protection, level, one cell for each band
     ("IOKit blocked for web pages", 1, "– – yes yes " + "iOS " * 4),
     ("WebGL, WebGPU, Web Audio and rarely used web features off", 2, "pages " + "yes " * 7),
     ("Restoring from a computer blocked", 2, "check " * 3 + "yes " + "check " * 4),
-    ("3D model previews blocked", 2, "check " * 3 + "yes " + "check " * 4),
+    ("USDZ and Reality previews blocked", 2, "check " * 3 + "yes " + "check " * 4),
     ("AirDrop asks before every file", 2, "check " * 3 + "yes " + "check " * 4),
     ("JIT and WebAssembly off", 3, "yes " * 8),
     ("WebRTC off", 4, "yes " * 8),

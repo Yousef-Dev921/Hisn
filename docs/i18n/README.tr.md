@@ -38,7 +38,7 @@ Normal kullanımda fark edilir bir değişikliğin olmadığı düzeyden, web sa
 | Alan | Hisn ne yapar |
 |---|---|
 | **WebKit sıkılaştırması** | Optimizasyon yapan JIT derleyicileri her düzeyde kapalıdır, JIT 3. düzeyden itibaren tamamen kapalıdır; WebGL, Web Audio, WebRTC, XSLT ve diğer özellikler düzeye bağlı olarak kapalıdır |
-| **Yamalar** | Apple kitaplıklarındaki güvenlik açıkları için bellekte uygulanan yamalar, örneğin TLS sertifikaları (CVE-2026-114015), Brotli (CVE-2026-111497), yazı tipi işleme (CVE-2026-86950) ve iMessage (CVE-2025-43200) |
+| **Yamalar** | Apple kitaplıklarındaki güvenlik açıkları için bellekte uygulanan yamalar, örneğin TLS sertifikaları (CVE-2026-114015), Brotli (CVE-2026-111497), yazı tipi işleme (CVE-2026-86950) ve iMessage (CVE-2025-43200). Of these, only the TLS one counts as patched; the others count as mitigated, and the iMessage one rests on an outside analysis of Apple's fix. |
 | **Görüntüler** | Web sayfalarında, Mail'de, Mesajlar'da, WhatsApp'ta, Telegram'da ve Signal'de WebP, TIFF ve DNG dosyaları, iOS bunları çözmeden önce denetlenir. iOS 17.1'e kadar buralarda yalnızca yaygın görüntü biçimleri açılır |
 | **Güvenlik Açığı Raporu** | Apple güvenlik duyurularındaki <!--total-->2205<!----> CVE'yi (çoğu 2021 ve sonrasından) içeren bir veritabanına göre, iOS sürümünüzde düzeltilmemiş her CVE'nin durumunu gösteren bir rapor |
 | **Güvenlik Taraması** | Coruna exploit kitinin ve DarkSword exploit zincirinin yayımlanmış izlerini, varsayılan parolaları, SSH ayarlarını ve dosya izinlerini denetleyen bir tarama |
@@ -105,9 +105,9 @@ Sayılar iOS 16.5 içindir. Bu sürümde bilinen <!--16.5:open-->1641<!----> CVE
 | Düzey | Koruma | Dezavantajlar |
 |---|---|---|
 | 1 Dengeli | Tüm yamalar. Optimizasyon yapan JIT derleyicileri kapalı. Yalnızca yaygın görüntü biçimleri (iOS 17.1'e kadar); WebP, TIFF ve DNG denetlenir. Web sayfaları için IOKit erişimi yok (iOS 16 ve sonrası). XSLT yok | Web sayfalarındaki ağır hesaplamalar 2 ila 10 kat yavaşlar. Web sayfalarında görüntü olarak kullanılan PDF dosyaları gösterilmez (iOS 16 ve sonrası); iMessage'da Cüzdan kartları, saat kadranları ve siparişler için otomatik önizleme yok. Bazı eski XML sayfaları biçimlendirmesini kaybeder (XSLT) |
-| 2 Güçlendirilmiş | WebGL, WebGPU, Web Audio ve az kullanılan web özellikleri kapalı. 3D model önizlemesi yok. Bilgisayardaki yedekten geri yükleme yok. AirDrop her dosyadan önce sorar | Web sitelerindeki bazı 3D oyunlar, haritalar, ses araçları ve klasör yüklemeleri çalışmaz; tarayıcıdaki bazı görüşmelerde uçtan uca şifreleme yoktur. Geri yüklemeye önce izin verilmesi gerekir; yedekleme yine çalışır |
+| 2 Güçlendirilmiş | WebGL, WebGPU, Web Audio ve az kullanılan web özellikleri kapalı. 3D model (USDZ, Reality) önizlemesi yok. Bilgisayardaki yedekten geri yükleme yok. AirDrop her dosyadan önce sorar | Web sitelerindeki bazı 3D oyunlar, haritalar, ses araçları ve klasör yüklemeleri çalışmaz; tarayıcıdaki bazı görüşmelerde uçtan uca şifreleme yoktur. Geri yüklemeye önce izin verilmesi gerekir; yedekleme yine çalışır |
 | 3 Yüksek | JIT ve WebAssembly kapalı | Ağır hesaplamalar 4 ila 50 kat yavaşlar ve birkaç web uygulaması çalışmaz |
-| 4 En Yüksek | Web sayfaları için Apple Kilit Modu (iOS 16 ve sonrası). WebRTC kapalı. Aygıt kilitliyken Siri, Bugün Görüntüsü ve Arama yok | Tarayıcıda görüşme, web yazı tipleri ve çevrimdışı depolama yok; bazı dosya yüklemeleri çalışmaz. Matematik formülleri düz metin olarak gösterilir, daha az kullanılan video ve görüntü biçimleri yüklenmez. Bazı modern siteler eksik görünür. Bazı hesaplamalar 100 kata kadar yavaşlar |
+| 4 En Yüksek | Web sayfaları için Apple Kilit Modu (iOS 16 ve sonrası). WebRTC kapalı. Aygıt kilitliyken Siri, Bugün Görüntüsü ve Arama yok | Tarayıcıda görüşme, web yazı tiplerinin çoğu (SVG görüntülerinin içindekiler yine yüklenir) ve çevrimdışı depolama yok; bazı dosya yüklemeleri çalışmaz. Matematik formülleri düz metin olarak gösterilir, daha az kullanılan video ve görüntü biçimleri yüklenmez. Bazı modern siteler eksik görünür. Bazı hesaplamalar 100 kata kadar yavaşlar |
 
 </details>
 
@@ -117,8 +117,8 @@ Sayılar iOS 16.5 içindir. Bu sürümde bilinen <!--16.5:open-->1641<!----> CVE
 |---|---|
 | Engellendi | Güvenlik açığı bulunan koda Hisn'in kapsadığı saldırı yolundan ulaşılamaz veya bozuk veriler oraya ulaşmadan reddedilir |
 | Yamalandı | Hisn hatayı uygulamalarda, web sayfalarında ve çoğu sistem hizmetinde bellekte düzeltir. Tweak yüklemeyen hizmetler savunmasız kalır |
-| Mitigated | The bug is still there, but something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it. Exploitation may still be possible |
-| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated or covered: treat the CVE as open |
+| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
+| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
 
 Bileşenleri kapatmak, bunlardaki henüz herkese açıklanmamış hatalara karşı da koruyabilir. [CVE listesi](../COVERAGE.md), Hisn'in kapsadığı veya tespit edebildiği her CVE'yi her düzeydeki durumu ve dayanağıyla birlikte, ayrıca gerçek saldırılarda kullanılıp iOS 16.5'te kapsamadığı CVE'leri listeler. `hisnctl audit --all`, iOS sürümünüzde düzeltilmemiş tüm CVE'leri listeler.
 
@@ -141,6 +141,8 @@ Desteklenen sürümlerde. Sizin sürümünüzü etkileyenleri Ayarlar'daki **Gü
 - Uygulamanın korumalı alanı dışında zaten kod çalıştıran ya da root veya çekirdek erişimi olan bir saldırgan Hisn'i kapatabilir.
 - Güvenli modda veya yeniden başlatmadan sonra siz tekrar jailbreak yapana kadar koruma yoktur.
 - iMessage mesajlarını ayrıştıran, korumalı alanda çalışan BlastDoor işlemi tweak yüklemez; bu yüzden Hisn orada çalışmaz.
+- WebKit's GPU process, which likely draws the text of web pages, does not load tweaks. The font patch (CVE-2026-86950) does not reach it.
+- In apps, the Brotli patch (CVE-2026-111497) replaces only streamed decompression; the one-call function keeps Apple's decoder.
 - Görüntü denetimleri, WhatsApp, Telegram ve Signal'in bildirim ve paylaşma uzantıları gibi uygulama uzantılarında çalışmaz.
 - Hâlâ UIWebView kullanan veya kendi görüntü çözücülerini getiren uygulamalar bu bölümlerde kapsanmaz.
 - AirDrop: Hisn sertifika hatasını (CVE-2026-114015) yamalar, ancak tanınmayan göndericilerin kullanabildiği ve Aralık 2026 itibarıyla Apple'ın düzeltmediği ikinci bir yöntemi kapsamaz; AirDrop anahtarlarınız zaten çalınmışsa da yardımcı olamaz. AirDrop'u kullanmadığınız zaman “Alma Kapalı” olarak ayarlayın ([ayrıntılar](../DESIGN.md#airdrop)).

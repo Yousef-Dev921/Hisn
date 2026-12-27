@@ -47,7 +47,7 @@ An app that is already open keeps the settings it started with. `hisnctl restart
 | `media.types` | 1 = common image formats only (up to iOS 17.1; later versions only have WebKit's own list), no PDF images in web pages (iOS 16 and later) | 1 | 1 | 1 | 1 |
 | `media.verify` | 1 = check the structure of WebP, TIFF and DNG files before iOS decodes them | 1 | 1 | 1 | 1 |
 | `msg.rare_previews` | 1 = iMessage previews passes, watch faces and orders automatically | 0 | 0 | 0 | 0 |
-| `media.models` | 1 = Quick Look does not open 3D models | 0 | 1 | 1 | 1 |
+| `media.models` | 1 = Quick Look does not preview USDZ, Reality and object capture files | 0 | 1 | 1 | 1 |
 | `lock.screen` | 1 = no Siri, Today View or Search on the Lock Screen (Apple's own settings; only reverted if Hisn changed them) | 0 | 0 | 0 | 1 |
 | `airdrop.ask` | 1 = AirDrop asks before every file, also from the user's own devices (Apple's own setting; only reverted if Hisn changed it) | 0 | 1 | 1 | 1 |
 | `net.tls_leaf` | Reject a server or AirDrop sender with an unreadable certificate (CVE-2026-114015) | 1 | 1 | 1 | 1 |
@@ -58,7 +58,7 @@ An app that is already open keeps the settings it started with. `hisnctl restart
 | `web.animation` | Keep an element alive while its animation styles are saved (CVE-2023-32373, up to iOS 16.4) | 1 | 1 | 1 | 1 |
 | `web.history` | Keep the saved state of a page alive while the page navigates (CVE-2022-22620, up to iOS 15.3) | 1 | 1 | 1 | 1 |
 | `web.color` | Web pages cannot change the color space of a WebGL drawing (CVE-2024-23214, iOS 16.4 to 17.2) | 1 | 1 | 1 | 1 |
-| `backup.files` | Files in folders for received files, such as Messages and Mail attachments and downloads, are copied into a backup without being opened as databases (CVE-2026-145459) | 1 | 1 | 1 | 1 |
+| `backup.files` | Files in the usual folders for received files, such as Messages and Mail attachments and downloads, are copied into a backup without being opened as databases (CVE-2026-145459). Not every such folder is included | 1 | 1 | 1 | 1 |
 | `backup.restore` | 1 = a computer cannot restore a backup to the device | 0 | 1 | 1 | 1 |
 | `exclude` | Bundle IDs of messaging apps that `media.*` ignores | | | | |
 
@@ -106,15 +106,15 @@ Apple's sandbox profile for WebContent has more switches than the one that denie
 
 | CVE | What the patch does | Where |
 |---|---|---|
-| CVE-2026-114015, TLS certificates | The first certificate must still be the one the server sent first, as in Apple's fix | Every process that uses TLS |
+| CVE-2026-114015, TLS certificates | The first certificate must still be the one the server sent first, as in Apple's fix | Every process that loads tweaks and uses Apple's TLS |
 | CVE-2026-111497, Brotli | Google's fixed decoder 1.2.1 replaces Apple's older copy | Apps, extensions, web pages; the one-call function `compression_decode_buffer` in web pages only |
 | CVE-2026-86950, font rendering | An outline with a point more than 65536 pixels away is drawn as an empty glyph | Apps, extensions, web processes; not WebKit's GPU process, which likely draws the text of web pages |
-| CVE-2025-43200, iMessage | A message is only resent if it was sent from this device, as in Apple's fix | `imagent` |
-| CVE-2025-24200, USB Restricted Mode | The setting cannot be changed while the device is locked, as in Apple's fix | `profiled` |
+| CVE-2025-43200, iMessage | A message is only resent if it was sent from this account. This follows jaybird1291's analysis of Apple's fix | `imagent` |
+| CVE-2025-24200, USB Restricted Mode | The setting cannot be changed while the device is locked, as in Apple's fix. What Apple's fix changes in Accessibility is not done | `profiled` |
 | CVE-2023-32373, animations | WebKit's own check of the animation runs first, and its element is retained until the work is done | Web pages, up to iOS 16.4 |
 | CVE-2022-22620, history | The saved state is retained until the page has navigated | Web pages, up to iOS 15.3 |
 | CVE-2024-23214, WebGL | A change of the color space is ignored, so the drawing keeps the default colors | Web pages, iOS 16.4 to 17.2 |
-| CVE-2026-145459, backups | Files in folders for received files are copied like photos, and triggers and views in other databases do not run while they are copied | The backup service |
+| CVE-2026-145459, backups | Files in the folders for received files that the patch lists are copied like photos, and triggers and views in other databases do not run while they are copied. Messages' `Parts` and `Recents` folders and `MessagesMetaData`, which another analysis of Apple's fix also names, are not listed | The backup service |
 | 3D models, dozens of CVEs | Quick Look returns "not supported" before it opens the file (from level 2; counted only as general hardening, and not at all where the bug is in a format that these previews do not read) | Quick Look's two extensions for 3D files (USDZ, Reality and object capture) |
 
 All patches together take about 0.4 ms and 390 KB in an app, and 0.1 ms and 190 KB in a system service.
@@ -127,7 +127,7 @@ From level 2 on, Apple's own switch `DisableAutoAccept` makes `sharingd` ask bef
 
 ## Vulnerabilities used by Dopamine and TrollStore
 
-Dopamine and TrollStore depend on unpatched vulnerabilities, so the same vulnerabilities are open to an attacker who already runs code on the device. These are the ones known from public descriptions:
+Dopamine and TrollStore depend on unpatched vulnerabilities, so the same vulnerabilities are open to an attacker who already runs code on the device. Dopamine names its exploits, not CVE numbers. The numbers come from public descriptions of those exploits; for CVE-2025-43520, CVE-2025-43510 and CVE-2023-38606 the link to Dopamine was not confirmed from a source:
 
 | Used for | Vulnerabilities | Can Hisn patch it? |
 |---|---|---|

@@ -9,17 +9,17 @@ The database has 2205 CVEs from 125 Apple security advisories. Hisn covers 190 o
 | Status | Meaning |
 |---|---|
 | Blocked | The vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected before it gets there |
-| Patched | Hisn corrects the bug in memory in the apps and services that load tweaks. Other services stay vulnerable |
-| Mitigated | The bug is still there. Something about this CVE shows that a path that Hisn closes, or a technique that it removes, affects it |
-| General hardening | A feature or a compiler is off, but nothing shows that this affects the bug. Not counted as mitigated or covered |
+| Patched | Hisn corrects the bug itself, in the memory of the programs that load the patch. Programs that do not load it stay vulnerable |
+| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
+| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It does not count: treat the CVE as open |
 | Detection Only | No protection. `hisnctl scan` looks for published traces of the exploit chains that used the CVE |
 | ⚠️ | Exploited in the wild according to Apple, CISA or the published reports on Coruna, DarkSword and Triangulation |
 
 | Evidence | Meaning |
 |---|---|
-| Tested | The bug itself, or a file with exactly its malformed structure, was tested on an iPhone 14 with iOS 16.5 and rejected |
+| Tested | The bug was reproduced on an iPhone 14 with iOS 16.5 without Hisn, and Hisn stopped it there. No real attack was used |
 | Feature off | iOS 16.5 is affected, and the feature with the vulnerable code was not available when tested on that iPhone. That the bug is in this feature comes from Apple's advisory and, where one is recorded, the fix commit |
-| Patch active | iOS 16.5 is affected, and the patch was active on that iPhone. Valid data gave the same results as before. The bug itself was not triggered |
+| Patch active | iOS 16.5 is affected, and the patch was active on that iPhone. What else was tried is written above the table. The bug itself was not triggered |
 | Source | This CVE was not tested on a device. Based on Apple's advisory and WebKit's public fix commit |
 | Advisory | This CVE was not tested on a device. Based on Apple's advisory; no fix commit is recorded |
 
@@ -92,7 +92,7 @@ From level 1. Tested on the iPhone: An unreadable first certificate is rejected;
 
 ### Patch: Brotli decompression
 
-From level 1. Tested on the iPhone: Google's fixed decoder is active in apps, for streamed data, and in web pages; downloads are identical with and without it.
+From level 1. Tested on the iPhone: Google's fixed decoder takes over streamed decompression in apps, and also the one-call function under the name of a web process; three downloads are identical with and without it. One-call decompression in apps keeps Apple's decoder.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -100,7 +100,7 @@ From level 1. Tested on the iPhone: Google's fixed decoder is active in apps, fo
 
 ### Patch: font rendering
 
-From level 1. Tested on the iPhone: The check is active; 16 texts in four fonts and four sizes are identical with and without it. Hisn does not run in WebKit's GPU process, which likely draws the text of web pages.
+From level 1. Tested on the iPhone: In apps, outlines with a point beyond 65536 pixels are rejected, also after a text matrix or transform; 16 texts in four fonts and four sizes are identical with and without the patch. Very large glyphs are drawn another way, which was not tested. Hisn does not run in WebKit's GPU process, which likely draws the text of web pages.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -132,7 +132,7 @@ From level 1. Tested on the iPhone: The patch is active, and 15 drawings are ide
 
 ### Patch: backup databases
 
-From level 1. Tested on the iPhone: Active in the iOS backup service. In a test program, Apple's backup code copies 24 ordinary databases with the same content, no longer opens received files as databases, and still leaves out deleted rows. A complete backup was not compared.
+From level 1. Tested on the iPhone: Active in the iOS backup service. In a test program, Apple's backup code copies 24 ordinary databases with the same content, no longer opens received files in the folders that Hisn lists as databases, and still leaves out deleted rows. Received files in other folders are still opened. A complete backup was not compared.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -322,7 +322,7 @@ From level 2. Tested on the iPhone: `AudioContext` and `OfflineAudioContext` do 
 
 ### Rarely used web features off
 
-From level 2. Tested on the iPhone: BroadcastChannel, OffscreenCanvas, suggestion lists, speech input, folder upload and link pings are off, also in workers. Link pings stay on iOS 26, where WebKit no longer has a switch for them.
+From level 2. Tested on the iPhone: BroadcastChannel, OffscreenCanvas, suggestion lists, speech input, folder upload in forms and link pings are off, and BroadcastChannel and OffscreenCanvas also in workers. Folders can still be dragged and dropped into a page. Link pings stay on iOS 26, where WebKit no longer has a switch for them.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -355,7 +355,7 @@ From level 4. Tested on the iPhone: `RTCPeerConnection` does not exist.
 
 ### Apple's Lockdown Mode for web pages (iOS 16 and later)
 
-From level 4. Tested on the iPhone: IndexedDB, WebCodecs, media capture, shared and service workers and most web fonts are off.
+From level 4. Tested on the iPhone: IndexedDB, WebCodecs, media capture, shared and service workers and web fonts loaded by a page are off. A font inside an SVG image still loads.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -367,7 +367,7 @@ From level 4. Tested on the iPhone: IndexedDB, WebCodecs, media capture, shared 
 
 ### WebP structure check
 
-From level 1. Tested on the iPhone: Files with malformed tables are rejected; 1696 valid files pass (on a Mac).
+From level 1. Tested on the iPhone: A malformed test file is rejected; 1696 valid files pass (on a Mac).
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -391,7 +391,7 @@ From level 1. Tested on the iPhone: A received pass is not sent to BlastDoor aut
 
 ### No PDF images in web pages
 
-From level 1. Tested on the iPhone: `<img src=file.pdf>` fails; opening a PDF still works.
+From level 1. Tested on the iPhone: PDF files as images fail, also from `data:` and `blob:` addresses. Opening a PDF as a document was not tested.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -400,7 +400,7 @@ From level 1. Tested on the iPhone: `<img src=file.pdf>` fails; opening a PDF st
 
 ### Common image formats only (up to iOS 17.1)
 
-From level 1. Tested on the iPhone: 13 formats instead of 56 (web pages at levels 1 and 2 also keep JPEG 2000). The list is set in web pages, Messages, Mail, WhatsApp, Telegram and Signal; Signal and Mail were not installed on the test device.
+From level 1. Tested on the iPhone: In a test program with Hisn's media library, 13 formats decode instead of 56 (web pages at levels 1 and 2 also keep JPEG 2000). The list is meant for web pages, Messages, Mail, WhatsApp, Telegram and Signal; inside these apps it was not tried with such files, and Signal and Mail were not installed on the test device.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -418,9 +418,9 @@ From level 2. Tested on the iPhone: Apple's backup service rejects the request b
 | [CVE-2025-24104](https://nvd.nist.gov/vuln/detail/CVE-2025-24104) | Managed Configuration | File system access | 17.7.4, 18.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
 | [CVE-2025-43537](https://nvd.nist.gov/vuln/detail/CVE-2025-43537) | Books | File system access | 18.7.5, 26.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
 
-### 3D model previews blocked
+### USDZ and Reality previews blocked
 
-From level 2. Tested on the iPhone: Quick Look's two extensions for 3D files return "not supported" before the file is opened.
+From level 2. Tested on the iPhone: Quick Look's two extensions for 3D files, which take USDZ, Reality and object capture files, return "not supported" before the file is opened. A thumbnail of a USDZ file was refused; the full-screen viewer was not tried. Other 3D formats do not go through these extensions.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -473,7 +473,7 @@ From level 2. Tested on the iPhone: Quick Look's two extensions for 3D files ret
 
 ### No Siri, Today View or Search on the Lock Screen
 
-From level 4. Tested on the iPhone: Apple's own two settings are off, the same as turning them off in Settings.
+From level 4. Tested on the iPhone: Apple's own two settings are off, the same as turning them off in Settings. What a locked iPhone then offers was not tried.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -509,7 +509,7 @@ From level 4. Tested on the iPhone: Apple's own two settings are off, the same a
 
 ### JIT off: bugs in JIT code only
 
-From level 3. Tested on the iPhone: The web process has no RWX memory, so no JIT runs. Each of these bugs is in code that only a JIT runs or creates; the interpreter used instead does not have it.
+From level 3. Tested on the iPhone: The web process has no RWX memory, so no JIT runs. That each of these bugs is only in code that a JIT runs or creates, which the interpreter does not have, comes from the fix commits, not from a test.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|

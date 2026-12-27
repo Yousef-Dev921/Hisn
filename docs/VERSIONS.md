@@ -62,7 +62,7 @@ On iOS 17 and 18, A8 to A11 only exist in iPads.
 | IOKit blocked for web pages | 1 | – | – | yes | yes | iOS | iOS | iOS | iOS |
 | WebGL, WebGPU, Web Audio and rarely used web features off | 2 | pages | yes | yes | yes | yes | yes | yes | yes |
 | Restoring from a computer blocked | 2 | check | check | check | yes | check | check | check | check |
-| 3D model previews blocked | 2 | check | check | check | yes | check | check | check | check |
+| USDZ and Reality previews blocked | 2 | check | check | check | yes | check | check | check | check |
 | AirDrop asks before every file | 2 | check | check | check | yes | check | check | check | check |
 | JIT and WebAssembly off | 3 | yes | yes | yes | yes | yes | yes | yes | yes |
 | WebRTC off | 4 | yes | yes | yes | yes | yes | yes | yes | yes |

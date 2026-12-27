@@ -49,6 +49,8 @@ Copies the patches to a temporary folder on the device, runs them in small test 
 - whether every patch finds the function or class that it hooks. `=1` means active, `=-1` means that this iOS version differs;
 - time and memory in an app and in a system service.
 
+Where Hisn is installed, the run "without" the patches already has the installed ones, and `hisnctl disable` alone does not help, because the test copy reads the same kill file. Compare on a device without Hisn.
+
 `model.m` asks Quick Look for a preview of an ordinary 3D file that it writes itself. Expected: `image of ...` at level 1, `no image (...)` from level 2 on.
 
     # on the Mac
@@ -72,3 +74,5 @@ Copies Apple's backup service from the device, calls its classes in a separate p
     # on the iPhone, as root
     hisnctl disable; ./tls c.der; hisnctl enable    # iOS 16.5: VULNERABLE
     ./tls c.der                                     # ok: the patch is loaded like in any other process
+
+`tls.m` needs `sk_new_null` and `sk_push` from libboringssl. The SDK of iOS 16.5 exports them, the SDK of 27.3 does not; where they are missing, it reports that it found no function.

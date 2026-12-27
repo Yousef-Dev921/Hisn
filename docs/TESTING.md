@@ -2,7 +2,7 @@
 
 # Testing
 
-Version 1.0.0, 25 and 26 December 2026, iPhone 14 (iPhone14,7), iOS 16.5 (20F66), Dopamine 3.0.13. The device tests are in [tests/device](../tests/device/README.md), the Mac tests run with `make test`. "One-time test" marks a measurement whose program is not in this repository.
+Version 1.0.0, 25 to 27 December 2026, iPhone 14 (iPhone14,7), iOS 16.5 (20F66), Dopamine 3.0.13. The device tests are in [tests/device](../tests/device/README.md), the Mac tests run with `make test`. "One-time test" marks a measurement whose program is not in this repository.
 
 No real exploit was used. The tests show that a feature is off or that a deliberately malformed file is rejected.
 
@@ -17,9 +17,9 @@ No real exploit was used. The tests show that a feature is off or that a deliber
 | JIT | At levels 3 and 4, the web process has no RWX memory |
 | IOKit in the web process (one-time test) | Allowed before, denied after, checked with `sandbox_check` |
 | Malformed WebP in Safari | Rejected at every level; valid WebP opens. Not tested without Hisn |
-| iMessage's preview service | JPEG, PNG, HEIC, WebP and TIFF get a preview at every level. AVIF, malformed WebP and malformed DNG do not, and neither do passes, watch faces and orders. Movies and contacts still do |
+| iMessage's preview service | JPEG, PNG, HEIC, WebP, TIFF and a good DNG get a preview. AVIF, malformed WebP and malformed DNG do not, and neither do passes, watch faces and orders. Movies and contacts still do |
 | Received pass | Sent to BlastDoor without Hisn, not sent with Hisn. This only covers the automatic preview; a pass that the user opens is opened |
-| CVE-2026-114015, TLS certificates | An unreadable certificate is rejected, and accepted without Hisn. The patch is active in AirDrop's service, but no AirDrop transfer with such a certificate was tested. Ten HTTPS sites work as before (one-time test). 112 KB more memory per process that uses TLS |
+| CVE-2026-114015, TLS certificates | An unreadable first certificate is rejected, also in lists of up to 5,000 certificates (one-time test), and accepted without Hisn. The way the patch reads the list on iOS 18.4 and later was only simulated on this iPhone. The patch is active in AirDrop's service, but no AirDrop transfer with such a certificate was tested. Ten HTTPS sites work as before (one-time test). About 110 to 190 KB more memory per process that uses TLS (single measurements) |
 | AirDrop asks before every file (one-time test) | Apple's switch is on from level 2, and `sharingd` can read it. In its code, this is the only place that decides whether a file is accepted without asking, and the switch is read every time. Level 1, a cleanup and the kill switch revert it. An image sent from a Mac with the same Apple Account, which iOS normally accepts automatically, showed the accept or decline prompt; after Decline nothing was saved. The transfer was not repeated with the switch off |
 | CVE-2023-32373, WebKit animations (one-time test) | iOS 16.5 has Apple's fix, so a test build of the patch treated the iPhone as iOS 16.4. The patch was active, and 23 ordinary uses of animations and history gave the same results with and without it |
 | CVE-2024-23214, WebGL color space | Active; 15 drawings are the same with and without it, two of them with a change of the color space. The patch caught 23 such changes |
@@ -39,6 +39,17 @@ No real exploit was used. The tests show that a feature is off or that a deliber
 | Quick Setup | The answers were saved, applied within seconds and shown again when the questions were opened a second time |
 | `hisnctl restart` | Ended 8 suspended apps with old settings and their web processes. Apps in use and system processes kept running. Internal apps such as the Lock Screen wallpaper and Search are left out |
 | Settings pages | Checked in English and Arabic (right to left), light, dark and with very large text |
+| Patches in test programs, without installing the package ([fixes/run.sh](../tests/device/fixes/run.sh)) | Three downloads and 16 drawn texts are the same with and without the patches, and every patch finds the function or class that it hooks, on arm64 and arm64e |
+| CVE-2026-111497, Brotli (one-time test) | In a test program inside an app folder, the stream functions go to Hisn's decoder and `compression_decode_buffer` stays Apple's. Under the name of a web process all four functions go to Hisn's. Ordinary data gives the same output |
+| CVE-2026-86950, font rendering (one-time test) | In an app, outlines that reach beyond 65536 pixels are rejected, also when a text matrix or transform makes them that large; 40959 pixels and less pass. From a font size of about 1150, CoreGraphics draws without the patched function; whether the bug can be reached that way was not tested |
+| WebKit's GPU process (one-time test) | It loads no tweak and no Hisn library. It had the font files of page text open, so it likely draws that text; the drawing itself was not traced |
+| Web fonts at level 4 (one-time test) | Fonts that a page loads with `@font-face` or `FontFace`, also in SVG inside the page or in a frame, are blocked, and load at level 1. A font inside an SVG shown as an image still loads at level 4 |
+| PDF files as images in web pages (one-time test) | At levels 1 to 4, a PDF fails as `<img>`, also from `data:` and `blob:` addresses, in `createImageBitmap` and inside SVG. Opening a PDF as a document was not tested, and Safari was not compared without Hisn |
+| Image formats and checks in a test program (one-time test) | With a copy of HisnMedia, 13 formats decode instead of 56. The repository's malformed WebP and DNG files are rejected through Image I/O (data, file and incremental), UIImage, Core Image and animation; the good WebP opens, except when it is given as a `data:` address |
+| 3D previews (one-time test) | At level 4 a thumbnail of a USDZ file is refused. USD, USDC, OBJ, STL, PLY, ABC, DAE and SCN files do not reach the patched extensions. The full-screen viewer was not tried |
+| Lock Screen at level 4 (one-time test) | Apple's two settings for Siri and Today View while locked read as off. What the locked iPhone then offers, including Search, was not tried |
+| CVE-2025-24200, other settings (one-time test) | With the patch active in `profiled`, Hisn could still change its two Lock Screen settings. A locked iPhone with a USB accessory was not tried |
+| CVE-2025-31200, audio decoder (one-time test) | Core Audio lists 31 formats that it can decode, without `apac`, has no decoder for it, and `AudioConverterNew` from `apac` fails. That this bug is in the APAC decoder comes from outside research |
 
 ### Speed
 
@@ -91,10 +102,15 @@ Some of these tasks take only 3 to 6 ms without Hisn, so their numbers vary by a
 - WebGPU, which only iOS 26 offers to web pages.
 - Lockdown Mode for the whole device together with level 4.
 - Signal and Mail (not installed on the test device).
+- The image checks and format list inside live Messages, WhatsApp and Telegram with malformed files; only test programs and iMessage's preview service were used.
+- Opening a PDF file as a document, and the full-screen 3D viewer.
+- What a locked iPhone offers at level 4, including Search.
 - Battery use. Nothing runs in the background, so no effect is expected, but it was not measured.
 - Daily use over several days, and a large number of real sites.
 
 ## Known issues
 
 - Lossless WebP images with more than about 25 million symbols are rejected, because checking them would take too long.
+- A valid WebP image that a messaging app or Mail loads from a `data:` address is rejected, and not counted as a rejected file.
+- At level 4 a web page can still load a font, inside an SVG image (seen on iOS 16.5).
 - Level 4 changes an iOS preference. If the jailbreak is removed without removing Hisn first, web pages stay in Lockdown Mode until Hisn is installed again and set to a lower level. Siri, Today View and Search also stay off on the Lock Screen; they can be turned on again in Settings > Face ID & Passcode. From level 2, AirDrop also keeps asking before every file. Hisn stores a marker next to these preferences, so a later installation can revert them.
