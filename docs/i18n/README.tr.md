@@ -134,7 +134,7 @@ Desteklenen sürümlerde. Sizin sürümünüzü etkileyenleri Ayarlar'daki **Gü
 - Güvenli modda veya yeniden başlatmadan sonra siz tekrar jailbreak yapana kadar koruma yoktur.
 - iMessage mesajlarını ayrıştıran, korumalı alanda çalışan BlastDoor işlemi tweak yüklemez; bu yüzden Hisn orada çalışmaz.
 - WebKit'in, web sayfalarının metnini büyük olasılıkla çizen GPU işlemi tweak yüklemez. Yazı tipi yaması (CVE-2026-86950) ona ulaşmaz.
-- Uygulamalarda Brotli yaması (CVE-2026-111497) yalnızca akış biçimindeki sıkıştırma açmanın yerini alır; tek çağrılık işlev Apple'ın çözücüsünü kullanmaya devam eder.
+- iOS 17'den itibaren, SVG görüntüsünün içindeki bir yazı tipi 4. düzeyde de yüklenebilir.
 - Görüntü denetimleri, WhatsApp, Telegram ve Signal'in bildirim ve paylaşma uzantıları gibi uygulama uzantılarında çalışmaz.
 - Hâlâ UIWebView kullanan veya kendi görüntü çözücülerini getiren uygulamalar bu bölümlerde kapsanmaz.
 - AirDrop: Hisn sertifika hatasını (CVE-2026-114015) yamalar, ancak tanınmayan göndericilerin kullanabildiği ve Aralık 2026 itibarıyla Apple'ın düzeltmediği ikinci bir yöntemi kapsamaz; AirDrop anahtarlarınız zaten çalınmışsa da yardımcı olamaz. AirDrop'u kullanmadığınız zaman “Alma Kapalı” olarak ayarlayın ([ayrıntılar](../DESIGN.md#airdrop)).

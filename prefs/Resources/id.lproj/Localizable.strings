@@ -379,7 +379,7 @@
 "NET_TLS_LEAF" = "Sertifikat TLS";
 "NET_TLS_LEAF_SUB" = "Menolak server atau pengirim AirDrop yang sertifikat pertamanya tidak dapat dibaca (CVE-2026-114015)";
 "NET_BROTLI" = "Dekompresi Brotli";
-"NET_BROTLI_SUB" = "Memakai dekoder Google yang sudah diperbaiki untuk data web terkompresi, kecuali dekompresi satu langkah di app (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Memakai dekoder Google yang sudah diperbaiki untuk data web terkompresi (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Rendering Font";
 "TEXT_GLYPHS_SUB" = "Di app, melewati glif dengan titik yang sangat jauh. Teks halaman web kemungkinan tidak dicakup (CVE-2026-86950)";
 "MSG_RESEND" = "Kirim Ulang iMessage";

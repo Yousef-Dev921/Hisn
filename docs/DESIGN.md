@@ -117,7 +117,7 @@ Apple's sandbox profile for WebContent has more switches than the one that denie
 | CVE-2026-145459, backups | Files in the folders for received files that the patch lists are copied like photos, and triggers and views in other databases do not run while they are copied. Messages' `Parts` and `Recents` folders and `MessagesMetaData`, which another analysis of Apple's fix also names, are not listed | The backup service |
 | 3D models, dozens of CVEs | Quick Look returns "not supported" before it opens the file (from level 2; counted only as general hardening, and not at all where the bug is in a format that these previews do not read) | Quick Look's two extensions for 3D files (USDZ, Reality and object capture) |
 
-All patches together take about 0.4 ms and 390 KB in an app, and 0.1 ms and 190 KB in a system service.
+All patches together take about 0.5 ms and 540 KB in an app, and 0.1 ms and 190 KB in a system service.
 
 ### AirDrop
 

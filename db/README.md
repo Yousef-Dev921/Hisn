@@ -76,8 +76,8 @@ Everything else that would be `reduced` is `general`, also a `reduced` in an evi
   a preview reaches the bug; not when Apple says that an app is the attacker. `none`, set in `overrides.json`, where Apple or the
   reporter names something that the blocked previews (USDZ, Reality and object capture files) do not read, or only a remote
   attacker or web content.
-- From iOS 16.4, Lockdown Mode's limit on web fonts does not apply to fonts inside SVG images, so it is not counted for font
-  bugs fixed after 16.4.
+- From iOS 16.4, Lockdown Mode's limit on web fonts does not apply to fonts inside SVG images. Hisn closes that on iOS 16
+  only, so it is not counted for font bugs fixed after 16.4.
 - Siri, Spotlight and others when Apple's text names the Lock Screen or physical access: at level 4, `reduced` when the text names
   Siri, otherwise `general`.
 - The WebP and DNG checks count only for CVE-2023-41064 (widely taken to be the same WebP bug as CVE-2023-4863; Apple does not say so) and CVE-2025-43300. The TrueType check for CVE-2023-41990 exists only

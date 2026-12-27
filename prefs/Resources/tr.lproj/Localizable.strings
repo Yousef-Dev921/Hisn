@@ -379,7 +379,7 @@
 "NET_TLS_LEAF" = "TLS Sertifikaları";
 "NET_TLS_LEAF_SUB" = "İlk sertifikası okunamayan bir sunucuyu veya AirDrop göndericisini reddeder (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli Çözücü";
-"NET_BROTLI_SUB" = "Sıkıştırılmış web verileri için Google'ın düzeltilmiş çözücüsünü kullanır; uygulamalardaki tek adımlı çözme bunun dışındadır (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Sıkıştırılmış web verileri için Google'ın düzeltilmiş çözücüsünü kullanır (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Yazı Tipi İşleme";
 "TEXT_GLYPHS_SUB" = "Uygulamalarda, aşırı uzak noktaları olan glifleri atlar. Web sayfası metni büyük olasılıkla kapsanmaz (CVE-2026-86950)";
 "MSG_RESEND" = "iMessage Yeniden Gönderme";

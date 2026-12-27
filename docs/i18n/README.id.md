@@ -134,7 +134,7 @@ Di versi yang didukung. **Laporan Kerentanan** di Pengaturan menampilkan CVE yan
 - Tidak ada perlindungan dalam mode aman, atau setelah perangkat dimulai ulang sampai Anda melakukan jailbreak lagi.
 - BlastDoor, proses dalam sandbox yang mengurai pesan iMessage, tidak memuat tweak, sehingga Hisn tidak berjalan di sana.
 - Proses GPU milik WebKit, yang kemungkinan menggambar teks halaman web, tidak memuat tweak. Patch font (CVE-2026-86950) tidak menjangkaunya.
-- Di app, patch Brotli (CVE-2026-111497) hanya mengganti dekompresi secara streaming; fungsi sekali panggil tetap memakai dekoder Apple.
+- Mulai iOS 17, font di dalam gambar SVG masih bisa dimuat di tingkat 4.
 - Pemeriksaan gambar tidak berjalan di ekstensi app, misalnya ekstensi notifikasi dan berbagi milik WhatsApp, Telegram, dan Signal.
 - App yang masih memakai UIWebView atau membawa dekoder gambarnya sendiri tidak dicakup di bagian itu.
 - AirDrop: Hisn mem-patch bug sertifikat (CVE-2026-114015), tetapi tidak menambal metode kedua yang bisa dipakai pengirim tak dikenal, yang pada Desember 2026 belum ada perbaikannya dari Apple, dan Hisn tidak bisa membantu jika kunci AirDrop Anda sudah dicuri. Atur AirDrop ke Penerimaan Mati saat tidak Anda gunakan ([detail](../DESIGN.md#airdrop)).

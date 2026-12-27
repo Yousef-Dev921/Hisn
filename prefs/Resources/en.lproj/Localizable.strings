@@ -477,7 +477,7 @@
 "NET_TLS_LEAF" = "TLS Certificates";
 "NET_TLS_LEAF_SUB" = "Rejects a server or AirDrop sender whose first certificate is unreadable (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli Decompression";
-"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data, except one-step decompression in apps (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Uses Google's fixed decoder for compressed web data (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Font Rendering";
 "TEXT_GLYPHS_SUB" = "In apps, skips glyphs with extremely distant points. Web page text is probably not covered (CVE-2026-86950)";
 "MSG_RESEND" = "iMessage Resend";

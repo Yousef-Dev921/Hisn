@@ -379,7 +379,7 @@
 "NET_TLS_LEAF" = "Certificati TLS";
 "NET_TLS_LEAF_SUB" = "Rifiuta un server o un mittente AirDrop il cui primo certificato è illeggibile (CVE-2026-114015)";
 "NET_BROTLI" = "Decompressione Brotli";
-"NET_BROTLI_SUB" = "Per i dati web compressi usa il decoder di Google già corretto, tranne per la decompressione in un solo passaggio nelle app (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Per i dati web compressi usa il decoder di Google già corretto (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Rendering dei font";
 "TEXT_GLYPHS_SUB" = "Nelle app salta i glifi con punti estremamente distanti. Il testo delle pagine web probabilmente non è coperto (CVE-2026-86950)";
 "MSG_RESEND" = "Reinvio di iMessage";

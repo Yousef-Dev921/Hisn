@@ -134,7 +134,7 @@ En las versiones compatibles. El **Informe de vulnerabilidades**, en Ajustes, mu
 - No hay protección en modo seguro ni, tras un reinicio, hasta que vuelvas a hacer el jailbreak.
 - BlastDoor, el proceso en sandbox que analiza los iMessages, no carga tweaks, así que Hisn no se ejecuta en él.
 - El proceso de GPU de WebKit, que probablemente dibuja el texto de las páginas web, no carga tweaks. El parche de tipos de letra (CVE-2026-86950) no llega a él.
-- En las apps, el parche de Brotli (CVE-2026-111497) solo sustituye la descompresión por flujo (streaming); la función de una sola llamada sigue usando el decodificador de Apple.
+- A partir de iOS 17, un tipo de letra dentro de una imagen SVG puede cargarse incluso en el nivel 4.
 - Las comprobaciones de imágenes no se ejecutan en las extensiones de las apps, como las de notificaciones y de compartir de WhatsApp, Telegram y Signal.
 - Las apps que aún usan UIWebView o que incluyen sus propios decodificadores de imagen no están cubiertas en esas partes.
 - AirDrop: Hisn parchea el fallo de certificados (CVE-2026-114015), pero no un segundo método para remitentes desconocidos que en diciembre de 2026 no tenía corrección de Apple, y no puede ayudar si ya te han robado las claves de AirDrop. Pon AirDrop en Recepción desactivada cuando no lo uses ([detalles](../DESIGN.md#airdrop)).

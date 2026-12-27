@@ -379,7 +379,7 @@
 "NET_TLS_LEAF" = "TLS証明書";
 "NET_TLS_LEAF_SUB" = "最初の証明書が読み取れないサーバやAirDropの送信元を拒否します（CVE-2026-114015）";
 "NET_BROTLI" = "Brotliの展開";
-"NET_BROTLI_SUB" = "圧縮されたWebデータに、Googleの修正済みデコーダを使用します。ただしApp内の一括展開は除きます（CVE-2026-111497）";
+"NET_BROTLI_SUB" = "圧縮されたWebデータに、Googleの修正済みデコーダを使用します（CVE-2026-111497）";
 "TEXT_GLYPHS" = "フォントのレンダリング";
 "TEXT_GLYPHS_SUB" = "App内で、極端に離れた点を持つグリフをスキップします。Webページの文字はおそらく対象外です（CVE-2026-86950）";
 "MSG_RESEND" = "iMessageの再送信";

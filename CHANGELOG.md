@@ -13,5 +13,6 @@ Initial release for rootless jailbreaks on iOS 15.0 to 18.7.1 and 26.0 to 26.0.1
 - Vulnerability report with the status of each CVE from Apple's security advisories that the installed iOS version does not fix ([what Hisn covers](docs/COVERAGE.md)).
 - A CVE counts as mitigated only with evidence about that bug. Where a feature or a compiler is off but nothing shows that this affects it, it is shown as General hardening and not counted.
 - Security scan for published traces of the Coruna exploit kit and the DarkSword exploit chain, default passwords, SSH settings and file permissions.
+- A page in Settings shows whether Hisn is confirmed on your iOS and processor, what differs there and what to do if something breaks; `hisnctl status` says whether it is confirmed.
 - Compatibility report to share what works on a device.
 - `hisnctl` command line tool, and settings in 16 languages.

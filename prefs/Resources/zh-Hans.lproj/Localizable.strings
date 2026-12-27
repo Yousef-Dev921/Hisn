@@ -379,7 +379,7 @@
 "NET_TLS_LEAF" = "TLS证书";
 "NET_TLS_LEAF_SUB" = "如果服务器或隔空投送发送方的第一个证书无法读取，则拒绝它 (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli解压缩";
-"NET_BROTLI_SUB" = "用Google修复后的解码器处理压缩的网页数据，但App中的一步式解压除外 (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "使用Google已修复的解码器处理压缩的网页数据 (CVE-2026-111497)";
 "TEXT_GLYPHS" = "字体渲染";
 "TEXT_GLYPHS_SUB" = "在App中跳过含有极远坐标点的字形。网页文字很可能不在覆盖范围内 (CVE-2026-86950)";
 "MSG_RESEND" = "iMessage重新发送";

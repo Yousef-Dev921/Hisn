@@ -48,7 +48,7 @@ PAGES = (("CVE list", "COVERAGE.md"), ("Supported versions", "VERSIONS.md"), ("D
 # id: (heading, first level, what was tested on the iPhone 14 with iOS 16.5)
 MITIGATIONS = collections.OrderedDict([
     ("NET_TLS_LEAF", ("Patch: TLS certificates", 1, "An unreadable first certificate is rejected; ten HTTPS sites work as before")),
-    ("NET_BROTLI", ("Patch: Brotli decompression", 1, "Google's fixed decoder takes over streamed decompression in apps, and also the one-call function under the name of a web process; three downloads are identical with and without it. One-call decompression in apps keeps Apple's decoder")),
+    ("NET_BROTLI", ("Patch: Brotli decompression", 1, "Google's fixed decoder takes over streamed and one-call decompression in apps and under the name of a web process; three downloads are identical with and without it")),
     ("TEXT_GLYPHS", ("Patch: font rendering", 1, "In apps, outlines with a point beyond 65536 pixels are rejected, also after a text matrix or transform; 16 texts in four fonts and four sizes are identical with and without the patch. Very large glyphs are drawn another way, which was not tested. Hisn does not run in WebKit's GPU process, which likely draws the text of web pages")),
     ("WEB_ANIMATION", ("Patch: WebKit animations (up to iOS 16.4)", 1, "iOS 16.5 has Apple's fix, so a test build of the patch treated the iPhone as iOS 16.4: it was active, and 21 ordinary uses of animations gave the same results with and without it")),
     ("WEB_HISTORY", ("Patch: WebKit history (iOS 15.0 to 15.3)", 1, "Not tested on a device, because iOS 16.5 no longer has the vulnerable function. Its logic was tested on a Mac")),

@@ -134,7 +134,7 @@ Trên các phiên bản được hỗ trợ. **Báo cáo lỗ hổng** trong Cà
 - Không có bảo vệ trong chế độ an toàn, hoặc sau khi khởi động lại cho đến khi bạn jailbreak lại.
 - BlastDoor, tiến trình trong sandbox phân tích tin nhắn iMessage, không nạp tweak nên Hisn không chạy ở đó.
 - Tiến trình GPU của WebKit, nhiều khả năng là nơi vẽ chữ của trang web, không nạp tweak. Bản vá phông chữ (CVE-2026-86950) không đến được đó.
-- Trong ứng dụng, bản vá Brotli (CVE-2026-111497) chỉ thay phần giải nén theo luồng; hàm giải nén một lần gọi vẫn dùng bộ giải mã của Apple.
+- Từ iOS 17, phông chữ nằm trong ảnh SVG vẫn có thể tải được ở mức 4.
 - Việc kiểm tra hình ảnh không chạy trong tiện ích mở rộng của ứng dụng, chẳng hạn tiện ích thông báo và chia sẻ của WhatsApp, Telegram và Signal.
 - Các ứng dụng vẫn dùng UIWebView hoặc mang theo bộ giải mã hình ảnh riêng không được bảo vệ ở những phần đó.
 - AirDrop: Hisn vá lỗi chứng chỉ (CVE-2026-114015), nhưng không vá cách thứ hai mà người gửi lạ có thể dùng, cách này đến tháng 12 năm 2026 vẫn chưa được Apple sửa, và Hisn không giúp được nếu khóa AirDrop của bạn đã bị đánh cắp. Hãy đặt AirDrop thành Không nhận khi bạn không dùng ([chi tiết](../DESIGN.md#airdrop)).

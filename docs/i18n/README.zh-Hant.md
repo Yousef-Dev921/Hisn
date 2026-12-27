@@ -134,7 +134,7 @@ Hisn 需要具備 ElleKit 和 PreferenceLoader 的 rootless 越獄。
 - 在安全模式下，以及重新開機後到重新越獄之前，沒有任何防護。
 - BlastDoor（解析 iMessage 訊息的沙盒程序）不載入插件，因此 Hisn 不在其中執行。
 - WebKit 的 GPU 程序（網頁文字很可能由它繪製）不載入插件。字體修補程式（CVE-2026-86950）對它不起作用。
-- 在 App 中，Brotli 修補程式（CVE-2026-111497）只取代串流解壓縮；一次性呼叫的解壓縮函式仍使用 Apple 的解碼器。
+- 在 iOS 17 或以上版本，SVG 影像內的字體在等級 4 仍可能載入。
 - 影像檢查不會在 App 延伸功能中執行，例如 WhatsApp、Telegram 和 Signal 的通知與分享延伸功能。
 - 仍在使用 UIWebView 或自帶影像解碼器的 App，其相應部分不在涵蓋範圍內。
 - AirDrop：Hisn 修補了憑證漏洞（CVE-2026-114015），但沒有處理另一種陌生傳送者也能使用的攻擊手法（截至 2026 年 12 月 Apple 尚未修正）；如果你的 AirDrop 金鑰已經遭竊，Hisn 也無能為力。不使用 AirDrop 時，請設為「關閉接收」（[詳細資訊](../DESIGN.md#airdrop)）。

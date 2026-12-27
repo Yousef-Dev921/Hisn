@@ -134,7 +134,7 @@ Sur les versions prises en charge. Le **Rapport de vulnérabilités**, dans Rég
 - Il n’y a aucune protection en mode sans échec, ni après un redémarrage tant que vous n’avez pas refait le jailbreak.
 - BlastDoor, le processus en bac à sable qui analyse les iMessages, ne charge pas les tweaks : Hisn n’y fonctionne donc pas.
 - Le processus GPU de WebKit, qui dessine probablement le texte des pages web, ne charge pas les tweaks. Le patch des polices (CVE-2026-86950) ne l’atteint pas.
-- Dans les apps, le patch Brotli (CVE-2026-111497) ne remplace que la décompression en flux ; la fonction qui décompresse en un seul appel garde le décodeur d’Apple.
+- À partir d’iOS 17, une police contenue dans une image SVG peut se charger même au niveau 4.
 - Les vérifications d’images ne s’exécutent pas dans les extensions des apps, comme les extensions de notification et de partage de WhatsApp, Telegram et Signal.
 - Les apps qui utilisent encore UIWebView ou qui embarquent leurs propres décodeurs d’images ne sont pas couvertes pour ces parties.
 - AirDrop : Hisn patche le bug des certificats (CVE-2026-114015), mais pas une seconde méthode visant les expéditeurs inconnus, pour laquelle Apple n’avait pas publié de correctif en décembre 2026, et il ne peut rien faire si vos clés AirDrop ont déjà été volées. Réglez AirDrop sur « Réception désactivée » quand vous ne l’utilisez pas ([détails](../DESIGN.md#airdrop)).

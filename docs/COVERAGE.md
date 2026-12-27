@@ -92,7 +92,7 @@ From level 1. Tested on the iPhone: An unreadable first certificate is rejected;
 
 ### Patch: Brotli decompression
 
-From level 1. Tested on the iPhone: Google's fixed decoder takes over streamed decompression in apps, and also the one-call function under the name of a web process; three downloads are identical with and without it. One-call decompression in apps keeps Apple's decoder.
+From level 1. Tested on the iPhone: Google's fixed decoder takes over streamed and one-call decompression in apps and under the name of a web process; three downloads are identical with and without it.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|

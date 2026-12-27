@@ -379,7 +379,7 @@
 "NET_TLS_LEAF" = "TLS 憑證";
 "NET_TLS_LEAF_SUB" = "如果伺服器或 AirDrop 傳送者的第一張憑證無法讀取，便拒絕它（CVE-2026-114015）";
 "NET_BROTLI" = "Brotli 解壓縮";
-"NET_BROTLI_SUB" = "使用 Google 修正後的解碼器處理壓縮的網頁資料，但 App 中的一步式解壓縮除外（CVE-2026-111497）";
+"NET_BROTLI_SUB" = "使用 Google 已修正的解碼器處理壓縮的網頁資料（CVE-2026-111497）";
 "TEXT_GLYPHS" = "字體渲染";
 "TEXT_GLYPHS_SUB" = "在 App 中略過含有極遠座標點的字符。網頁文字很可能不在涵蓋範圍內（CVE-2026-86950）";
 "MSG_RESEND" = "iMessage 重新傳送";

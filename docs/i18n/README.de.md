@@ -134,7 +134,7 @@ Auf den unterstützten Versionen. Der **Schwachstellenbericht** in den Einstellu
 - Im abgesicherten Modus und nach einem Neustart bis zum erneuten Jailbreak besteht kein Schutz.
 - BlastDoor, der in einer Sandbox abgeschottete Prozess, der iMessages verarbeitet, lädt keine Tweaks. Hisn läuft dort also nicht.
 - Der GPU-Prozess von WebKit, der wahrscheinlich den Text von Webseiten zeichnet, lädt keine Tweaks. Der Schrift-Patch (CVE-2026-86950) erreicht ihn nicht.
-- In Apps ersetzt der Brotli-Patch (CVE-2026-111497) nur die Dekomprimierung von Datenströmen; die Funktion, die alles in einem Aufruf dekomprimiert, behält Apples Decoder.
+- Ab iOS 17 kann eine Schrift in einem SVG-Bild auch auf Stufe 4 geladen werden.
 - Die Bildprüfungen laufen nicht in App-Erweiterungen, etwa in den Mitteilungs- und Teilen-Erweiterungen von WhatsApp, Telegram und Signal.
 - Apps, die noch UIWebView verwenden oder eigene Bilddecoder mitbringen, sind in diesen Teilen nicht abgedeckt.
 - AirDrop: Hisn patcht den Zertifikatfehler (CVE-2026-114015), aber nicht eine zweite Methode für unbekannte Absender, für die es von Apple im Dezember 2026 keinen Fix gab, und es kann nicht helfen, wenn deine AirDrop-Schlüssel bereits gestohlen wurden. Stelle AirDrop auf „Empfangen aus“, wenn du es nicht nutzt ([Details](../DESIGN.md#airdrop)).

@@ -379,7 +379,7 @@
 "NET_TLS_LEAF" = "Chứng chỉ TLS";
 "NET_TLS_LEAF_SUB" = "Từ chối máy chủ hoặc người gửi AirDrop có chứng chỉ đầu tiên không đọc được (CVE-2026-114015)";
 "NET_BROTLI" = "Giải nén Brotli";
-"NET_BROTLI_SUB" = "Dùng bộ giải mã đã sửa lỗi của Google cho dữ liệu web nén, trừ giải nén một bước trong ứng dụng (CVE-2026-111497)";
+"NET_BROTLI_SUB" = "Dùng bộ giải mã đã sửa lỗi của Google cho dữ liệu web nén (CVE-2026-111497)";
 "TEXT_GLYPHS" = "Hiển thị phông chữ";
 "TEXT_GLYPHS_SUB" = "Trong ứng dụng, bỏ qua các ký tự hình có điểm nằm cực xa. Chữ trên trang web có lẽ không được xử lý (CVE-2026-86950)";
 "MSG_RESEND" = "Gửi lại iMessage";

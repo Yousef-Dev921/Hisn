@@ -27,7 +27,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2024-44302": {
@@ -38,7 +38,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2024-54486": {
@@ -49,7 +49,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2025-24182": {
@@ -60,7 +60,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2025-24200": {
@@ -85,7 +85,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Apple names a font, the reporter (ZDI-25-188) a WAV file. Level 4 limits web fonts only, and from iOS 16.4 not those inside SVG images. Not counted",
+  "why": "Apple names a font, the reporter (ZDI-25-188) a WAV file. Level 4 limits web fonts only, and from iOS 17 on not all of those inside SVG images. Not counted",
   "conf": "medium"
  },
  "CVE-2025-31200": {
@@ -125,7 +125,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2025-7425": {
@@ -153,10 +153,10 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "HisnFix decodes Brotli with the fixed 1.2.1: streams in apps and web pages, one-call decoding only in web pages. Other one-call decoding, processes without tweaks and own decoders stay vulnerable",
+  "why": "HisnFix decodes Brotli with the fixed 1.2.1, streamed and one-call, in apps and web pages. Most system services, processes without tweaks and own decoders stay vulnerable",
   "surface": "web",
   "conf": "high",
-  "specific": "HisnFix replaces the streaming decoder in apps and web pages and the one-call decoder in web pages only (checked on iOS 16.5)"
+  "specific": "HisnFix replaces the streaming and one-call decoders in apps and web pages (checked on iOS 16.5)"
  },
  "CVE-2026-112610": {
   "m": [
@@ -194,7 +194,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2026-112656": {
@@ -205,7 +205,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2026-112683": {
@@ -216,7 +216,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2026-113950": {
@@ -227,7 +227,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2026-114015": {
@@ -252,7 +252,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2026-125350": {
@@ -276,7 +276,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2026-84596": {
@@ -287,7 +287,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2026-84597": {
@@ -298,7 +298,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2026-86950": {
@@ -323,7 +323,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Level 4 (Lockdown Mode) limits ordinary web fonts, but from iOS 16.4 a font inside an SVG image still reaches the normal parser (shown on iOS 16.5). Not counted",
+  "why": "Level 4 (Lockdown Mode) limits web fonts, on iOS 16 also inside SVG pictures, but from iOS 17 on a font inside an SVG image can still reach the normal parser. Not counted",
   "conf": "high"
  },
  "CVE-2026-145459": {
@@ -420,7 +420,7 @@
    "3": "none",
    "4": "reduced"
   },
-  "why": "Only iOS 16.0 to 16.3 lack Apple's fix and have Lockdown Mode, which limits web fonts there; fonts inside SVG images may not be covered. Fonts in documents are not covered. Not tested",
+  "why": "Only iOS 16.0 to 16.3 lack Apple's fix and have Lockdown Mode; there level 4 lets no web font load, also inside SVG pictures. Fonts in documents are not covered. Not tested",
   "conf": "high"
  },
  "CVE-2022-22620": {
