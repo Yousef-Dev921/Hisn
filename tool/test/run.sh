@@ -102,7 +102,7 @@ n=$(grep -c '^        hook((void' ../../shared/hisn_imageio.c); ok "the number o
 
 p_harden() {
 build; export HISN_LOG="$T/log"
-# 1 harden --fix: only packaged tweak files change
+# harden --fix: only packaged tweak files change
 touch "$L/pkg.dylib" "$L/planted.dylib" "$D/planted.plist" "$D/pkg.plist" "$X/tool" "$L/hard" "$L/later"
 ln "$L/hard" "$T/hard2"; ln -s /etc/hosts "$L/link"
 mkdir "$L/sub"; touch "$L/sub/child"; chmod 777 "$L/sub"
@@ -117,7 +117,7 @@ ok "codes" 'js "$T/out" "{f[\"path\"].split(\"/\")[-1]: f[\"skip_code\"] for f i
 h harden --fix
 ok "packaged tweak fixed" '[ "$(mode "$L/pkg.dylib")" = 644 ] && grep -q "^0 pkg.dylib" "$HISN_LOG" && grep -q "^0 link" "$HISN_LOG"'
 ok "planted and privileged files untouched" '! grep -Eq "planted|pkg.plist|tool|hard|LaunchDaemons|libexec|hosts" "$HISN_LOG" && [ "$(mode "$D/planted.plist")$(mode "$D/pkg.plist")$(mode "$X/tool")$(mode "$L/planted.dylib")" = 666666666666 ]'
-# 2 undo: identity, hard links, order
+# undo: identity, hard links, order
 : >"$HISN_LOG"; rm "$L/later"; echo new >"$L/later"; chmod 600 "$L/later"; ln "$L/pkg.dylib" "$T/extra"
 h harden --undo
 ok "replaced file left alone" 'grep -q "later: was replaced since" "$T/out" && [ "$(mode "$L/later")" = 600 ]'
@@ -163,7 +163,7 @@ printf 'root:/smx7MYTQIi2M:0:0::0:0:x:/:/bin/sh\nmobile:other:501:501::0:0:x:/:/
 printf 'root:other:0:0::0:0:x:/:/bin/sh\nmobile:/smx7MYTQIi2M:501:501::0:0:x:/:/bin/sh\n' >"$J/etc/master.passwd"; risks "default password of mobile" "['default_password_mobile']"; rm "$J/etc/master.passwd"
 echo 'int main(void) { sleep(20); }' >"$T/s.c"; $CC -w -include unistd.h "$T/s.c" -o "$T/debugserver"; "$T/debugserver" & p=$!; sleep 0.5; risks "a debug server" "['debug_server']"; kill $p; wait $p 2>/dev/null; risks "no debug server" "[]"
 
-# 7 check
+# check
 printf 'hello world, plain text' >"$T/plain"; ln -s "$T/plain" "$T/plain.link"
 h check "$T/plain"; ok "check: other type" '[ $rc = 0 ] && grep -q "not inspected" "$T/out"'
 python3 -I - "$T/bad.ttf" <<'P'
@@ -181,7 +181,7 @@ e="$T/$(printf 'x\033[2Jy')"; cp "$T/plain" "$e"; h check "$e"; ok "check: no es
 
 p_policy() {
 build; compile "$T/h2" -DH_TRUSTED_UID=12345 & other=$!
-# 4 lockdown preference
+# lockdown preference
 h level 4; ok "level 4 sets the key" '[ -e "$T/ldm" ]'
 touch "$T/system"; rm "$T/ldm"; h level 4; ok "key set under system Lockdown Mode, which may end later" '[ $rc = 0 ] && [ -e "$T/ldm" ]'
 h level 1; ok "key cleared under system Lockdown Mode" '[ ! -e "$T/ldm" ]'
@@ -191,7 +191,7 @@ symbols; h apply; ok "broken settings: WebKit's functions are searched all the s
 rm "$S.plist"; h enable; h level 4; h cleanup; ok "cleanup" '[ $rc = 0 ] && [ ! -e "$T/ldm" ]'
 touch "$T/ldm"; h level 4; h cleanup; ok "a key set by the user stays" '[ -e "$T/ldm" ]'; rm "$T/ldm"
 ln -sf "$T/e" "$S.plist"; h apply; ok "linked settings refused" '[ $rc = 1 ]'; rm "$S.plist"
-# 3 a stopped helper and a held lock must not hang
+# a stopped helper and a held lock must not hang
 touch "$T/hang"; t=$(date +%s); h level 4; t=$(($(date +%s) - t)); ok "stopped helper ends ($t s)" '[ $rc = 1 ] && [ $t -le 14 ]'
 ok "level 4 without lockdown is not called complete" 'grep -q "level 4 is NOT complete" "$T/out" && grep -q "^web.native_lockdown=0" "$E/policy.conf"'
 plutil -create xml1 "$S.plist"; plutil -insert level -integer 4 "$S.plist"; h apply; h report; ok "report: says what iOS did not accept" 'grep -qx "unapplied web.native_lockdown airdrop.ask" "$T/out"'; rm "$T/hang"
@@ -265,7 +265,7 @@ echo other >"$T/sharingd"; h level 2; ok "airdrop: iOS without the switch is not
 # a mark alone, left when something else removed the switch, would claim what the user sets later
 h level 1; touch "$T/air-mark" "$T/air-stuck"; h apply; ok "airdrop: a mark that stays is an error" '[ $rc = 1 ]'; rm "$T/air-stuck"; h apply; ok "airdrop: a mark without the switch is removed" '[ $rc = 0 ] && [ "$(air)" = 0 ]'
 touch "$T/air"; h level 2; h level 1; h cleanup; ok "airdrop: what the user sets after that stays" '[ $rc = 0 ] && [ -e "$T/air" ]'; rm "$T/air"
-# 5 levels and settings that differ from them
+# levels and settings that differ from them
 set_() { python3 -I -c 'import plistlib, sys; plistlib.dump(eval(sys.argv[2]), open(sys.argv[1], "wb"))' "$S.plist" "$1"; }
 set_ '{"level": 1, "web_webgl": False, "exclude": "a.b", "web_future": 1}'; h apply
 hj status; ok "status: applied" 'js "$T/out" "d[\"applied\"] and d[\"kill_reason\"] == \"\" and d[\"ios\"] and d[\"model\"] and not d[\"confirmed\"] and d[\"dylibs\"][\"HisnFix\"] is False and d[\"version\"] == \"$version\""'
@@ -323,7 +323,7 @@ for t in '{"cves": []}' '{"cves": 5}' '{}' '{"cves": ['; do echo "$t" >"$db"; h 
 
 p_verify() {
 build; export HISN_OS=16.5
-# 8 verify: stand-in processes with the names of real ones, and stand-in libraries
+# verify: stand-in processes with the names of real ones, and stand-in libraries
 cp "$src/../media/HisnMedia.plist" "$L"; mkdir -p "$J/basebin"
 web2='jit=off;features=ok;off=3;extras=8;pdf=off;iokit=denied;xslt=off;types=1;hooks=7;policy=file;us=80'
 lib() { mkdir -p "$(dirname "$1")"; echo "__attribute__((used)) volatile char a[256] = \"$2\", b[24] = \"HISNIMG1:3\";" >"$T/w.c"; $CC -dynamiclib "$T/w.c" -o "$1"; }
@@ -577,6 +577,7 @@ for n in apply guard respond; do cp "$src/com.yousef.hisn.$n.plist" "$J/Library/
 job() { python3 -I -c 'import plistlib, sys
 n, watch = sys.argv[2:]; d = plistlib.load(open(sys.argv[1], "rb"))
 sys.exit(d["Label"] != "com.yousef.hisn." + n or d["WatchPaths"] != ["/var/mobile/Library/" + watch] or d["ProgramArguments"] != ["/var/jb/usr/bin/hisnctl", n] or bool(d.get("RunAtLoad")) != (n != "respond") or not set(d) <= {"Label", "WatchPaths", "ProgramArguments", "RunAtLoad", "ThrottleInterval", "ProcessType"})' "$src/com.yousef.hisn.$1.plist" "$1" "$2" 2>/dev/null; }
+ok "the Settings page has the version of control" '[ "$(plutil -extract CFBundleShortVersionString raw "$src/../prefs/Resources/Info.plist")" = "$version" ]'
 ok "the job apply starts with the settings" 'job apply Preferences/com.yousef.hisn.plist'; ok "the job respond starts with a request" 'job respond Preferences/com.yousef.hisn.request.plist'; ok "the job guard starts with a crash report" 'job guard Logs/CrashReporter'
 ok "the guard also looks at crashes from before it was loaded" '[ "$(plutil -extract RunAtLoad raw "$src/com.yousef.hisn.guard.plist")" = true ]'
 printf '#!/bin/sh\nexit 0\n' >"$T/bin/chown"
