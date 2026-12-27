@@ -164,6 +164,9 @@ int main(void) { @autoreleasepool {
     T(PARTIAL(WITH(w1, @"policy=file", @"policy=default"), l1, YES, @"policy") && [P(WITH(w1, @"policy=file", @"policy=default"), l4, YES) isEqual:@"partial"]);
     // shared workers are named only with Lockdown Mode for web pages
     T(PARTIAL(WITH(w4, @"shared=off", @"shared=UNAVAILABLE"), l4, YES, @"shared") && [P(WITH(w4, @"shared=off;", @""), l4, YES) isEqual:@"outdated"] && [P(WITH(w3, @"extras=8", @"extras=8;shared=off"), l3, YES) isEqual:@"outdated"]);
+    // web fonts are named only in the web processes of Lockdown Mode, so their absence says nothing
+    NSString *f4 = WITH(w4, @"shared=off", @"shared=off;fonts=off");
+    T(!P(f4, l4, YES) && !P(WITH(f4, @"fonts=off", @"fonts=listed"), l4, YES) && PARTIAL(WITH(f4, @"fonts=off", @"fonts=UNAVAILABLE"), l4, YES, @"fonts"));
     // the policy wants features off, but the page process never read it; fewer extras are normal on other versions
     T([P(WITH(w3, @"off=3;extras=8", @"off=0;extras=0"), l3, YES) isEqual:@"outdated"] && !P(WITH(w3, @"extras=8", @"extras=5"), l3, YES));
     // two switches for WebGL everywhere: from 17.0 one covers both versions and the other WebGPU. MathML has none before 15.4, and the IOKit switch exists in 16.x only

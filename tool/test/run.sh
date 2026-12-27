@@ -392,6 +392,8 @@ h verify
 ok "verify: text" 'grep -q "did not work: the IOKit block, the XSLT block" "$T/out" && grep -q "allow-list left to iOS" "$T/out" && grep -q "pid $sleepy.*not opened yet" "$T/out" && [ "$(grep -c CVE-2026-114015 "$T/out")" = 1 ]'
 touch -t 203001010000 "$E/policy.conf"; hj verify; ok "verify: policy written while the clock was ahead" 'r $good result "\"active\""'
 h level 4; old; hj verify; ok "verify: level 4" 'r $three result "\"active\"" && r $unshared problems "[\"shared\"]"'
+lib "$T/fonts/HisnWeb.dylib" "HISNWEB1:$(echo "$web2" | sed 's/off=3;extras=8/off=5;extras=8;shared=off;fonts=UNAVAILABLE/')"
+run "$W" "$T/fonts/HisnWeb.dylib"; sleep 1; hj verify; ok "verify: level 4, web fonts that could not be blocked" 'r $p result "\"partial\"" && r $p problems "[\"fonts\"]" && grep -q "did not work: the block on web fonts" "$T/out"'; kill $p; wait $p 2>/dev/null
 rm "$T/ldm"; hj verify; ok "verify: level 4 without the lockdown preference" '[ $rc = 3 ] && r $three result "\"partial\"" && r $three problems "[\"lockdown\"]" && js "$T/out" "not d[\"applied\"]"'
 h verify; ok "verify: says what to do" 'grep -q "did not work: Lockdown Mode for web pages" "$T/out" && grep -q "Run as root: hisnctl apply" "$T/out"'
 export HISN_OS=15.8.3; hj verify; ok "verify: iOS 15 has neither lockdown nor shared workers" 'r $unshared result "\"active\"" && js "$T/out" "d[\"applied\"]"'; export HISN_OS=16.5; h level 3
@@ -479,6 +481,14 @@ hj verify; ok "restart: it is named as not loaded" 'js "$T/out" "[p[\"result\"] 
 python3 -I -c 'import plistlib, sys; plistlib.dump({"level": 1, "net_tls_leaf": False}, open(sys.argv[1], "wb"))' "$S.plist"; h apply; hj verify
 ok "restart: a patch that was turned off" 'names "[(\"Chat\", True)]" && js "$T/out" "d[\"fixes\"][0][\"old\"] == 2 and d[\"fixes\"][0][\"covered\"] == 0 and d[\"reboot_for\"] == [\"service\"]"'
 mv "$T/Chat.app/Info.plist" "$T/i"; hj verify; ok "restart: an app that cannot be identified is left alone" 'names "[(\"Chat\", False)]"'; mv "$T/i" "$T/Chat.app/Info.plist"
+kill $all 2>/dev/null; wait $all 2>/dev/null
+# A long list is shown to the end: each name is cleaned and cut on its own, never the joined list.
+all=''; : >"$T/kernel.all"; n=AServiceWithAVeryLongNameThatFillsTheLine   # the old cut at 200 characters fell in the fifth of them
+for i in 1 2 3 4 5 6; do cp "$T/p" "$T/s$i-$n"; cp "$T/p" "$T/0u$i-$n"; run 8 1 "$T/s$i-$n" "$L/HisnFix.dylib"; run 8 2 "$T/0u$i-$n" "$TLS"; done
+e="$(printf 'z\033[31m')"; cp "$T/p" "$T/$e"; run 8 3 "$T/$e" "$L/HisnFix.dylib"; sleep 1; h verify
+list() { for i in 1 2 3 4 5 $2; do printf '%s, ' "$1$i-$n"; done; }
+ok "verify: every service that needs a userspace reboot is named" 'grep -qF "old settings: $(list s 6)z [31m" "$T/out" && ! grep -q "$(printf "\033")" "$T/out"'
+ok "verify: the processes without patches that are shown are shown whole" 'l="$(list 0u)"; grep -qF ": ${l%, } ... (all: --json)." "$T/out"'
 kill $all 2>/dev/null; wait $all 2>/dev/null
 # iOS holds a small service although it could end: something still needs it
 all=''; : >"$T/kernel.all"; run 80 1 "$T/IMTranscoderAgent" "$L/HisnMedia.dylib"; held=$p; run 24 2 "$T/IMTranscoderAgent" "$L/HisnMedia.dylib"; idle=$p; sleep 1.1; python3 -I -c 'import os, sys; os.utime(sys.argv[1])' "$E/policy.conf"

@@ -207,6 +207,11 @@ NSString *HPlain(NSString *s) {
     NSData *d = [s dataUsingEncoding:NSUTF8StringEncoding allowLossyConversion:YES]; // half characters would break the JSON
     return (d ? [[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding] : nil) ?: @"?";
 }
+NSString *HPlainList(NSArray<NSString *> *names) {
+    NSMutableArray *out = [NSMutableArray array];
+    for (NSString *n in names) [out addObject:HPlain(n)];
+    return [out componentsJoinedByString:@", "];
+}
 void HNote(NSMutableArray *notes, NSString *code, NSString *subject, NSString *text) {
     [notes addObject:@{@"code": code, @"subject": subject, @"text": text}];
 }

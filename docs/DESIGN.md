@@ -43,7 +43,7 @@ An app that is already open keeps the settings it started with. `hisnctl restart
 | `web.extras` | 1 = available: link pings, speech input, BroadcastChannel, suggestion lists, folder upload, OffscreenCanvas, AR previews, encoded transforms of WebRTC | 1 | 0 | 0 | 0 |
 | `web.webrtc`, `web.mathml` | 1 = available | 1 | 1 | 1 | 0 |
 | `web.sandbox` | 1 = WebKit's own sandbox switch that denies IOKit to web pages (iOS 16; later versions always deny it, iOS 15 has no such switch) | 1 | 1 | 1 | 1 |
-| `web.native_lockdown` | 1 = Apple's Lockdown Mode for web pages (iOS 16 and later), and no shared workers | 0 | 0 | 0 | 1 |
+| `web.native_lockdown` | 1 = Apple's Lockdown Mode for web pages (iOS 16 and later), no shared workers, and on iOS 16 Lockdown Mode's rule for web fonts also inside SVG pictures, where Lockdown Mode misses it: from 16.4 only the files on Apple's list load (matched by the SHA-256 of the whole file); before 16.4, or if Apple's check is not found or does not answer as expected, no web font loads. Fonts that workers load are always refused | 0 | 0 | 0 | 1 |
 | `media.types` | 1 = common image formats only (up to iOS 17.1; later versions only have WebKit's own list), no PDF images in web pages (iOS 16 and later) | 1 | 1 | 1 | 1 |
 | `media.verify` | 1 = check the structure of WebP, TIFF and DNG files before iOS decodes them | 1 | 1 | 1 | 1 |
 | `msg.rare_previews` | 1 = iMessage previews passes, watch faces and orders automatically | 0 | 0 | 0 | 0 |
@@ -107,7 +107,7 @@ Apple's sandbox profile for WebContent has more switches than the one that denie
 | CVE | What the patch does | Where |
 |---|---|---|
 | CVE-2026-114015, TLS certificates | The first certificate must still be the one the server sent first, as in Apple's fix | Every process that loads tweaks and uses Apple's TLS |
-| CVE-2026-111497, Brotli | Google's fixed decoder 1.2.1 replaces Apple's older copy | Apps, extensions, web pages; the one-call function `compression_decode_buffer` in web pages only |
+| CVE-2026-111497, Brotli | Google's fixed decoder 1.2.1 replaces Apple's older copy | Apps, extensions, web pages |
 | CVE-2026-86950, font rendering | An outline with a point more than 65536 pixels away is drawn as an empty glyph | Apps, extensions, web processes; not WebKit's GPU process, which likely draws the text of web pages |
 | CVE-2025-43200, iMessage | A message is only resent if it was sent from this account. This follows jaybird1291's analysis of Apple's fix | `imagent` |
 | CVE-2025-24200, USB Restricted Mode | The setting cannot be changed while the device is locked, as in Apple's fix. What Apple's fix changes in Accessibility is not done | `profiled` |

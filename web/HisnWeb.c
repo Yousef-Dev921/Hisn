@@ -9,12 +9,15 @@
 //     enforces it, so code running in WebContent cannot turn it off again. From iOS 17 on, IOKit is always denied.
 //  5. Images on web pages go through the same allow-list and validators as in HisnMedia, and from iOS 16 on PDF files
 //     used as images are not decoded.
+//  6. On iOS 16 the web processes of Lockdown Mode make a web font only from a file on Apple's Lockdown Mode list (none
+//     before 16.4), also inside SVG pictures, which Lockdown Mode itself misses.
 #include "../shared/hisn_policy.h"
 #include "../shared/hisn_symcache.h"
 #include "../shared/hisn_imageio.h"
 #include <stdio.h>
 #include <dlfcn.h>
 #include <mach/mach.h>
+#include <pthread.h>
 #include <stdlib.h>
 #include <string.h>
 #include <substrate.h>
@@ -89,6 +92,52 @@ static const char *deny_pdf(void) {
     return enter ? "off" : "UNAVAILABLE";
 }
 
+// Lockdown Mode's rule against downloaded fonts is a setting of the page. An SVG picture is laid out on a page of its own,
+// which WebKit makes with default settings and hands the rule on to only from version 624. So on iOS 16, in the web
+// processes of Lockdown Mode, every font made from bytes is checked where CoreText gets it. Refusing is returning NULL:
+// WebKit takes that like a font that cannot be read.
+// Not from iOS 17 on: WebKit reads the font there before it asks CoreText and does not expect this answer.
+//
+// From 16.4 on Lockdown Mode loads the fonts on a list in WebKit, and so does this: Apple's own function is asked, which
+// compares the SHA-256 of the whole file. Its last argument is WebKit's enum DownloadableBinaryFontAllowedTypes (0 any,
+// 1 only the listed ones, 2 none). Before 16.4, or without the function, no web font is made at all.
+typedef bool (*font_check_fn)(const void *data, size_t size, uint8_t allowed);
+static font_check_fn font_check;
+static int font_check_answer;   // 0 not asked yet, 1 it answers as expected, -1 it does not
+static CFArrayRef (*orig_fonts)(CFDataRef);
+static CFArrayRef no_fonts(CFDataRef data) { (void)data; return NULL; }
+
+// Asked once about something that is not a font. Other answers mean that the function on this build is not the one that
+// it is taken for: then every font is refused, and the state text says so.
+static bool font_check_trusted(void) {
+    if (!font_check_answer) {
+        font_check_answer = font_check("Hisn", 4, 0) && !font_check("Hisn", 4, 1) && !font_check("Hisn", 4, 2) ? 1 : -1;
+        char *s = font_check_answer < 0 ? strstr((char *)hisn_web_state, "=listed;") : NULL;
+        if (s) { memcpy(s, "=off", 4); memmove(s + 4, s + 7, strlen(s + 7) + 1); }
+    }
+    return font_check_answer > 0;
+}
+
+// Apple's function keeps its list without locks and in texts that belong to one thread, so only the main thread asks it.
+// A font that a worker loads is refused.
+static CFArrayRef listed_fonts(CFDataRef data) {
+    if (!data || !orig_fonts || !pthread_main_np() || !font_check_trusted() || !font_check(CFDataGetBytePtr(data), (size_t)CFDataGetLength(data), 1)) return NULL;
+    return orig_fonts(data);
+}
+
+static void deny_fonts(void) {
+    if (__builtin_available(iOS 17.0, *)) return;
+    if (__builtin_available(iOS 16.0, *)) {} else return;   // no Lockdown Mode before
+    if (!strstr(getprogname(), ".CaptivePortal")) return;   // the name WebKit gives the processes of Lockdown Mode
+    if (__builtin_available(iOS 16.4, *)) {
+        hisn_symbols s;
+        if (hisn_symcache_load(&s) && s.fn[HISN_SYM_FONT_CHECK]) font_check = (font_check_fn)SIGN(s.fn[HISN_SYM_FONT_CHECK]);
+    }
+    void *f = dlsym(RTLD_DEFAULT, "CTFontManagerCreateFontDescriptorsFromData");
+    if (f) MSHookFunction(f, font_check ? (void *)listed_fonts : (void *)no_fonts, (void **)&orig_fonts);
+    note(!orig_fonts ? ";fonts=UNAVAILABLE" : font_check ? ";fonts=listed" : ";fonts=off");
+}
+
 // Returns whether everything in the policy could be applied; `extras` tells how many of the small features were found
 // and `shared` whether shared workers were (only looked for with Lockdown Mode).
 static bool disable_features(const hisn_policy *p, int *extras, bool *shared) {
@@ -158,6 +207,7 @@ __attribute__((constructor)) static void hisn_web_init(void) {
     snprintf(b, sizeof b, "features=%s;off=%d;extras=%d", ok ? "ok" : "UNAVAILABLE", hooked ? off_count - extras - shared : 0, hooked ? extras : 0);
     note(b);
     if (p.web_native_lockdown) note(shared && hooked ? ";shared=off" : ";shared=UNAVAILABLE");
+    if (p.web_native_lockdown) deny_fonts();
     if (p.media_types) { note(";pdf="); note(deny_pdf()); }
     if (p.web_sandbox) { note(";iokit="); note(deny_iokit()); }
     if (!p.web_xslt) note(disable_xslt() ? ";xslt=off" : ";xslt=UNAVAILABLE");

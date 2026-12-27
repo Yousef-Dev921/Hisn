@@ -63,7 +63,7 @@ MITIGATIONS = collections.OrderedDict([
     ("WEB_WEBAUDIO_OFF", ("Web Audio off", 2, "`AudioContext` and `OfflineAudioContext` do not exist")),
     ("WEB_EXTRAS_OFF", ("Rarely used web features off", 2, "BroadcastChannel, OffscreenCanvas, suggestion lists, speech input, folder upload in forms and link pings are off, and BroadcastChannel and OffscreenCanvas also in workers. Folders can still be dragged and dropped into a page. Link pings stay on iOS 26, where WebKit no longer has a switch for them")),
     ("WEB_WEBRTC_OFF", ("WebRTC off", 4, "`RTCPeerConnection` does not exist")),
-    ("WEB_LDM_NATIVE", ("Apple's Lockdown Mode for web pages (iOS 16 and later)", 4, "IndexedDB, WebCodecs, media capture, shared and service workers and web fonts loaded by a page are off. A font inside an SVG image still loads")),
+    ("WEB_LDM_NATIVE", ("Apple's Lockdown Mode for web pages (iOS 16 and later)", 4, "IndexedDB, WebCodecs, media capture, shared and service workers are off, and web fonts other than the files on Apple's Lockdown Mode list are refused, on iOS 16 also inside SVG pictures")),
     ("IMG_VERIFY_WEBP", ("WebP structure check", 1, "A malformed test file is rejected; 1696 valid files pass (on a Mac)")),
     ("IMG_VERIFY_DNG", ("DNG structure check", 1, "A file with the mismatch gets no preview in iMessage, a good one does")),
     ("MSG_RARE_PREVIEW_OFF", ("No automatic previews of passes in iMessage", 1, "A received pass is not sent to BlastDoor automatically; without Hisn it is. Photos, movies and contacts still get previews")),

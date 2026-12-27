@@ -4,7 +4,20 @@
 #import <CoreText/CoreText.h>
 #import <UIKit/UIKit.h>
 #import <arpa/inet.h>
+#import <compression.h>
 #import <dlfcn.h>
+#if __has_feature(ptrauth_calls)
+#import <ptrauth.h>
+#endif
+
+// The first instructions of Apple's one-call decoder; a patch that takes the function over changes them.
+static NSData *start_of_one_call(void) {
+    void *f = dlsym(RTLD_DEFAULT, "compression_decode_buffer");
+#if __has_feature(ptrauth_calls)
+    f = ptrauth_strip(f, ptrauth_key_function_pointer);
+#endif
+    return f ? [NSData dataWithBytes:f length:16] : nil;
+}
 
 static NSString *sum(NSData *d) {
     unsigned char h[32]; NSMutableString *s = [NSMutableString string];
@@ -54,10 +67,28 @@ static NSString *text(CGFloat size, NSString *font) {
     return sum(d);
 }
 
+// The one-call decoder with ordinary data: the answers have to be the same with and without HisnFix.
+static void one_call(NSString *folder) {
+    __typeof__(compression_decode_buffer) *decode = dlsym(RTLD_DEFAULT, "compression_decode_buffer");
+    NSData *br = [NSData dataWithContentsOfFile:[folder stringByAppendingPathComponent:@"page.br"]];
+    NSMutableData *more = br.mutableCopy, *out = [NSMutableData dataWithLength:4 << 20]; [more appendBytes:"B" length:1];
+    static const uint8_t large[] = {0x11, 0x1a, 0x08, 0x00, 0x02, 'h', 'e', 'l', 'l', 'o', 0x03};   // "hello" with a large window
+    struct { const char *what; const void *in; size_t size, room; } t[] = {
+        {"whole", br.bytes, br.length, out.length}, {"room 1000", br.bytes, br.length, 1000}, {"last byte missing", br.bytes, br.length - 1, out.length},
+        {"half", br.bytes, br.length / 2, out.length}, {"one byte too many", more.bytes, more.length, out.length}, {"large window", large, sizeof large, out.length}};
+    for (unsigned i = 0; i < sizeof t / sizeof *t; i++) {
+        size_t n = decode(out.mutableBytes, t[i].room, t[i].in, t[i].size, NULL, COMPRESSION_BROTLI);
+        printf("one call, %s: %zu %s\n", t[i].what, n, sum([out subdataWithRange:NSMakeRange(0, n)]).UTF8String);
+    }
+}
+
 int main(int c, char **v) { @autoreleasepool {
     if (c < 2) return 2;
     const char *state = "without HisnFix";
+    NSData *apple = start_of_one_call();
     if (c > 2) { void *h = dlopen(v[2], RTLD_NOW); if (!h || !(state = dlsym(h, "hisn_fix_state"))) { puts(dlerror()); return 2; } }
+    if (c > 2) fprintf(stderr, "one call %s\n", [apple isEqual:start_of_one_call()] ? "NOT replaced" : "replaced");
+    one_call(@(v[1]));
     int port = serve(@(v[1]));
     for (NSString *n in @[@"page.txt", @"page.br", @"page.gz"]) printf("%s: %s\n", n.UTF8String, load(port, n).UTF8String);
     for (NSString *f in @[@"Helvetica", @"Menlo-Bold", @"GeezaPro", @"SnellRoundhand"]) for (NSNumber *s in @[@9, @17, @42, @120]) printf("%s %s: %s\n", f.UTF8String, s.stringValue.UTF8String, text(s.doubleValue, f).UTF8String);

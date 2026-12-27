@@ -1,15 +1,30 @@
 // shared/hisn_imageio.c with the Mac's ImageIO behind it: a malformed file never gets there, a good one always does.
 #include "phone.h"
+#include <CoreGraphics/CoreGraphics.h>
+static int reads;   // how often the bytes behind an address were asked for
+static int no_body;   // the address answers without a byte, like an error page without a body: iOS then makes no provider
+static CGDataProviderRef t_read(CFURLRef u) { reads++; return no_body ? NULL : CGDataProviderCreateWithURL(u); }
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+static Boolean t_resource(CFAllocatorRef a, CFURLRef u, CFDataRef *d, CFDictionaryRef *p, CFArrayRef w, SInt32 *e) {   // and CoreFoundation gives no bytes
+    if (!no_body) return CFURLCreateDataAndPropertiesFromResource(a, u, d, p, w, e);
+    *d = CFDataCreate(NULL, NULL, 0);
+    return true;
+}
+#pragma clang diagnostic pop
+#define CGDataProviderCreateWithURL t_read   // every read of an address starts with it
+#define CFURLCreateDataAndPropertiesFromResource t_resource
 #include "../../shared/hisn_imageio.c"
 
 static int reached;   // how often data came through
 static CGDataProviderRef good;   // so that the Mac's ImageIO never has to open the malformed file
 static CGImageSourceRef t_data(CFDataRef d, CFDictionaryRef o) { reached += CFDataGetLength(d) > 0; return CGImageSourceCreateWithData(d, o); }
-static CGImageSourceRef t_url(CFURLRef u, CFDictionaryRef o) { reached++; return CGImageSourceCreateWithURL(u, o); }
+static int by_url;   // how often an address itself was handed on
+static CGImageSourceRef t_url(CFURLRef u, CFDictionaryRef o) { reached++; by_url++; return CGImageSourceCreateWithURL(u, o); }
 static CGImageSourceRef t_prov(CGDataProviderRef p, CFDictionaryRef o) { (void)p; return CGImageSourceCreateWithDataProvider(good, o); }
 static void t_upd(CGImageSourceRef s, CFDataRef d, bool f) { (void)s; (void)d; (void)f; reached++; }
 static void t_updp(CGImageSourceRef s, CGDataProviderRef p, bool f) { (void)s; (void)p; (void)f; reached++; }
-static OSStatus t_anim_url(CFURLRef u, CFDictionaryRef o, CGImageSourceAnimationBlock b) { (void)u; (void)o; (void)b; reached++; return 0; }
+static OSStatus t_anim_url(CFURLRef u, CFDictionaryRef o, CGImageSourceAnimationBlock b) { (void)u; (void)o; (void)b; reached++; by_url++; return 0; }
 static OSStatus t_anim_data(CFDataRef d, CFDictionaryRef o, CGImageSourceAnimationBlock b) { (void)d; (void)o; (void)b; reached++; return 0; }
 
 static CFDataRef load(const char *path) {
@@ -70,10 +85,64 @@ static void try(const char *path, const char *good_path, bool bad) {
     CFRelease(s); CFRelease(t); CFRelease(u); CFRelease(d); CFRelease(g); CGDataProviderRelease(p); CGDataProviderRelease(good);
 }
 
+// Addresses that are not files: the bytes are read once, checked, and those bytes are what ImageIO gets; never the address.
+// Animation takes files only: an address is neither read nor handed on.
+static CFURLRef address(const char *head, CFDataRef d) {   // head, then d in base64
+    static const char a[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    static char t[3 << 20];
+    size_t n = d ? (size_t)CFDataGetLength(d) : 0, at = strlcpy(t, head, sizeof t);
+    const UInt8 *x = d ? CFDataGetBytePtr(d) : NULL;
+    for (size_t i = 0; i < n; i += 3) {
+        uint32_t v = (uint32_t)x[i] << 16 | (i + 1 < n ? (uint32_t)x[i + 1] << 8 : 0) | (i + 2 < n ? x[i + 2] : 0);
+        t[at++] = a[v >> 18]; t[at++] = a[v >> 12 & 63];
+        t[at++] = i + 1 < n ? a[v >> 6 & 63] : '='; t[at++] = i + 2 < n ? a[v & 63] : '=';
+    }
+    return CFURLCreateWithBytes(NULL, (const UInt8 *)t, (CFIndex)at, kCFStringEncodingUTF8, NULL);
+}
+static void addresses(const char *path, bool bad) {
+    CFDataRef d = load(path);
+    CFURLRef u = address("data:application/octet-stream;base64,", d);
+    CGImageSourceAnimationBlock b = ^(size_t i, CGImageRef image, bool *stop) { (void)i; (void)image; (void)stop; };
+    good = CGDataProviderCreateWithCFData(d);
+    uint32_t before = hisn_imageio.rejected;
+    int u0 = by_url;
+    reached = 0; reads = 0; CHECK(empty(h_url(u, NULL)) == bad); CHECK(reached == !bad && reads == 1);
+    reached = 0; reads = 0; CHECK(h_anim_url(u, NULL, b) == -50); CHECK(!reached && !reads);
+    CHECK(by_url == u0);
+    CHECK(hisn_imageio.rejected - before == (bad ? 1u : 0u));
+    CFRelease(u); CFRelease(d); CGDataProviderRelease(good);
+}
+static void unreadable(const char *good_path) {
+    CGImageSourceAnimationBlock b = ^(size_t i, CGImageRef image, bool *stop) { (void)i; (void)image; (void)stop; };
+    char text[2048];
+    // nothing can be read behind these, so the answer is NULL, as ImageIO's own, and nothing is handed to it; the last one
+    // names a local file in its path
+    snprintf(text, sizeof text, "http://127.0.0.1:9%s", realpath(good_path, (char[1024]){0}));
+    const char *list[] = {"data:image/webp;base64,UklGR!!!", "data:image/webp;base64", text};
+    for (int i = 0; i < 3; i++) {
+        CFURLRef u = address(list[i], NULL);
+        CHECK(u);
+        int u0 = by_url;
+        reached = 0; CHECK(!h_url(u, NULL));
+        reads = 0; CHECK(h_anim_url(u, NULL, b) == -50);
+        CHECK(!reached && !reads && by_url == u0);
+        CFRelease(u);
+    }
+    CFURLRef u = address(text, NULL);
+    no_body = 1;
+    CHECK(!h_url(u, NULL));
+    no_body = 0;
+    CFRelease(u);
+    // a data: address that was read but holds no picture: still an empty source, not NULL
+    u = address("data:,", NULL);
+    CHECK(empty(h_url(u, NULL)));
+    CFRelease(u);
+}
+
 int main(int c, char **v) {   // GOOD MALFORMED, any number of pairs
     if (c < 3 || c % 2 == 0) return 2;
     o_data = t_data; o_url = t_url; o_prov = t_prov; o_upd = t_upd; o_updp = t_updp; o_anim_url = t_anim_url; o_anim_data = t_anim_data;
-    for (int i = 1; i < c; i += 2) { try(v[i], v[i], false); try(v[i + 1], v[i], true); }
+    for (int i = 1; i < c; i += 2) { try(v[i], v[i], false); try(v[i + 1], v[i], true); addresses(v[i], false); addresses(v[i + 1], true); unreadable(v[i]); }
 
     ios = 16.5; answers = known; list_answer = 0;
     protect(1, true, 7); CHECK(hisn_imageio.types == 1 && hisn_imageio.hooks == 7 && hook_count == 7);

@@ -101,7 +101,7 @@ NSString *HisnTitleKeyForFailure(NSString *failure) {
     for (NSUInteger i = 0; i < HisnSwitchCount; i++) if ([HisnSwitches[i].failure isEqual:failure]) return HisnTitleKey(HisnSwitches[i].key);
     if ([HisnFixKeys() containsObject:failure]) return HisnTitleKey(failure);
     // Parts without a switch of their own.
-    return @{@"jit": @"WEB_JIT", @"features": @"S_FEATURES", @"pdf": @"MEDIA_TYPES", @"policy": @"LEVEL", @"lockdown": @"WEB_NATIVE_LOCKDOWN"}[failure];
+    return @{@"jit": @"WEB_JIT", @"features": @"S_FEATURES", @"pdf": @"MEDIA_TYPES", @"policy": @"LEVEL", @"lockdown": @"WEB_NATIVE_LOCKDOWN", @"fonts": @"WEB_NATIVE_LOCKDOWN"}[failure];
 }
 
 NSDictionary *HisnDict(id v) { return [v isKindOfClass:NSDictionary.class] ? v : nil; }

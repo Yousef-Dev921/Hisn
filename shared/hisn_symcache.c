@@ -42,6 +42,7 @@ static const char *const kNames[HISN_SYM_COUNT] = {
     "__ZN7WebCore14JSWebAnimation9toWrappedERN3JSC2VMENS1_7JSValueE",
     "__ZN7WebCoreL26setJSKeyframeEffect_targetEPN3JSC14JSGlobalObjectExxNS0_12PropertyNameE",
     "__ZN7WebCore11FrameLoader18loadInSameDocumentERKN3WTF3URLEPNS_21SerializedScriptValueEb",   // this form only up to iOS 15.3
+    "__ZN7WebCore19isFontBinaryAllowedEPKvmNS_34DownloadableBinaryFontAllowedTypesE",   // iOS 16.4 on
 };
 
 const char *hisn_sym_name(hisn_sym s) { return s < HISN_SYM_COUNT ? kNames[s] : NULL; }

@@ -28,7 +28,8 @@ for a in arm64 arm64e; do
     mkdir -p T$a.app S$a; cp same.$a T$a.app/same; cp cost.$a T$a.app/cost; cp cost.$a S$a/cost
     for n in imagent profiled ASVAssetViewer ASVAssetThumbnail; do cp install.$a S$a/$n; done
     T$a.app/same . >a 2>a.err; T$a.app/same . ./HisnFix.dylib >b 2>b.err; tail -qn 1 a.err b.err
-    if [ -s a ] && [ $(grep -c bytes a) = 3 ] && cmp -s a b; then echo "ok   $a: 3 downloads and 16 texts are identical"; else echo "FAIL $a: results differ"; diff a b; bad=1; fi
+    if [ -s a ] && [ $(grep -c bytes a) = 3 ] && [ $(grep -c "^one call" a) = 6 ] && cmp -s a b; then echo "ok   $a: 3 downloads, 6 one-call answers and 16 texts are identical"; else echo "FAIL $a: results differ"; diff a b; bad=1; fi
+    grep -q "^one call replaced" b.err || { echo "FAIL $a: the one-call decoder of an app is still Apple's"; bad=1; }
     S$a/imagent ./HisnFix.dylib /System/Library/Messages/PlugIns/iMessage.imservice/iMessage 2>/dev/null >r
     S$a/profiled ./HisnFix.dylib $F/ManagedConfiguration.framework/ManagedConfiguration 2>/dev/null >>r
     S$a/ASVAssetViewer ./HisnFix.dylib $F/AssetViewer.framework/AssetViewer 2>/dev/null >>r

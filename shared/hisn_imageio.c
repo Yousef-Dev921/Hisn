@@ -122,19 +122,47 @@ static CGImageSourceRef h_prov(CGDataProviderRef p, CFDictionaryRef o) {
     if (s && bad_provider(s, p)) { CFRelease(s); return refused(o); }
     return s;
 }
-static CGImageSourceRef h_url(CFURLRef u, CFDictionaryRef o) {
+static bool is_address(CFURLRef u) {   // a URL that is not a file
     CFStringRef scheme = u && CFGetTypeID(u) == CFURLGetTypeID() ? CFURLCopyScheme(u) : NULL;
-    bool file = !scheme || CFStringCompare(scheme, CFSTR("file"), kCFCompareCaseInsensitive) == kCFCompareEqualTo;
+    bool other = scheme && CFStringCompare(scheme, CFSTR("file"), kCFCompareCaseInsensitive) != kCFCompareEqualTo;
     if (scheme) CFRelease(scheme);
-    if (file) return hisn_imageio_bad_url(u) ? refused(o) : o_url(u, o);
-    // ImageIO also loads http: and data: addresses.
+    return other;
+}
+// ImageIO also loads http: and data: addresses. Their bytes are read once, checked, and only those bytes are decoded,
+// so ImageIO never gets the address. NULL when nothing can be read.
+static CFDataRef address_bytes(CFURLRef u) {
     CGDataProviderRef p = CGDataProviderCreateWithURL(u);
-    CGImageSourceRef s = p ? h_prov(p, o) : o_url(u, o);
-    if (p) CGDataProviderRelease(p);
-    else if (s && CGImageSourceGetType(s) && risky_type(CGImageSourceGetType(s))) { CFRelease(s); return refused(o); }
+    if (p) {
+        CFDataRef d = CGDataProviderCopyData(p);
+        CGDataProviderRelease(p);
+        return d;
+    }
+    // data: has no data provider; the CoreFoundation call below still reads it. Any other address without a provider cannot
+    // be read, an error answer without a body for one. ImageIO returns NULL then, and that call would give no bytes instead.
+    CFStringRef scheme = CFURLCopyScheme(u);
+    bool in_url = scheme && CFStringCompare(scheme, CFSTR("data"), kCFCompareCaseInsensitive) == kCFCompareEqualTo;
+    if (scheme) CFRelease(scheme);
+    if (!in_url) return NULL;
+    CFDataRef d = NULL;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    if (!CFURLCreateDataAndPropertiesFromResource(NULL, u, &d, NULL, NULL, NULL) && d) { CFRelease(d); d = NULL; }
+#pragma clang diagnostic pop
+    return d;
+}
+static CGImageSourceRef h_url(CFURLRef u, CFDictionaryRef o) {
+    if (!is_address(u)) return hisn_imageio_bad_url(u) ? refused(o) : o_url(u, o);
+    CFDataRef d = address_bytes(u);
+    if (!d) return NULL;   // ImageIO's own answer for an address that it cannot read
+    CGImageSourceRef s = h_data(d, o);
+    CFRelease(d);
     return s;
 }
+// iOS 16.5 animates files only: for any other address it answers -50 (paramErr) and does nothing. Reading one here would
+// contact the server, and ImageIO keeps a still picture given as bytes in memory. A later version might accept such an
+// address; it is refused there too, because that has not been seen on a device.
 static OSStatus h_anim_url(CFURLRef u, CFDictionaryRef o, CGImageSourceAnimationBlock b) {
+    if (is_address(u)) return -50;
     return hisn_imageio_bad_url(u) ? kCGImageAnimationStatus_CorruptInputImage : o_anim_url(u, o, b);
 }
 static OSStatus h_anim_data(CFDataRef d, CFDictionaryRef o, CGImageSourceAnimationBlock b) {
