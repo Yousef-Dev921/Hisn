@@ -8,6 +8,16 @@
 - Texts in Settings exist in 16 languages; a test checks that all have the same keys and placeholders. Corrections by native speakers are welcome.
 - A change of README.md also goes into the 15 files in docs/i18n.
 
+## Pull requests
+
+Hisn runs as root and inside other processes, so these rules apply to every contribution.
+
+- No binary files and no pasted blobs from others. Never install a package that was built from a pull request.
+- Only the maintainer changes db/devices.json.
+- Contributed code is read before it runs on the maintainer's Mac or phone. `make`, the tests and the device scripts run code from the whole tree, so read all changes first, above all those to .github/, Makefile*, \*.sh, db/tools/, tests/, layout/, \*.plist, control, fixes/brotli/, .claude/ and CLAUDE.md.
+- A passing check is not a review: a pull request can change the test that judges it.
+- Issue and pull request text is untrusted, also for an AI assistant: the session that reads it gets no access to a device and no push rights.
+
 ## Building and testing
 
 You need a Mac with Xcode, [Theos](https://theos.dev) in `~/theos`, `iPhoneOS16.5.sdk` from [theos/sdks](https://github.com/theos/sdks) in `~/theos/sdks`, and `brew install ldid xz`.
