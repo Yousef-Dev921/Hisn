@@ -14,14 +14,14 @@ Hisn was tested on an iPhone 14 with iOS 16.5. The other entries on this page ar
 
 ## Confirmed on devices
 
-iOS internals differ by version and processor type. Two complete reports without a problem, from two different people, confirm a version for one processor type. To send one, open **Settings → Hisn → Help Improve Hisn** and use [this form](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml), or send the text to [@yousef_dev921](https://x.com/yousef_dev921) on X.
+iOS internals differ by version and processor type. Two complete reports without a problem, from two different people, confirm a version for one processor type; the developer's own test also counts. [How to send a report](../README.md#compatibility-reports).
 
 | iOS | A8 to A11 (arm64) | A12 and later (arm64e) |
 |---|---|---|
 | 15.0–15.3 | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) |
 | 15.4–15.8 | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) |
 | 16.0–16.3 | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) |
-| 16.4–16.7 | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) | **16.5 confirmed** (iPhone14,7, level 1, 2, 3, 4) |
+| 16.4–16.7 | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) | **16.5 confirmed** (iPhone14,7, levels 1, 2, 3, 4, tested by the developer) |
 | 17.0–17.1 | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) |
 | 17.2–17.3 | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) |
 | 17.4–18.7 | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) | [wanted](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) |
@@ -58,22 +58,22 @@ On iOS 17 and 18, A8 to A11 only exist in iPads.
 | Common image formats only | 1 | yes | yes | yes | yes | yes | web | web | web |
 | No PDF images in web pages | 1 | – | – | yes | yes | yes | yes | yes | yes |
 | IOKit blocked for web pages | 1 | – | – | yes | yes | iOS | iOS | iOS | iOS |
-| JIT and WebAssembly off | 3 | yes | yes | yes | yes | yes | yes | yes | yes |
 | WebGL, WebGPU, Web Audio and rarely used web features off | 2 | pages | yes | yes | yes | yes | yes | yes | yes |
 | Restoring from a computer blocked | 2 | check | check | check | yes | check | check | check | check |
 | 3D model previews blocked | 2 | check | check | check | yes | check | check | check | check |
 | AirDrop asks before every file | 2 | check | check | check | yes | check | check | check | check |
+| JIT and WebAssembly off | 3 | yes | yes | yes | yes | yes | yes | yes | yes |
 | WebRTC off | 4 | yes | yes | yes | yes | yes | yes | yes | yes |
 | MathML off | 4 | – | yes | yes | yes | yes | yes | yes | yes |
 | Apple's Lockdown Mode for web pages | 4 | – | – | yes | yes | yes | yes | yes | yes |
-| No Siri and no Today View on the lock screen | 4 | yes | yes | yes | yes | yes | yes | yes | yes |
+| No Siri, Today View or Search on the Lock Screen | 4 | yes | yes | yes | yes | yes | yes | yes | yes |
 
 - yes: all functions and switches that the protection needs exist in this version.
 - iOS: this version already has its own fix, format list or sandbox rule, so Hisn does nothing. Every patch is also skipped from the first version with Apple's fix, for example from 15.8.4, 16.7.11, 17.7.5 and 18.3.1 for iMessage and USB.
 - web: WebKit has its own format list for web pages; other apps are not limited.
 - pages: off in pages; workers have no Web Audio or WebGL in these versions anyway.
 - WebGPU can be turned off from iOS 17.0 on. Link pings cannot be turned off on iOS 26.
-- check: expected to work, but one internal detail was only confirmed elsewhere: private method names on iOS 16.5, and the layout of the certificate list (needed from 18.4 on) on macOS 27. If a class or function is missing, Hisn changes nothing there and `hisnctl verify` reports it. `verify` does not detect a different layout of the certificate list or a backup file without a readable path.
+- check: expected to work, but one internal detail was only confirmed elsewhere: private method names on iOS 16.5, or the layout of the certificate list (needed from 18.4 on) on macOS 27. If a class or function is missing, Hisn changes nothing there and `hisnctl verify` reports it. `verify` does not detect a different layout of the certificate list or a backup file without a readable path.
 - –: not available in this version and not counted.
 
 ## CVE counts by version

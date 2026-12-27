@@ -2,24 +2,27 @@
 
 Generated from [`db/hisn-db.json`](../db/hisn-db.json) (2026-12-25) with `db/tools/make_coverage.py`. Do not edit manually.
 
-The database has 2205 CVEs from 125 Apple security advisories. Hisn covers 354 of them on at least one supported iOS version and level: 159 are blocked or patched, 195 are mitigated. For 9 more, only published traces can be detected. All others need an iOS update.
+The database has 2205 CVEs from 125 Apple security advisories. Hisn covers 354 of them on at least one supported iOS version and level: 159 are blocked or patched, 195 are mitigated (65 of these only by the general hardening of level 3). For 9 more, only published traces can be detected. All others need an iOS update.
 
 | Status | Meaning |
 |---|---|
 | Blocked | The vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected before it gets there |
 | Patched | Hisn corrects the bug in memory in the apps and services that load tweaks. Other services stay vulnerable |
 | Mitigated | The bug is still there. Some attack paths are closed, or a technique that exploits commonly use is not available |
-| Detection | No protection. `hisnctl scan` looks for published traces of the exploit kits that used the CVE |
+| Detection Only | No protection. `hisnctl scan` looks for published traces of the exploit chains that used the CVE |
 | ⚠️ | Exploited in the wild according to Apple, CISA or the published reports on Coruna, DarkSword and Triangulation |
 
 | Evidence | Meaning |
 |---|---|
 | Tested | The bug itself, or a file with exactly its malformed structure, was tested on an iPhone 14 with iOS 16.5 and rejected |
-| Feature off | iOS 16.5 is affected, and the feature with the vulnerable code was not available when tested on that iPhone. That the bug is in this feature comes from Apple's advisory and the published fix |
+| Feature off | iOS 16.5 is affected, and the feature with the vulnerable code was not available when tested on that iPhone. That the bug is in this feature comes from Apple's advisory and, where one is recorded, the fix commit |
 | Patch active | iOS 16.5 is affected, and the patch was active on that iPhone. Valid data gave the same results as before. The bug itself was not triggered |
-| Source | Not tested on a device, because iOS 16.5 is not affected or only some attack paths are covered. Based on Apple's advisory and the published fix |
+| Source | This CVE was not tested on a device. Based on Apple's advisory and WebKit's public fix commit |
+| Advisory | This CVE was not tested on a device. Based on Apple's advisory; no fix commit is recorded |
 
-No real exploit was used. For WebKit CVEs, the published source of iOS 16.5 was searched for the vulnerable code; a CVE whose code is missing or disabled in this version is not counted for it.
+An empty cell means detection only, or only the general hardening: there is no evidence specific to this CVE.
+
+No real exploit was used. For WebKit CVEs whose fix commit was found, the published source of iOS 16.5 was searched for the vulnerable code; a CVE whose code is missing or disabled in this version is not counted for it.
 
 ## Totals by iOS version
 
@@ -106,7 +109,7 @@ From level 1. Not tested on a device, because iOS 16.5 no longer has the vulnera
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2022-22620](https://nvd.nist.gov/vuln/detail/CVE-2022-22620) | WebKit | Code execution | 15.3.1 | Patched | Patched | Patched | Patched | Source |
+| ⚠️ [CVE-2022-22620](https://nvd.nist.gov/vuln/detail/CVE-2022-22620) | WebKit | Code execution | 15.3.1 | Patched | Patched | Patched | Patched | Advisory |
 
 ### Patch: backup databases
 
@@ -114,7 +117,7 @@ From level 1. Tested on the iPhone: Active in the iOS backup service. In a test 
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2026-145459](https://nvd.nist.gov/vuln/detail/CVE-2026-145459) | MobileBackup | Code execution | 27.3.1 | Mitigated | Mitigated | Mitigated | Mitigated | Source |
+| ⚠️ [CVE-2026-145459](https://nvd.nist.gov/vuln/detail/CVE-2026-145459) | MobileBackup | Code execution | 27.3.1 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
 
 ### Patch: iMessage resend
 
@@ -147,7 +150,7 @@ From level 1. Tested on the iPhone: Loops take 2 to 10 times as long in JavaScri
 | ⚠️ [CVE-2024-23222](https://nvd.nist.gov/vuln/detail/CVE-2024-23222) | WebKit | Code execution | 15.8.7, 16.7.5, 17.3 | Blocked | Blocked | Blocked | Blocked | Feature off |
 | ⚠️ [CVE-2024-44308](https://nvd.nist.gov/vuln/detail/CVE-2024-44308) | JavaScriptCore | Code execution | 17.7.2, 18.1.1 | Blocked | Blocked | Blocked | Blocked | Feature off |
 | ⚠️ [CVE-2025-43529](https://nvd.nist.gov/vuln/detail/CVE-2025-43529) | WebKit | Code execution | 18.7.3, 26.2 | Blocked | Blocked | Blocked | Blocked | Feature off |
-| [CVE-2021-30954](https://nvd.nist.gov/vuln/detail/CVE-2021-30954) | WebKit | Code execution | 15.2 | Mitigated | Mitigated | Mitigated | Mitigated | Source |
+| [CVE-2021-30954](https://nvd.nist.gov/vuln/detail/CVE-2021-30954) | WebKit | Code execution | 15.2 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
 | [CVE-2022-26700](https://nvd.nist.gov/vuln/detail/CVE-2022-26700) | WebKit | Code execution | 15.5 | Blocked | Blocked | Blocked | Blocked | Source |
 | [CVE-2022-26716](https://nvd.nist.gov/vuln/detail/CVE-2022-26716) | WebKit | Code execution | 15.5 | Blocked | Blocked | Blocked | Blocked | Source |
 | [CVE-2022-26719](https://nvd.nist.gov/vuln/detail/CVE-2022-26719) | WebKit | Code execution | 15.5 | Blocked | Blocked | Blocked | Blocked | Source |
@@ -205,9 +208,9 @@ From level 3. Tested on the iPhone: `WebAssembly` does not exist in pages, worke
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2022-48503](https://nvd.nist.gov/vuln/detail/CVE-2022-48503) | JavaScriptCore | Code execution | 15.6 | Detection | Detection | Blocked | Blocked | Source |
+| ⚠️ [CVE-2022-48503](https://nvd.nist.gov/vuln/detail/CVE-2022-48503) | JavaScriptCore | Code execution | 15.6 | Detection Only | Detection Only | Blocked | Blocked | Source |
 | ⚠️ [CVE-2023-32435](https://nvd.nist.gov/vuln/detail/CVE-2023-32435) | WebKit | Code execution | 15.7.7, 16.4 | – | – | Blocked | Blocked | Source |
-| ⚠️ [CVE-2023-43010](https://nvd.nist.gov/vuln/detail/CVE-2023-43010) | WebKit | Memory corruption | 15.8.7, 16.7.15, 17.2 | Detection | Detection | Blocked | Blocked | Feature off |
+| ⚠️ [CVE-2023-43010](https://nvd.nist.gov/vuln/detail/CVE-2023-43010) | WebKit | Memory corruption | 15.8.7, 16.7.15, 17.2 | Detection Only | Detection Only | Blocked | Blocked | Feature off |
 | [CVE-2022-32886](https://nvd.nist.gov/vuln/detail/CVE-2022-32886) | WebKit | Code execution | 15.7, 16 | – | – | Blocked | Blocked | Source |
 | [CVE-2022-32888](https://nvd.nist.gov/vuln/detail/CVE-2022-32888) | WebKit | Code execution | 15.7, 16 | – | – | Blocked | Blocked | Source |
 | [CVE-2024-44185](https://nvd.nist.gov/vuln/detail/CVE-2024-44185) | WebKit | Crash / denial of service | 17.6 | – | – | Blocked | Blocked | Feature off |
@@ -261,8 +264,8 @@ From level 2. Tested on the iPhone: No WebGL context in pages; on iOS 16.5, work
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2025-6558](https://nvd.nist.gov/vuln/detail/CVE-2025-6558) | WebKit | Crash / denial of service | 17.7.9, 18.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| ⚠️ [CVE-2025-14174](https://nvd.nist.gov/vuln/detail/CVE-2025-14174) | WebKit | Memory corruption | 18.7.3, 26.2 | Detection | Mitigated | Mitigated | Mitigated | Source |
+| ⚠️ [CVE-2025-6558](https://nvd.nist.gov/vuln/detail/CVE-2025-6558) | WebKit | Crash / denial of service | 17.7.9, 18.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| ⚠️ [CVE-2025-14174](https://nvd.nist.gov/vuln/detail/CVE-2025-14174) | WebKit | Memory corruption | 18.7.3, 26.2 | Detection Only | Mitigated | Mitigated | Mitigated | Advisory |
 | ⚠️ [CVE-2025-24201](https://nvd.nist.gov/vuln/detail/CVE-2025-24201) | WebKit | Web sandbox escape | 15.8.4, 16.7.11, 17.7.6, 18.3.2 | – | Mitigated | Mitigated | Mitigated | Source |
 | [CVE-2022-22629](https://nvd.nist.gov/vuln/detail/CVE-2022-22629) | WebKit | Code execution | 15.4 | – | Blocked | Blocked | Blocked | Source |
 | [CVE-2022-26717](https://nvd.nist.gov/vuln/detail/CVE-2022-26717) | WebKit | Code execution | 15.5 | – | Blocked | Blocked | Blocked | Source |
@@ -326,12 +329,12 @@ From level 4. Tested on the iPhone: `RTCPeerConnection` does not exist.
 | ⚠️ [CVE-2022-2294](https://nvd.nist.gov/vuln/detail/CVE-2022-2294) | WebRTC | Code execution | 15.6 | – | – | – | Blocked | Source |
 | ⚠️ [CVE-2023-5217](https://nvd.nist.gov/vuln/detail/CVE-2023-5217) | WebRTC | Code execution | 16.7.1, 17.0.3 | – | – | – | Blocked | Feature off |
 | [CVE-2022-22677](https://nvd.nist.gov/vuln/detail/CVE-2022-22677) | WebRTC | Data exposure | 15.5 | – | – | – | Mitigated | Source |
-| [CVE-2026-28979](https://nvd.nist.gov/vuln/detail/CVE-2026-28979) | WebRTC | Crash / denial of service | 18.7.10, 26.5.2 | – | – | – | Mitigated | Source |
-| [CVE-2026-43717](https://nvd.nist.gov/vuln/detail/CVE-2026-43717) | WebRTC | Crash / denial of service | 18.7.10, 26.5.2 | – | – | – | Mitigated | Source |
-| [CVE-2026-43718](https://nvd.nist.gov/vuln/detail/CVE-2026-43718) | WebRTC | Crash / denial of service | 26.5.2 | – | – | – | Mitigated | Source |
-| [CVE-2026-43746](https://nvd.nist.gov/vuln/detail/CVE-2026-43746) | WebRTC | Crash / denial of service | 18.7.10, 26.5.2 | – | – | – | Mitigated | Source |
-| [CVE-2026-64719](https://nvd.nist.gov/vuln/detail/CVE-2026-64719) | WebRTC | Crash / denial of service | 18.7.10, 26.6 | – | – | – | Mitigated | Source |
-| [CVE-2026-65390](https://nvd.nist.gov/vuln/detail/CVE-2026-65390) | WebRTC | Memory corruption | 26.6.1 | – | – | – | Mitigated | Source |
+| [CVE-2026-28979](https://nvd.nist.gov/vuln/detail/CVE-2026-28979) | WebRTC | Crash / denial of service | 18.7.10, 26.5.2 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-43717](https://nvd.nist.gov/vuln/detail/CVE-2026-43717) | WebRTC | Crash / denial of service | 18.7.10, 26.5.2 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-43718](https://nvd.nist.gov/vuln/detail/CVE-2026-43718) | WebRTC | Crash / denial of service | 26.5.2 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-43746](https://nvd.nist.gov/vuln/detail/CVE-2026-43746) | WebRTC | Crash / denial of service | 18.7.10, 26.5.2 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-64719](https://nvd.nist.gov/vuln/detail/CVE-2026-64719) | WebRTC | Crash / denial of service | 18.7.10, 26.6 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-65390](https://nvd.nist.gov/vuln/detail/CVE-2026-65390) | WebRTC | Memory corruption | 26.6.1 | – | – | – | Mitigated | Advisory |
 | [CVE-2026-65391](https://nvd.nist.gov/vuln/detail/CVE-2026-65391) | WebRTC | Memory corruption | 26.6.1 | – | – | Mitigated | Blocked | Feature off |
 | [CVE-2026-132513](https://nvd.nist.gov/vuln/detail/CVE-2026-132513) | WebRTC | Memory disclosure | 27.3 | – | – | – | Blocked | Feature off |
 
@@ -341,24 +344,24 @@ From level 4. Tested on the iPhone: IndexedDB, WebCodecs, media capture, shared 
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| [CVE-2023-32366](https://nvd.nist.gov/vuln/detail/CVE-2023-32366) | FontParser | Code execution | 15.7.4, 16.4 | – | – | – | Mitigated | Source |
-| [CVE-2024-44240](https://nvd.nist.gov/vuln/detail/CVE-2024-44240) | CoreText | Memory disclosure | 17.7.1, 18.1 | – | – | – | Mitigated | Source |
-| [CVE-2024-44302](https://nvd.nist.gov/vuln/detail/CVE-2024-44302) | CoreText | Memory disclosure | 17.7.1, 18.1 | – | – | – | Mitigated | Source |
-| [CVE-2024-54486](https://nvd.nist.gov/vuln/detail/CVE-2024-54486) | FontParser | Memory disclosure | 17.7.3, 18.2 | – | – | – | Mitigated | Source |
-| [CVE-2025-24182](https://nvd.nist.gov/vuln/detail/CVE-2025-24182) | CoreText | Memory disclosure | 18.4 | – | – | – | Mitigated | Source |
-| [CVE-2025-24244](https://nvd.nist.gov/vuln/detail/CVE-2025-24244) | Audio | Memory disclosure | 17.7.6, 18.4 | – | – | – | Mitigated | Source |
+| [CVE-2023-32366](https://nvd.nist.gov/vuln/detail/CVE-2023-32366) | FontParser | Code execution | 15.7.4, 16.4 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-44240](https://nvd.nist.gov/vuln/detail/CVE-2024-44240) | CoreText | Memory disclosure | 17.7.1, 18.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-44302](https://nvd.nist.gov/vuln/detail/CVE-2024-44302) | CoreText | Memory disclosure | 17.7.1, 18.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-54486](https://nvd.nist.gov/vuln/detail/CVE-2024-54486) | FontParser | Memory disclosure | 17.7.3, 18.2 | – | – | – | Mitigated | Advisory |
+| [CVE-2025-24182](https://nvd.nist.gov/vuln/detail/CVE-2025-24182) | CoreText | Memory disclosure | 18.4 | – | – | – | Mitigated | Advisory |
+| [CVE-2025-24244](https://nvd.nist.gov/vuln/detail/CVE-2025-24244) | Audio | Memory disclosure | 17.7.6, 18.4 | – | – | – | Mitigated | Advisory |
 | [CVE-2025-43356](https://nvd.nist.gov/vuln/detail/CVE-2025-43356) | WebKit | Data exposure | 18.7, 26 | – | – | – | Blocked | Source |
-| [CVE-2025-43400](https://nvd.nist.gov/vuln/detail/CVE-2025-43400) | FontParser | Memory corruption | 18.7.1, 26.0.1 | – | – | – | Mitigated | Source |
-| [CVE-2026-84524](https://nvd.nist.gov/vuln/detail/CVE-2026-84524) | FontParser | Crash / denial of service | 26.7, 27 | – | – | – | Mitigated | Source |
-| [CVE-2026-84596](https://nvd.nist.gov/vuln/detail/CVE-2026-84596) | CoreText | Memory disclosure | 27 | – | – | – | Mitigated | Source |
-| [CVE-2026-84597](https://nvd.nist.gov/vuln/detail/CVE-2026-84597) | FontParser | Memory disclosure | 27 | – | – | – | Mitigated | Source |
-| [CVE-2026-86970](https://nvd.nist.gov/vuln/detail/CVE-2026-86970) | FontParser | Memory disclosure | 26.7.2, 27.2 | – | – | – | Mitigated | Source |
-| [CVE-2026-112642](https://nvd.nist.gov/vuln/detail/CVE-2026-112642) | FontParser | Memory disclosure | 26.7.2, 27.2 | – | – | – | Mitigated | Source |
-| [CVE-2026-112656](https://nvd.nist.gov/vuln/detail/CVE-2026-112656) | CoreText | Memory disclosure | 26.7.2, 27.2 | – | – | – | Mitigated | Source |
-| [CVE-2026-112683](https://nvd.nist.gov/vuln/detail/CVE-2026-112683) | FontParser | Memory corruption | 26.7.2, 27.2 | – | – | – | Mitigated | Source |
+| [CVE-2025-43400](https://nvd.nist.gov/vuln/detail/CVE-2025-43400) | FontParser | Memory corruption | 18.7.1, 26.0.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-84524](https://nvd.nist.gov/vuln/detail/CVE-2026-84524) | FontParser | Crash / denial of service | 26.7, 27 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-84596](https://nvd.nist.gov/vuln/detail/CVE-2026-84596) | CoreText | Memory disclosure | 27 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-84597](https://nvd.nist.gov/vuln/detail/CVE-2026-84597) | FontParser | Memory disclosure | 27 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-86970](https://nvd.nist.gov/vuln/detail/CVE-2026-86970) | FontParser | Memory disclosure | 26.7.2, 27.2 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-112642](https://nvd.nist.gov/vuln/detail/CVE-2026-112642) | FontParser | Memory disclosure | 26.7.2, 27.2 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-112656](https://nvd.nist.gov/vuln/detail/CVE-2026-112656) | CoreText | Memory disclosure | 26.7.2, 27.2 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-112683](https://nvd.nist.gov/vuln/detail/CVE-2026-112683) | FontParser | Memory corruption | 26.7.2, 27.2 | – | – | – | Mitigated | Advisory |
 | [CVE-2026-113901](https://nvd.nist.gov/vuln/detail/CVE-2026-113901) | WebRTC | Crash / denial of service | 27.2 | – | – | – | Blocked | Feature off |
-| [CVE-2026-113950](https://nvd.nist.gov/vuln/detail/CVE-2026-113950) | CoreGraphics | Memory corruption | 27.2 | – | – | – | Mitigated | Source |
-| [CVE-2026-114026](https://nvd.nist.gov/vuln/detail/CVE-2026-114026) | FontParser | Memory disclosure | 27.2 | – | – | – | Mitigated | Source |
+| [CVE-2026-113950](https://nvd.nist.gov/vuln/detail/CVE-2026-113950) | CoreGraphics | Memory corruption | 27.2 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-114026](https://nvd.nist.gov/vuln/detail/CVE-2026-114026) | FontParser | Memory disclosure | 27.2 | – | – | – | Mitigated | Advisory |
 | [CVE-2026-132520](https://nvd.nist.gov/vuln/detail/CVE-2026-132520) | WebKit Storage | Memory corruption | 27.3 | – | – | Mitigated | Blocked | Source |
 
 ### WebP structure check
@@ -383,7 +386,7 @@ From level 1. Tested on the iPhone: A received pass is not sent to BlastDoor aut
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2023-41061](https://nvd.nist.gov/vuln/detail/CVE-2023-41061) | Wallet (BLASTPASS) | Code execution | 16.6.1 | Mitigated | Mitigated | Mitigated | Mitigated | Source |
+| ⚠️ [CVE-2023-41061](https://nvd.nist.gov/vuln/detail/CVE-2023-41061) | Wallet (BLASTPASS) | Code execution | 16.6.1 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
 
 ### No PDF images in web pages
 
@@ -391,16 +394,16 @@ From level 1. Tested on the iPhone: `<img src=file.pdf>` fails; opening a PDF st
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| [CVE-2026-112610](https://nvd.nist.gov/vuln/detail/CVE-2026-112610) | CoreGraphics | Memory corruption | 26.7.2, 27.2 | Mitigated | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-112611](https://nvd.nist.gov/vuln/detail/CVE-2026-112611) | CoreGraphics | Memory corruption | 26.7.2, 27.2 | Mitigated | Mitigated | Mitigated | Mitigated | Source |
+| [CVE-2026-112610](https://nvd.nist.gov/vuln/detail/CVE-2026-112610) | CoreGraphics | Memory corruption | 26.7.2, 27.2 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-112611](https://nvd.nist.gov/vuln/detail/CVE-2026-112611) | CoreGraphics | Memory corruption | 26.7.2, 27.2 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
 
 ### Common image formats only (up to iOS 17.1)
 
-From level 1. Tested on the iPhone: 13 formats instead of 56 in Safari, messaging apps and Mail.
+From level 1. Tested on the iPhone: 13 formats instead of 56 (web pages at levels 1 and 2 also keep JPEG 2000). The list is set in web pages, Messages, Mail, WhatsApp, Telegram and Signal; Signal and Mail were not installed on the test device.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| [CVE-2026-84627](https://nvd.nist.gov/vuln/detail/CVE-2026-84627) | RawCamera | Memory corruption | 26.7.2, 27 | Mitigated | Mitigated | Mitigated | Mitigated | Source |
+| [CVE-2026-84627](https://nvd.nist.gov/vuln/detail/CVE-2026-84627) | RawCamera | Memory corruption | 26.7.2, 27 | Mitigated | Mitigated | Mitigated | Mitigated | Advisory |
 
 ### Restoring from a computer blocked
 
@@ -408,11 +411,11 @@ From level 2. Tested on the iPhone: Apple's backup service rejects the request b
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| [CVE-2024-44252](https://nvd.nist.gov/vuln/detail/CVE-2024-44252) | MobileBackup | File system access | 17.7.1, 18.1 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2024-44258](https://nvd.nist.gov/vuln/detail/CVE-2024-44258) | Managed Configuration | File system access | 17.7.1, 18.1 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2024-54525](https://nvd.nist.gov/vuln/detail/CVE-2024-54525) | MobileBackup | File system access | 18.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-24104](https://nvd.nist.gov/vuln/detail/CVE-2025-24104) | Managed Configuration | File system access | 17.7.4, 18.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-43537](https://nvd.nist.gov/vuln/detail/CVE-2025-43537) | Books | File system access | 18.7.5, 26.2 | – | Mitigated | Mitigated | Mitigated | Source |
+| [CVE-2024-44252](https://nvd.nist.gov/vuln/detail/CVE-2024-44252) | MobileBackup | File system access | 17.7.1, 18.1 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2024-44258](https://nvd.nist.gov/vuln/detail/CVE-2024-44258) | Managed Configuration | File system access | 17.7.1, 18.1 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2024-54525](https://nvd.nist.gov/vuln/detail/CVE-2024-54525) | MobileBackup | File system access | 18.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2025-24104](https://nvd.nist.gov/vuln/detail/CVE-2025-24104) | Managed Configuration | File system access | 17.7.4, 18.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2025-43537](https://nvd.nist.gov/vuln/detail/CVE-2025-43537) | Books | File system access | 18.7.5, 26.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
 
 ### 3D model previews blocked
 
@@ -420,106 +423,106 @@ From level 2. Tested on the iPhone: Quick Look's two extensions for 3D files ret
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| [CVE-2021-30910](https://nvd.nist.gov/vuln/detail/CVE-2021-30910) | Model I/O | Data exposure | 15.1 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2021-30911](https://nvd.nist.gov/vuln/detail/CVE-2021-30911) | Model I/O | Memory disclosure | 15.1 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2021-30929](https://nvd.nist.gov/vuln/detail/CVE-2021-30929) | Model I/O | Memory disclosure | 15.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2021-30940](https://nvd.nist.gov/vuln/detail/CVE-2021-30940) | Model I/O | Memory disclosure | 15.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2021-30941](https://nvd.nist.gov/vuln/detail/CVE-2021-30941) | Model I/O | Memory disclosure | 15.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2021-30971](https://nvd.nist.gov/vuln/detail/CVE-2021-30971) | Model I/O | Code execution | 15.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2021-30973](https://nvd.nist.gov/vuln/detail/CVE-2021-30973) | Model I/O | Data exposure | 15.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2021-30979](https://nvd.nist.gov/vuln/detail/CVE-2021-30979) | Model I/O | Code execution | 15.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2021-31009](https://nvd.nist.gov/vuln/detail/CVE-2021-31009) | Model I/O | Other | 15.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2022-22579](https://nvd.nist.gov/vuln/detail/CVE-2022-22579) | Model I/O | Code execution | 15.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2022-42810](https://nvd.nist.gov/vuln/detail/CVE-2022-42810) | Model I/O | Memory disclosure | 15.7.1, 16.1 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2023-5841](https://nvd.nist.gov/vuln/detail/CVE-2023-5841) | Model I/O | Crash / denial of service | 18 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2023-27949](https://nvd.nist.gov/vuln/detail/CVE-2023-27949) | Model I/O | Code execution | 15.7.4 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2023-27950](https://nvd.nist.gov/vuln/detail/CVE-2023-27950) | Model I/O | Memory disclosure | 15.7.4 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2023-32368](https://nvd.nist.gov/vuln/detail/CVE-2023-32368) | Model I/O | Memory disclosure | 16.5 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2024-44126](https://nvd.nist.gov/vuln/detail/CVE-2024-44126) | ARKit | Memory corruption | 17.7, 18 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-24127](https://nvd.nist.gov/vuln/detail/CVE-2025-24127) | ARKit | Crash / denial of service | 17.7.4, 18.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-31281](https://nvd.nist.gov/vuln/detail/CVE-2025-31281) | Model I/O | Crash / denial of service | 18.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-43221](https://nvd.nist.gov/vuln/detail/CVE-2025-43221) | Model I/O | Memory corruption | 18.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-43224](https://nvd.nist.gov/vuln/detail/CVE-2025-43224) | Model I/O | Memory corruption | 18.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-43383](https://nvd.nist.gov/vuln/detail/CVE-2025-43383) | Model I/O | Memory corruption | 18.7.2, 26.1 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-43384](https://nvd.nist.gov/vuln/detail/CVE-2025-43384) | Model I/O | Memory corruption | 18.7.2, 26.1 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-43385](https://nvd.nist.gov/vuln/detail/CVE-2025-43385) | Model I/O | Memory corruption | 18.7.2, 26.1 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2025-43386](https://nvd.nist.gov/vuln/detail/CVE-2025-43386) | Model I/O | Memory corruption | 18.7.2, 26.1 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-20616](https://nvd.nist.gov/vuln/detail/CVE-2026-20616) | Model I/O | Crash / denial of service | 18.7.5 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-28940](https://nvd.nist.gov/vuln/detail/CVE-2026-28940) | Model I/O | Memory corruption | 18.7.9, 26.5 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-28941](https://nvd.nist.gov/vuln/detail/CVE-2026-28941) | Model I/O | Crash / denial of service | 18.7.9 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-28966](https://nvd.nist.gov/vuln/detail/CVE-2026-28966) | RealityKit | Crash / denial of service | 26.7, 27 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-43729](https://nvd.nist.gov/vuln/detail/CVE-2026-43729) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-43733](https://nvd.nist.gov/vuln/detail/CVE-2026-43733) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-64722](https://nvd.nist.gov/vuln/detail/CVE-2026-64722) | Model I/O | Memory disclosure | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-64768](https://nvd.nist.gov/vuln/detail/CVE-2026-64768) | Model I/O | Crash / denial of service | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-64769](https://nvd.nist.gov/vuln/detail/CVE-2026-64769) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-64770](https://nvd.nist.gov/vuln/detail/CVE-2026-64770) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-64771](https://nvd.nist.gov/vuln/detail/CVE-2026-64771) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-64772](https://nvd.nist.gov/vuln/detail/CVE-2026-64772) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-64774](https://nvd.nist.gov/vuln/detail/CVE-2026-64774) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-84497](https://nvd.nist.gov/vuln/detail/CVE-2026-84497) | Model I/O | Crash / denial of service | 26.7, 27 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-84532](https://nvd.nist.gov/vuln/detail/CVE-2026-84532) | RealityKit | Crash / denial of service | 26.7, 27 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-112413](https://nvd.nist.gov/vuln/detail/CVE-2026-112413) | Model I/O | Crash / denial of service | 26.7.2, 27.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-112449](https://nvd.nist.gov/vuln/detail/CVE-2026-112449) | Model I/O | Memory corruption | 26.7.2, 27.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-112461](https://nvd.nist.gov/vuln/detail/CVE-2026-112461) | Model I/O | Memory corruption | 26.7.2, 27.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-112485](https://nvd.nist.gov/vuln/detail/CVE-2026-112485) | Model I/O | Memory corruption | 27.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-112486](https://nvd.nist.gov/vuln/detail/CVE-2026-112486) | Model I/O | Crash / denial of service | 26.7.2, 27.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-112491](https://nvd.nist.gov/vuln/detail/CVE-2026-112491) | RealityKit | Crash / denial of service | 26.7.2, 27.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-112565](https://nvd.nist.gov/vuln/detail/CVE-2026-112565) | Model I/O | Memory corruption | 26.7, 27.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-113893](https://nvd.nist.gov/vuln/detail/CVE-2026-113893) | Model I/O | Crash / denial of service | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-113953](https://nvd.nist.gov/vuln/detail/CVE-2026-113953) | Model I/O | Crash / denial of service | 27.2 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-113959](https://nvd.nist.gov/vuln/detail/CVE-2026-113959) | Model I/O | Memory corruption | 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-113962](https://nvd.nist.gov/vuln/detail/CVE-2026-113962) | RealityKit | Memory corruption | 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-113999](https://nvd.nist.gov/vuln/detail/CVE-2026-113999) | Model I/O | Crash / denial of service | 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-132305](https://nvd.nist.gov/vuln/detail/CVE-2026-132305) | RealityKit | Other | 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-132313](https://nvd.nist.gov/vuln/detail/CVE-2026-132313) | Model I/O | Memory corruption | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-132314](https://nvd.nist.gov/vuln/detail/CVE-2026-132314) | Model I/O | Crash / denial of service | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-132323](https://nvd.nist.gov/vuln/detail/CVE-2026-132323) | Model I/O | Memory corruption | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-132330](https://nvd.nist.gov/vuln/detail/CVE-2026-132330) | Model I/O | Crash / denial of service | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-132436](https://nvd.nist.gov/vuln/detail/CVE-2026-132436) | Model I/O | Code execution | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-132551](https://nvd.nist.gov/vuln/detail/CVE-2026-132551) | Model I/O | Crash / denial of service | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-132552](https://nvd.nist.gov/vuln/detail/CVE-2026-132552) | Model I/O | Crash / denial of service | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
-| [CVE-2026-145430](https://nvd.nist.gov/vuln/detail/CVE-2026-145430) | Model I/O | Crash / denial of service | 27.3 | – | Mitigated | Mitigated | Mitigated | Source |
+| [CVE-2021-30910](https://nvd.nist.gov/vuln/detail/CVE-2021-30910) | Model I/O | Data exposure | 15.1 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2021-30911](https://nvd.nist.gov/vuln/detail/CVE-2021-30911) | Model I/O | Memory disclosure | 15.1 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2021-30929](https://nvd.nist.gov/vuln/detail/CVE-2021-30929) | Model I/O | Memory disclosure | 15.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2021-30940](https://nvd.nist.gov/vuln/detail/CVE-2021-30940) | Model I/O | Memory disclosure | 15.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2021-30941](https://nvd.nist.gov/vuln/detail/CVE-2021-30941) | Model I/O | Memory disclosure | 15.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2021-30971](https://nvd.nist.gov/vuln/detail/CVE-2021-30971) | Model I/O | Code execution | 15.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2021-30973](https://nvd.nist.gov/vuln/detail/CVE-2021-30973) | Model I/O | Data exposure | 15.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2021-30979](https://nvd.nist.gov/vuln/detail/CVE-2021-30979) | Model I/O | Code execution | 15.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2021-31009](https://nvd.nist.gov/vuln/detail/CVE-2021-31009) | Model I/O | Other | 15.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2022-22579](https://nvd.nist.gov/vuln/detail/CVE-2022-22579) | Model I/O | Code execution | 15.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2022-42810](https://nvd.nist.gov/vuln/detail/CVE-2022-42810) | Model I/O | Memory disclosure | 15.7.1, 16.1 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2023-5841](https://nvd.nist.gov/vuln/detail/CVE-2023-5841) | Model I/O | Crash / denial of service | 18 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2023-27949](https://nvd.nist.gov/vuln/detail/CVE-2023-27949) | Model I/O | Code execution | 15.7.4 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2023-27950](https://nvd.nist.gov/vuln/detail/CVE-2023-27950) | Model I/O | Memory disclosure | 15.7.4 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2023-32368](https://nvd.nist.gov/vuln/detail/CVE-2023-32368) | Model I/O | Memory disclosure | 16.5 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2024-44126](https://nvd.nist.gov/vuln/detail/CVE-2024-44126) | ARKit | Memory corruption | 17.7, 18 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2025-24127](https://nvd.nist.gov/vuln/detail/CVE-2025-24127) | ARKit | Crash / denial of service | 17.7.4, 18.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2025-31281](https://nvd.nist.gov/vuln/detail/CVE-2025-31281) | Model I/O | Crash / denial of service | 18.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2025-43221](https://nvd.nist.gov/vuln/detail/CVE-2025-43221) | Model I/O | Memory corruption | 18.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2025-43224](https://nvd.nist.gov/vuln/detail/CVE-2025-43224) | Model I/O | Memory corruption | 18.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2025-43383](https://nvd.nist.gov/vuln/detail/CVE-2025-43383) | Model I/O | Memory corruption | 18.7.2, 26.1 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2025-43384](https://nvd.nist.gov/vuln/detail/CVE-2025-43384) | Model I/O | Memory corruption | 18.7.2, 26.1 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2025-43385](https://nvd.nist.gov/vuln/detail/CVE-2025-43385) | Model I/O | Memory corruption | 18.7.2, 26.1 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2025-43386](https://nvd.nist.gov/vuln/detail/CVE-2025-43386) | Model I/O | Memory corruption | 18.7.2, 26.1 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-20616](https://nvd.nist.gov/vuln/detail/CVE-2026-20616) | Model I/O | Crash / denial of service | 18.7.5 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-28940](https://nvd.nist.gov/vuln/detail/CVE-2026-28940) | Model I/O | Memory corruption | 18.7.9, 26.5 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-28941](https://nvd.nist.gov/vuln/detail/CVE-2026-28941) | Model I/O | Crash / denial of service | 18.7.9 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-28966](https://nvd.nist.gov/vuln/detail/CVE-2026-28966) | RealityKit | Crash / denial of service | 26.7, 27 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-43729](https://nvd.nist.gov/vuln/detail/CVE-2026-43729) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-43733](https://nvd.nist.gov/vuln/detail/CVE-2026-43733) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-64722](https://nvd.nist.gov/vuln/detail/CVE-2026-64722) | Model I/O | Memory disclosure | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-64768](https://nvd.nist.gov/vuln/detail/CVE-2026-64768) | Model I/O | Crash / denial of service | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-64769](https://nvd.nist.gov/vuln/detail/CVE-2026-64769) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-64770](https://nvd.nist.gov/vuln/detail/CVE-2026-64770) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-64771](https://nvd.nist.gov/vuln/detail/CVE-2026-64771) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-64772](https://nvd.nist.gov/vuln/detail/CVE-2026-64772) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-64774](https://nvd.nist.gov/vuln/detail/CVE-2026-64774) | Model I/O | Memory corruption | 18.7.10, 26.6 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-84497](https://nvd.nist.gov/vuln/detail/CVE-2026-84497) | Model I/O | Crash / denial of service | 26.7, 27 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-84532](https://nvd.nist.gov/vuln/detail/CVE-2026-84532) | RealityKit | Crash / denial of service | 26.7, 27 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-112413](https://nvd.nist.gov/vuln/detail/CVE-2026-112413) | Model I/O | Crash / denial of service | 26.7.2, 27.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-112449](https://nvd.nist.gov/vuln/detail/CVE-2026-112449) | Model I/O | Memory corruption | 26.7.2, 27.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-112461](https://nvd.nist.gov/vuln/detail/CVE-2026-112461) | Model I/O | Memory corruption | 26.7.2, 27.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-112485](https://nvd.nist.gov/vuln/detail/CVE-2026-112485) | Model I/O | Memory corruption | 27.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-112486](https://nvd.nist.gov/vuln/detail/CVE-2026-112486) | Model I/O | Crash / denial of service | 26.7.2, 27.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-112491](https://nvd.nist.gov/vuln/detail/CVE-2026-112491) | RealityKit | Crash / denial of service | 26.7.2, 27.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-112565](https://nvd.nist.gov/vuln/detail/CVE-2026-112565) | Model I/O | Memory corruption | 26.7, 27.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-113893](https://nvd.nist.gov/vuln/detail/CVE-2026-113893) | Model I/O | Crash / denial of service | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-113953](https://nvd.nist.gov/vuln/detail/CVE-2026-113953) | Model I/O | Crash / denial of service | 27.2 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-113959](https://nvd.nist.gov/vuln/detail/CVE-2026-113959) | Model I/O | Memory corruption | 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-113962](https://nvd.nist.gov/vuln/detail/CVE-2026-113962) | RealityKit | Memory corruption | 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-113999](https://nvd.nist.gov/vuln/detail/CVE-2026-113999) | Model I/O | Crash / denial of service | 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-132305](https://nvd.nist.gov/vuln/detail/CVE-2026-132305) | RealityKit | Other | 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-132313](https://nvd.nist.gov/vuln/detail/CVE-2026-132313) | Model I/O | Memory corruption | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-132314](https://nvd.nist.gov/vuln/detail/CVE-2026-132314) | Model I/O | Crash / denial of service | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-132323](https://nvd.nist.gov/vuln/detail/CVE-2026-132323) | Model I/O | Memory corruption | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-132330](https://nvd.nist.gov/vuln/detail/CVE-2026-132330) | Model I/O | Crash / denial of service | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-132436](https://nvd.nist.gov/vuln/detail/CVE-2026-132436) | Model I/O | Code execution | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-132551](https://nvd.nist.gov/vuln/detail/CVE-2026-132551) | Model I/O | Crash / denial of service | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-132552](https://nvd.nist.gov/vuln/detail/CVE-2026-132552) | Model I/O | Crash / denial of service | 26.7.4, 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
+| [CVE-2026-145430](https://nvd.nist.gov/vuln/detail/CVE-2026-145430) | Model I/O | Crash / denial of service | 27.3 | – | Mitigated | Mitigated | Mitigated | Advisory |
 
-### No Siri and no Today View on the lock screen
+### No Siri, Today View or Search on the Lock Screen
 
 From level 4. Tested on the iPhone: Apple's own two settings are off, the same as turning them off in Settings.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| [CVE-2021-30875](https://nvd.nist.gov/vuln/detail/CVE-2021-30875) | Siri | Lock screen / physical access | 15.1 | – | – | – | Mitigated | Source |
-| [CVE-2022-22599](https://nvd.nist.gov/vuln/detail/CVE-2022-22599) | Siri | Lock screen / physical access | 15.4 | – | – | – | Mitigated | Source |
-| [CVE-2022-32870](https://nvd.nist.gov/vuln/detail/CVE-2022-32870) | Siri | Lock screen / physical access | 16 | – | – | – | Mitigated | Source |
-| [CVE-2022-32871](https://nvd.nist.gov/vuln/detail/CVE-2022-32871) | Siri | Lock screen / physical access | 16 | – | – | – | Mitigated | Source |
-| [CVE-2023-32394](https://nvd.nist.gov/vuln/detail/CVE-2023-32394) | Siri | Lock screen / physical access | 16.5 | – | – | – | Mitigated | Source |
-| [CVE-2023-41982](https://nvd.nist.gov/vuln/detail/CVE-2023-41982) | Siri | Lock screen / physical access | 16.7.2, 17.1 | – | – | – | Mitigated | Source |
-| [CVE-2023-41988](https://nvd.nist.gov/vuln/detail/CVE-2023-41988) | Siri | Lock screen / physical access | 17.1 | – | – | – | Mitigated | Source |
-| [CVE-2023-41997](https://nvd.nist.gov/vuln/detail/CVE-2023-41997) | Siri | Lock screen / physical access | 16.7.2, 17.1 | – | – | – | Mitigated | Source |
-| [CVE-2023-42897](https://nvd.nist.gov/vuln/detail/CVE-2023-42897) | Siri | Lock screen / physical access | 17.2 | – | – | – | Mitigated | Source |
-| [CVE-2024-23289](https://nvd.nist.gov/vuln/detail/CVE-2024-23289) | Siri | Lock screen / physical access | 16.7.6, 17.4 | – | – | – | Mitigated | Source |
-| [CVE-2024-23293](https://nvd.nist.gov/vuln/detail/CVE-2024-23293) | Siri | Lock screen / physical access | 17.4 | – | – | – | Mitigated | Source |
-| [CVE-2024-27819](https://nvd.nist.gov/vuln/detail/CVE-2024-27819) | Siri | Lock screen / physical access | 17.5 | – | – | – | Mitigated | Source |
-| [CVE-2024-40813](https://nvd.nist.gov/vuln/detail/CVE-2024-40813) | Phone | Lock screen / physical access | 17.6 | – | – | – | Mitigated | Source |
-| [CVE-2024-40818](https://nvd.nist.gov/vuln/detail/CVE-2024-40818) | Siri | Lock screen / physical access | 16.7.9, 17.6 | – | – | – | Mitigated | Source |
-| [CVE-2024-40822](https://nvd.nist.gov/vuln/detail/CVE-2024-40822) | Siri | Lock screen / physical access | 16.7.9, 17.6 | – | – | – | Mitigated | Source |
-| [CVE-2024-40840](https://nvd.nist.gov/vuln/detail/CVE-2024-40840) | Accessibility | Lock screen / physical access | 18 | – | – | – | Mitigated | Source |
-| [CVE-2024-40851](https://nvd.nist.gov/vuln/detail/CVE-2024-40851) | Siri | Lock screen / physical access | 18.1 | – | – | – | Mitigated | Source |
-| [CVE-2024-40853](https://nvd.nist.gov/vuln/detail/CVE-2024-40853) | Siri | Other | 18 | – | – | – | Mitigated | Source |
-| [CVE-2024-44139](https://nvd.nist.gov/vuln/detail/CVE-2024-44139) | Siri | Lock screen / physical access | 18 | – | – | – | Mitigated | Source |
-| [CVE-2024-44179](https://nvd.nist.gov/vuln/detail/CVE-2024-44179) | Siri | Lock screen / physical access | 17.7, 18 | – | – | – | Mitigated | Source |
-| [CVE-2024-44180](https://nvd.nist.gov/vuln/detail/CVE-2024-44180) | Siri | Lock screen / physical access | 18 | – | – | – | Mitigated | Source |
-| [CVE-2024-44235](https://nvd.nist.gov/vuln/detail/CVE-2024-44235) | Spotlight | Lock screen / physical access | 18.1 | – | – | – | Mitigated | Source |
-| [CVE-2024-44251](https://nvd.nist.gov/vuln/detail/CVE-2024-44251) | Spotlight | Lock screen / physical access | 18.1 | – | – | – | Mitigated | Source |
-| [CVE-2024-54470](https://nvd.nist.gov/vuln/detail/CVE-2024-54470) | Siri | Lock screen / physical access | 17.7.1, 18.1 | – | – | – | Mitigated | Source |
-| [CVE-2025-24198](https://nvd.nist.gov/vuln/detail/CVE-2025-24198) | Siri | Lock screen / physical access | 17.7.6, 18.4 | – | – | – | Mitigated | Source |
-| [CVE-2025-30436](https://nvd.nist.gov/vuln/detail/CVE-2025-30436) | Siri | Other | 18.4 | – | – | – | Mitigated | Source |
-| [CVE-2025-43418](https://nvd.nist.gov/vuln/detail/CVE-2025-43418) | Spotlight | Lock screen / physical access | 18.7.2, 26.1 | – | – | – | Mitigated | Source |
-| [CVE-2026-28856](https://nvd.nist.gov/vuln/detail/CVE-2026-28856) | Siri | Lock screen / physical access | 26.4 | – | – | – | Mitigated | Source |
-| [CVE-2026-84614](https://nvd.nist.gov/vuln/detail/CVE-2026-84614) | Siri | Lock screen / physical access | 26.7.2, 27 | – | – | – | Mitigated | Source |
+| [CVE-2021-30875](https://nvd.nist.gov/vuln/detail/CVE-2021-30875) | Siri | Lock screen / physical access | 15.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2022-22599](https://nvd.nist.gov/vuln/detail/CVE-2022-22599) | Siri | Lock screen / physical access | 15.4 | – | – | – | Mitigated | Advisory |
+| [CVE-2022-32870](https://nvd.nist.gov/vuln/detail/CVE-2022-32870) | Siri | Lock screen / physical access | 16 | – | – | – | Mitigated | Advisory |
+| [CVE-2022-32871](https://nvd.nist.gov/vuln/detail/CVE-2022-32871) | Siri | Lock screen / physical access | 16 | – | – | – | Mitigated | Advisory |
+| [CVE-2023-32394](https://nvd.nist.gov/vuln/detail/CVE-2023-32394) | Siri | Lock screen / physical access | 16.5 | – | – | – | Mitigated | Advisory |
+| [CVE-2023-41982](https://nvd.nist.gov/vuln/detail/CVE-2023-41982) | Siri | Lock screen / physical access | 16.7.2, 17.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2023-41988](https://nvd.nist.gov/vuln/detail/CVE-2023-41988) | Siri | Lock screen / physical access | 17.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2023-41997](https://nvd.nist.gov/vuln/detail/CVE-2023-41997) | Siri | Lock screen / physical access | 16.7.2, 17.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2023-42897](https://nvd.nist.gov/vuln/detail/CVE-2023-42897) | Siri | Lock screen / physical access | 17.2 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-23289](https://nvd.nist.gov/vuln/detail/CVE-2024-23289) | Siri | Lock screen / physical access | 16.7.6, 17.4 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-23293](https://nvd.nist.gov/vuln/detail/CVE-2024-23293) | Siri | Lock screen / physical access | 17.4 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-27819](https://nvd.nist.gov/vuln/detail/CVE-2024-27819) | Siri | Lock screen / physical access | 17.5 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-40813](https://nvd.nist.gov/vuln/detail/CVE-2024-40813) | Phone | Lock screen / physical access | 17.6 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-40818](https://nvd.nist.gov/vuln/detail/CVE-2024-40818) | Siri | Lock screen / physical access | 16.7.9, 17.6 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-40822](https://nvd.nist.gov/vuln/detail/CVE-2024-40822) | Siri | Lock screen / physical access | 16.7.9, 17.6 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-40840](https://nvd.nist.gov/vuln/detail/CVE-2024-40840) | Accessibility | Lock screen / physical access | 18 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-40851](https://nvd.nist.gov/vuln/detail/CVE-2024-40851) | Siri | Lock screen / physical access | 18.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-40853](https://nvd.nist.gov/vuln/detail/CVE-2024-40853) | Siri | Other | 18 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-44139](https://nvd.nist.gov/vuln/detail/CVE-2024-44139) | Siri | Lock screen / physical access | 18 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-44179](https://nvd.nist.gov/vuln/detail/CVE-2024-44179) | Siri | Lock screen / physical access | 17.7, 18 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-44180](https://nvd.nist.gov/vuln/detail/CVE-2024-44180) | Siri | Lock screen / physical access | 18 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-44235](https://nvd.nist.gov/vuln/detail/CVE-2024-44235) | Spotlight | Lock screen / physical access | 18.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-44251](https://nvd.nist.gov/vuln/detail/CVE-2024-44251) | Spotlight | Lock screen / physical access | 18.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2024-54470](https://nvd.nist.gov/vuln/detail/CVE-2024-54470) | Siri | Lock screen / physical access | 17.7.1, 18.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2025-24198](https://nvd.nist.gov/vuln/detail/CVE-2025-24198) | Siri | Lock screen / physical access | 17.7.6, 18.4 | – | – | – | Mitigated | Advisory |
+| [CVE-2025-30436](https://nvd.nist.gov/vuln/detail/CVE-2025-30436) | Siri | Other | 18.4 | – | – | – | Mitigated | Advisory |
+| [CVE-2025-43418](https://nvd.nist.gov/vuln/detail/CVE-2025-43418) | Spotlight | Lock screen / physical access | 18.7.2, 26.1 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-28856](https://nvd.nist.gov/vuln/detail/CVE-2026-28856) | Siri | Lock screen / physical access | 26.4 | – | – | – | Mitigated | Advisory |
+| [CVE-2026-84614](https://nvd.nist.gov/vuln/detail/CVE-2026-84614) | Siri | Lock screen / physical access | 26.7.2, 27 | – | – | – | Mitigated | Advisory |
 
-### Regular expression JIT off
+### JIT off: bugs in JIT code only
 
-From level 3. Tested on the iPhone: The web process has no RWX memory, so no JIT runs. Each of these bugs is in the JIT compiler; the interpreter used instead does not have it.
+From level 3. Tested on the iPhone: The web process has no RWX memory, so no JIT runs. Each of these bugs is in code that only a JIT runs or creates; the interpreter used instead does not have it.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
@@ -538,12 +541,12 @@ From level 3. Tested on the iPhone: The web process has no RWX memory. Exploits 
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2021-30952](https://nvd.nist.gov/vuln/detail/CVE-2021-30952) | WebKit | Code execution | 15.2 | Detection | Detection | Mitigated | Mitigated |  |
+| ⚠️ [CVE-2021-30952](https://nvd.nist.gov/vuln/detail/CVE-2021-30952) | WebKit | Code execution | 15.2 | Detection Only | Detection Only | Mitigated | Mitigated |  |
 | ⚠️ [CVE-2022-32893](https://nvd.nist.gov/vuln/detail/CVE-2022-32893) | WebKit | Code execution | 15.6.1 | – | – | Mitigated | Mitigated |  |
 | ⚠️ [CVE-2023-28205](https://nvd.nist.gov/vuln/detail/CVE-2023-28205) | WebKit | Code execution | 15.7.5, 16.4.1 | – | – | Mitigated | Mitigated |  |
-| ⚠️ [CVE-2023-43000](https://nvd.nist.gov/vuln/detail/CVE-2023-43000) | WebKit | Memory corruption | 15.8.7, 16.6 | Detection | Detection | Mitigated | Mitigated |  |
+| ⚠️ [CVE-2023-43000](https://nvd.nist.gov/vuln/detail/CVE-2023-43000) | WebKit | Memory corruption | 15.8.7, 16.6 | Detection Only | Detection Only | Mitigated | Mitigated |  |
 | ⚠️ [CVE-2024-27834](https://nvd.nist.gov/vuln/detail/CVE-2024-27834) | WebKit | Security check bypass | 16.7.8, 17.5 | – | – | Mitigated | Mitigated |  |
-| ⚠️ [CVE-2025-31277](https://nvd.nist.gov/vuln/detail/CVE-2025-31277) | WebKit | Memory corruption | 18.6 | Detection | Detection | Mitigated | Mitigated |  |
+| ⚠️ [CVE-2025-31277](https://nvd.nist.gov/vuln/detail/CVE-2025-31277) | WebKit | Memory corruption | 18.6 | Detection Only | Detection Only | Mitigated | Mitigated |  |
 | [CVE-2021-30889](https://nvd.nist.gov/vuln/detail/CVE-2021-30889) | WebKit | Code execution | 15.1 | – | – | Mitigated | Mitigated |  |
 | [CVE-2021-30934](https://nvd.nist.gov/vuln/detail/CVE-2021-30934) | WebKit | Code execution | 15.2 | – | – | Mitigated | Mitigated |  |
 | [CVE-2021-30936](https://nvd.nist.gov/vuln/detail/CVE-2021-30936) | WebKit | Code execution | 15.2 | – | – | Mitigated | Mitigated |  |
@@ -606,19 +609,19 @@ From level 3. Tested on the iPhone: The web process has no RWX memory. Exploits 
 
 ### Traces only (`hisnctl scan`)
 
-From level 1. Tested on the iPhone: Published file names, hashes and text markers are found.
+From level 1. Not tested on a device with planted traces; the search for file paths and file hashes is tested on a Mac. Published domains and text markers are not searched.
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2023-32409](https://nvd.nist.gov/vuln/detail/CVE-2023-32409) | WebKit | Web sandbox escape | 15.7.8, 16.5 | Detection | Detection | Detection | Detection |  |
-| ⚠️ [CVE-2023-32434](https://nvd.nist.gov/vuln/detail/CVE-2023-32434) | Kernel | Kernel code execution | 15.8, 16.5.1 | Detection | Detection | Detection | Detection |  |
-| ⚠️ [CVE-2023-38606](https://nvd.nist.gov/vuln/detail/CVE-2023-38606) | Kernel | Kernel memory access | 15.7.8, 16.6 | Detection | Detection | Detection | Detection |  |
-| ⚠️ [CVE-2023-41974](https://nvd.nist.gov/vuln/detail/CVE-2023-41974) | Kernel | Kernel code execution | 15.8.7, 17 | Detection | Detection | Detection | Detection |  |
-| ⚠️ [CVE-2024-23225](https://nvd.nist.gov/vuln/detail/CVE-2024-23225) | Kernel | Kernel memory access | 16.7.6, 17.4 | Detection | Detection | Detection | Detection |  |
-| ⚠️ [CVE-2024-23296](https://nvd.nist.gov/vuln/detail/CVE-2024-23296) | RTKit | Kernel memory access | 16.7.8, 17.4 | Detection | Detection | Detection | Detection |  |
-| ⚠️ [CVE-2025-43510](https://nvd.nist.gov/vuln/detail/CVE-2025-43510) | Kernel | Other | 18.7.2, 26.1 | Detection | Detection | Detection | Detection |  |
-| ⚠️ [CVE-2025-43520](https://nvd.nist.gov/vuln/detail/CVE-2025-43520) | Kernel | Kernel memory access | 18.7.2, 26.1 | Detection | Detection | Detection | Detection |  |
-| ⚠️ [CVE-2026-20700](https://nvd.nist.gov/vuln/detail/CVE-2026-20700) | dyld | Code execution | 26.3 | Detection | Detection | Detection | Detection |  |
+| ⚠️ [CVE-2023-32409](https://nvd.nist.gov/vuln/detail/CVE-2023-32409) | WebKit | Web sandbox escape | 15.7.8, 16.5 | Detection Only | Detection Only | Detection Only | Detection Only |  |
+| ⚠️ [CVE-2023-32434](https://nvd.nist.gov/vuln/detail/CVE-2023-32434) | Kernel | Kernel code execution | 15.8, 16.5.1 | Detection Only | Detection Only | Detection Only | Detection Only |  |
+| ⚠️ [CVE-2023-38606](https://nvd.nist.gov/vuln/detail/CVE-2023-38606) | Kernel | Kernel memory access | 15.7.8, 16.6 | Detection Only | Detection Only | Detection Only | Detection Only |  |
+| ⚠️ [CVE-2023-41974](https://nvd.nist.gov/vuln/detail/CVE-2023-41974) | Kernel | Kernel code execution | 15.8.7, 17 | Detection Only | Detection Only | Detection Only | Detection Only |  |
+| ⚠️ [CVE-2024-23225](https://nvd.nist.gov/vuln/detail/CVE-2024-23225) | Kernel | Kernel memory access | 16.7.6, 17.4 | Detection Only | Detection Only | Detection Only | Detection Only |  |
+| ⚠️ [CVE-2024-23296](https://nvd.nist.gov/vuln/detail/CVE-2024-23296) | RTKit | Kernel memory access | 16.7.8, 17.4 | Detection Only | Detection Only | Detection Only | Detection Only |  |
+| ⚠️ [CVE-2025-43510](https://nvd.nist.gov/vuln/detail/CVE-2025-43510) | Kernel | Other | 18.7.2, 26.1 | Detection Only | Detection Only | Detection Only | Detection Only |  |
+| ⚠️ [CVE-2025-43520](https://nvd.nist.gov/vuln/detail/CVE-2025-43520) | Kernel | Kernel memory access | 18.7.2, 26.1 | Detection Only | Detection Only | Detection Only | Detection Only |  |
+| ⚠️ [CVE-2026-20700](https://nvd.nist.gov/vuln/detail/CVE-2026-20700) | dyld | Code execution | 26.3 | Detection Only | Detection Only | Detection Only | Detection Only |  |
 
 ## Exploited in the wild and not covered on iOS 16.5
 
