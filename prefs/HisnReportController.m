@@ -289,6 +289,7 @@
         UIPasteboard.generalPasteboard.string = e.cveID;
         page->_copied = YES;
         [page update];
+        UIAccessibilityPostNotification(UIAccessibilityAnnouncementNotification, HisnL(@"COPIED"));
     };
     NSMutableArray *last = [NSMutableArray arrayWithObject:copy];
     if (HISN_SOURCE_URL.length) {
