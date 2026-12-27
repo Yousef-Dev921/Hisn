@@ -36,7 +36,7 @@ No real exploit was used. For WebKit CVEs whose fix commit was found, the publis
 | 16.5 | 1639 | 37 | 42 / 6 / 9 (⚠️ 8 / 4 / 4) | 67 / 5 / 19 (⚠️ 8 / 4 / 5), 43 general | 79 / 5 / 20 (⚠️ 9 / 4 / 6), 80 general | 83 / 5 / 32 (⚠️ 10 / 4 / 6), 112 general |
 | 16.6.1 | 1593 | 31 | 38 / 6 / 7 (⚠️ 6 / 4 / 2) | 62 / 5 / 17 (⚠️ 6 / 4 / 3), 43 general | 74 / 5 / 18 (⚠️ 7 / 4 / 4), 78 general | 78 / 5 / 30 (⚠️ 8 / 4 / 4), 110 general |
 | 17.0 | 1517 | 30 | 34 / 6 / 7 (⚠️ 6 / 4 / 2) | 65 / 5 / 17 (⚠️ 6 / 4 / 3), 43 general | 78 / 5 / 18 (⚠️ 7 / 4 / 4), 74 general | 82 / 5 / 30 (⚠️ 8 / 4 / 4), 106 general |
-| 17.3.1 | 1432 | 21 | 31 / 5 / 6 (⚠️ 3 / 4 / 2) | 61 / 5 / 16 (⚠️ 3 / 4 / 3), 43 general | 76 / 5 / 17 (⚠️ 3 / 4 / 4), 70 general | 79 / 5 / 25 (⚠️ 3 / 4 / 4), 102 general |
+| 17.3.1 | 1431 | 21 | 31 / 5 / 6 (⚠️ 3 / 4 / 2) | 61 / 5 / 16 (⚠️ 3 / 4 / 3), 43 general | 76 / 5 / 17 (⚠️ 3 / 4 / 4), 70 general | 79 / 5 / 25 (⚠️ 3 / 4 / 4), 102 general |
 | 18.7.1 | 990 | 9 | 30 / 3 / 5 (⚠️ 2 / 2 / 1) | 51 / 3 / 11 (⚠️ 2 / 2 / 2), 36 general | 75 / 3 / 11 (⚠️ 2 / 2 / 2), 58 general | 79 / 3 / 11 (⚠️ 2 / 2 / 2), 74 general |
 | 26.0.1 | 944 | 9 | 29 / 3 / 5 (⚠️ 2 / 2 / 1) | 49 / 3 / 10 (⚠️ 2 / 2 / 2), 35 general | 73 / 3 / 10 (⚠️ 2 / 2 / 2), 57 general | 77 / 3 / 10 (⚠️ 2 / 2 / 2), 73 general |
 
@@ -152,7 +152,7 @@ From level 1. Tested on the iPhone: Loops take 2 to 10 times as long in JavaScri
 
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| ⚠️ [CVE-2022-42856](https://nvd.nist.gov/vuln/detail/CVE-2022-42856) | WebKit | Code execution | 15.7.2, 16.2 | Blocked | Blocked | Blocked | Blocked | Source |
+| ⚠️ [CVE-2022-42856](https://nvd.nist.gov/vuln/detail/CVE-2022-42856) | WebKit | Code execution | 15.7.2, 16.1.2 | Blocked | Blocked | Blocked | Blocked | Source |
 | ⚠️ [CVE-2023-23529](https://nvd.nist.gov/vuln/detail/CVE-2023-23529) | WebKit | Code execution | 15.7.4, 16.3.1 | Blocked | Blocked | Blocked | Blocked | Source |
 | ⚠️ [CVE-2023-32439](https://nvd.nist.gov/vuln/detail/CVE-2023-32439) | WebKit | Code execution | 15.7.7, 16.5.1 | Blocked | Blocked | Blocked | Blocked | Feature off |
 | ⚠️ [CVE-2023-37450](https://nvd.nist.gov/vuln/detail/CVE-2023-37450) | WebKit | Code execution | 15.7.8, 16.6 | Blocked | Blocked | Blocked | Blocked | Feature off |
@@ -250,7 +250,7 @@ From level 3. Tested on the iPhone: `WebAssembly` does not exist in pages, worke
 | [CVE-2026-86974](https://nvd.nist.gov/vuln/detail/CVE-2026-86974) | WebKit | Memory corruption | 26.7.2, 27.2 | – | – | Blocked | Blocked | Feature off |
 | [CVE-2026-86985](https://nvd.nist.gov/vuln/detail/CVE-2026-86985) | WebKit | Crash / denial of service | 26.7.2, 27.2 | – | – | Blocked | Blocked | Source |
 | [CVE-2026-112623](https://nvd.nist.gov/vuln/detail/CVE-2026-112623) | WebKit | Code execution | 26.7.2, 27.2 | – | – | Blocked | Blocked | Source |
-| [CVE-2026-113903](https://nvd.nist.gov/vuln/detail/CVE-2026-113903) | WebKit | Other | 27.2 | – | – | Blocked | Blocked | Source |
+| [CVE-2026-113903](https://nvd.nist.gov/vuln/detail/CVE-2026-113903) | WebKit | Memory corruption | 27.2 | – | – | Blocked | Blocked | Source |
 | [CVE-2026-132518](https://nvd.nist.gov/vuln/detail/CVE-2026-132518) | WebKit | Crash / denial of service | 27.3 | – | – | Blocked | Blocked | Feature off |
 | [CVE-2026-145397](https://nvd.nist.gov/vuln/detail/CVE-2026-145397) | WebKit | Memory corruption | 27.3 | – | – | Blocked | Blocked | Feature off |
 
@@ -327,7 +327,7 @@ From level 2. Tested on the iPhone: BroadcastChannel, OffscreenCanvas, suggestio
 | [CVE-2024-44296](https://nvd.nist.gov/vuln/detail/CVE-2024-44296) | WebKit | Cross-origin / script injection | 17.7.1, 18.1 | – | Blocked | Blocked | Blocked | Feature off |
 | [CVE-2025-43392](https://nvd.nist.gov/vuln/detail/CVE-2025-43392) | WebKit Canvas | Cross-origin / script injection | 18.7.2, 26.1 | – | Blocked | Blocked | Blocked | Feature off |
 | [CVE-2026-28944](https://nvd.nist.gov/vuln/detail/CVE-2026-28944) | WebRTC | Crash / denial of service | 26.5 | – | Blocked | Blocked | Blocked | Feature off |
-| [CVE-2026-64718](https://nvd.nist.gov/vuln/detail/CVE-2026-64718) | WebKit Canvas | Crash / denial of service | 26.7, 27 | – | Blocked | Blocked | Blocked | Feature off |
+| [CVE-2026-64718](https://nvd.nist.gov/vuln/detail/CVE-2026-64718) | WebKit Canvas | Crash / denial of service | 26.6, 27 | – | Blocked | Blocked | Blocked | Feature off |
 | [CVE-2026-64783](https://nvd.nist.gov/vuln/detail/CVE-2026-64783) | WebKit | Crash / denial of service | 26.6 | – | Blocked | Blocked | Blocked | Feature off |
 | [CVE-2026-112639](https://nvd.nist.gov/vuln/detail/CVE-2026-112639) | WebKit Process Model | Code execution | 26.7.2, 27.2 | – | Blocked | Blocked | Blocked | Feature off |
 
@@ -339,7 +339,7 @@ From level 4. Tested on the iPhone: `RTCPeerConnection` does not exist.
 |---|---|---|---|---|---|---|---|---|
 | ⚠️ [CVE-2022-2294](https://nvd.nist.gov/vuln/detail/CVE-2022-2294) | WebRTC | Code execution | 15.6 | – | – | – | Blocked | Source |
 | ⚠️ [CVE-2023-5217](https://nvd.nist.gov/vuln/detail/CVE-2023-5217) | WebRTC | Code execution | 16.7.1, 17.0.3 | – | – | – | Blocked | Feature off |
-| [CVE-2022-22677](https://nvd.nist.gov/vuln/detail/CVE-2022-22677) | WebRTC | Data exposure | 15.5 | – | – | – | Mitigated | Source |
+| [CVE-2022-22677](https://nvd.nist.gov/vuln/detail/CVE-2022-22677) | WebRTC | Other | 15.5 | – | – | – | Mitigated | Source |
 | [CVE-2026-28979](https://nvd.nist.gov/vuln/detail/CVE-2026-28979) | WebRTC | Crash / denial of service | 18.7.10, 26.5.2 | – | – | – | General hardening |  |
 | [CVE-2026-43717](https://nvd.nist.gov/vuln/detail/CVE-2026-43717) | WebRTC | Crash / denial of service | 18.7.10, 26.5.2 | – | – | – | General hardening |  |
 | [CVE-2026-43718](https://nvd.nist.gov/vuln/detail/CVE-2026-43718) | WebRTC | Crash / denial of service | 26.5.2 | – | – | – | General hardening |  |
@@ -485,7 +485,7 @@ From level 2. Tested on the iPhone: Quick Look's two extensions for 3D files ret
 | [CVE-2026-113959](https://nvd.nist.gov/vuln/detail/CVE-2026-113959) | Model I/O | Memory corruption | 27.3 | – | General hardening | General hardening | General hardening |  |
 | [CVE-2026-113962](https://nvd.nist.gov/vuln/detail/CVE-2026-113962) | RealityKit | Memory corruption | 27.3 | – | General hardening | General hardening | General hardening |  |
 | [CVE-2026-113999](https://nvd.nist.gov/vuln/detail/CVE-2026-113999) | Model I/O | Crash / denial of service | 27.3 | – | General hardening | General hardening | General hardening |  |
-| [CVE-2026-132305](https://nvd.nist.gov/vuln/detail/CVE-2026-132305) | RealityKit | Other | 27.3 | – | General hardening | General hardening | General hardening |  |
+| [CVE-2026-132305](https://nvd.nist.gov/vuln/detail/CVE-2026-132305) | RealityKit | Memory corruption | 27.3 | – | General hardening | General hardening | General hardening |  |
 | [CVE-2026-132313](https://nvd.nist.gov/vuln/detail/CVE-2026-132313) | Model I/O | Memory corruption | 26.7.4, 27.3 | – | General hardening | General hardening | General hardening |  |
 | [CVE-2026-132314](https://nvd.nist.gov/vuln/detail/CVE-2026-132314) | Model I/O | Crash / denial of service | 26.7.4, 27.3 | – | General hardening | General hardening | General hardening |  |
 | [CVE-2026-132323](https://nvd.nist.gov/vuln/detail/CVE-2026-132323) | Model I/O | Memory corruption | 26.7.4, 27.3 | – | General hardening | General hardening | General hardening |  |
@@ -599,7 +599,7 @@ From level 3. Tested on the iPhone: The web process has no RWX memory. Exploits 
 | [CVE-2025-31273](https://nvd.nist.gov/vuln/detail/CVE-2025-31273) | WebKit | Memory corruption | 18.6 | – | – | General hardening | General hardening |  |
 | [CVE-2025-43433](https://nvd.nist.gov/vuln/detail/CVE-2025-43433) | WebKit | Memory corruption | 18.7.2, 26.1 | – | – | General hardening | General hardening |  |
 | [CVE-2026-43705](https://nvd.nist.gov/vuln/detail/CVE-2026-43705) | WebKit | Memory corruption | 18.7.10, 26.5.2 | – | – | General hardening | General hardening |  |
-| [CVE-2026-43715](https://nvd.nist.gov/vuln/detail/CVE-2026-43715) | WebKit | Memory corruption | 26.7 | – | – | General hardening | General hardening |  |
+| [CVE-2026-43715](https://nvd.nist.gov/vuln/detail/CVE-2026-43715) | WebKit | Memory corruption | 26.5.2 | – | – | General hardening | General hardening |  |
 | [CVE-2026-65341](https://nvd.nist.gov/vuln/detail/CVE-2026-65341) | WebKit | Memory corruption | 18.7.10, 26.6.1 | – | – | General hardening | General hardening |  |
 | [CVE-2026-112626](https://nvd.nist.gov/vuln/detail/CVE-2026-112626) | WebKit JavaScript Bindings | Code execution | 26.7.2, 27.2 | – | – | General hardening | General hardening |  |
 | [CVE-2026-112637](https://nvd.nist.gov/vuln/detail/CVE-2026-112637) | WebKit Canvas | Code execution | 27.2 | – | – | General hardening | General hardening |  |
@@ -625,11 +625,11 @@ From level 1. Not tested on a device with planted traces; the search for file pa
 | CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |
 |---|---|---|---|---|---|---|---|---|
 | ⚠️ [CVE-2023-32409](https://nvd.nist.gov/vuln/detail/CVE-2023-32409) | WebKit | Web sandbox escape | 15.7.8, 16.5 | Detection Only | Detection Only | Detection Only | Detection Only |  |
-| ⚠️ [CVE-2023-32434](https://nvd.nist.gov/vuln/detail/CVE-2023-32434) | Kernel | Kernel code execution | 15.8, 16.5.1 | Detection Only | Detection Only | Detection Only | Detection Only |  |
+| ⚠️ [CVE-2023-32434](https://nvd.nist.gov/vuln/detail/CVE-2023-32434) | Kernel | Kernel code execution | 15.7.7, 16.5.1 | Detection Only | Detection Only | Detection Only | Detection Only |  |
 | ⚠️ [CVE-2023-38606](https://nvd.nist.gov/vuln/detail/CVE-2023-38606) | Kernel | Kernel memory access | 15.7.8, 16.6 | Detection Only | Detection Only | Detection Only | Detection Only |  |
 | ⚠️ [CVE-2023-41974](https://nvd.nist.gov/vuln/detail/CVE-2023-41974) | Kernel | Kernel code execution | 15.8.7, 17 | Detection Only | Detection Only | Detection Only | Detection Only |  |
-| ⚠️ [CVE-2024-23225](https://nvd.nist.gov/vuln/detail/CVE-2024-23225) | Kernel | Kernel memory access | 16.7.6, 17.4 | Detection Only | Detection Only | Detection Only | Detection Only |  |
-| ⚠️ [CVE-2024-23296](https://nvd.nist.gov/vuln/detail/CVE-2024-23296) | RTKit | Kernel memory access | 16.7.8, 17.4 | Detection Only | Detection Only | Detection Only | Detection Only |  |
+| ⚠️ [CVE-2024-23225](https://nvd.nist.gov/vuln/detail/CVE-2024-23225) | Kernel | Security check bypass | 16.7.6, 17.4 | Detection Only | Detection Only | Detection Only | Detection Only |  |
+| ⚠️ [CVE-2024-23296](https://nvd.nist.gov/vuln/detail/CVE-2024-23296) | RTKit | Security check bypass | 16.7.8, 17.4 | Detection Only | Detection Only | Detection Only | Detection Only |  |
 | ⚠️ [CVE-2025-43510](https://nvd.nist.gov/vuln/detail/CVE-2025-43510) | Kernel | Other | 18.7.2, 26.1 | Detection Only | Detection Only | Detection Only | Detection Only |  |
 | ⚠️ [CVE-2025-43520](https://nvd.nist.gov/vuln/detail/CVE-2025-43520) | Kernel | Kernel memory access | 18.7.2, 26.1 | Detection Only | Detection Only | Detection Only | Detection Only |  |
 | ⚠️ [CVE-2026-20700](https://nvd.nist.gov/vuln/detail/CVE-2026-20700) | dyld | Code execution | 26.3 | Detection Only | Detection Only | Detection Only | Detection Only |  |
@@ -640,7 +640,7 @@ Only an iOS update fixes these. General hardening, where there is some, is not c
 
 | CVE | Component | Impact | Fixed in iOS |
 |---|---|---|---|
-| ⚠️ [CVE-2023-32434](https://nvd.nist.gov/vuln/detail/CVE-2023-32434) | Kernel | Kernel code execution | 15.8, 16.5.1 |
+| ⚠️ [CVE-2023-32434](https://nvd.nist.gov/vuln/detail/CVE-2023-32434) | Kernel | Kernel code execution | 15.7.7, 16.5.1 |
 | ⚠️ [CVE-2023-38606](https://nvd.nist.gov/vuln/detail/CVE-2023-38606) | Kernel | Kernel memory access | 15.7.8, 16.6 |
 | ⚠️ [CVE-2023-41974](https://nvd.nist.gov/vuln/detail/CVE-2023-41974) | Kernel | Kernel code execution | 15.8.7, 17 |
 | ⚠️ [CVE-2023-41991](https://nvd.nist.gov/vuln/detail/CVE-2023-41991) | Security | Security check bypass | 16.7, 17.0.1 |
@@ -648,8 +648,8 @@ Only an iOS update fixes these. General hardening, where there is some, is not c
 | ⚠️ [CVE-2023-42824](https://nvd.nist.gov/vuln/detail/CVE-2023-42824) | Kernel | Privilege escalation | 16.7.1, 17.0.3 |
 | ⚠️ [CVE-2023-42916](https://nvd.nist.gov/vuln/detail/CVE-2023-42916) | WebKit | Data exposure | 15.8.1, 16.7.3, 17.1.2 |
 | ⚠️ [CVE-2023-43000](https://nvd.nist.gov/vuln/detail/CVE-2023-43000) | WebKit | Memory corruption | 15.8.7, 16.6 |
-| ⚠️ [CVE-2024-23225](https://nvd.nist.gov/vuln/detail/CVE-2024-23225) | Kernel | Kernel memory access | 16.7.6, 17.4 |
-| ⚠️ [CVE-2024-23296](https://nvd.nist.gov/vuln/detail/CVE-2024-23296) | RTKit | Kernel memory access | 16.7.8, 17.4 |
+| ⚠️ [CVE-2024-23225](https://nvd.nist.gov/vuln/detail/CVE-2024-23225) | Kernel | Security check bypass | 16.7.6, 17.4 |
+| ⚠️ [CVE-2024-23296](https://nvd.nist.gov/vuln/detail/CVE-2024-23296) | RTKit | Security check bypass | 16.7.8, 17.4 |
 | ⚠️ [CVE-2024-44309](https://nvd.nist.gov/vuln/detail/CVE-2024-44309) | WebKit | Cross-origin / script injection | 17.7.2, 18.1.1 |
 | ⚠️ [CVE-2025-24085](https://nvd.nist.gov/vuln/detail/CVE-2025-24085) | CoreMedia | Privilege escalation | 17.7.6, 18.3 |
 | ⚠️ [CVE-2025-24201](https://nvd.nist.gov/vuln/detail/CVE-2025-24201) | WebKit | Web sandbox escape | 15.8.4, 16.7.11, 17.7.6, 18.3.2 |

@@ -149,6 +149,11 @@ def parse_folder(d):
     return sources, entries, missing
 
 
+# Listed twice for one major without telling whether the first release had the whole fix, so the later one counts:
+# the CVE record names only the later release (2022-46725, 2023-32437), or both.
+LATER_FIX = {"CVE-2022-32929": "15", "CVE-2022-46725": "16", "CVE-2023-32437": "16", "CVE-2025-24113": "18",
+             "CVE-2025-24163": "18"}
+
 # ---------------------------------------------------------------- classification
 SURFACE_RULES = [  # first match on the component name wins
     ("web", r"webkit|javascriptcore|^safari|webrtc|^angle$|web extensions|web audio|webgpu|libxslt|safe browsing|webcontentfilter"),
@@ -157,7 +162,7 @@ SURFACE_RULES = [  # first match on the component name wins
     ("media", r"audio|coremedia|avevideo|appleavd|pro res|mediaremote|videotoolbox|corevideo|airplay|mediaexperience|av foundation|avfoundation|media session|replaykit|libflac"),
     ("message", r"^messages|imessage|imtranscoder|facetime|^mail|wallet|blastdoor|link ?presentation|identity services"),
     ("wireless", r"wi-?fi|bluetooth|baseband|cellular|telephony|airdrop|802\.1x|nearby|ultra wideband|sidecar"),
-    ("kernel", r"^kernel|^xnu|^apfs$|^hfs$|^exfat$|^smb$|applemobilefileintegrity|^rtkit$|^dyld$|secure exclaves|^ppp$|corecrypto kernel"),
+    ("kernel", r"^kernel|^xnu|^apfs$|^hfs$|^exfat$|^smb$|applemobilefileintegrity|^rtkit$|secure exclaves|^ppp$|corecrypto kernel"),
     ("driver", r"^io[a-z0-9]+|gpu|graphics driver|apple neural engine|driver|multi-touch|framebuffer|applekeystore|always-on processor|iokit|^metal$|corecapture|^agx|usb"),
     ("sandbox", r"sandbox|^tcc$|entitlement|launchservices|app protection|^privacy$"),
     ("physical", r"lock ?screen|passcode|face id|biometric|stolen device|voiceover|mobilelockdown|setup assistant|control center|^siri$|siri suggestions"),
@@ -174,12 +179,14 @@ SURFACE_RULES = [(s, re.compile(r, re.I)) for s, r in SURFACE_RULES]
 IMPACT_RULES = [
     ("Web sandbox escape", r"break out of (the )?web content sandbox|web content sandbox"),
     ("Sandbox escape", r"(break|escape|circumvent|bypass).{0,30}sandbox|out of its sandbox"),
-    ("Kernel code execution", r"kernel privileges|execute.{0,30}code in the kernel|coprocessor|firmware.{0,30}execut"),
+    # before the kernel rules: these need kernel access already and only get past a protection
+    ("Security check bypass", r"bypass.{0,40}(kernel memory (mitigations|protections)|pointer authentication)"),
+    ("Kernel code execution", r"kernel privileges|execute.{0,30}code in the kernel|coprocessor.{0,30}execut|execute.{0,30}coprocessor|firmware.{0,30}execut"),
     ("Kernel memory access", r"kernel (memory|state)|kernel read|write kernel"),
     ("Security check bypass", r"pointer authentication"),
     ("Code execution", r"arbitrary code|code execution|execute code"),
-    ("Privilege escalation", r"elevat|root privileges|gain.{0,20}privileges"),
-    ("Memory corruption", r"corrupt|heap corruption|memory safety"),
+    ("Privilege escalation", r"elevat|(?<!with )root privileges|gain.{0,20}privileges"),
+    ("Memory corruption", r"corrupt|heap corruption|memory safety|memory modification|out.of.bounds write|mapping that can be written"),
     ("Crash / denial of service", r"denial.of.service|crash|system termination|unresponsive|app termination|terminat"),
     ("Memory disclosure", r"process memory|disclos.{0,20}memory|read.{0,20}memory|leak memory|memory contents"),
     ("Cross-origin / script injection", r"cross.?(origin|site)|same origin|universal|content security policy|script"),
@@ -188,8 +195,8 @@ IMPACT_RULES = [
     ("Privacy preference bypass", r"privacy preferences|bypass.{0,30}privacy|tcc"),
     ("Security check bypass", r"bypass|circumvent|gatekeeper|signature"),
     ("Network interception", r"network (traffic|position)|intercept|man-in-the-middle"),
-    ("File system access", r"file system|arbitrary files|overwrite|modif\w*.{0,30}files|delete files"),
-    ("Data exposure", r"sensitive|(identify|enumerate).{0,40}(apps|applications)|access.{0,40}(data|information|contacts|photos|location)|leak|track|fingerprint|location|private|determine|observe|read|view|disclos"),
+    ("File system access", r"file system|arbitrary files|overwrite|modif\w*.{0,30}\bfiles?\b|delete files"),
+    ("Data exposure", r"sensitive|(identify|enumerate).{0,40}(apps|applications)|access.{0,40}(data|information|contacts|photos|location)|leak|track|fingerprint|location|private|determine|observe|read|\bview|disclos|unencrypted|remote content"),
 ]
 IMPACT_RULES = [(n, re.compile(r, re.I)) for n, r in IMPACT_RULES]
 MEM = re.compile(r"use.after.free|out.of.bounds|type confusion|memory corruption|buffer overflow|integer overflow|"
@@ -343,17 +350,19 @@ def build(folder, generated):
         cnt = collections.Counter(e["comp"] for e in es)
         comp = min(cnt, key=lambda c: (-cnt[c], c != "RawCamera", c))  # the more exact name when both were used
         main = min((e for e in es if e["comp"] == comp), key=lambda e: (vkey(e["ver"]), e["src"]))
-        fix, fix_ipad, rsr = {}, {}, None
+        fix, best, rsr = {}, {}, None
         for e in es:
             if e["rsr"]:  # a Rapid Security Response is not visible in the version number
                 rsr = "%s(%s)" % (e["ver"], e["rsr"])
                 continue
             k = e["ver"].split(".")[0]
-            # Listed twice in one major: the later release completed the fix or reached the remaining devices. An
-            # iPadOS-only release counts only when no iPhone release of that major has the fix.
-            newer = k not in fix or (not e["ipad"], vkey(e["ver"])) > (not fix_ipad[k], vkey(fix[k]))
-            if newer:
-                fix[k], fix_ipad[k] = e["ver"], e["ipad"]
+            # Listed twice in one major: the earliest iPhone release counts, since Apple adds such entries to the
+            # pages of releases that already had the fix. LATER_FIX names the exceptions. An iPadOS-only release counts
+            # only when no iPhone release of that major has the fix.
+            ver = vkey(e["ver"])
+            rank = (e["ipad"], tuple(-n for n in ver) if LATER_FIX.get(cid) == k else ver)   # the lowest wins
+            if k not in fix or rank < best[k]:
+                fix[k], best[k] = e["ver"], rank
         if not fix:
             fix[main["ver"].split(".")[0]] = main["ver"]
         surface, imp = surface_of(comp, main["impact"]), impact_of(main["impact"])

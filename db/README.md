@@ -38,8 +38,10 @@ version may not contain it. This applies to both results: `open` means the fix l
 say so. The `note` field of `hisn-db.json` has the same explanation.
 
 A Rapid Security Response does not change the version number, so 16.5.1 (a) is reported like 16.5.1.
-If Apple lists a CVE twice for one major, the higher version counts: the later release completed the fix or brought it to older
-devices. iPadOS-only advisories (such as iPadOS 17.7.3 and later) count only when no iPhone release of that major has the fix.
+If Apple lists a CVE twice for one major, the earliest release for iPhone counts: Apple adds such entries later to the pages
+of releases that already had the fix. Where it is not clear that the first release had the whole fix, `LATER_FIX` in
+`tools/build_db.py` names the CVE and the later release counts; check this for every new double listing.
+iPadOS-only advisories (such as iPadOS 17.7.3 and later) count only when no iPhone release of that major has the fix.
 
 ## Status rules
 The default is `none`. Except for libxslt, no rule assigns `blocked`; only the evidence or override files can.

@@ -156,7 +156,7 @@ assert not undescribed, "add %s to MITIGATIONS in db/tools/make_coverage.py" % s
 
 # facts from Apple's pages that a parser change must not lose
 LOST = "%s: %s is %s in hisn-db.json, not %s; see parse_folder() and build() in build_db.py"
-for cid, field, want in (("CVE-2023-32434", "fix", {"15": "15.8", "16": "16.5.1"}), ("CVE-2022-48503", "bz", 241931), ("CVE-2023-43010", "exp", True),
+for cid, field, want in (("CVE-2023-32434", "fix", {"15": "15.7.7", "16": "16.5.1"}), ("CVE-2022-48503", "bz", 241931), ("CVE-2023-43010", "exp", True),
                          ("CVE-2025-24220", "fix", {"17": "17.7.9", "18": "18.4"})):
     assert index[cid].get(field) == want, LOST % (cid, field, index[cid].get(field), want)
 assert index["CVE-2022-42856"]["s"]["1"] == "blocked", "CVE-2022-42856: the fault is in the FTL compiler, which is off at level 1; check its entry"
