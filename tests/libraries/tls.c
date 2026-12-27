@@ -76,6 +76,11 @@ int main(void) {
         library = i != 0; maker = i != 1; contents = i != 2; readers = i == 3; orig = NULL; copy = NULL;
         CHECK(install() == (i == 3) && !!copy == (i == 3));
     }
+    // the server chooses how many it sends
+    static const buffer *many[1001];
+    for (int i = 0; i < 1001; i++) many[i] = &a;
+    many[0] = &text;
+    const sent_list longer = {1001, many};
     for (int i = 0; i < 2; i++) {   // iOS 18.4 and later do not offer sk_num and sk_value
         readers = i == 0; CHECK(install()); refusals = 0;
         CHECK(passed(&a, NULL) == 1 && passed(&a, &b) == 2 && passed(&b, &a) == 2 && passed(&a, &a) == 2);
@@ -83,6 +88,7 @@ int main(void) {
         CHECK(passed(NULL, NULL) == 0 && !refusals);
         CHECK(passed(&text, &a) == -1 && refusals == 1); CHECK(passed(&text, NULL) == -1 && refusals == 2); CHECK(passed(&text, &text) == -1 && refusals == 3);
         answer_nothing = true; CHECK(passed(&a, &b) == -1 && refusals == 3); answer_nothing = false;
+        CHECK(!copy(NULL, &longer) && refusals == 4);   // a long list is checked like a short one
         CFArrayRef r = copy(NULL, NULL); CHECK(r && !CFArrayGetCount(r)); if (r) CFRelease(r);
     }
     // the first one is replaced by one that only has the same length
@@ -95,7 +101,7 @@ int main(void) {
     CHECK(!first_is_kept(wrong, &l) && first_is_kept(right, &l));
     CFRelease(wrong); CFRelease(right); CFRelease(other); CFRelease(same); CFRelease(d); CFRelease(e);
     // something else than a list is not read
-    const sent_list odd[] = {{1001, items}, {1, NULL}, {1, (const buffer *const *)((const char *)items + 1)}};
+    const sent_list odd[] = {{1u << 24, items}, {1, NULL}, {1, (const buffer *const *)((const char *)items + 1)}};
     for (int i = 0; i < 3; i++) CHECK(direct_count(&odd[i]) == 0);
     return finish("server certificates");
 }

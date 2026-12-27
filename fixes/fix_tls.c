@@ -29,7 +29,9 @@ static size_t (*length)(const void *);
 struct list { size_t count; const void *const *items; };
 static size_t direct_count(const void *l) {
     const struct list *s = l;
-    return s->count <= 1000 && s->items && (uintptr_t)s->items % sizeof(void *) == 0 ? s->count : 0;
+    // The server chooses the number, so the limit must be above anything it can send, or a long list switches the check
+    // off. A TLS message is under 16 MB and every certificate takes some bytes of it.
+    return s->count < (1u << 24) && s->items && (uintptr_t)s->items % sizeof(void *) == 0 ? s->count : 0;
 }
 static const void *direct_item(const void *l, size_t i) { return ((const struct list *)l)->items[i]; }
 
