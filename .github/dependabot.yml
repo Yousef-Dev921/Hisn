@@ -1,0 +1,6 @@
+# The actions are pinned by commit, so something has to propose new versions.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
