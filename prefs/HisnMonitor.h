@@ -88,6 +88,7 @@ typedef NS_ENUM(NSInteger, HisnState) { // the first one that is true wins
 @property (nonatomic, readonly) BOOL confirmed;                 // this Hisn is confirmed on this iOS version and processor type
 @property (nonatomic, readonly) HChip chip;
 - (NSArray<NSString *> *)confirmedFor:(HChip)chip;              // iOS versions
+- (NSArray<NSString *> *)problemsFor:(HChip)chip;               // iOS versions
 @property (nonatomic, readonly) BOOL otherJailbreak;            // not Dopamine
 @property (nonatomic, readonly) BOOL hasLockdownMode;           // iOS 16 and later
 @property (nonatomic, readonly) NSInteger daysSinceRestart;

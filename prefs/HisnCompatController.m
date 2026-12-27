@@ -61,7 +61,7 @@
         r.symbol = symbol; r.color = color; r.tile = r.opens = YES; r.tap = tap;
         return r;
     };
-    NSMutableArray *rows = [NSMutableArray arrayWithObject:row(@"SP_OTHERS", @"phone.check", UIColor.systemBlueColor, ^{ [weakSelf open:HisnVersionsPage()]; })];
+    NSMutableArray *rows = [NSMutableArray arrayWithObject:row(@"AB_SUPPORTED", @"phone.check", UIColor.systemBlueColor, ^{ [weakSelf open:HisnVersionsPage()]; })];
     if (HISN_SOURCE_URL.length) {
         NSMutableDictionary *fields = [@{@"device": [NSString stringWithFormat:@"%@, iOS %@", m.model, m.version]} mutableCopy];
         if (report) fields[@"report"] = report;
@@ -76,7 +76,8 @@
     HisnMonitor *m = HisnMonitor.shared;
     NSMutableArray<NSString *> *texts = [NSMutableArray array];
     if (m.state == HisnStateStoppedItself) [texts addObject:HisnL(@"CR_STOPPED")];
-    else if (m.state == HisnStateMissing || m.state == HisnStateSafeMode || m.state == HisnStateKilled || m.state == HisnStateOff) [texts addObject:HisnL(@"CR_OFF")];
+    else if (m.state == HisnStateMissing) [texts addObject:HisnL(@"CR_MISSING")];
+    else if (m.state == HisnStateSafeMode || m.state == HisnStateKilled || m.state == HisnStateOff) [texts addObject:HisnL(@"CR_OFF")];
     else {
         if (HisnWeakerThanLevel1(m.store.policy)) [texts addObject:HisnL(@"CR_WEAKER")];
         if (m.verify.rebootFor.count) [texts addObject:HisnL(@"CR_REBOOT")];

@@ -77,6 +77,7 @@ typedef NS_ENUM(NSInteger, HSupportState) {
 @interface HSupport : NSObject
 @property (nonatomic) HSupportState state;
 @property (nonatomic) NSInteger level;          // the highest level behind a confirmation, 0: none
+@property (nonatomic) BOOL tested;             // HSupportProblem: the developer tested this version all the same
 @property (nonatomic, copy) NSString *older;    // the Hisn version of HSupportOlder
 @property (nonatomic) BOOL chipConfirmed;       // some iOS version is confirmed on this processor type
 @property (nonatomic, readonly) BOOL confirmed; // this version of Hisn is confirmed here
@@ -86,4 +87,5 @@ HSupport *HSupportOf(id devices, NSString *os, NSString *build, NSString *model,
 NSString *HSupportText(HSupport *s);            // for `hisnctl status`
 // The confirmed versions for a processor group, oldest first; "16.5 (Hisn 1.0.0)" when only that older Hisn was confirmed.
 NSArray<NSString *> *HSupportConfirmed(id devices, HChip chip, NSString *hisn);
+NSArray<NSString *> *HSupportProblems(id devices, HChip chip, NSString *hisn); // versions with a reported problem
 #define H_REPORT_END @"end"                                // the last line, so a cut text is noticed

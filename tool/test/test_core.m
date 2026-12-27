@@ -235,7 +235,18 @@ int main(void) { @autoreleasepool {
     T(on(nil, @"16.5", @"1.0.0").state == HSupportUnconfirmed && on(@{@"devices": @[@{@"ios": @"16.5", @"cpu": @"arm64e", @"hisn": @"1.0.0", @"confirmed": @YES, @"levels": @7, @"problems": @"x"}]}, @"16.5", @"1.0.0").state == HSupportReported);
     T([HSupportText(on(tried, @"16.5", @"1.0.0")) isEqual:@"confirmed, tested by the developer"] && [HSupportText(on(tried, @"16.5", @"1.0.1")) isEqual:@"confirmed with Hisn 1.0.0, not with this version"]);
 
-    // The versions that Other Versions names, inside the ranges of that chip.
+    // The developer's test stays when a problem is reported, and both are said.
+    NSMutableDictionary *flawed = [mine mutableCopy];
+    flawed[@"problems"] = @[@"x"]; flawed[@"confirmed"] = @YES;
+    s = on(@{@"devices": @[flawed]}, @"16.5", @"1.0.0");
+    T(s.state == HSupportProblem && s.tested && s.level == 2 && !s.confirmed);
+    T([HSupportText(s) isEqual:@"tested by the developer, but a problem was reported"]);
+    s = on(tried, @"16.7", @"1.0.0");
+    T(!s.tested && [HSupportText(s) isEqual:@"a problem was reported"]);
+    T([HSupportProblems(@{@"devices": @[flawed]}, HChipNewer, @"1.0.0") isEqual:@[@"16.5"]] && [HSupportConfirmed(@{@"devices": @[flawed]}, HChipNewer, @"1.0.0") isEqual:@[@"16.5"]]);
+    T([HSupportProblems(tried, HChipA13, @"1.0.0") isEqual:@[@"16.7"]] && !HSupportProblems(tried, HChipA11, @"1.0.0").count && !HSupportProblems(tried, HChipNewer, @"1.0.1").count);
+
+    // The versions that Supported iOS Versions names, inside the ranges of that chip.
     NSDictionary *many = @{@"devices": @[cell(@"18.0", @"arm64e", @"1.0.1", YES, @[]), cell(@"16.5", @"arm64e", @"1.0.0", YES, @[]), cell(@"16.5", @"arm64e", @"1.0.1", YES, @[]), cell(@"15.8", @"arm64e", @"1.0.0", YES, @[]), cell(@"16.7", @"arm64", @"1.0.1", YES, @[]), cell(@"17.0", @"arm64e", @"1.0.1", NO, @[])]};
     T([HSupportConfirmed(many, HChipNewer, @"1.0.1") isEqual:(@[@"15.8 (Hisn 1.0.0)", @"16.5"])]);
     T([HSupportConfirmed(many, HChipA13, @"1.0.1") isEqual:(@[@"15.8 (Hisn 1.0.0)", @"16.5", @"18.0"])] && [HSupportConfirmed(many, HChipA11, @"1.0.1") isEqual:@[@"16.7"]]);

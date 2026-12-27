@@ -223,6 +223,7 @@ static NSString *const DEVICES = @"/var/jb/usr/share/hisn/devices.json";
 - (BOOL)confirmed { return self.support.confirmed; }
 - (HChip)chip { return HChipOf(_model, HProcessor()); }
 - (NSArray<NSString *> *)confirmedFor:(HChip)chip { return HSupportConfirmed([self json:DEVICES], chip, @HISN_VERSION); }
+- (NSArray<NSString *> *)problemsFor:(HChip)chip { return HSupportProblems([self json:DEVICES], chip, @HISN_VERSION); }
 - (BOOL)otherJailbreak { return ![NSFileManager.defaultManager fileExistsAtPath:[self path:@"/var/jb/basebin/.version"]]; } // Dopamine writes it
 
 - (BOOL)hasLockdownMode { return HHasLockdown(_version); }

@@ -549,7 +549,7 @@
 /* Last line of the page. Keep the heart. */
 "AB_MADE" = "Made with ❤️ in KSA";
 
-/* Page: Hisn on Your iOS, the page Other Versions, and the rows that lead there. */
+/* Page: Hisn on Your iOS, the page Supported iOS Versions, and the rows that lead there. */
 /* Title of the new page about this iOS version. */
 "SP_TITLE" = "Hisn on Your iOS";
 /* Heading: this version of Hisn was confirmed on this iOS version and processor type. */
@@ -567,7 +567,7 @@
 /* Heading. */
 "SP_PROBLEM" = "A problem was reported on your iOS";
 /* Under SP_PROBLEM. */
-"SP_PROBLEM_B" = "Go carefully.";
+"SP_PROBLEM_B" = "Watch for anything that breaks.";
 /* Heading: the iOS version is outside what the package supports. */
 "SP_OUTSIDE" = "This Hisn does not cover your iOS";
 /* Under SP_OUTSIDE. */
@@ -577,17 +577,19 @@
 /* Under SP_BETA. */
 "SP_BETA_B" = "Your report helps but cannot confirm it, and a flaw counted as fixed may still be open.";
 /* Line under the heading. First %@: "iOS 16.5". Second: CHIP_A11, CHIP_A13 or CHIP_NEW, the group of this device. */
-"SP_DEVICE" = "%@ · Chips: %@";
+"SP_DEVICE" = "%@ · Chip group: %@";
 /* Shown when the chosen level is higher than every level behind the confirmation. %@ is a number. */
 "SP_LEVEL" = "Tried up to level %@ only";
-/* Continues SP_UNCONFIRMED: no iOS version at all is confirmed for this processor type. */
-"SP_NO_CHIP" = "Nor on any device with your chip type";
+/* No iOS version at all is confirmed for this processor type. Shown under SP_UNCONFIRMED. */
+"SP_NO_CHIP" = "No iOS version is confirmed for your chip type yet";
 /* Shown on another jailbreak. */
 "SP_JAILBREAK" = "The developer tried Hisn with Dopamine only";
+/* Under the heading, on A12 and later: confirmations are not kept per chip group there. */
+"SP_SHARED" = "One confirmation covers A12 and later.";
 /* Row; its value is the title of the main page, such as "Protection Is Working". */
 "SP_NOW" = "On your device now";
 /* Under that row. Flaw: a security vulnerability. */
-"SP_NOW_NOTE" = "Confirmation means protection works on this version, not that every flaw was tried.";
+"SP_NOW_NOTE" = "Confirmed means Hisn runs well on this version. It was not tested against real attacks.";
 /* Header of a list of protections. Each row: the name of the protection and one of the four values below. */
 "SP_DIFFERS" = "What Differs on Your iOS";
 /* Value: the flaw is not in this iOS version. */
@@ -617,7 +619,7 @@
 /* Restart: turn the device off and on. */
 "SP_BROKEN_4" = "Device stuck? Restart it: it starts without the jailbreak and without Hisn.";
 /* Under the four steps: AirDrop, Lock Screen and Lockdown Mode settings. */
-"SP_BROKEN_NOTE" = "iOS settings that levels 2 to 4 changed stay after a restart.";
+"SP_BROKEN_NOTE" = "Levels 2 to 4 set AirDrop, the Lock Screen and Lockdown Mode for web pages. These stay after a restart.";
 /* Header of three steps. */
 "SP_STEPS" = "Try It and Send a Report";
 /* Step, opens the download page. There is no package repository. */
@@ -628,12 +630,12 @@
 "SP_STEP_3" = "3. Send the report, and describe anything that broke.";
 /* Under the steps. */
 "SP_STEPS_NOTE" = "A version is confirmed by two reports without problems from two people with your chip type. The developer checks them, and it then shows here in a Hisn update.";
-/* Row and title of the page that lists the processor groups. */
-"SP_OTHERS" = "Other Versions";
 /* Value of a processor group. %@ is a list of iOS versions, such as 16.5 or 15.8 (Hisn 1.0.0). */
 "SP_CONFIRMED_ON" = "Confirmed: %@";
 /* Value of a processor group without a confirmed version. */
 "SP_NOT_CONFIRMED" = "Not confirmed";
+/* Under a processor group. %@ is a list of iOS versions with a reported problem. */
+"SP_PROBLEM_ON" = "Problem reported: %@";
 /* Under the three groups. */
 "SP_OTHERS_NOTE" = "A8 to A11 are counted on their own, later chips together. The ranges are what Dopamine supported when this version came out.";
 /* Processor group. */
@@ -641,13 +643,15 @@
 /* Processor group. */
 "CHIP_A13" = "A12 and A13";
 /* Processor group: A14 and newer iPhone chips and the M chips of iPads. */
-"CHIP_NEW" = "A14 and later, and M";
+"CHIP_NEW" = "A14 and later, M series";
 /* Help Improve page, under the heading, version not confirmed. */
 "CR_ABOUT_NEW" = "Hisn depends on iOS internals that change between versions.";
 /* Help Improve page, under the heading, version confirmed. */
 "CR_ABOUT_OK" = "A report still helps if something does not work.";
 /* Warning on the Help Improve page. */
 "CR_OFF" = "Protection is off, so the report will not count";
+/* Warning on the Help Improve page when files of Hisn are missing. */
+"CR_MISSING" = "Reinstall Hisn first, then send the report";
 /* Warning on the Help Improve page. */
 "CR_STOPPED" = "Hisn turned itself off. Send the report before turning it on again";
 /* Warning on the Help Improve page. */

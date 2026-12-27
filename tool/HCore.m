@@ -469,6 +469,7 @@ static NSArray<NSDictionary *> *cells(id devices) {
     return out;
 }
 static BOOL isConfirmed(NSDictionary *d) { return [d[@"confirmed"] isEqual:@YES]; }
+static BOOL hasProblem(NSDictionary *d) { return [d[@"problems"] isKindOfClass:NSArray.class] && [d[@"problems"] count]; }
 static NSString *hisnOf(NSDictionary *d) { return [d[@"hisn"] isKindOfClass:NSString.class] ? d[@"hisn"] : nil; }
 static NSInteger topLevel(NSDictionary *d) {
     NSInteger top = 0;
@@ -490,15 +491,15 @@ HSupport *HSupportOf(id devices, NSString *os, NSString *build, NSString *model,
         if ([hisnOf(d) isEqual:hisn]) now = d;
         else if (isConfirmed(d) && hisnOf(d) && (!before || HVersionCompare(hisnOf(d), hisnOf(before)) == NSOrderedDescending)) before = d;
     }
-    BOOL problem = [now[@"problems"] isKindOfClass:NSArray.class] && [now[@"problems"] count];
+    BOOL developer = isConfirmed(now) && [now[@"developer"] isEqual:hisn];
     if (!HSupportCovers(os, model, cpu)) s.state = HSupportOutside;
     else if (build && [[NSPredicate predicateWithFormat:@"SELF MATCHES %@", @HISN_BETA_BUILD] evaluateWithObject:build]) s.state = HSupportBeta;
-    else if (problem) s.state = HSupportProblem;
-    else if (isConfirmed(now)) s.state = [now[@"developer"] isEqual:hisn] ? HSupportTested : HSupportReported;
+    else if (hasProblem(now)) { s.state = HSupportProblem; s.tested = developer; } // the developer's test stays, shown with it
+    else if (isConfirmed(now)) s.state = developer ? HSupportTested : HSupportReported;
     else if (before) s.state = HSupportOlder;
     else s.state = HSupportUnconfirmed;
     if (s.state == HSupportOlder) s.older = hisnOf(before);
-    if (s.confirmed || s.state == HSupportOlder) s.level = topLevel(s.state == HSupportOlder ? before : now);
+    if (s.confirmed || s.tested || s.state == HSupportOlder) s.level = topLevel(s.state == HSupportOlder ? before : now);
     return s;
 }
 
@@ -506,7 +507,7 @@ NSString *HSupportText(HSupport *s) {
     switch (s.state) {
         case HSupportOutside: return @"not covered by this Hisn";
         case HSupportBeta: return @"a beta, which cannot be confirmed";
-        case HSupportProblem: return @"a problem was reported";
+        case HSupportProblem: return s.tested ? @"tested by the developer, but a problem was reported" : @"a problem was reported";
         case HSupportTested: return @"confirmed, tested by the developer";
         case HSupportReported: return @"confirmed by users with this processor type";
         case HSupportOlder: return [NSString stringWithFormat:@"confirmed with Hisn %@, not with this version", s.older];
@@ -527,4 +528,12 @@ NSArray<NSString *> *HSupportConfirmed(id devices, HChip chip, NSString *hisn) {
     for (NSString *v in [with.allKeys sortedArrayUsingComparator:^(NSString *a, NSString *b) { return HVersionCompare(a, b); }])
         [out addObject:[with[v] isEqual:hisn] ? v : [NSString stringWithFormat:@"%@ (Hisn %@)", v, with[v]]];
     return out;
+}
+
+NSArray<NSString *> *HSupportProblems(id devices, HChip chip, NSString *hisn) {
+    NSString *cpu = chip == HChipA11 ? @"arm64" : @"arm64e";
+    NSMutableArray<NSString *> *out = [NSMutableArray array];
+    for (NSDictionary *d in cells(devices))
+        if ([d[@"cpu"] isEqual:cpu] && [hisnOf(d) isEqual:hisn] && hasProblem(d) && covered(d[@"ios"], chip)) [out addObject:d[@"ios"]];
+    return [out sortedArrayUsingComparator:^(NSString *a, NSString *b) { return HVersionCompare(a, b); }];
 }

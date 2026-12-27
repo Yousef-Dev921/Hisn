@@ -19,7 +19,7 @@ NSString *HisnLevelName(NSInteger level);
 NSString *HisnStateTitleKey(HisnState state);      // the title of the main page in this state
 NSString *HisnSupportTitle(HSupport *s);           // whether this iOS version is confirmed, as a title
 NSString *HisnSupportBody(HSupport *s);            // the sentence under it, or nil
-PSViewController *HisnVersionsPage(void);          // "Other Versions"
+PSViewController *HisnVersionsPage(void);          // "Supported iOS Versions"
 void HisnOpenIssue(NSString *form, NSDictionary<NSString *, NSString *> *fields); // a new report on GitHub, filled in; `form` is a file of .github/ISSUE_TEMPLATE
 NSString *HisnStatusName(HisnStatus status);
 NSString *HisnStatusSymbol(HisnStatus status);
