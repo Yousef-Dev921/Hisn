@@ -58,7 +58,7 @@ BOOL HSyncLockScreen(BOOL want) {
         BOOL mine = [ours containsObject:k];
         if (!want && !mine) continue;
         int now = lockGet(k);
-        if (now == LOCK_UNKNOWN) { HErr(@"cannot read the lock screen setting %@", k); ok = NO; continue; }
+        if (now == LOCK_UNKNOWN) { HErr(@"cannot read the Lock Screen setting %@", k); ok = NO; continue; }
         if (want && now == LOCK_ALLOWED) {
             if (!mine) { // recorded first, so that an interrupted run can still be undone
                 [ours addObject:k];
@@ -66,9 +66,9 @@ BOOL HSyncLockScreen(BOOL want) {
                 if (!HWritePlist(H_STATE, state, &e)) { HErr(@"%@", e); return NO; }
             }
             if (change(k, NO)) changed = YES;
-            else { HErr(@"could not turn off the lock screen setting %@", k); ok = NO; }
+            else { HErr(@"could not turn off the Lock Screen setting %@", k); ok = NO; }
         } else if (!want) {
-            if (now == LOCK_OFF && !change(k, YES)) { HErr(@"could not turn the lock screen setting %@ on again", k); ok = NO; continue; }
+            if (now == LOCK_OFF && !change(k, YES)) { HErr(@"could not turn the Lock Screen setting %@ on again", k); ok = NO; continue; }
             changed = YES;
             [ours removeObject:k];
             state[kOffByUs] = ours;
@@ -76,6 +76,6 @@ BOOL HSyncLockScreen(BOOL want) {
         }
     }
     if (changed && want) HOut(@"Siri, Today View and Search: off while the device is locked.");
-    if (changed && !want) HOut(@"Siri, Today View and Search on the lock screen: restored to your previous setting.");
+    if (changed && !want) HOut(@"Siri, Today View and Search on the Lock Screen: restored to your previous setting.");
     return ok;
 }

@@ -12,7 +12,7 @@ static void printUsage(FILE *f) {
           "  report                     print a compatibility report for this device (sends nothing)\n"
           "  restart [--json]           close suspended apps that still use old settings\n"
           "  check [--json] FILE...     check WebP, TIFF, DNG and font files for known malicious structures\n"
-          "  scan [--json]              search for traces of known exploit kits (read-only)\n"
+          "  scan [--json]              search for traces of known exploit chains (read-only)\n"
           "  harden --check|--fix|--undo [--json]   check or fix file permissions, report SSH risks\n"
           "  cleanup                    undo changes outside Hisn's own files (used on removal)\n"
           "  guard                      turn Hisn off after repeated crashes at startup (used by launchd)\n"

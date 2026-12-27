@@ -273,7 +273,7 @@ int HCmdVerify(BOOL json) {
         any |= [f[@"on"] boolValue];
         if ([f[@"on"] boolValue]) {
             NSMutableArray *t = [NSMutableArray array];
-            for (NSArray *p in @[@[@"covered", @"active in %@"], @[@"waiting", @"library not loaded yet in %@"], @[@"failed", @"FAILED in %@"], @[@"without", @"NOT active in %@ that should have it: HisnFix is not loaded there"], @[@"old", @"%@ with old settings"], @[@"refused", @"rejected so far: %@"]])
+            for (NSArray *p in @[@[@"covered", @"active in %@"], @[@"waiting", @"library not loaded yet in %@"], @[@"failed", @"FAILED in %@"], @[@"without", @"NOT active in %@ that should have it: HisnFix is not loaded there"], @[@"old", @"%@ not restarted yet"], @[@"refused", @"rejected so far: %@"]])
                 if ([f[p[0]] intValue]) [t addObject:[p[1] stringByReplacingOccurrencesOfString:@"%@" withString:[f[p[0]] stringValue]]];
             HOut(@"  %@: %@", what, t.count ? [t componentsJoinedByString:@", "] : @"no running process needs it");
         } else HOut(@"  %@: %@", what, [HCurrentPolicy(NULL)[f[@"key"]] isEqual:@"1"] ? @"not needed on this iOS version" : @"off, as set");

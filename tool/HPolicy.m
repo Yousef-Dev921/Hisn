@@ -322,7 +322,7 @@ int HCmdCleanup(void) {
     BOOL lockdown = syncNativeLockdown(NO), lockScreen = HSyncLockScreen(NO), ok = HSyncAirDrop(NO) && lockScreen && lockdown;
     if (ok) {
         unlink(H_STATE.fileSystemRepresentation); // the package scripts keep it when this failed, so a later version can finish
-        HOut(@"Hisn no longer controls Lockdown Mode for web pages, the lock screen and AirDrop.");
+        HOut(@"Hisn no longer controls Lockdown Mode for web pages, the Lock Screen and AirDrop.");
     }
     close(lock);
     return ok ? H_OK : H_FAIL;

@@ -6,6 +6,6 @@ case "$1" in
       "$J/usr/bin/launchctl" bootout "system/com.yousef.hisn.$n" >/dev/null 2>&1 || true
     done
     # Undo what Hisn itself changed in iOS: Lockdown Mode for web pages, the lock screen and AirDrop.
-    "$J/usr/bin/hisnctl" cleanup || echo "Hisn: some iOS settings could not be reverted (Lockdown Mode for web pages, lock screen, AirDrop). Reinstall Hisn, set level 1 and remove it again." ;;
+    "$J/usr/bin/hisnctl" cleanup || echo "Hisn: some iOS settings could not be reverted (Lockdown Mode for web pages, Lock Screen, AirDrop). Reinstall Hisn, set level 1 and remove it again." ;;
 esac
 exit 0

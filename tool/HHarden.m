@@ -319,7 +319,7 @@ int HCmdHarden(NSString *mode, BOOL json) {
     if (weak.count) HOut(@"%lu item(s) are writable by users other than root:", (unsigned long)weak.count);
     else HOut(@"No unsafe file permissions found in the checked folders.");
     for (NSDictionary *w in weak) HOut(@"  /var/jb/%@ - %@%@", HPlain(w[@"path"]), wording(w[@"reason"]), w[@"skip"] ? [@"; left alone: " stringByAppendingString:wording(w[@"skip"])] : @"");
-    if (fixing && weak.count) HOut(@"Changed %lu item(s). Restore them with: hisnctl harden --undo", (unsigned long)changed.count);
+    if (fixing && weak.count) HOut(@"Changed %lu item(s). Restore them with: sudo hisnctl harden --undo", (unsigned long)changed.count);
     for (NSString *f in failed) HErr(@"not changed: %@", HPlain(f));
     if (risks.count) HOut(@"\nAccess risks (reported only):");
     for (NSDictionary *k in risks) HOut(@"  %@", k[@"detail"]);
