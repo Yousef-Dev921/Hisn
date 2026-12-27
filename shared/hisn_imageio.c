@@ -147,21 +147,20 @@ static CFDataRef address_bytes(CFURLRef u) {
 static CGImageSourceRef h_url(CFURLRef u, CFDictionaryRef o) {
     if (!is_address(u)) return hisn_imageio_bad_url(u) ? refused(o) : o_url(u, o);
     CFDataRef d = address_bytes(u);
-    if (!d) return refused(o);
+    if (!d) return NULL;   // ImageIO's own answer for an address that it cannot read
     CGImageSourceRef s = h_data(d, o);
     CFRelease(d);
     return s;
 }
+// iOS 16.5 animates files only: for any other address it answers -50 (paramErr) and does nothing. Reading one here would
+// contact the server, and ImageIO keeps a still picture given as bytes in memory. A later version might accept such an
+// address; it is refused there too, because that has not been seen on a device.
+static OSStatus h_anim_url(CFURLRef u, CFDictionaryRef o, CGImageSourceAnimationBlock b) {
+    if (is_address(u)) return -50;
+    return hisn_imageio_bad_url(u) ? kCGImageAnimationStatus_CorruptInputImage : o_anim_url(u, o, b);
+}
 static OSStatus h_anim_data(CFDataRef d, CFDictionaryRef o, CGImageSourceAnimationBlock b) {
     return bad_data(d) ? kCGImageAnimationStatus_CorruptInputImage : o_anim_data(d, o, b);
-}
-static OSStatus h_anim_url(CFURLRef u, CFDictionaryRef o, CGImageSourceAnimationBlock b) {
-    if (!is_address(u)) return hisn_imageio_bad_url(u) ? kCGImageAnimationStatus_CorruptInputImage : o_anim_url(u, o, b);
-    CFDataRef d = address_bytes(u);
-    if (!d) return kCGImageAnimationStatus_CorruptInputImage;
-    OSStatus r = h_anim_data(d, o, b);
-    CFRelease(d);
-    return r;
 }
 // Progressive downloads hand over the whole buffer again for every new chunk. Verifying it each time would cost O(n^2),
 // and passing unverified chunks on would open a gap. So for WebP and TIFF the decoder is only given data that has been

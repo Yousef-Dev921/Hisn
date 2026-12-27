@@ -1,5 +1,9 @@
 // shared/hisn_imageio.c with the Mac's ImageIO behind it: a malformed file never gets there, a good one always does.
 #include "phone.h"
+#include <CoreGraphics/CoreGraphics.h>
+static int reads;   // how often the bytes behind an address were asked for
+static CGDataProviderRef t_read(CFURLRef u) { reads++; return CGDataProviderCreateWithURL(u); }
+#define CGDataProviderCreateWithURL t_read   // every read of an address starts with it
 #include "../../shared/hisn_imageio.c"
 
 static int reached;   // how often data came through
@@ -72,6 +76,7 @@ static void try(const char *path, const char *good_path, bool bad) {
 }
 
 // Addresses that are not files: the bytes are read once, checked, and those bytes are what ImageIO gets; never the address.
+// Animation takes files only: an address is neither read nor handed on.
 static CFURLRef address(const char *head, CFDataRef d) {   // head, then d in base64
     static const char a[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     static char t[3 << 20];
@@ -91,26 +96,32 @@ static void addresses(const char *path, bool bad) {
     good = CGDataProviderCreateWithCFData(d);
     uint32_t before = hisn_imageio.rejected;
     int u0 = by_url;
-    reached = 0; CHECK(empty(h_url(u, NULL)) == bad); CHECK(reached == !bad);
-    reached = 0; CHECK(h_anim_url(u, NULL, b) == (bad ? kCGImageAnimationStatus_CorruptInputImage : 0)); CHECK(reached == !bad);
+    reached = 0; reads = 0; CHECK(empty(h_url(u, NULL)) == bad); CHECK(reached == !bad && reads == 1);
+    reached = 0; reads = 0; CHECK(h_anim_url(u, NULL, b) == -50); CHECK(!reached && !reads);
     CHECK(by_url == u0);
-    CHECK(hisn_imageio.rejected - before == (bad ? 2u : 0u));
+    CHECK(hisn_imageio.rejected - before == (bad ? 1u : 0u));
     CFRelease(u); CFRelease(d); CGDataProviderRelease(good);
 }
 static void unreadable(const char *good_path) {
     CGImageSourceAnimationBlock b = ^(size_t i, CGImageRef image, bool *stop) { (void)i; (void)image; (void)stop; };
     char text[2048];
-    // nothing can be read behind these, so nothing may be handed to ImageIO; the last one names a local file in its path
+    // nothing can be read behind these, so the answer is NULL, as ImageIO's own, and nothing is handed to it; the last one
+    // names a local file in its path
     snprintf(text, sizeof text, "http://127.0.0.1:9%s", realpath(good_path, (char[1024]){0}));
     const char *list[] = {"data:image/webp;base64,UklGR!!!", "data:image/webp;base64", text};
     for (int i = 0; i < 3; i++) {
         CFURLRef u = address(list[i], NULL);
         CHECK(u);
         int u0 = by_url;
-        reached = 0; CHECK(empty(h_url(u, NULL))); CHECK(h_anim_url(u, NULL, b) != 0);
-        CHECK(reached == 0 && by_url == u0);
+        reached = 0; CHECK(!h_url(u, NULL));
+        reads = 0; CHECK(h_anim_url(u, NULL, b) == -50);
+        CHECK(!reached && !reads && by_url == u0);
         CFRelease(u);
     }
+    // read, but no picture in it: still an empty source, not NULL
+    CFURLRef u = address("data:,", NULL);
+    CHECK(empty(h_url(u, NULL)));
+    CFRelease(u);
 }
 
 int main(int c, char **v) {   // GOOD MALFORMED, any number of pairs
