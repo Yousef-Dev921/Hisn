@@ -114,7 +114,7 @@
     if (HISN_SOURCE_URL.length) {
         HisnRow *github = [HisnRow title:HisnL(@"CR_GITHUB") sub:nil value:nil];
         github.action = YES;
-        NSDictionary *fields = @{@"title": [NSString stringWithFormat:@"iOS %@, %@", m.version, m.model], @"report": text};
+        NSDictionary *fields = @{@"title": [NSString stringWithFormat:@"Compatibility: iOS %@, %@", m.version, m.model], @"report": text};
         github.tap = ^{ HisnOpenIssue(@"version", fields); };
         [send addObject:github];
     }
