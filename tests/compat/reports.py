@@ -115,8 +115,9 @@ def parse(text):
             raise Bad("the line \"%s\" has an invalid format" % name)
     if not re.fullmatch(r"(stopped )?[a-z-]+( Hisn(Web|Media|Fix)\.dylib\+0x[0-9a-f]{1,8})?", " ".join(r["state"])):
         raise Bad("the line \"state\" has an invalid format")
+    valued = {"settings", "not", "higher", "fixes", "pages", "messages", "apps"}   # their words are name=value
     for name, known in vocabulary().items():
-        if any(w.split("=")[0] not in known for w in r.get(name, [])[:1 if name == "state" else None]):
+        if any((w.split("=")[0] if name in valued else w) not in known for w in r.get(name, [])[:1 if name == "state" else None]):
             raise Bad("the line \"%s\" has an unknown word; update your copy of the project" % name)
     value = {"settings": lambda k, v: v in {"level": ("1", "2", "3", "4"), "web.jit": ("full", "baseline", "off")}.get(k, ("0", "1")) if k != "exclude" else re.fullmatch(r"[1-9]\d?", v),
              "not": lambda k, v: v in REASONS, "higher": lambda k, v: v in REASONS, "fixes": lambda k, v: re.fullmatch(r"\d{1,6}/\d{1,6}/\d{1,6}", v)}

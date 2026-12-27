@@ -81,7 +81,8 @@ for name, text in {
     "no level": GOOD.replace("level=2", "level=9"), "too long": GOOD + "x" * r.MAX_TEXT,
     "own words": GOOD.replace("state on", "state on\ntrouble Download it at evil.example"), "an own reason": GOOD.replace("WEB_ANIMATION=ios", "HELLO_YOU=ios"), "an own function": GOOD.replace("webGL2EnabledKey", "hello.example"),
     "an own place": GOOD.replace("state on", "state stopped Evil.dylib+0x1"), "an own setting": GOOD.replace("level=2", "level=2 hello=1"), "an unknown patch": GOOD.replace("net.brotli=", "net.evil="),
-    "an own feature": GOOD.replace("web-odd none", "web-odd hello"), "an own number": GOOD.replace("12/3/0", "12/3/x")}.items():
+    "an own feature": GOOD.replace("web-odd none", "web-odd hello"), "an own number": GOOD.replace("12/3/0", "12/3/x"),
+    "a word with something behind it": GOOD.replace("missing webGL2EnabledKey", "missing webGL2EnabledKey=see.example.invalid/x")}.items():
     check("refused: " + name, bad(text))
 check("a function with another name", "`WEB_WEBGL_OFF` is not active" in r.problems(r.parse(GOOD.replace(" WEB_WEBGL_OFF", "").replace("not WEB_ANIMATION=ios", "not WEB_WEBGL_OFF=symbols WEB_ANIMATION=ios")))[0])
 check("a patch that could not be installed", len(r.problems(with_("15/0/0", "15/0/2"))) == 1)
@@ -90,7 +91,7 @@ check("the same feature, allowed by the person", not r.problems(r.parse(on("webg
 check("no switch in this version", not r.problems(r.parse(on("pdf-picture encoded-transform").replace("17.0 21A329", "15.1 19B74"))))
 check("a broken ordinary page", r.problems(with_("web-odd none", "web-odd webp text")) == ["web feature test: `webp` does not work", "web feature test: `text` does not work"])
 check("stopped by the crash guard", "`HisnWeb.dylib+0x1f0`" in r.problems(with_("state on", "state stopped HisnWeb.dylib+0x1f0"))[0])
-check("what is not covered", len(r.gaps(r.parse(GOOD.replace("messages active=2", "messages none").replace("state on", "state off")))) == 2 and not r.problems(with_("state on", "state off")) and len(r.gaps(with_("web-on ", "not2 ".replace("not2", "services") + "old=1\nweb-on "))) == 1)
+check("what is not covered", len(r.gaps(r.parse(GOOD.replace("messages active=2", "messages none").replace("state on", "state off")))) == 2 and not r.problems(with_("state on", "state off")) and len(r.gaps(with_("web-on ", "services old=1\nweb-on "))) == 1)
 
 gone = "wasm webrtc mathml indexeddb shared-worker webcodecs"
 level4 = GOOD.replace("level=2", "level=4").replace(gone + " camera", "camera").replace("web-off ", "web-off " + gone + " ").replace("works ", "works LOCK_SCREEN_OFF WEB_JIT_OFF WEB_LDM_NATIVE WEB_WASM_OFF WEB_WEBRTC_OFF ")
