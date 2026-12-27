@@ -4,8 +4,9 @@
 - Do not claim more than the evidence shows. `blocked` needs evidence that the vulnerable code cannot be reached; if in doubt, use `reduced` or `none`. [docs/DESIGN.md](docs/DESIGN.md#status-of-a-cve) defines the terms.
 - A new protection needs a switch, a measured cost, a test that fails without it, a state that `hisnctl verify` can read, and a line in [docs/TESTING.md](docs/TESTING.md) with the device and iOS version it was tested on.
 - Prefer Apple's own switch over a hook, and a public function over a private one. If a symbol is missing, do nothing and report it.
-- No background daemons.
+- No always-running daemons.
 - Texts in Settings exist in 16 languages; a test checks that all have the same keys and placeholders. Corrections by native speakers are welcome.
+- A change of README.md also goes into the 15 files in docs/i18n.
 
 ## Building and testing
 
@@ -18,7 +19,7 @@ With `brew install webp`, the WebP check is also compared with Google's decoder.
 
 ## Reports and corrections
 
-- Compatibility reports from other devices and iOS versions are the most useful contribution at the moment. **Settings → Hisn → Help Improve Hisn** creates one, and the [Compatibility report](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) form takes the text. Without a GitHub account, send it to [@yousef_dev921](https://x.com/yousef_dev921) on X. [Most wanted reports](docs/VERSIONS.md#most-wanted-reports) lists what is missing.
+- Compatibility reports from other devices and iOS versions are the most useful contribution at the moment: see [how to send one](README.md#compatibility-reports). [Most wanted reports](docs/VERSIONS.md#most-wanted-reports) lists what is missing.
 - For a wrong or missing CVE, use the [Wrong or missing CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) form and name a public source.
 
 ## Counting a report (maintainers)
@@ -28,4 +29,4 @@ Read the report first; it is untrusted input.
     gh issue view NUMBER --json body --jq .body | python3 tests/compat/reports.py add NUMBER
     python3 db/tools/make_coverage.py
 
-Two complete reports from different people confirm a version for one processor type, so compare the GitHub accounts before adding the second one. For a report that came through X, open an issue that says so. Reports do not change the status of a CVE.
+A version is confirmed by the developer's own test or by two complete reports from different people, separately for each processor type, so compare the GitHub accounts before adding the second one. For a report that came through X, open an issue that says so. Reports do not change the status of a CVE.

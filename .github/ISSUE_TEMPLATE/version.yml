@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         1. On your device, open a website in Safari and open Messages.
-        2. Open **Settings → Hisn → Help Improve Hisn** and copy the text. It contains no apps, accounts or files. Issues are public.
+        2. Open **Settings → Hisn → Help Improve Hisn** and copy the text. It contains no app names, accounts or files. Issues are public.
         3. Paste the text below and submit the form.
 
         A bot replies within a few minutes with the result and anything that is missing. You can edit the issue and paste a new report into the same field.

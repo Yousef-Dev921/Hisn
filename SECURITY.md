@@ -8,4 +8,4 @@ In scope:
 - privilege escalation through `hisnctl`, the launchd jobs or the package scripts
 - a CVE that is shown as Blocked or Patched and is not
 
-Out of scope: bugs in iOS, the jailbreak or other tweaks, and attackers who already have root or kernel access.
+Out of scope: bugs in iOS, the jailbreak or other tweaks; attackers who already have root or kernel access; and code that already runs outside the app sandbox changing Hisn's settings, which belong to the user `mobile`.
