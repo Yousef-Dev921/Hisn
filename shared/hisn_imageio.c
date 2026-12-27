@@ -122,23 +122,46 @@ static CGImageSourceRef h_prov(CGDataProviderRef p, CFDictionaryRef o) {
     if (s && bad_provider(s, p)) { CFRelease(s); return refused(o); }
     return s;
 }
-static CGImageSourceRef h_url(CFURLRef u, CFDictionaryRef o) {
+static bool is_address(CFURLRef u) {   // a URL that is not a file
     CFStringRef scheme = u && CFGetTypeID(u) == CFURLGetTypeID() ? CFURLCopyScheme(u) : NULL;
-    bool file = !scheme || CFStringCompare(scheme, CFSTR("file"), kCFCompareCaseInsensitive) == kCFCompareEqualTo;
+    bool other = scheme && CFStringCompare(scheme, CFSTR("file"), kCFCompareCaseInsensitive) != kCFCompareEqualTo;
     if (scheme) CFRelease(scheme);
-    if (file) return hisn_imageio_bad_url(u) ? refused(o) : o_url(u, o);
-    // ImageIO also loads http: and data: addresses.
-    CGDataProviderRef p = CGDataProviderCreateWithURL(u);
-    CGImageSourceRef s = p ? h_prov(p, o) : o_url(u, o);
-    if (p) CGDataProviderRelease(p);
-    else if (s && CGImageSourceGetType(s) && risky_type(CGImageSourceGetType(s))) { CFRelease(s); return refused(o); }
-    return s;
+    return other;
 }
-static OSStatus h_anim_url(CFURLRef u, CFDictionaryRef o, CGImageSourceAnimationBlock b) {
-    return hisn_imageio_bad_url(u) ? kCGImageAnimationStatus_CorruptInputImage : o_anim_url(u, o, b);
+// ImageIO also loads http: and data: addresses. Their bytes are read once, checked, and only those bytes are decoded,
+// so ImageIO never gets the address. NULL when nothing can be read.
+static CFDataRef address_bytes(CFURLRef u) {
+    CGDataProviderRef p = CGDataProviderCreateWithURL(u);
+    if (p) {
+        CFDataRef d = CGDataProviderCopyData(p);
+        CGDataProviderRelease(p);
+        return d;
+    }
+    CFDataRef d = NULL;   // data: has no data provider; this is the CoreFoundation call that still reads it
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    if (!CFURLCreateDataAndPropertiesFromResource(NULL, u, &d, NULL, NULL, NULL) && d) { CFRelease(d); d = NULL; }
+#pragma clang diagnostic pop
+    return d;
+}
+static CGImageSourceRef h_url(CFURLRef u, CFDictionaryRef o) {
+    if (!is_address(u)) return hisn_imageio_bad_url(u) ? refused(o) : o_url(u, o);
+    CFDataRef d = address_bytes(u);
+    if (!d) return refused(o);
+    CGImageSourceRef s = h_data(d, o);
+    CFRelease(d);
+    return s;
 }
 static OSStatus h_anim_data(CFDataRef d, CFDictionaryRef o, CGImageSourceAnimationBlock b) {
     return bad_data(d) ? kCGImageAnimationStatus_CorruptInputImage : o_anim_data(d, o, b);
+}
+static OSStatus h_anim_url(CFURLRef u, CFDictionaryRef o, CGImageSourceAnimationBlock b) {
+    if (!is_address(u)) return hisn_imageio_bad_url(u) ? kCGImageAnimationStatus_CorruptInputImage : o_anim_url(u, o, b);
+    CFDataRef d = address_bytes(u);
+    if (!d) return kCGImageAnimationStatus_CorruptInputImage;
+    OSStatus r = h_anim_data(d, o, b);
+    CFRelease(d);
+    return r;
 }
 // Progressive downloads hand over the whole buffer again for every new chunk. Verifying it each time would cost O(n^2),
 // and passing unverified chunks on would open a gap. So for WebP and TIFF the decoder is only given data that has been
