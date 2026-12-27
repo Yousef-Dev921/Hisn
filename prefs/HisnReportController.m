@@ -48,13 +48,18 @@
 - (void)updateSearchResultsForSearchController:(UISearchController *)search {
     NSString *q = [search.searchBar.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
     if ([q isEqual:_query ?: @""]) return;
+    BOOL searched = _query.length > 0;
     _query = q;
+    if (searched != (q.length > 0) && (_given || _report)) [self buildMenu]; // a search covers more areas
     [self update];
 }
 
 - (void)buildMenu {
     NSMutableSet *areas = [NSMutableSet set];
-    for (HisnEntry *e in _given ?: _report.entries) if (e.area.length) [areas addObject:e.area];
+    // Only the areas that the list can show; a search looks through all CVEs.
+    for (HisnEntry *e in _given ?: _report.entries)
+        if (e.area.length && (_all || e.exploited || _query.length) && (!_level || [e isAddedByLevel:_level])) [areas addObject:e.area];
+    if (_area) [areas addObject:_area]; // the chosen one stays, so that it can be seen
     __weak HisnReportController *weakSelf = self;
     UIAction *(^item)(NSString *, NSString *) = ^(NSString *title, NSString *area) {
         UIAction *a = [UIAction actionWithTitle:title image:nil identifier:nil handler:^(UIAction *__unused x) {
@@ -98,6 +103,7 @@
         if (!page) return;
         page->_all = all;
         page->_status = -1;
+        [page buildMenu];
         [page update];
     };
     return r;
