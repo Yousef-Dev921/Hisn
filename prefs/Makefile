@@ -3,7 +3,9 @@ export THEOS_PACKAGE_SCHEME = rootless
 export TARGET = iphone:clang:16.5:15.0
 export ARCHS = arm64 arm64e
 
+ifneq ($(MAKECMDGOALS),hosttest)   # the host test needs no Theos
 include $(THEOS)/makefiles/common.mk
+endif
 
 LOGIC = ../tool/HCore.m HisnLogic.m HisnStore.m HisnSetup.m HisnMonitor.m
 BUNDLE_NAME = HisnPrefs
@@ -14,7 +16,9 @@ HisnPrefs_FRAMEWORKS = UIKit Foundation
 HisnPrefs_PRIVATE_FRAMEWORKS = Preferences
 HisnPrefs_CFLAGS = -fobjc-arc -Wall -Wextra -Werror
 
+ifneq ($(MAKECMDGOALS),hosttest)
 include $(THEOS_MAKE_PATH)/bundle.mk
+endif
 
 # Host (macOS) test of everything except the views.
 .PHONY: hosttest
