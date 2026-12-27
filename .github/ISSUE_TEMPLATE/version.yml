@@ -9,9 +9,15 @@ body:
         2. Open **Settings → Hisn → Help Improve Hisn** and copy the text. It contains no app names, accounts or files. Issues are public.
         3. Paste the text below and submit the form.
 
+        **Before you post**
+
+        - This issue is public. It links your GitHub account to a jailbroken device and its settings. Do not add app names, crash logs or screenshots.
+        - Your iOS version may not have been tried yet. If something stops working, turn off **Protection** in **Settings → Hisn** or run `sudo hisnctl disable`, then reopen the app; if a system feature is still affected, reboot userspace ([Troubleshooting](https://github.com/Yousef-Dev921/Hisn/blob/main/README.md#troubleshooting)).
+        - To remove Hisn, remove it in Sileo or Zebra, then reboot userspace. Remove Hisn before you remove the jailbreak.
+
         A bot replies within a few minutes with the result and anything that is missing. You can edit the issue and paste a new report into the same field.
 
-        Two complete reports without a problem, from two different people, confirm a version for one processor type. [Most wanted reports](https://github.com/Yousef-Dev921/Hisn/blob/main/docs/VERSIONS.md#most-wanted-reports)
+        Two complete reports without a problem, from two different people with the same Hisn version, confirm a version for one processor type. After a new Hisn version, a new issue with a new report helps again. [Most wanted reports](https://github.com/Yousef-Dev921/Hisn/blob/main/docs/VERSIONS.md#most-wanted-reports)
   - type: textarea
     id: report
     attributes:
@@ -24,4 +30,4 @@ body:
     id: notes
     attributes:
       label: "Problems"
-      description: "For example with a site, an app, previews in Messages, backups or battery life. Leave this empty if there are none."
+      description: "For example with a website, previews in Messages, backups or battery life. This field is public too: no app names or crash logs. Leave it empty if there are none."
