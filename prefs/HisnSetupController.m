@@ -174,7 +174,7 @@ static NSInteger count(NSArray<HisnEntry *> *entries, HisnStatus status) {
     NSUInteger n = [setup.questions indexOfObject:_question], all = setup.questions.count;
     _moving = NO;
     if (n == NSNotFound) return;
-    self.title = [NSString stringWithFormat:HisnL(@"SU_STEP"), HisnNumber((NSInteger)n + 1)]; // not "of 8": an answer can make some questions unnecessary
+    self.title = [NSString stringWithFormat:HisnL(@"SU_STEP"), HisnNumber((NSInteger)n + 1)]; // no total: an answer can make some questions unnecessary
     _progress.progress = (float)n / (float)all;
     if (!_question.strong.count) return;
     __weak HisnSetupQuestion *weakSelf = self;

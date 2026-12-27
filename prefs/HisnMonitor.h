@@ -51,7 +51,7 @@ typedef NS_ENUM(NSInteger, HisnState) { // the first one that is true wins
 @property (nonatomic, copy) NSArray<HisnOldApp *> *oldApps;
 @property (nonatomic, copy) NSArray<HisnApp *> *apps;
 @property (nonatomic, copy) NSArray<HisnFix *> *fixes;
-@property (nonatomic) BOOL notApplied;          // WebKit's lockdown preference is not set although the policy asks for it
+@property (nonatomic) BOOL notApplied;          // something asked for is not in use: the policy, Lockdown Mode for web pages, the lock screen or AirDrop
 @property (nonatomic, copy) NSArray<NSString *> *withoutFixes; // programs that use the network but have not loaded HisnFix
 @property (nonatomic, copy) NSArray<NSString *> *rebootFor;    // services of iOS that get the current settings only with a userspace reboot
 @property (nonatomic, copy) NSArray<NSString *> *report;       // the lines of `hisnctl report`

@@ -6,7 +6,7 @@
 #import "HisnLogic.h"
 
 @interface HisnQuestion : NSObject
-@property (nonatomic, copy, readonly) NSString *key;      // "SPEED": texts SU_SPEED, SU_SPEED_SUB; answers SU_SPEED_YES, SU_SPEED_NO, each with _SUB
+@property (nonatomic, copy, readonly) NSString *key;      // "SPEED": texts SU_SPEED, SU_SPEED_SUB; answers SU_SPEED_YES, SU_SPEED_NO
 @property (nonatomic, copy, readonly) NSString *symbol;
 @property (nonatomic, copy, readonly) NSDictionary<NSString *, NSString *> *strong, *weak; // the settings; empty for the first question
 @property (nonatomic, readonly) BOOL strongIsYes;         // is "yes" the answer that protects more?

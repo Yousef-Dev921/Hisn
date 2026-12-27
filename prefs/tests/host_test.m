@@ -363,7 +363,7 @@ static void testLevelLines(void) {
     CHECK([all(@"LV1_COST_2") isEqual:@"- - LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2"]);
 }
 
-// Every way through the questions of Personal Setup, on versions with and without Lockdown Mode.
+// Every way through the questions of Quick Setup, on versions with and without Lockdown Mode.
 static void walk(HisnSetup *(^make)(void), NSArray<NSNumber *> *path, void (^end)(HisnSetup *, NSArray<NSNumber *> *)) {
     HisnSetup *s = make();
     for (NSNumber *strong in path) {
@@ -404,11 +404,11 @@ static void testSetup(void) {
         CHECK(longest <= 10 && ways > 30 && results.count == ways / 2); // only the first question changes no setting
         CHECK(shortest == ([version hasPrefix:@"15"] ? 9u : 7u));
     }
-    // An own change that no question is about stays; one that a question is about is replaced.
     // iOS 15 after level 4: "keep everything working" leaves nothing of it behind.
     HisnSetup *s = [[HisnSetup alloc] initWithPolicy:HLevelDefaults(4) version:@"15.4.1"];
     for (HisnQuestion *q in s.questions) [s answer:q strong:NO];
     CHECK(s.finished && [s.policy isEqual:HLevelDefaults(1)]);
+    // An own change that no question is about stays; one that a question is about is replaced.
     s = [[HisnSetup alloc] initWithPolicy:HBuildPolicy(@{@"web_jit": @"full", @"media_types": @NO}, 0, [NSMutableArray array]) version:@"16.5"];
     HisnQuestion *speed = s.questions[1];
     CHECK(![s answerTo:speed] && ![s suggestionFor:speed] && s.questions.count == 9);

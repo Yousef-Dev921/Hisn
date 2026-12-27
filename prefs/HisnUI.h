@@ -55,7 +55,7 @@ NSString *HisnOldAppName(HisnOldApp *app);
 - (void)appeared;                                  // also when the Settings app comes back to the front
 - (void)open:(PSViewController *)page;
 - (void)alert:(NSString *)title body:(NSString *)body action:(NSString *)action handler:(void (^)(void))handler; // action nil: only OK
-- (HisnRow *)restartRow;                           // "Restart These Apps"; nil while there is nothing to restart
+- (HisnRow *)restartRow;                           // "Close These Apps"; nil while there is nothing to restart
 - (void)saved:(BOOL)ok;                            // after every write to the settings
 // Reads the database in the background, then calls `use` on the main thread; nil when it could not be read.
 - (void)loadReport:(void (^)(HisnReport *report))use;
