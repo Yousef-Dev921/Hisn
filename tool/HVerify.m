@@ -264,7 +264,7 @@ int HCmdVerify(BOOL json) {
              r[@"writable_code_regions"] ? [NSString stringWithFormat:@"; writable code regions: %@", r[@"writable_code_regions"]] : @"");
     }
     if (!checked) HErr(@"no web page or message app is running; open one and try again");
-    if ([v[@"reboot_for"] count]) HOut(@"Userspace reboot required. These services run without a patch or with old settings: %@", HPlain([v[@"reboot_for"] componentsJoinedByString:@", "]));
+    if ([v[@"reboot_for"] count]) HOut(@"Userspace reboot required. These services run without a patch or with old settings: %@", HPlainList(v[@"reboot_for"]));
     if (![v[@"policy_active"] boolValue]) return rc;
     BOOL any = NO;
     HOut(@"Patches:");
@@ -280,8 +280,8 @@ int HCmdVerify(BOOL json) {
     }
     if (!any) return rc;
     NSArray *no = v[@"fix_not_covered"];
-    NSString *names = !no.count ? @"" : [NSString stringWithFormat:@": %@%@", [[no subarrayWithRange:NSMakeRange(0, MIN(no.count, 5u))] componentsJoinedByString:@", "], no.count > 5 ? @" ... (all: --json)" : @""];
-    if (no.count) HOut(@"  Processes without the patches (%lu)%@. Each one started before Hisn was installed (reboot userspace), or has tweak injection disabled.", (unsigned long)no.count, HPlain(names));
+    NSString *names = !no.count ? @"" : [NSString stringWithFormat:@": %@%@", HPlainList([no subarrayWithRange:NSMakeRange(0, MIN(no.count, 5u))]), no.count > 5 ? @" ... (all: --json)" : @""];
+    if (no.count) HOut(@"  Processes without the patches (%lu)%@. Each one started before Hisn was installed (reboot userspace), or has tweak injection disabled.", (unsigned long)no.count, names);
     if ([v[@"fix_unreadable"] intValue]) HOut(@"  Processes that could not be inspected: %@.", v[@"fix_unreadable"]);
     return rc;
 }

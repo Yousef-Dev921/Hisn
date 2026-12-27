@@ -47,6 +47,7 @@ NSString *HModel(void);
 NSString *HBuild(void);                                    // "20F66"
 time_t HBootTime(void);                                    // 0 when unknown
 NSString *HPlain(NSString *text);                          // text from elsewhere: one line, no control codes, not too long
+NSString *HPlainList(NSArray<NSString *> *names);          // "a, b": HPlain for each name, so the list itself is never cut
 // Notes are {code, subject, text}: the text is for the terminal, the code for the Settings page to translate.
 void HNote(NSMutableArray *notes, NSString *code, NSString *subject, NSString *text);
 NSArray *HNoteItems(NSArray *notes);

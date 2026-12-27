@@ -472,6 +472,14 @@ python3 -I -c 'import plistlib, sys; plistlib.dump({"level": 1, "net_tls_leaf": 
 ok "restart: a patch that was turned off" 'names "[(\"Chat\", True)]" && js "$T/out" "d[\"fixes\"][0][\"old\"] == 2 and d[\"fixes\"][0][\"covered\"] == 0 and d[\"reboot_for\"] == [\"service\"]"'
 mv "$T/Chat.app/Info.plist" "$T/i"; hj verify; ok "restart: an app that cannot be identified is left alone" 'names "[(\"Chat\", False)]"'; mv "$T/i" "$T/Chat.app/Info.plist"
 kill $all 2>/dev/null; wait $all 2>/dev/null
+# A long list is shown to the end: each name is cleaned and cut on its own, never the joined list.
+all=''; : >"$T/kernel.all"; n=AServiceWithAVeryLongNameThatFillsTheLine   # the old cut at 200 characters fell in the fifth of them
+for i in 1 2 3 4 5 6; do cp "$T/p" "$T/s$i-$n"; cp "$T/p" "$T/0u$i-$n"; run 8 1 "$T/s$i-$n" "$L/HisnFix.dylib"; run 8 2 "$T/0u$i-$n" "$TLS"; done
+e="$(printf 'z\033[31m')"; cp "$T/p" "$T/$e"; run 8 3 "$T/$e" "$L/HisnFix.dylib"; sleep 1; h verify
+list() { for i in 1 2 3 4 5 $2; do printf '%s, ' "$1$i-$n"; done; }
+ok "verify: every service that needs a userspace reboot is named" 'grep -qF "old settings: $(list s 6)z [31m" "$T/out" && ! grep -q "$(printf "\033")" "$T/out"'
+ok "verify: the processes without patches that are shown are shown whole" 'l="$(list 0u)"; grep -qF ": ${l%, } ... (all: --json)." "$T/out"'
+kill $all 2>/dev/null; wait $all 2>/dev/null
 # iOS holds a small service although it could end: something still needs it
 all=''; : >"$T/kernel.all"; run 80 1 "$T/IMTranscoderAgent" "$L/HisnMedia.dylib"; held=$p; run 24 2 "$T/IMTranscoderAgent" "$L/HisnMedia.dylib"; idle=$p; sleep 1.1; python3 -I -c 'import os, sys; os.utime(sys.argv[1])' "$E/policy.conf"
 cp "$T/kernel.all" "$T/kernel"; h restart; ok "restart: a service that is held stays" '[ $rc = 0 ] && gone $idle && alive $held'; kill $all 2>/dev/null; wait $all 2>/dev/null
