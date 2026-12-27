@@ -4,7 +4,7 @@
 
 #define HISN_VERSION "1.0.0"
 #define H_DB      @"/var/jb/usr/share/hisn/hisn-db.json"
-#define H_DEVICES @"/var/jb/usr/share/hisn/devices.json"    // where Hisn was tried
+#define H_DEVICES @"/var/jb/usr/share/hisn/devices.json"    // where Hisn is confirmed to work
 #define H_IOC     @"/var/jb/usr/share/hisn/ioc.json"
 #define H_ETC     @"/var/jb/etc/hisn"
 #define H_POLICY  H_ETC @"/policy.conf"
@@ -41,7 +41,7 @@ NSDictionary *HReadMobilePlist(NSString *path, size_t max, BOOL *broken); // HRe
 NSDictionary *HReadSettings(BOOL *broken);                 // H_PREFS
 BOOL HWritePlist(NSString *path, NSDictionary *plist, NSString **error);
 id HReadJSON(NSString *path, NSString **error);
-int HLockEtc(void);                                           // serialises writers; -1 on failure or after 5 s
+int HLockEtc(void);                                           // serializes writers; -1 on failure or after 5 s
 NSString *HOSVersion(void);
 NSString *HModel(void);
 NSString *HBuild(void);                                    // "20F66"
@@ -59,21 +59,24 @@ NSArray<NSString *> *HMediaBundles(void);                  // apps that HisnMedi
 NSString *HSafeModeMarker(void);                           // nil when not in safe mode
 NSDictionary *HCurrentPolicy(BOOL *valid);                 // level 1 defaults when missing/invalid
 BOOL HLockdownMissing(NSDictionary *policy);               // it asks for Lockdown Mode for web pages, but WebKit's preference is not set
-BOOL HLockScreenIsOff(void);                               // Siri and Today View on the locked device
-BOOL HSyncLockScreen(BOOL want);
-BOOL HAirDropAsks(void);                                   // before every file, also from the user's own devices
-BOOL HSyncAirDrop(BOOL want);
-int HAirDropHelper(NSString *what);                        // as mobile: get, on, off
 int HRunAsMobile(const char *op, const char *arg, int input); // the hidden command _mobile; `input` becomes its standard input unless negative
+int HCmdMobileHelper(NSArray<NSString *> *args);
+BOOL HSaveResult(NSString *run, NSData *json);             // writes H_RESULT as mobile
 NSArray<NSString *> *HNotApplied(void);                   // settings that are not in use as asked for; "policy": the file is broken
 int HCmdStatus(BOOL json);
 int HCmdApply(NSInteger forcedLevel);
 int HCmdSwitch(BOOL disable);
 int HCmdCleanup(void);
-int HCmdGuard(void);                                       // HGuard.m
+// HLockScreen.m
+BOOL HLockScreenIsOff(void);                               // Siri and Today View on the locked device
+BOOL HSyncLockScreen(BOOL want);
+// HAirDrop.m
+BOOL HAirDropAsks(void);                                   // before every file, also from the user's own devices
+BOOL HSyncAirDrop(BOOL want);
+int HAirDropHelper(NSString *what);                        // as mobile: get, on, off
+// HGuard.m
+int HCmdGuard(void);
 NSString *HCrashPlace(NSData *report);                     // "HisnWeb.dylib+0x1f0" for such a crash, else nil
-int HCmdMobileHelper(NSArray<NSString *> *args);
-BOOL HSaveResult(NSString *run, NSData *json);             // writes H_RESULT as mobile
 int HCmdRespond(void);                                     // HRespond.m
 // HRestart.m: apps that need a restart. `hidden` gets the processes of system apps that the user cannot close.
 NSArray<NSDictionary *> *HOldApps(NSArray<NSNumber *> *old, NSDictionary<NSNumber *, NSString *> *procs, NSMutableSet<NSNumber *> *hidden);
