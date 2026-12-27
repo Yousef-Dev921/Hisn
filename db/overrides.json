@@ -312,7 +312,7 @@
    "3": "reduced",
    "4": "reduced"
   },
-  "why": "HisnFix skips glyphs with extremely distant points. Web page text is likely drawn in the GPU process, which Hisn does not reach, and very large glyphs take another path (untested)",
+  "why": "HisnFix skips glyphs with extremely distant points. The GPU process, which likely draws web page text, loads no Hisn (seen on iOS 16.5). Very large glyphs take another path (untested)",
   "conf": "high",
   "specific": "The patch checks glyph outlines in apps and web processes (checked on iOS 16.5); not the GPU process, and not the path of very large glyphs"
  },
@@ -644,6 +644,14 @@
  },
  "CVE-2026-84627": {
   "why": "Common image formats only: up to iOS 17.1, and not in the iMessage attachment service. Other apps are not covered",
+  "conf": "medium"
+ },
+ "CVE-2021-36690": {
+  "why": "The CVE record is disputed: it reports a crash of the sqlite3 command-line program and says that the SQLite library is not affected",
+  "conf": "medium"
+ },
+ "CVE-2026-113987": {
+  "why": "Only Apple's advisory describes this CVE; CVE.org had no record of it on 27 December 2026",
   "conf": "medium"
  }
 }

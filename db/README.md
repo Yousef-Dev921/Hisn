@@ -72,7 +72,7 @@ Everything else that would be `reduced` is `general`, also a `reduced` in an evi
   than the patch (CVE-2026-145459), where the patch does not reach every place that has the bug (CVE-2026-111497, CVE-2026-86950), or
   where it rests only on an outside analysis of Apple's fix and the bug was not reproduced (CVE-2025-43200, CVE-2025-24200),
   the status stays `reduced`.
-- Model I/O, RealityKit and ARKit: `general` from level 2, because Quick Look no longer opens 3D models but Apple does not say that
+- Model I/O, RealityKit and ARKit: `general` from level 2, because Quick Look no longer previews USDZ and Reality files but Apple does not say that
   a preview reaches the bug; not when Apple says that an app is the attacker. `none`, set in `overrides.json`, where Apple or the
   reporter names something that the blocked previews (USDZ, Reality and object capture files) do not read, or only a remote
   attacker or web content.

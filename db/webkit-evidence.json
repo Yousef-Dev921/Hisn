@@ -799,7 +799,7 @@
    "3": "none",
    "4": "blocked"
   },
-  "why": "libvpx VP8 encoder (libvpx 3fbd1dca). Web pages reach it through WebRTC, and from iOS 16.4 on also through WebCodecs. Level 4 turns off the first, Lockdown Mode the second. Not counted on iOS 15, which has no Lockdown Mode",
+  "why": "libvpx VP8 encoder. Web pages reach it through WebRTC, off at level 4, and from iOS 16.4 also through WebCodecs, off under level 4's Lockdown Mode. Not counted on iOS 15, which has no Lockdown Mode",
   "conf": "medium"
  },
  "CVE-2023-23496": {
@@ -2063,7 +2063,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "Hisn drops the change of color space that web pages send to the vulnerable code in the GPU process; the bug itself is not corrected. WebGL is off from level 2 [GraphicsContextGLCocoa::setDrawingBufferColorSpace is missing makeContextCurren]",
+  "why": "Hisn drops the change of color space that pages send to the vulnerable GPU-process code; the bug is not corrected. WebGL is off from level 2 [setDrawingBufferColorSpace is missing makeContextCurrent]",
   "conf": "high",
   "absent": "16.3.1",
   "absent_why": "no setDrawingBufferColorSpace"
@@ -2192,7 +2192,7 @@
    "3": "none",
    "4": "none"
   },
-  "why": "Folder upload is off from level 2, but pages reach this code through drag and drop too, so nothing is counted",
+  "why": "Folder upload is off from level 2, but drag and drop reaches the same code and stays on (seen on iOS 16.5), so nothing is counted",
   "conf": "high"
  },
  "CVE-2024-23284": {
@@ -3063,8 +3063,8 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "The CVE record names ANGLE Metal. WebGL off closes only direct use by a page; the reported escape from a taken-over web process is not stopped below level 4",
-  "specific": "The public CVE record names ANGLE Metal, the engine behind WebGL. From level 2 a page cannot use WebGL directly",
+  "why": "The CVE record names ANGLE, and Google's fix changes its Metal code. WebGL off closes only direct use by a page; the reported escape from a taken-over web process is not stopped below level 4",
+  "specific": "The public CVE record names ANGLE, the library behind WebGL, and Google's fix changes its Metal renderer. From level 2 a page cannot use WebGL directly",
   "conf": "medium",
   "absent": "17.3.1",
   "absent_why": "the temporary buffer that is too small came with the ANGLE of iOS 17.4 (official fix: google/angle 95a32cb37edb)"
@@ -3250,7 +3250,7 @@
  },
  "CVE-2025-24213": {
   "bz": 286694,
-  "commit": "c1b04541303ec18392e08f0759060aab4cb5af6a",
+  "commit": "4bdf67c5c7501f45aecc27a8cd617da9556600c0",
   "files": [
    "Source/WTF/wtf/PlatformHave.h",
    "Source/WebCore/platform/audio/DenormalDisabler.cpp",
@@ -3269,7 +3269,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "The bug is in Web Audio, which is off from level 2 [Enable Denormal Disabling on ARM platforms]",
+  "why": "Taken to be fixed by the revert of a Web Audio change of iOS 18.4 that caused a JIT bug. Web Audio is off from level 2. What iPadOS 17.7.7 changed is not known [Revert: Enable Denormal Disabling on ARM platforms]",
   "conf": "medium"
  },
  "CVE-2025-24216": {
@@ -6293,7 +6293,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "Only isPointInStroke() on canvases in worker threads reaches the bug; OffscreenCanvas in workers is off from level 2 [PathCG::strokeContains() is not thread safe]",
+  "why": "The crash needs two threads that test a stroke at once. The second one comes from OffscreenCanvas in workers, which is off from level 2 [PathCG::strokeContains() is not thread safe]",
   "conf": "high"
  },
  "CVE-2026-64719": {
@@ -7662,7 +7662,7 @@
    "3": "blocked",
    "4": "blocked"
   },
-  "why": "A WebAssembly tail call bug. WebAssembly runs at levels 1 and 2 and does not exist from level 3 [JSC] Wasm tail call to a same-instance JS import should use a restore frame]",
+  "why": "A WebAssembly tail call bug. WebAssembly runs at levels 1 and 2 and does not exist from level 3 [[JSC] Wasm tail call to a same-instance JS import should use a restore frame]",
   "conf": "high",
   "absent": "18.1",
   "absent_why": "WebAssembly tail call option false"
