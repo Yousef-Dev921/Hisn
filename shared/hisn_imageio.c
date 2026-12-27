@@ -137,7 +137,13 @@ static CFDataRef address_bytes(CFURLRef u) {
         CGDataProviderRelease(p);
         return d;
     }
-    CFDataRef d = NULL;   // data: has no data provider; this is the CoreFoundation call that still reads it
+    // data: has no data provider; the CoreFoundation call below still reads it. Any other address without a provider cannot
+    // be read, an error answer without a body for one. ImageIO returns NULL then, and that call would give no bytes instead.
+    CFStringRef scheme = CFURLCopyScheme(u);
+    bool in_url = scheme && CFStringCompare(scheme, CFSTR("data"), kCFCompareCaseInsensitive) == kCFCompareEqualTo;
+    if (scheme) CFRelease(scheme);
+    if (!in_url) return NULL;
+    CFDataRef d = NULL;
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
     if (!CFURLCreateDataAndPropertiesFromResource(NULL, u, &d, NULL, NULL, NULL) && d) { CFRelease(d); d = NULL; }

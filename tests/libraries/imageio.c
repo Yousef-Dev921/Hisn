@@ -2,8 +2,18 @@
 #include "phone.h"
 #include <CoreGraphics/CoreGraphics.h>
 static int reads;   // how often the bytes behind an address were asked for
-static CGDataProviderRef t_read(CFURLRef u) { reads++; return CGDataProviderCreateWithURL(u); }
+static int no_body;   // the address answers without a byte, like an error page without a body: iOS then makes no provider
+static CGDataProviderRef t_read(CFURLRef u) { reads++; return no_body ? NULL : CGDataProviderCreateWithURL(u); }
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+static Boolean t_resource(CFAllocatorRef a, CFURLRef u, CFDataRef *d, CFDictionaryRef *p, CFArrayRef w, SInt32 *e) {   // and CoreFoundation gives no bytes
+    if (!no_body) return CFURLCreateDataAndPropertiesFromResource(a, u, d, p, w, e);
+    *d = CFDataCreate(NULL, NULL, 0);
+    return true;
+}
+#pragma clang diagnostic pop
 #define CGDataProviderCreateWithURL t_read   // every read of an address starts with it
+#define CFURLCreateDataAndPropertiesFromResource t_resource
 #include "../../shared/hisn_imageio.c"
 
 static int reached;   // how often data came through
@@ -118,8 +128,13 @@ static void unreadable(const char *good_path) {
         CHECK(!reached && !reads && by_url == u0);
         CFRelease(u);
     }
-    // read, but no picture in it: still an empty source, not NULL
-    CFURLRef u = address("data:,", NULL);
+    CFURLRef u = address(text, NULL);
+    no_body = 1;
+    CHECK(!h_url(u, NULL));
+    no_body = 0;
+    CFRelease(u);
+    // a data: address that was read but holds no picture: still an empty source, not NULL
+    u = address("data:,", NULL);
     CHECK(empty(h_url(u, NULL)));
     CFRelease(u);
 }
