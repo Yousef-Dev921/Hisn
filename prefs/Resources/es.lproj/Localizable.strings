@@ -45,6 +45,7 @@
 "WEB_APPS" = "Safari (y otras apps con páginas web)";
 "S_NOTLOADED_B" = "Hisn no se ha cargado en: %@. Comprueba si la inyección de tweaks está desactivada ahí, por ejemplo en Choicy.";
 "S_UNSUPPORTED_B" = "No funciona en %1$@: %2$@. Todo lo demás está activo.";
+"S_FEATURES" = "Interruptores de funciones web";
 "S_OFF_T" = "La protección está desactivada";
 "S_OFF_B" = "Las apps que abras a partir de ahora funcionarán sin Hisn.";
 "S_AUTO_T" = "Hisn se ha desactivado solo";
@@ -103,6 +104,7 @@
 "LV_EXPLOITED" = "Con explotación activa: %@";
 "LV_GAIN_FIXES" = "Parches para vulnerabilidades conocidas de iOS, algunas explotadas activamente";
 "LV1_GAIN_1" = "Safari, Mail y las apps de mensajería solo abren formatos de imagen comunes. Las imágenes WebP, TIFF y DNG se comprueban antes";
+"LV1_GAIN_1_17" = "Las imágenes WebP, TIFF y DNG se comprueban antes de abrirlas";
 "LV1_GAIN_2" = "Las páginas web no tienen acceso directo a los controladores de hardware (IOKit)";
 "LV1_GAIN_3" = "Los compiladores JIT optimizadores están desactivados, lo que bloquea muchas vulnerabilidades de WebKit";
 "LV3_GAIN_1" = "El JIT de JavaScript está completamente desactivado. Muchos exploits de navegador dependen de él";
@@ -310,7 +312,7 @@
 "SC_FILES" = "Archivos del jailbreak";
 "SC_FILES_OK" = "Los permisos de los archivos son correctos";
 "SC_FILES_FIX" = "Archivos modificables sin root: %@";
-"SC_FILES_FIX_SUB" = "Este comando corrige los permisos. Para deshacerlo, usa hisnctl harden --undo.";
+"SC_FILES_FIX_SUB" = "Este comando corrige los permisos. Para deshacerlo, usa sudo hisnctl harden --undo.";
 "SC_FILES_SKIP" = "Archivos por revisar: %@";
 "SC_FILES_SKIP_SUB" = "No forman parte de un paquete instalado o son un caso especial. Hisn no los cambia.";
 "SC_PROFILES" = "Perfiles";

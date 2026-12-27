@@ -45,6 +45,7 @@
 "WEB_APPS" = "Safari (dan app lain dengan halaman web)";
 "S_NOTLOADED_B" = "Hisn tidak dimuat di: %@. Periksa apakah injeksi tweak dinonaktifkan di sana, misalnya di Choicy.";
 "S_UNSUPPORTED_B" = "Tidak berfungsi di %1$@: %2$@. Selebihnya aktif.";
+"S_FEATURES" = "Sakelar Fitur Web";
 "S_OFF_T" = "Perlindungan Nonaktif";
 "S_OFF_B" = "App yang Anda buka mulai sekarang berjalan tanpa Hisn.";
 "S_AUTO_T" = "Hisn Menonaktifkan Diri";
@@ -103,6 +104,7 @@
 "LV_EXPLOITED" = "Dieksploitasi dalam Serangan Nyata: %@";
 "LV_GAIN_FIXES" = "Patch untuk kerentanan iOS yang diketahui, beberapa di antaranya pernah dieksploitasi dalam serangan nyata";
 "LV1_GAIN_1" = "Safari, Mail, dan app perpesanan hanya membuka format gambar umum. Gambar WebP, TIFF, dan DNG diperiksa terlebih dahulu";
+"LV1_GAIN_1_17" = "Gambar WebP, TIFF, dan DNG diperiksa sebelum dibuka";
 "LV1_GAIN_2" = "Halaman web tidak memiliki akses langsung ke driver perangkat keras (IOKit)";
 "LV1_GAIN_3" = "Kompiler JIT pengoptimal mati, sehingga banyak kerentanan WebKit terblokir";
 "LV3_GAIN_1" = "JIT JavaScript mati sepenuhnya. Banyak eksploit browser bergantung padanya";
@@ -310,7 +312,7 @@
 "SC_FILES" = "File Jailbreak";
 "SC_FILES_OK" = "Izin File Sudah Benar";
 "SC_FILES_FIX" = "File yang Dapat Ditulis Tanpa root: %@";
-"SC_FILES_FIX_SUB" = "Perintah ini memperbaiki izinnya. Untuk membatalkan, gunakan hisnctl harden --undo.";
+"SC_FILES_FIX_SUB" = "Perintah ini memperbaiki izinnya. Untuk membatalkan, gunakan sudo hisnctl harden --undo.";
 "SC_FILES_SKIP" = "File untuk Ditinjau: %@";
 "SC_FILES_SKIP_SUB" = "Bukan bagian dari paket terinstal, atau merupakan kasus khusus. Hisn tidak mengubahnya.";
 "SC_PROFILES" = "Profil";

@@ -357,7 +357,7 @@ static void testLevelLines(void) {
         for (NSString *v in versions) [a addObject:HisnLevelLine(key, v) ?: @"-"];
         return [a componentsJoinedByString:@" "];
     };
-    CHECK([all(@"LV1_GAIN_1") isEqual:@"LV1_GAIN_1 LV1_GAIN_1 LV1_GAIN_1 LV1_GAIN_1 LV1_GAIN_1 LV1_GAIN_1 MEDIA_VERIFY MEDIA_VERIFY MEDIA_VERIFY"]);
+    CHECK([all(@"LV1_GAIN_1") isEqual:@"LV1_GAIN_1 LV1_GAIN_1 LV1_GAIN_1 LV1_GAIN_1 LV1_GAIN_1 LV1_GAIN_1 LV1_GAIN_1_17 LV1_GAIN_1_17 LV1_GAIN_1_17"]);
     CHECK([all(@"LV1_GAIN_2") isEqual:@"- - LV1_GAIN_2 LV1_GAIN_2 - - - - -"]);
     CHECK([all(@"LV4_COST_2") isEqual:@"- - - LV4_COST_2 LV4_COST_2 LV4_COST_2 LV4_COST_2 LV4_COST_2 LV4_COST_2"]);
     CHECK([all(@"LV1_COST_2") isEqual:@"- - LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2"]);

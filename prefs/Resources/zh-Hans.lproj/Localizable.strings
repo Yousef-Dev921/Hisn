@@ -45,6 +45,7 @@
 "WEB_APPS" = "Safari浏览器（及其他显示网页的App）";
 "S_NOTLOADED_B" = "Hisn未在以下App中加载：%@。请检查这些App是否停用了插件注入，例如在Choicy中。";
 "S_UNSUPPORTED_B" = "在%1$@上不起作用：%2$@。其余防护均已生效。";
+"S_FEATURES" = "网页功能开关";
 "S_OFF_T" = "防护已关闭";
 "S_OFF_B" = "从现在起打开的App不再受Hisn保护。";
 "S_AUTO_T" = "Hisn已自行停用";
@@ -103,6 +104,7 @@
 "LV_EXPLOITED" = "已遭在野利用：%@";
 "LV_GAIN_FIXES" = "修补已知的iOS漏洞，其中部分已遭在野利用";
 "LV1_GAIN_1" = "Safari浏览器、“邮件”和即时通讯App仅打开常见图像格式。WebP、TIFF和DNG图像会先经过检查";
+"LV1_GAIN_1_17" = "WebP、TIFF和DNG图像会在打开前经过检查";
 "LV1_GAIN_2" = "网页无法直接访问硬件驱动程序 (IOKit)";
 "LV1_GAIN_3" = "关闭JIT优化编译器，从而阻断许多WebKit漏洞";
 "LV3_GAIN_1" = "JavaScript JIT完全关闭。许多浏览器漏洞利用都依赖它";
@@ -310,7 +312,7 @@
 "SC_FILES" = "越狱文件";
 "SC_FILES_OK" = "文件权限正常";
 "SC_FILES_FIX" = "无需root即可写入的文件：%@";
-"SC_FILES_FIX_SUB" = "此命令可修正文件权限。若要撤销，请使用 hisnctl harden --undo。";
+"SC_FILES_FIX_SUB" = "此命令可修正文件权限。若要撤销，请使用 sudo hisnctl harden --undo。";
 "SC_FILES_SKIP" = "待查看的文件：%@";
 "SC_FILES_SKIP_SUB" = "不属于已安装的软件包，或属于特殊情况。Hisn不会更改它们。";
 "SC_PROFILES" = "描述文件";

@@ -45,6 +45,7 @@
 "WEB_APPS" = "Safari (và các ứng dụng khác hiển thị trang web)";
 "S_NOTLOADED_B" = "Hisn chưa được nạp trong: %@. Hãy kiểm tra xem tweak injection có bị tắt ở đó không, ví dụ trong Choicy.";
 "S_UNSUPPORTED_B" = "Không hoạt động trên %1$@: %2$@. Mọi thứ khác vẫn hoạt động.";
+"S_FEATURES" = "Công tắc tính năng web";
 "S_OFF_T" = "Tính năng bảo vệ đang tắt";
 "S_OFF_B" = "Các ứng dụng bạn mở từ bây giờ sẽ chạy mà không có Hisn.";
 "S_AUTO_T" = "Hisn đã tự tắt";
@@ -103,6 +104,7 @@
 "LV_EXPLOITED" = "Đã bị khai thác trong thực tế: %@";
 "LV_GAIN_FIXES" = "Bản vá cho các lỗ hổng iOS đã biết, một số đã bị khai thác trong thực tế";
 "LV1_GAIN_1" = "Safari, Mail và ứng dụng nhắn tin chỉ mở các định dạng ảnh phổ biến. Ảnh WebP, TIFF và DNG được kiểm tra trước";
+"LV1_GAIN_1_17" = "Ảnh WebP, TIFF và DNG được kiểm tra trước khi mở";
 "LV1_GAIN_2" = "Trang web không thể truy cập trực tiếp trình điều khiển phần cứng (IOKit)";
 "LV1_GAIN_3" = "Tắt các trình biên dịch JIT tối ưu, nhờ đó chặn được nhiều lỗ hổng WebKit";
 "LV3_GAIN_1" = "JIT của JavaScript bị tắt hoàn toàn. Nhiều mã khai thác trình duyệt phụ thuộc vào JIT";
@@ -310,7 +312,7 @@
 "SC_FILES" = "Tệp jailbreak";
 "SC_FILES_OK" = "Quyền tệp không có vấn đề";
 "SC_FILES_FIX" = "Tệp ghi được mà không cần root: %@";
-"SC_FILES_FIX_SUB" = "Lệnh này sửa lại quyền tệp. Để hoàn tác, dùng hisnctl harden --undo.";
+"SC_FILES_FIX_SUB" = "Lệnh này sửa lại quyền tệp. Để hoàn tác, dùng sudo hisnctl harden --undo.";
 "SC_FILES_SKIP" = "Tệp cần xem xét: %@";
 "SC_FILES_SKIP_SUB" = "Không thuộc gói đã cài đặt nào, hoặc là trường hợp đặc biệt. Hisn không thay đổi các tệp này.";
 "SC_PROFILES" = "Hồ sơ cấu hình";

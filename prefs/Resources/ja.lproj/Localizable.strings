@@ -45,6 +45,7 @@
 "WEB_APPS" = "Safari（およびWebページを表示するほかのApp）";
 "S_NOTLOADED_B" = "次のAppにHisnが読み込まれていません：%@。ChoicyなどでTweakインジェクションが無効になっていないか確認してください。";
 "S_UNSUPPORTED_B" = "%1$@では動作しません：%2$@。その他はすべて有効です。";
+"S_FEATURES" = "Web機能のスイッチ";
 "S_OFF_T" = "保護はオフです";
 "S_OFF_B" = "これから開くAppは、Hisnなしで動作します。";
 "S_AUTO_T" = "Hisnが自動的に無効になりました";
@@ -103,6 +104,7 @@
 "LV_EXPLOITED" = "悪用確認済み：%@";
 "LV_GAIN_FIXES" = "iOSの既知の脆弱性に対するパッチ。一部は実際に悪用されたものです";
 "LV1_GAIN_1" = "Safari、「メール」、メッセージングAppは一般的な画像形式だけを開きます。WebP、TIFF、DNGの画像は事前に検査されます";
+"LV1_GAIN_1_17" = "WebP、TIFF、DNGの画像は、開く前に検査されます";
 "LV1_GAIN_2" = "Webページはハードウェアドライバ（IOKit）に直接アクセスできません";
 "LV1_GAIN_3" = "最適化JITコンパイラがオフになり、WebKitの多くの脆弱性をブロックします";
 "LV3_GAIN_1" = "JavaScriptのJITが完全にオフになります。多くのブラウザエクスプロイトはJITに依存しています";
@@ -310,7 +312,7 @@
 "SC_FILES" = "脱獄ファイル";
 "SC_FILES_OK" = "ファイルのアクセス権に問題はありません";
 "SC_FILES_FIX" = "rootなしで書き込めるファイル：%@";
-"SC_FILES_FIX_SUB" = "このコマンドでアクセス権を修正できます。元に戻すには、hisnctl harden --undo を使用してください。";
+"SC_FILES_FIX_SUB" = "このコマンドでアクセス権を修正できます。元に戻すには、sudo hisnctl harden --undo を使用してください。";
 "SC_FILES_SKIP" = "確認が必要なファイル：%@";
 "SC_FILES_SKIP_SUB" = "インストールされたパッケージのファイルではないか、特殊なケースです。Hisnは変更しません。";
 "SC_PROFILES" = "プロファイル";

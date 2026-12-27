@@ -45,6 +45,7 @@
 "WEB_APPS" = "Safari（及其他顯示網頁的 App）";
 "S_NOTLOADED_B" = "Hisn 未在下列 App 中載入：%@。請檢查這些 App 是否停用了插件注入，例如在 Choicy 中。";
 "S_UNSUPPORTED_B" = "在 %1$@ 上無法運作：%2$@。其餘防護皆運作中。";
+"S_FEATURES" = "網頁功能開關";
 "S_OFF_T" = "防護已關閉";
 "S_OFF_B" = "從現在起打開的 App 不再受 Hisn 保護。";
 "S_AUTO_T" = "Hisn 已自行停用";
@@ -103,6 +104,7 @@
 "LV_EXPLOITED" = "已遭實際利用：%@";
 "LV_GAIN_FIXES" = "修補已知的 iOS 漏洞，其中部分已遭實際利用";
 "LV1_GAIN_1" = "Safari、「郵件」和通訊 App 只打開常見的影像格式。WebP、TIFF 和 DNG 影像會先經過檢查";
+"LV1_GAIN_1_17" = "WebP、TIFF 和 DNG 影像會在打開前先經過檢查";
 "LV1_GAIN_2" = "網頁無法直接存取硬體驅動程式（IOKit）";
 "LV1_GAIN_3" = "關閉 JIT 最佳化編譯器，藉此阻擋許多 WebKit 漏洞";
 "LV3_GAIN_1" = "JavaScript JIT 完全關閉。許多瀏覽器漏洞攻擊都仰賴它";
@@ -310,7 +312,7 @@
 "SC_FILES" = "越獄檔案";
 "SC_FILES_OK" = "檔案權限沒有問題";
 "SC_FILES_FIX" = "不需 root 即可寫入的檔案：%@";
-"SC_FILES_FIX_SUB" = "此指令可修正檔案權限。若要還原，請使用 hisnctl harden --undo。";
+"SC_FILES_FIX_SUB" = "此指令可修正檔案權限。若要還原，請使用 sudo hisnctl harden --undo。";
 "SC_FILES_SKIP" = "待檢視的檔案：%@";
 "SC_FILES_SKIP_SUB" = "不屬於已安裝的套件，或屬於特殊情況。Hisn 不會更改它們。";
 "SC_PROFILES" = "描述檔";

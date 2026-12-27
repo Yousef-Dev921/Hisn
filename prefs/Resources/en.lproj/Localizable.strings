@@ -24,9 +24,9 @@
 "REPORT" = "Vulnerability Report";
 "SAFETY" = "Security Scan";
 "SAFETY_NEVER" = "Not Run Yet";
-"SAFETY_CLEAR" = "No Findings";
+"SAFETY_CLEAR" = "Nothing Found";
 /* %@ is a number. */
-"SAFETY_COUNT" = "Findings: %@";
+"SAFETY_COUNT" = "To Review: %@";
 "ABOUT" = "About Hisn";
 "SAVE_FAILED" = "Could Not Save";
 "SAVE_FAILED_BODY" = "The settings file could not be written. Your previous settings are still active.";
@@ -54,12 +54,14 @@
 /* %@ is a list of app names. */
 "S_REOPEN_B" = "Close and reopen: %@.";
 "S_REBOOT_T" = "Userspace Reboot Required";
-"S_REBOOT_B" = "Some iOS services still use the old settings. Tap Reboot Userspace in your jailbreak app. All open apps will close.";
+"S_REBOOT_B" = "Some iOS services still run without the patches or with old settings. Tap Reboot Userspace in your jailbreak app. All open apps will close.";
 "WEB_APPS" = "Safari (and other apps with web pages)";
 /* %@ is a list of app names. */
 "S_NOTLOADED_B" = "Hisn is not loaded in: %@. Check whether tweak injection is disabled there, for example in Choicy.";
-/* %1$@ is "iOS 16.5", %2$@ is a list of switch names from Advanced. */
-"S_UNSUPPORTED_B" = "Not working on %1$@: %2$@. Everything else is active.";
+/* %1$@ is "iOS 16.5", %2$@ is a list of switch names from Advanced, or S_FEATURES. */
+"S_UNSUPPORTED_B" = "Not applied on %1$@: %2$@. Everything else is active.";
+/* A name in that list, and below an app in Open Apps: the switches that turn web features off. */
+"S_FEATURES" = "Web Feature Switches";
 "S_OFF_T" = "Protection Is Off";
 "S_OFF_B" = "Apps you open from now on run without Hisn.";
 "S_AUTO_T" = "Hisn Disabled Itself";
@@ -78,7 +80,7 @@
 "S_NOTAPPLIED_T" = "Settings Not Applied";
 "S_NOTAPPLIED_B" = "Your choice is saved but not fully applied. Reboot userspace from your jailbreak app.";
 /* %@ is "iOS 15.4.1". "Help Improve Hisn" is the page CR_TITLE. */
-"S_UNTESTED" = "Not confirmed on %@ yet. You can send a report from Help Improve Hisn.";
+"S_UNTESTED" = "Not confirmed on %@ with your processor type yet. You can send a report from Help Improve Hisn.";
 
 /* Page: Open Apps */
 "OA_WEB" = "Web Pages";
@@ -105,24 +107,24 @@
 /* %@ is a number of running processes. */
 "FIX_FAILED" = "Patch Failed: %@";
 /* %@ is a number of running processes. */
-"FIX_OLD" = "Old Settings: %@";
+"FIX_OLD" = "Not Restarted Yet: %@";
 /* %@ is a number of blocked items. */
 "FIX_REFUSED" = "Rejected: %@";
 /* Short status: the patch waits until a process needs it. */
 "FIX_READY" = "Ready";
-"FIX_WAITS" = "Reboot Userspace";
+"FIX_WAITS" = "Needs Userspace Reboot";
 /* Beside the name of a patch that is not needed. */
-"FIX_BY_APPLE" = "Not Needed on Your Version";
+"FIX_BY_APPLE" = "Not Needed on Your iOS";
 /* %@ is a number of running processes. */
 "FIX_WITHOUT" = "Not Patched: %@";
 "FIX_FOOTER" = "Counts include running apps and system services.";
-"FIX_REBOOT" = "Services that were already running when Hisn was installed are patched after a userspace reboot from your jailbreak app.";
+"FIX_REBOOT" = "Services that were already running use the current settings after a userspace reboot from your jailbreak app.";
 "FIX_NEVER" = "A few services do not load tweaks and stay unpatched.";
 
 /* Page: Protection Level */
 /* Short summary of each level. */
 "LV1_SUB" = "No noticeable change in normal use";
-"LV2_SUB" = "Rarely used web features off, no slowdown";
+"LV2_SUB" = "No 3D on websites, no restoring backups from a computer, no slowdown";
 "LV3_SUB" = "JIT off: web apps are slower, a few do not work";
 "LV4_SUB" = "Lockdown Mode for web pages, no Siri while locked";
 "LV4_SUB_OLD" = "No calls in the browser, no Siri while locked";
@@ -133,11 +135,13 @@
 "GAINS" = "What It Adds";
 "COSTS" = "Trade-offs";
 /* Opens a list of CVEs. A number stands beside it. */
-"LV_ADDS" = "CVEs Added at This Level";
+"LV_ADDS" = "CVEs Better Covered at This Level";
 /* %@ is a number of CVEs. */
 "LV_EXPLOITED" = "Exploited in the Wild: %@";
 "LV_GAIN_FIXES" = "Patches for known iOS vulnerabilities, some of them exploited in the wild";
 "LV1_GAIN_1" = "Safari, Mail and messaging apps open only common image formats. WebP, TIFF and DNG images are checked first";
+/* Shown instead of LV1_GAIN_1 from iOS 17.2 on. */
+"LV1_GAIN_1_17" = "WebP, TIFF and DNG images are checked before they are opened";
 "LV1_GAIN_2" = "Web pages have no direct access to hardware drivers (IOKit)";
 "LV1_GAIN_3" = "The optimizing JIT compilers are off, which blocks many WebKit vulnerabilities";
 "LV3_GAIN_1" = "JavaScript JIT is completely off. Many browser exploits depend on it";
@@ -169,12 +173,12 @@
 "LV4_COST_3" = "No custom web fonts. Some icons may show as squares";
 "LV4_COST_4" = "Less common video and image formats do not load";
 "LV4_COST_5" = "Some modern sites may look incomplete, and math formulas show as plain text";
-"LV4_COST_6" = "No Siri while the device is locked, and no Today View or Search on the lock screen";
+"LV4_COST_6" = "No Siri while the device is locked, and no Today View or Search on the Lock Screen";
 "LV4_COST_OLD" = "Math formulas on websites show as plain text";
 /* Use the same words as ST_BLOCKED, ST_REPAIRED and ST_REDUCED. */
-"LV_NOTE" = "Blocked: the vulnerable code cannot be reached, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: the bug is harder to exploit, but exploitation may still be possible.";
+"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: the bug is harder to exploit, but exploitation may still be possible.";
 /* %1$@ is "iOS 16.5", %2$@ is a date. */
-"LV_SOURCE" = "Counts for %1$@ from the CVE database of %2$@.";
+"LV_SOURCE" = "Counts for %1$@ from the CVE database dated %2$@.";
 "LV_MEASURED" = "Measured on an iPhone 14 with iOS 16.5.";
 "CLEAR_TITLE" = "Change Level?";
 /* %@ is a number. */
@@ -214,7 +218,7 @@
 /* Use Apple's name for Lockdown Mode. */
 "SU_SIMPLE_SUB" = "This turns on Apple's Lockdown Mode, but only for web pages.";
 "SU_SIMPLE_YES" = "Some icons and fonts are missing, and some modern sites look incomplete. Calls, 3D games and some uploads on websites do not work.";
-"SU_SIMPLE_NO" = "Websites look normal. The next questions are about single features.";
+"SU_SIMPLE_NO" = "Websites look normal. The next questions are about individual features.";
 "SU_GAMES" = "Do you play 3D games on websites?";
 "SU_GAMES_SUB" = "Or 3D maps in the browser. The Maps app and most installed games are not affected.";
 "SU_GAMES_YES" = "3D graphics and audio tools on websites keep working.";
@@ -226,7 +230,7 @@
 "SU_RARE" = "Do you use voice input on websites, or upload whole folders to them?";
 "SU_RARE_SUB" = "Or view products in AR, or choose from suggestion lists in forms.";
 "SU_RARE_YES" = "These features keep working.";
-"SU_RARE_NO" = "These features are turned off. Most websites do not use them, and dictation with the keyboard still works.";
+"SU_RARE_NO" = "These features are turned off, and so is end-to-end encryption in some browser calls. Dictation with the keyboard still works.";
 "SU_MODELS" = "Do you open 3D files from messages or mail?";
 "SU_MODELS_SUB" = "For example, furniture that you place in your room with AR (USDZ).";
 "SU_MODELS_YES" = "3D files keep opening.";
@@ -266,7 +270,7 @@
 "ST_NONE" = "Not Covered";
 /* A name and its value: "Blocked: 34". */
 "COUNT_ITEM" = "%1$@: %2$@";
-/* Between two counts: "Blocked: 34, Patched: 6". Keep the space if your language has one. */
+/* Between two counts, "Blocked: 34, Patched: 6", and between the names in a shortened list of apps. Keep the space if your language has one. */
 "COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Exploited in the Wild";
 /* A number stands beside it. */
@@ -278,7 +282,7 @@
 /* %@ is "iOS 16.5". */
 "RP_YEARS_NOTE" = "CVEs that %@ has no fix for, by CVE year.";
 /* %@ is a level name. A number stands beside it. */
-"RP_ADDED" = "Added by %@";
+"RP_ADDED" = "Better Covered by %@";
 /* %1$@ is a level name, %2$@ is "iOS 16.5". */
 "RP_ADDED_NOTE" = "Status at level %1$@ on %2$@, without changes in Advanced.";
 /* %@ is "iOS 16.5". */
@@ -313,11 +317,11 @@
 /* iOS versions stand beside it. */
 "VD_FIXED" = "Fixed In";
 "VD_REPAIRED" = "Hisn corrects this bug in memory, in your apps and in iOS services. Services that do not load tweaks stay vulnerable.";
-"VD_EXPLOITED" = "Exploited in the wild according to Apple or CISA. This does not mean that your device was attacked.";
+"VD_EXPLOITED" = "Exploited in the wild according to Apple, CISA or published reports. This does not mean that your device was attacked.";
 /* %@ is a list of names of attack tools. */
 "VD_CAMPAIGN" = "Named in reports about %@.";
 "VD_PRESUMED" = "A fix is listed only for a newer major version. Your version is presumed vulnerable, but this is not confirmed.";
-"VD_UPDATE" = "Not covered by Hisn. Update iOS to fix it.";
+"VD_UPDATE" = "No level blocks, patches or mitigates this. Only an iOS update fixes it.";
 "VD_COPY" = "Copy CVE Number";
 "VD_CORRECT" = "Suggest a Correction";
 
@@ -357,7 +361,7 @@
 "area.font" = "Fonts";
 
 /* Page: Security Scan */
-"SC_INTRO" = "Looks for traces of the Coruna and DarkSword exploit kits, default passwords, risky SSH settings and unsafe file permissions. Nothing is changed or sent.";
+"SC_INTRO" = "Looks for traces of the Coruna exploit kit and the DarkSword exploit chain, default passwords, risky SSH settings and unsafe file permissions. Nothing is changed or sent.";
 "SC_RUN" = "Start Scan";
 "SC_RERUN" = "Scan Again";
 "SC_RUNNING" = "Scanning… This may take a minute.";
@@ -366,15 +370,15 @@
 "SC_TRACES" = "Spyware Traces";
 "SC_TRACES_OK" = "No Known Traces Found";
 /* Both are numbers. */
-"SC_TRACES_OK_SUB" = "Checked: %1$@ paths and %2$@ file hashes. A clean result does not prove that the device was never compromised.";
+"SC_TRACES_OK_SUB" = "Looked for %1$@ known paths and %2$@ known file hashes. A clean result does not prove that the device was never compromised.";
 "SC_FIND_path" = "File Named in Spyware Reports";
 "SC_FIND_file_hash" = "File Matches a Known Malware Sample";
-"SC_FIND_process_name" = "Process With the Name of Known Malware";
-"SC_FIND_process_path" = "Process Running From a Data Folder";
+"SC_FIND_process_name" = "Process with the Name of Known Malware";
+"SC_FIND_process_path" = "Process Running from a Data Folder";
 "SC_FIND_loaded_image" = "Unknown Code in a System Process";
 "SC_FIND_shutdown" = "Shutdown Log Lists a Process in a Data Folder";
 "SC_FIND_other" = "Needs Review";
-"SC_NEXT" = "This is an indicator, not proof of an attack. If you do not know where it came from, do not delete it and take a screenshot of this page. The safest option is to restore the device from a computer to the latest iOS, which removes the jailbreak.";
+"SC_NEXT" = "This is an indicator, not proof of an attack. If you do not know where it came from, take a screenshot of this page and do not delete anything. The safest option is to restore the device from a computer to the latest iOS, which removes the jailbreak.";
 "SC_NEXT_SOFT" = "Some developer tools do this too. If you do not know the process, take a screenshot of this page and ask about it.";
 "SC_SHUTDOWN_OK" = "Nothing Suspicious in the Shutdown Log";
 /* %@ is a number. */
@@ -388,15 +392,15 @@
 "SC_SSH_PW" = "SSH Accepts Passwords";
 "SC_SSH_PW_SUB" = "Use SSH keys instead, or remove OpenSSH if you do not need it.";
 "SC_SSH_ROOT" = "SSH Allows root Login";
-"SC_SSH_ROOT_SUB" = "Disable PermitRootLogin in the SSH settings.";
+"SC_SSH_ROOT_SUB" = "Set PermitRootLogin to no in /var/jb/etc/ssh/sshd_config or a file that it includes.";
 "SC_DEBUG" = "A Debugger Is Running";
 "SC_DEBUG_SUB" = "It can control other processes. Stop it if you are not using it.";
 "SC_FILES" = "Jailbreak Files";
 "SC_FILES_OK" = "File Permissions Are OK";
 /* %@ is a number. */
 "SC_FILES_FIX" = "Files Writable Without root: %@";
-/* A command follows on the next line. Do not translate "hisnctl harden --undo". */
-"SC_FILES_FIX_SUB" = "This command fixes the permissions. To undo it, use hisnctl harden --undo.";
+/* A command follows on the next line. Do not translate "sudo hisnctl harden --undo". */
+"SC_FILES_FIX_SUB" = "This command fixes the permissions. To undo it, use sudo hisnctl harden --undo.";
 /* %@ is a number. */
 "SC_FILES_SKIP" = "Files to Review: %@";
 "SC_FILES_SKIP_SUB" = "Not part of an installed package, or a special case. Hisn does not change them.";
@@ -435,7 +439,7 @@
 "ADV_ALLOWED_FOOTER" = "Turning a feature off removes attack surface. Sites and apps that need it may stop working.";
 "ADV_EXTRA" = "Extra Protection";
 "ADV_IMAGES" = "Images";
-"ADV_CHANGED" = "Changed From Level Default";
+"ADV_CHANGED" = "Changed from Level Default";
 "WEB_WEBGL" = "3D Graphics";
 "WEB_WEBGL_SUB" = "WebGL: games and some maps";
 "WEB_WEBAUDIO" = "Audio Processing";
@@ -444,10 +448,10 @@
 "WEB_WEBRTC_SUB" = "WebRTC: voice and video calls";
 "WEB_XSLT" = "Styled XML Pages";
 "WEB_XSLT_SUB" = "XSLT: old sites and some RSS feeds";
-"WEB_MATHML" = "Mathematical Formulas";
+"WEB_MATHML" = "Math Formulas";
 "WEB_MATHML_SUB" = "MathML: shown as plain text when off";
 "WEB_EXTRAS" = "Rarely Used Web Features";
-"WEB_EXTRAS_SUB" = "Speech input, folder upload, 3D previews (AR), suggestion lists in forms and link tracking";
+"WEB_EXTRAS_SUB" = "Speech input, folder upload, AR previews, form suggestions, link tracking, end-to-end encryption in some browser calls, and a few drawing and tab-sync features";
 "MSG_RARE_PREVIEWS" = "Previews of Passes in iMessage";
 "MSG_RARE_PREVIEWS_SUB" = "Wallet passes, watch faces and orders";
 "WEB_SANDBOX" = "Block IOKit for Web Pages";
@@ -456,7 +460,7 @@
 "WEB_NATIVE_LOCKDOWN_SUB" = "Apple's strictest mode, limited to web pages";
 /* Use Apple's names, as in Settings > Face ID & Passcode. */
 "LOCK_SCREEN" = "No Siri or Today View While Locked";
-"LOCK_SCREEN_SUB" = "Search too. Uses Apple's own settings";
+"LOCK_SCREEN_SUB" = "Also turns off Search. Uses Apple's own settings";
 /* Name of a switch. */
 "AIRDROP_ASK" = "AirDrop Always Asks";
 "AIRDROP_ASK_SUB" = "Also for files from your own devices. Uses Apple's own setting";
@@ -466,7 +470,7 @@
 "MEDIA_VERIFY" = "Check Images Before Opening";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF and DNG. A damaged image may be rejected";
 "ADV_FIXES" = "Patches";
-"ADV_FIXES_FOOTER" = "Each patch corrects a published vulnerability in memory while an app or service is running. No iOS files are changed.";
+"ADV_FIXES_FOOTER" = "A patch with a CVE number corrects that vulnerability in memory while an app or service is running. The others block a risky feature. No iOS files are changed.";
 "NET_TLS_LEAF" = "TLS Certificates";
 "NET_TLS_LEAF_SUB" = "Rejects unreadable certificates, also in AirDrop (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli Decompression";
@@ -478,14 +482,14 @@
 "LOCK_USB" = "USB Restricted Mode";
 "LOCK_USB_SUB" = "Cannot be turned off while the device is locked (CVE-2025-24200)";
 "WEB_ANIMATION" = "WebKit Animations";
-"WEB_ANIMATION_SUB" = "Keeps an element in memory while its animation styles are saved (CVE-2023-32373)";
+"WEB_ANIMATION_SUB" = "Corrects a memory bug in web animations (CVE-2023-32373)";
 "WEB_HISTORY" = "WebKit History";
-"WEB_HISTORY_SUB" = "Keeps the saved page state in memory while going back and forward (CVE-2022-22620)";
+"WEB_HISTORY_SUB" = "Corrects a memory bug in page history (CVE-2022-22620)";
 "WEB_COLOR" = "WebGL Color Space";
 "WEB_COLOR_SUB" = "Web pages cannot change it (CVE-2024-23214)";
 "BACKUP_FILES" = "Backup Databases";
 "BACKUP_FILES_SUB" = "Received files are backed up without being opened as databases (CVE-2026-145459)";
-"BACKUP_RESTORE" = "Block Restoring Backups From a Computer";
+"BACKUP_RESTORE" = "Block Restoring Backups from a Computer";
 "BACKUP_RESTORE_SUB" = "Backing up still works. Turn this off before restoring with Finder or iTunes";
 "MEDIA_MODELS" = "Block 3D Model Previews";
 "MEDIA_MODELS_SUB" = "USDZ and Reality files from messages, mail and web pages. Apps with their own 3D viewer are not covered";
@@ -513,11 +517,11 @@
 "CR_GITHUB_NOTE" = "Opens a GitHub issue with the text filled in. Issues are public.";
 "CR_SHARE" = "Copy or Share";
 "CR_TEXT" = "Full Text";
-"CR_NOTE" = "Nothing is sent automatically. The report contains your device model, iOS version and Hisn settings, but no apps, accounts or files.";
+"CR_NOTE" = "Nothing is sent automatically. The report contains your device model and processor, iOS and jailbreak versions, Hisn settings and what works on your device, but no app names, accounts or files.";
 "CR_MORE" = "More Ways to Help";
 "CR_VERSIONS" = "Confirmed iOS Versions";
 "CR_WANTED" = "Needs Testing";
-"CR_VERSIONS_NOTE" = "A version is confirmed after two reports from different people, separately for each processor type.";
+"CR_VERSIONS_NOTE" = "A version is confirmed by the developer's own test or by two reports from different people, separately for each processor type.";
 "CR_PROBLEM" = "Report a Problem";
 "CR_FLAW" = "Correct or Add a CVE";
 /* The name of the developer follows, for example @name. */
@@ -529,7 +533,7 @@
 "AB_TAGLINE" = "Patches and mitigations for known iOS vulnerabilities";
 /* The number of the version follows, for example "Version 1.0.0". */
 "AB_VERSION" = "Version";
-/* "15.0–26.0.1" stands beside it. */
+/* "15.0–18.7.1 and 26.0–26.0.1" stands beside it. */
 "AB_SUPPORTED" = "Supported iOS Versions";
 /* A number stands beside it. */
 "AB_FLAWS" = "CVEs in the Database";
@@ -542,10 +546,10 @@
 "AB_DETAILS" = "Limitations and Sources";
 "AB_LIMITS_BODY" = "Vulnerabilities in the kernel and most bugs in system services are not covered. Hisn does not protect against an attacker who already has root, and it does not replace iOS updates.";
 "AB_DATA" = "Data Sources";
-"AB_DATA_BODY" = "Apple security advisories, WebKit commits, the CISA KEV list and Google Threat Intelligence reports.";
+"AB_DATA_BODY" = "Apple security advisories, WebKit commits, the CISA KEV list, and reports from Google Threat Intelligence and Kaspersky.";
 /* The account of the developer stands beside it. */
 "AB_DEVELOPER" = "Developer";
 "AB_SOURCE" = "Source Code";
 "AB_LICENSE" = "License";
 /* Last line of the page. Keep the heart. */
-"AB_MADE" = "Made With ❤️ in KSA";
+"AB_MADE" = "Made with ❤️ in KSA";

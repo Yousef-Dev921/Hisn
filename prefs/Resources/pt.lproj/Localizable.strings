@@ -45,6 +45,7 @@
 "WEB_APPS" = "Safari (e outros apps com páginas web)";
 "S_NOTLOADED_B" = "O Hisn não foi carregado em: %@. Verifique se a injeção de tweaks está desativada ali, por exemplo no Choicy.";
 "S_UNSUPPORTED_B" = "Não funciona no %1$@: %2$@. Todo o resto está ativo.";
+"S_FEATURES" = "Chaves de Recursos Web";
 "S_OFF_T" = "A Proteção Está Desativada";
 "S_OFF_B" = "Os apps que você abrir a partir de agora funcionam sem o Hisn.";
 "S_AUTO_T" = "O Hisn Se Desativou";
@@ -103,6 +104,7 @@
 "LV_EXPLOITED" = "Com Exploração Ativa: %@";
 "LV_GAIN_FIXES" = "Patches para vulnerabilidades conhecidas do iOS, algumas delas exploradas ativamente";
 "LV1_GAIN_1" = "O Safari, o Mail e os apps de mensagens abrem apenas formatos de imagem comuns. Imagens WebP, TIFF e DNG são verificadas antes";
+"LV1_GAIN_1_17" = "Imagens WebP, TIFF e DNG são verificadas antes de serem abertas";
 "LV1_GAIN_2" = "Páginas web não têm acesso direto aos drivers de hardware (IOKit)";
 "LV1_GAIN_3" = "Os compiladores JIT otimizadores ficam desativados, o que bloqueia muitas vulnerabilidades do WebKit";
 "LV3_GAIN_1" = "O JIT do JavaScript fica totalmente desativado. Muitos exploits de navegador dependem dele";
@@ -310,7 +312,7 @@
 "SC_FILES" = "Arquivos do Jailbreak";
 "SC_FILES_OK" = "As Permissões dos Arquivos Estão Corretas";
 "SC_FILES_FIX" = "Arquivos Graváveis sem root: %@";
-"SC_FILES_FIX_SUB" = "Este comando corrige as permissões. Para desfazer, use hisnctl harden --undo.";
+"SC_FILES_FIX_SUB" = "Este comando corrige as permissões. Para desfazer, use sudo hisnctl harden --undo.";
 "SC_FILES_SKIP" = "Arquivos para Revisar: %@";
 "SC_FILES_SKIP_SUB" = "Não fazem parte de um pacote instalado ou são um caso especial. O Hisn não os altera.";
 "SC_PROFILES" = "Perfis";

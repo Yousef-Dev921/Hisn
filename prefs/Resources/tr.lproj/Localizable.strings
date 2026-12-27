@@ -45,6 +45,7 @@
 "WEB_APPS" = "Safari (ve web sayfası gösteren diğer uygulamalar)";
 "S_NOTLOADED_B" = "Hisn şu uygulamalara yüklenmedi: %@. Tweak enjeksiyonunun bu uygulamalar için devre dışı olup olmadığını denetleyin, örneğin Choicy'de.";
 "S_UNSUPPORTED_B" = "%1$@ sürümünde çalışmayanlar: %2$@. Geri kalan her şey etkin.";
+"S_FEATURES" = "Web Özelliği Anahtarları";
 "S_OFF_T" = "Koruma Kapalı";
 "S_OFF_B" = "Bundan sonra açtığınız uygulamalar Hisn olmadan çalışır.";
 "S_AUTO_T" = "Hisn Kendini Kapattı";
@@ -103,6 +104,7 @@
 "LV_EXPLOITED" = "Gerçek Saldırılarda Kullanılan: %@";
 "LV_GAIN_FIXES" = "Bilinen iOS açıkları için yamalar; bu açıkların bazıları gerçek saldırılarda kullanıldı";
 "LV1_GAIN_1" = "Safari, Mail ve mesajlaşma uygulamaları yalnızca yaygın görüntü biçimlerini açar. WebP, TIFF ve DNG görüntüleri önce denetlenir";
+"LV1_GAIN_1_17" = "WebP, TIFF ve DNG görüntüleri açılmadan önce denetlenir";
 "LV1_GAIN_2" = "Web sayfalarının donanım sürücülerine (IOKit) doğrudan erişimi yoktur";
 "LV1_GAIN_3" = "İyileştirici JIT derleyicileri kapalıdır; bu, birçok WebKit güvenlik açığını engeller";
 "LV3_GAIN_1" = "JavaScript JIT tamamen kapalıdır. Birçok tarayıcı exploit'i ona dayanır";
@@ -310,7 +312,7 @@
 "SC_FILES" = "Jailbreak Dosyaları";
 "SC_FILES_OK" = "Dosya İzinleri Uygun";
 "SC_FILES_FIX" = "root Olmadan Yazılabilen Dosyalar: %@";
-"SC_FILES_FIX_SUB" = "Bu komut izinleri düzeltir. Geri almak için hisnctl harden --undo kullanın.";
+"SC_FILES_FIX_SUB" = "Bu komut izinleri düzeltir. Geri almak için sudo hisnctl harden --undo kullanın.";
 "SC_FILES_SKIP" = "İncelenecek Dosyalar: %@";
 "SC_FILES_SKIP_SUB" = "Yüklü bir pakete ait değiller veya özel durumlardır. Hisn bunları değiştirmez.";
 "SC_PROFILES" = "Profiller";

@@ -45,6 +45,7 @@
 "WEB_APPS" = "Safari (und andere Apps mit Webseiten)";
 "S_NOTLOADED_B" = "Hisn ist hier nicht geladen: %@. Prüfe, ob die Tweak-Injection dort deaktiviert ist, zum Beispiel in Choicy.";
 "S_UNSUPPORTED_B" = "Funktioniert unter %1$@ nicht: %2$@. Alles andere ist aktiv.";
+"S_FEATURES" = "Schalter für Webfunktionen";
 "S_OFF_T" = "Der Schutz ist deaktiviert";
 "S_OFF_B" = "Apps, die du ab jetzt öffnest, laufen ohne Hisn.";
 "S_AUTO_T" = "Hisn hat sich selbst deaktiviert";
@@ -103,6 +104,7 @@
 "LV_EXPLOITED" = "Aktiv ausgenutzt: %@";
 "LV_GAIN_FIXES" = "Patches für bekannte iOS-Schwachstellen, von denen einige aktiv ausgenutzt wurden";
 "LV1_GAIN_1" = "Safari, Mail und Messenger öffnen nur gängige Bildformate. WebP-, TIFF- und DNG-Bilder werden vorher geprüft";
+"LV1_GAIN_1_17" = "WebP-, TIFF- und DNG-Bilder werden vor dem Öffnen geprüft";
 "LV1_GAIN_2" = "Webseiten haben keinen direkten Zugriff auf Hardwaretreiber (IOKit)";
 "LV1_GAIN_3" = "Die optimierenden JIT-Compiler sind aus. Das blockiert viele WebKit-Schwachstellen";
 "LV3_GAIN_1" = "JavaScript-JIT ist vollständig aus. Viele Browser-Exploits sind darauf angewiesen";
@@ -310,7 +312,7 @@
 "SC_FILES" = "Jailbreak-Dateien";
 "SC_FILES_OK" = "Dateirechte sind in Ordnung";
 "SC_FILES_FIX" = "Ohne root beschreibbare Dateien: %@";
-"SC_FILES_FIX_SUB" = "Dieser Befehl korrigiert die Dateirechte. Rückgängig machst du das mit hisnctl harden --undo.";
+"SC_FILES_FIX_SUB" = "Dieser Befehl korrigiert die Dateirechte. Rückgängig machst du das mit sudo hisnctl harden --undo.";
 "SC_FILES_SKIP" = "Zu prüfende Dateien: %@";
 "SC_FILES_SKIP_SUB" = "Nicht Teil eines installierten Pakets oder ein Sonderfall. Hisn ändert sie nicht.";
 "SC_PROFILES" = "Profile";
