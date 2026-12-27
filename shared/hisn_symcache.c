@@ -46,7 +46,7 @@ static const char *const kNames[HISN_SYM_COUNT] = {
 
 const char *hisn_sym_name(hisn_sym s) { return s < HISN_SYM_COUNT ? kNames[s] : NULL; }
 
-bool hisn_dsc_uuid(char out[37]) {
+static bool hisn_dsc_uuid(char out[37]) {
     uuid_t u;
     if (!_dyld_get_shared_cache_uuid(u)) return false;
     uuid_unparse_upper(u, out);

@@ -35,8 +35,6 @@ static BOOL isLateWebCrash(NSDictionary *report) {
     return !a || !b || [b timeIntervalSinceDate:a] > 3;
 }
 
-BOOL HCrashIsOurStartup(NSData *report) { return HCrashPlace(report) != nil; }
-
 NSString *HCrashPlace(NSData *report) {
     NSString *t = report ? [[NSString alloc] initWithData:report encoding:NSUTF8StringEncoding] : nil;
     if (!t) return nil;

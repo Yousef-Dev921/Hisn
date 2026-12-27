@@ -10,7 +10,6 @@
 
 #define LDM_NOTE "WKCaptivePortalModeContainerConfigurationChanged"
 static NSString *const kSetByUs = @"native_lockdown_set_by_hisn";
-static NSString *const kKeySet = @"lockdown_key"; // which of the two
 
 NSString *HDylibPath(NSString *name) {
     for (NSString *d in @[@"/var/jb/usr/lib/TweakInject", @"/var/jb/Library/MobileSubstrate/DynamicLibraries"]) {
@@ -19,7 +18,7 @@ NSString *HDylibPath(NSString *name) {
     }
     return nil;
 }
-BOOL HDylibInstalled(NSString *name) { return HDylibPath(name) != nil; }
+static BOOL HDylibInstalled(NSString *name) { return HDylibPath(name) != nil; }
 
 static BOOL lockScreenMissing(NSDictionary *p) {
     return [p[@"enabled"] isEqual:@"1"] && [p[@"lock.screen"] isEqual:@"1"] && access(H_KILL.fileSystemRepresentation, F_OK) && !HLockScreenIsOff();
@@ -30,9 +29,10 @@ static BOOL airDropMissing(NSDictionary *p) {
 }
 
 HLib HInstalledLibs(void) {
+    NSDictionary *p = HCurrentPolicy(NULL);
     return (HDylibInstalled(@"HisnWeb") ? HLibWeb : 0) | (HDylibInstalled(@"HisnMedia") ? HLibMedia : 0) | (HDylibInstalled(@"HisnFix") ? HLibFix : 0) |
-        HFunctionsIn(HReadTrusted(@HISN_SYMS_PATH, HISN_SYMS_MAX), HOSVersion()) | (HLockdownMissing(HCurrentPolicy(NULL)) ? 0 : HLibLockdown) | (lockScreenMissing(HCurrentPolicy(NULL)) ? 0 : HLibLockScreen) |
-        (!HAirDropCanAsk() || airDropMissing(HCurrentPolicy(NULL)) ? 0 : HLibAirDrop);
+        HFunctionsIn(HReadTrusted(@HISN_SYMS_PATH, HISN_SYMS_MAX), HOSVersion()) | (HLockdownMissing(p) ? 0 : HLibLockdown) | (lockScreenMissing(p) ? 0 : HLibLockScreen) |
+        (!HAirDropCanAsk() || airDropMissing(p) ? 0 : HLibAirDrop);
 }
 
 NSArray<NSString *> *HMediaBundles(void) {
@@ -64,6 +64,7 @@ static void setGlobalPref(NSString *key, BOOL on) {
 }
 static BOOL isTrue(id v) { return [v isKindOfClass:NSNumber.class] && [v boolValue]; }
 static NSString *const kNewKey = @"WKLockdownModeEnabled", *const kOldKey = @"WKCaptivePortalModeEnabled"; // before iOS 16.4
+static NSString *const kKeySet = @"lockdown_key"; // state.plist: which of the two Hisn set
 static NSString *lockdownKey(void) { return HVersionCompare(HOSVersion(), @"16.4") == NSOrderedAscending ? kOldKey : kNewKey; }
 // Stands next to WebKit's key when Hisn set that one. Everything in /var/jb goes with the jailbreak, but the key stays, and
 // after the next installation Hisn must still know that it may clear it.
@@ -166,7 +167,7 @@ static BOOL syncNativeLockdown(BOOL want) {
     NSMutableDictionary *state = [saved ?: @{} mutableCopy];
     BOOL ours = isTrue(state[kSetByUs]);
     NSString *e = nil;
-    NSString *key = lockdownKey(), *set = state[kKeySet] ?: kNewKey; // the first builds knew only that one
+    NSString *key = lockdownKey(), *set = state[kKeySet] ?: kNewKey; // a state file without the name means the new key
     if (!ours) { // look for the mark: this may be a new installation after the jailbreak was removed at level 4
         int found = LDM_OFF;
         for (NSString *k in @[kOldKey, kNewKey]) {
@@ -357,12 +358,11 @@ NSArray<NSString *> *HNotApplied(void) {
         if (![want[k] isEqual:p[k]] || ([k isEqual:@"web.native_lockdown"] && HLockdownMissing(p)) || ([k isEqual:@"lock.screen"] && lockScreenMissing(p)) || ([k isEqual:@"airdrop.ask"] && airDropMissing(p))) [out addObject:k];
     return out;
 }
-BOOL HApplied(void) { return !HNotApplied().count; }
 
 int HCmdStatus(BOOL json) {
     BOOL valid, killed = !access(H_KILL.fileSystemRepresentation, F_OK);
     NSDictionary *p = HCurrentPolicy(&valid);
-    BOOL web = HDylibInstalled(@"HisnWeb"), media = HDylibInstalled(@"HisnMedia"), fix = HDylibInstalled(@"HisnFix"), applied = HApplied(); // if not, launchd did not run `apply`, or `apply` failed
+    BOOL web = HDylibInstalled(@"HisnWeb"), media = HDylibInstalled(@"HisnMedia"), fix = HDylibInstalled(@"HisnFix"), applied = !HNotApplied().count; // if not, launchd did not run `apply`, or `apply` failed
     NSString *safe = HSafeModeMarker(), *why = killReason();
     if (json) {
         NSDictionary *db = HReadJSON(H_DB, NULL);

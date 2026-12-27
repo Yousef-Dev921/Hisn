@@ -54,7 +54,6 @@ NSDictionary<NSNumber *, NSString *> *HProcesses(void);    // pid -> executable 
 
 // HPolicy.m
 NSString *HDylibPath(NSString *name);                      // nil unless it is installed completely
-BOOL HDylibInstalled(NSString *name);
 HLib HInstalledLibs(void);                                 // also what else HLib names
 NSArray<NSString *> *HMediaBundles(void);                  // apps that HisnMedia is made for, from its own filter file
 NSString *HSafeModeMarker(void);                           // nil when not in safe mode
@@ -67,13 +66,11 @@ BOOL HSyncAirDrop(BOOL want);
 int HAirDropHelper(NSString *what);                        // as mobile: get, on, off
 int HRunAsMobile(const char *op, const char *arg, int input); // the hidden command _mobile; `input` becomes its standard input unless negative
 NSArray<NSString *> *HNotApplied(void);                   // settings that are not in use as asked for; "policy": the file is broken
-BOOL HApplied(void);                                       // is everything in use that the settings ask for?
 int HCmdStatus(BOOL json);
 int HCmdApply(NSInteger forcedLevel);
 int HCmdSwitch(BOOL disable);
 int HCmdCleanup(void);
 int HCmdGuard(void);                                       // HGuard.m
-BOOL HCrashIsOurStartup(NSData *report);
 NSString *HCrashPlace(NSData *report);                     // "HisnWeb.dylib+0x1f0" for such a crash, else nil
 int HCmdMobileHelper(NSArray<NSString *> *args);
 BOOL HSaveResult(NSString *run, NSData *json);             // writes H_RESULT as mobile

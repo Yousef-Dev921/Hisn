@@ -167,8 +167,8 @@ NSString *HisnYearRange(NSArray<HisnYear *> *years) {
         e.area = HisnText(c[@"surface"]) ?: @"";
         e.exploited = HisnInt(c[@"exp"]) != 0;
         e.presumed = exposure == HExposurePresumedOpen;
-        e.status = parse(HEffectiveStatus(c, policy, active, version));
-        for (int l = 0; l < HISN_LEVELS; l++) e->_at[l] = parse(HEffectiveStatus(c, levels[l], atLevel[l], version));
+        e.status = parse(HEffectiveStatus(c, policy, active));
+        for (int l = 0; l < HISN_LEVELS; l++) e->_at[l] = parse(HEffectiveStatus(c, levels[l], atLevel[l]));
         NSMutableSet *m = [NSMutableSet setWithArray:HisnArray(c[@"m"])];
         [m intersectSet:active];
         e.causes = e.status <= HisnStatusReduced ? causes(m) : @[];

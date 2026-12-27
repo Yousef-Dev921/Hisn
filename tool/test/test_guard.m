@@ -1,5 +1,6 @@
 // Which crash reports may switch Hisn off: only those inside Hisn's own start-up.
 #import "../HUtil.h"
+#define HCrashIsOurStartup(r) (HCrashPlace(r) != nil)
 static NSString *proc = @"/usr/libexec/imagent", *bundle;
 static BOOL noPath;
 static id launched = @"2026-12-25 04:06:28.0597 +0300", captured = @"2026-12-25 04:06:28.7740 +0300";

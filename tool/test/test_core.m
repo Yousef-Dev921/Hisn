@@ -58,7 +58,7 @@ int main(void) { @autoreleasepool {
     }
 
 #define ON(p, libs, os) HActiveMitigations(p, libs, os)
-#define ST(cve, p, libs, os) HEffectiveStatus(cve, p, ON(p, libs, os), os)
+#define ST(cve, p, libs, os) HEffectiveStatus(cve, p, ON(p, libs, os))
     NSDictionary *jit = @{@"m": @[@"WEB_JIT_OPT_OFF", @"WEB_JIT_OFF"], @"s": @{@"1": @"reduced", @"2": @"reduced", @"3": @"blocked", @"4": @"blocked"}};
     NSDictionary *l1 = HLevelDefaults(1), *rare = HLevelDefaults(2), *l2 = HLevelDefaults(3), *l3 = HLevelDefaults(4); // l1, l2, l3: without the level that only turns off rare features
     T([ST(jit, l1, HLibAll, @"16.5") isEqual:@"reduced"] && [ST(jit, l2, HLibAll, @"16.5") isEqual:@"blocked"]);
@@ -179,8 +179,8 @@ int main(void) { @autoreleasepool {
     for (NSString *m in @[@"WEB_ANIMATION", @"WEB_HISTORY", @"WEB_COLOR"]) {
         NSDictionary *one = @{@"m": @[m], @"s": @{@"1": @"repaired", @"2": @"repaired", @"3": @"repaired", @"4": @"repaired"}};
         NSString *os = [m isEqual:@"WEB_COLOR"] ? @"16.4" : @"15.1";
-        for (NSInteger l = 1; l <= HISN_LEVELS; l++) T([HEffectiveStatus(one, HLevelDefaults(l), HActiveMitigations(HLevelDefaults(l), HLibAll, os), os) isEqual:@"repaired"]);
-        T([HEffectiveStatus(one, HLevelDefaults(1), HActiveMitigations(HLevelDefaults(1), HLibAll & ~HLibFunctions, os), os) isEqual:@"none"]);
+        for (NSInteger l = 1; l <= HISN_LEVELS; l++) T([HEffectiveStatus(one, HLevelDefaults(l), HActiveMitigations(HLevelDefaults(l), HLibAll, os)) isEqual:@"repaired"]);
+        T([HEffectiveStatus(one, HLevelDefaults(1), HActiveMitigations(HLevelDefaults(1), HLibAll & ~HLibFunctions, os)) isEqual:@"none"]);
     }
     // the compatibility report: no name of an app, nothing that the policy did not change
     NSDictionary *own = HBuildPolicy(@{@"level": @2, @"web_webgl": @YES, @"exclude": @[@"net.secret", @"b.c"]}, 0, w);

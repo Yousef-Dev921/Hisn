@@ -259,8 +259,7 @@ static NSSet *neededAt(NSSet *m, NSInteger level) {
     return n;
 }
 
-NSString *HEffectiveStatus(NSDictionary *cve, NSDictionary *policy, NSSet *active, NSString *os) {
-    (void)os; // what this version lacks is already missing in `active`
+NSString *HEffectiveStatus(NSDictionary *cve, NSDictionary *policy, NSSet *active) {
     NSArray *ml = [cve[@"m"] isKindOfClass:NSArray.class] ? cve[@"m"] : @[];
     NSDictionary *s = [cve[@"s"] isKindOfClass:NSDictionary.class] ? cve[@"s"] : @{};
     NSSet *m = [NSSet setWithArray:ml];

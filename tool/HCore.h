@@ -22,10 +22,12 @@ NSDictionary<NSString *, NSString *> *HParsePolicy(NSData *data); // nil when in
 // What works on this device: Hisn's dylibs, the WebKit functions that turn a feature off, and settings of
 // iOS: WebKit's lockdown preference, Siri and Today View on the lock screen, AirDrop.
 typedef NS_OPTIONS(NSUInteger, HLib) {
-    HLibWeb = 1, HLibMedia = 2, HLibFix = 4, HLibFiles = 7,
+    HLibWeb = 1, HLibMedia = 2, HLibFix = 4, HLibFiles = HLibWeb | HLibMedia | HLibFix,
     HLibWebGL = 8, HLibWebAudio = 16, HLibWebRTC = 32, HLibExtras = 64,
-    HLibAnimation = 512, HLibHistory = 1024, HLibColor = 2048, HLibBackup = 4096, HLibRestore = 8192, HLibFunctions = 15992,
-    HLibLockdown = 128, HLibLockScreen = 256, HLibAirDrop = 16384, HLibSettings = 16768, HLibAll = 32767
+    HLibAnimation = 512, HLibHistory = 1024, HLibColor = 2048, HLibBackup = 4096, HLibRestore = 8192,
+    HLibFunctions = HLibWebGL | HLibWebAudio | HLibWebRTC | HLibExtras | HLibAnimation | HLibHistory | HLibColor | HLibBackup | HLibRestore,
+    HLibLockdown = 128, HLibLockScreen = 256, HLibAirDrop = 16384,
+    HLibSettings = HLibLockdown | HLibLockScreen | HLibAirDrop, HLibAll = HLibFiles | HLibFunctions | HLibSettings
 };
 HLib HFunctionsIn(NSData *symbols, NSString *os);          // from the text of symbols.conf
 // Every mitigation Hisn has: "active", or why it is not: setting, library, symbols (WebKit functions not found),
@@ -36,7 +38,7 @@ NSSet<NSString *> *HActiveMitigations(NSDictionary *policy, HLib installed, NSSt
 BOOL HHasLockdown(NSString *os);                           // iOS 15 has no Lockdown Mode for web pages
 BOOL HAirDropCanAsk(void);                                 // this iOS knows the switch "ask before every file"
 // Status of one CVE under the real policy, not only its nominal level.
-NSString *HEffectiveStatus(NSDictionary *cve, NSDictionary *policy, NSSet *active, NSString *os);
+NSString *HEffectiveStatus(NSDictionary *cve, NSDictionary *policy, NSSet *active);
 BOOL HPathInside(NSString *path, NSString *dir);
 NSDictionary<NSString *, NSString *> *HStateParts(NSString *state); // "a=1;b=2"
 // Protections of the policy that the state text says could not be installed: policy (the process could not read policy.conf),

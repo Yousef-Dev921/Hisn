@@ -32,7 +32,7 @@ int HCmdAudit(BOOL json, BOOL all) {
         BOOL exp = [c[@"exp"] respondsToSelector:@selector(boolValue)] && [c[@"exp"] boolValue];
         exploited += exp;
         NSArray *m = [c[@"m"] isKindOfClass:NSArray.class] ? c[@"m"] : @[];
-        [groups[HEffectiveStatus(c, eff, active, os)] addObject:@{
+        [groups[HEffectiveStatus(c, eff, active)] addObject:@{
             @"id": str(c[@"id"]), @"component": [c[@"aka"] isKindOfClass:NSString.class] ? [NSString stringWithFormat:@"%@ (%@)", str(c[@"c"]), c[@"aka"]] : str(c[@"c"]), @"impact": str(c[@"imp"]), @"surface": str(c[@"surface"]),
             @"exploited": @(exp), @"exposure": x == HExposureOpen ? @"open" : @"presumed-open", @"mitigations": m}];
     }

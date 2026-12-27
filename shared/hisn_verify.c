@@ -653,7 +653,6 @@ const char *hisn_verdict_name(hisn_verdict v) {
         case HISN_REJECT_WEBP_HUFFMAN: return "webp-huffman";
         case HISN_REJECT_DNG_COMPONENTS: return "dng-components";
         case HISN_REJECT_TTF_ADJUST: return "ttf-adjust";
-        case HISN_REJECT_TYPE: return "type";
         case HISN_REJECT_LIMITS: return "limits";
     }
     return "invalid";

@@ -23,7 +23,6 @@ typedef enum {
 typedef struct { void *fn[HISN_SYM_COUNT]; } hisn_symbols;   // raw (unsigned) addresses, NULL if missing
 
 const char *hisn_sym_name(hisn_sym s);
-bool hisn_dsc_uuid(char out[37]);
 // First line of the file: iOS build and a checksum of the names, so a Hisn that looks for others searches again.
 bool hisn_symcache_header(char out[64]);
 // Loads HISN_SYMS_PATH; false when missing, not root-owned, damaged, or made for a different shared cache.
