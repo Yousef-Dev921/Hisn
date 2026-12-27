@@ -67,8 +67,8 @@ static NSString *line(NSString *key, NSInteger n) { return [NSString stringWithF
         [rows addObject:r];
     }
     NSString *footer = HisnL(@"FIX_FOOTER");
-    if (old || v.rebootFor.count) footer = [NSString stringWithFormat:@"%@ %@", footer, HisnL(@"FIX_REBOOT")];
-    if (without) footer = [NSString stringWithFormat:@"%@ %@", footer, HisnL(@"FIX_NEVER")];
+    if (old || v.rebootFor.count) footer = [NSString stringWithFormat:@"%@\n%@", footer, HisnL(@"FIX_REBOOT")];
+    if (without) footer = [NSString stringWithFormat:@"%@\n%@", footer, HisnL(@"FIX_NEVER")];
     return [HisnSection header:HisnL(@"ADV_FIXES") footer:footer rows:rows];
 }
 

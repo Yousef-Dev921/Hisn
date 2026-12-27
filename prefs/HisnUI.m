@@ -78,7 +78,11 @@ NSString *HisnList(NSArray<NSString *> *items) {
 }
 NSString *HisnShortList(NSArray<NSString *> *items) {
     if (items.count <= 4) return HisnList(items);
-    return [NSString stringWithFormat:@"%@, %@", [[items subarrayWithRange:NSMakeRange(0, 3)] componentsJoinedByString:@", "], HisnLatin([@"+" stringByAppendingString:HisnNumber((NSInteger)items.count - 3)])];
+    // Each name is isolated, so that one in another script cannot reorder the line.
+    NSMutableArray *shown = [NSMutableArray array];
+    for (NSString *item in [items subarrayWithRange:NSMakeRange(0, 3)]) [shown addObject:[NSString stringWithFormat:@"\u2068%@\u2069", item]];
+    [shown addObject:HisnLatin([@"+" stringByAppendingString:HisnNumber((NSInteger)items.count - 3)])];
+    return [shown componentsJoinedByString:HisnL(@"COUNT_SEPARATOR")];
 }
 void HisnOpenIssue(NSString *form, NSDictionary<NSString *, NSString *> *fields) {
     NSURLComponents *c = [NSURLComponents componentsWithString:HISN_SOURCE_URL @"/issues/new"];
