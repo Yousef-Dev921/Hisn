@@ -2,8 +2,9 @@
 //
 // Brotli is an open-source format for compressed web pages and web fonts. iOS has version 1.0.9 of Google's decoder
 // inside libcompression; versions 1.0.3 to 1.2.0 are vulnerable. Instead of patching the old decoder, this uses the
-// fixed one: brotli/ is the decoder of Google's release 1.2.1, unchanged. It takes over the system's
-// functions for this format in apps, in their extensions and services, and in the processes of web pages.
+// fixed one: brotli/ is the decoder of Google's release 1.2.1, unchanged. It takes over the system's stream functions for
+// this format in apps, in their extensions and services, and in the processes of web pages; the one-call function only in
+// the processes of web pages.
 //
 // Data in other formats is handed on after one test.
 #include "fix.h"

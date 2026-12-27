@@ -4,7 +4,7 @@ There are four ways to handle a CVE. Prefer the ones at the top of the table, be
 
 | Method | When | Where | Example |
 |---|---|---|---|
-| Apple's own switch | iOS has a setting that makes the vulnerable code unreachable | `web/`, `tool/` | WebGL off, Siri on the lock screen off, AirDrop always asks |
+| Apple's own switch | iOS has a setting that makes the vulnerable code unreachable | `web/`, `tool/` | WebGL off, Siri on the Lock Screen off, AirDrop always asks |
 | Check before the vulnerable code | malicious data has a structure that valid data never has | `media/`, `shared/hisn_verify.c` | WebP, DNG |
 | Patch | the cause is published and a small condition is enough | `fixes/` | TLS certificates, iMessage |
 | Database only | the bug cannot be fixed from a tweak | `db/` | kernel bugs |
@@ -20,13 +20,15 @@ A patch is one file in `fixes/` and one line in `shared/hisn_fixes.h`. The dylib
 3. **Write `fixes/fix_NAME.c`** with one `hisn_fix`:
 
    ```c
-   const hisn_fix hisn_fix_NAME = {
+   const hisn_fix hisn_fix_ID = {
        "/Example.framework/Example",   // the vulnerable library; the patch waits until it is loaded
        here,                           // which processes need it (NULL: all that load the library)
        install,                        // installs the hook; true on success
        false                           // true if it hooks Objective-C methods, see below
    };
    ```
+
+   `ID` is the first column of your line in `shared/hisn_fixes.h` (for example `hisn_fix_GLYPH`); the file name uses the second column (`fix_glyph.c`).
 
    - If a name is missing, `install` must change nothing and return false. `hisnctl verify` reports it.
    - dyld announces a library shortly before its Objective-C classes exist. With `true` as the last value, `install` is called again after 1 to 256 ms, so it must be able to fail without having changed anything.

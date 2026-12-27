@@ -1,6 +1,6 @@
 # Design
 
-Hisn consists of small dylibs that are injected into a few processes, and `hisnctl`, a root tool that only runs when it is called. The dylibs mostly use switches that Apple already built into iOS. Hisn does not touch the kernel, has no background daemon and contains no exploit code. Measured values are from an iPhone 14 with iOS 16.5 and Dopamine 3.0.13.
+Hisn consists of small dylibs that are injected into a few processes, and `hisnctl`, a root tool that only runs when it is called. The dylibs mostly use switches that Apple already built into iOS. Hisn does not touch the kernel, has no always-running daemon and contains no exploit code. Measured values are from an iPhone 14 with iOS 16.5 and Dopamine 3.0.13.
 
 ## Components
 
@@ -10,7 +10,7 @@ Hisn consists of small dylibs that are injected into a few processes, and `hisnc
 | `media/` | HisnMedia.dylib | Messaging apps, Mail and iMessage's preview service (list in `HisnMedia.plist`) |
 | `fixes/` | HisnFix.dylib: one file per patch, for bugs in Apple's libraries with a published cause | Processes that load the `Security` framework and tweaks. A patch is only installed where its library is used and Apple has not fixed the bug |
 | `shared/` | Policy reader, image checks (plain C, no dependencies), symbol file | Compiled into the dylibs above |
-| `tool/` | `hisnctl` and three launchd jobs that start on a file change and exit | root |
+| `tool/` | `hisnctl` and three launchd jobs that run at load or on a file change, then exit | root |
 | `prefs/` | Preference bundle | Settings, as `mobile` |
 | `db/` | CVE database, list of published traces, and the scripts that build them | Read by `hisnctl` and Settings |
 
@@ -24,7 +24,7 @@ Settings cannot inspect other processes, so it writes an ID and one of four word
 
 ## Apps that are already open
 
-An app that is already open keeps the settings it started with. `hisnctl restart` ends only apps that the kernel reports as suspended and idle, together with their WebContent processes, and only if they use old settings. This is the same state in which iOS ends apps when it needs memory. Apps that are in the foreground, play audio, download or have started another process are left alone, and so are busy system processes. Settings offers this as a button and never does it automatically.
+An app that is already open keeps the settings it started with. `hisnctl restart` ends only apps that the kernel reports as suspended, together with their WebContent processes, and iMessage's preview service when it is idle, and only if they use old settings. This is the same state in which iOS ends apps when it needs memory. Apps that are in the foreground, play audio, download or have started another process are left alone, and so are busy system processes. Settings offers this as a button and never does it automatically.
 
 ## Quick Setup
 
@@ -46,7 +46,7 @@ An app that is already open keeps the settings it started with. `hisnctl restart
 | `media.verify` | 1 = check the structure of WebP, TIFF and DNG files before iOS decodes them | 1 | 1 | 1 | 1 |
 | `msg.rare_previews` | 1 = iMessage previews passes, watch faces and orders automatically | 0 | 0 | 0 | 0 |
 | `media.models` | 1 = Quick Look does not open 3D models | 0 | 1 | 1 | 1 |
-| `lock.screen` | 1 = no Siri and no Today View on the lock screen (Apple's own settings; only reverted if Hisn changed them) | 0 | 0 | 0 | 1 |
+| `lock.screen` | 1 = no Siri, Today View or Search on the Lock Screen (Apple's own settings; only reverted if Hisn changed them) | 0 | 0 | 0 | 1 |
 | `airdrop.ask` | 1 = AirDrop asks before every file, also from the user's own devices (Apple's own setting; only reverted if Hisn changed it) | 0 | 1 | 1 | 1 |
 | `net.tls_leaf` | Reject a server or AirDrop sender with an unreadable certificate (CVE-2026-114015) | 1 | 1 | 1 | 1 |
 | `net.brotli` | Decompress Brotli data with Google's fixed decoder (CVE-2026-111497) | 1 | 1 | 1 | 1 |
@@ -104,7 +104,7 @@ Apple's sandbox profile for WebContent has more switches than the one that denie
 | CVE | What the patch does | Where |
 |---|---|---|
 | CVE-2026-114015, TLS certificates | The first certificate must still be the one the server sent first, as in Apple's fix | Every process that uses TLS |
-| CVE-2026-111497, Brotli | Google's fixed decoder 1.2.1 replaces Apple's older copy | Apps, extensions, web pages |
+| CVE-2026-111497, Brotli | Google's fixed decoder 1.2.1 replaces Apple's older copy | Apps, extensions, web pages; the one-call function `compression_decode_buffer` in web pages only |
 | CVE-2026-86950, font rendering | An outline with a point more than 65536 pixels away is drawn as an empty glyph | Apps, extensions, web pages |
 | CVE-2025-43200, iMessage | A message is only resent if it was sent from this device, as in Apple's fix | `imagent` |
 | CVE-2025-24200, USB Restricted Mode | The setting cannot be changed while the device is locked, as in Apple's fix | `profiled` |
@@ -144,9 +144,9 @@ Only install apps that you trust, especially with TrollStore, whose apps can hav
 
 `hisnctl` knows which functions it found, which patches are active and which parts failed. **Help Improve Hisn** in Settings turns this into a short text, tests the web features on a page that is part of the package, and shows the full text before it is sent.
 
-- Nothing is sent automatically and there is no server. The text contains the device model, versions, settings and names of Hisn's components, but no apps, accounts, files or serial numbers.
+- Nothing is sent automatically and there is no server. The text contains the device model, versions, settings and names of Hisn's components, but no app names, accounts, files or serial numbers.
 - A report may be wrong or made up. `tests/compat/reports.py` accepts only known lines with known words, rejects combinations that no device can have, and detects missing lines. Only a maintainer can count a report, in `db/devices.json`.
-- Two complete reports from different people confirm a version for one processor type, because arm64 and arm64e run different code. A problem with a newer version of Hisn revokes that. Settings and [VERSIONS.md](VERSIONS.md) show the result.
+- A version is confirmed by the developer's own test or by two complete reports from different people, separately for each processor type, because arm64 and arm64e run different code. A problem with a newer version of Hisn revokes that. Settings and [VERSIONS.md](VERSIONS.md) show the result.
 - Reports do not change the status of a CVE. They show that a component is active, not that an exploit fails.
 
 ## Differences between iOS versions
@@ -161,9 +161,8 @@ Names and switches differ between versions. They were looked up in the published
 | 17.2 and later | WebKit sets its own list of image formats for web pages. Hisn no longer limits the formats in other apps |
 | 18.4 and later | WebAssembly has to be turned off by its own option. The TLS library no longer exports the functions that read the certificate list, so Hisn reads it directly |
 
-## Code guidelines
+## Safety rules in the code
 
-- Prefer Apple's own switch over a hook, and a public function over a private one.
 - Private WebKit functions are looked up by name, once, by root, and stored with the ID of the iOS build. If a name is missing, Hisn does nothing there; `hisnctl verify` and Settings report it.
 - Every file check has a fixed work limit. A file that needs more is rejected.
 - A rejected image is replaced by an empty one, so that apps which do not check for errors keep working.

@@ -35,7 +35,7 @@ No real exploit was used. The tests show that a feature is off or that a deliber
 | Crash logs of the day | No crash of a process with Hisn |
 | Background processes | None |
 | Quick Setup | The answers were saved, applied within seconds and shown again when the questions were opened a second time |
-| `hisnctl restart` | Ended 8 suspended apps with old settings and their web processes. Apps in use and system processes kept running. Internal apps such as the lock screen wallpaper and Search are left out |
+| `hisnctl restart` | Ended 8 suspended apps with old settings and their web processes. Apps in use and system processes kept running. Internal apps such as the Lock Screen wallpaper and Search are left out |
 | Settings pages | Checked in English and Arabic (right to left), light, dark and with very large text |
 
 ### Speed
@@ -77,7 +77,7 @@ Some of these tasks take only 3 to 6 ms without Hisn, so their numbers vary by a
 
 ## From source only
 
-[VERSIONS.md](VERSIONS.md) lists what works on iOS 15.0 to 26.0.1. Except for iOS 16.5, it is based on the published WebKit source and Apple's SDKs, not on devices.
+[VERSIONS.md](VERSIONS.md) lists what is expected to work on iOS 15.0 to 26.0.1. Except for iOS 16.5, it is based on the published WebKit source and Apple's SDKs, not on devices.
 
 ## Not tested
 
@@ -95,4 +95,4 @@ Some of these tasks take only 3 to 6 ms without Hisn, so their numbers vary by a
 ## Known issues
 
 - Lossless WebP images with more than about 25 million symbols are rejected, because checking them would take too long.
-- Level 4 changes an iOS preference. If the jailbreak is removed without removing Hisn first, web pages stay in Lockdown Mode until Hisn is installed again and set to a lower level. Siri and Today View also stay off on the lock screen; they can be turned on again in Settings > Face ID & Passcode. From level 2, AirDrop also keeps asking before every file. Hisn stores a marker next to these preferences, so a later installation can revert them.
+- Level 4 changes an iOS preference. If the jailbreak is removed without removing Hisn first, web pages stay in Lockdown Mode until Hisn is installed again and set to a lower level. Siri, Today View and Search also stay off on the Lock Screen; they can be turned on again in Settings > Face ID & Passcode. From level 2, AirDrop also keeps asking before every file. Hisn stores a marker next to these preferences, so a later installation can revert them.
