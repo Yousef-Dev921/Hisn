@@ -53,7 +53,7 @@ int HCmdAudit(BOOL json, BOOL all) {
     if (noFunction.count) HOut(@"Not available on this iOS build and not counted: %@.", [[noFunction sortedArrayUsingSelector:@selector(compare:)] componentsJoinedByString:@", "]);
     if ([states[@"WEB_LDM_NATIVE"] isEqual:@"preference"]) HOut(@"Lockdown Mode for web pages is not set and not counted. Run as root: hisnctl apply");
     HOut(@"%lu known CVEs are not fixed in this iOS version. %lu more were only fixed in a newer major version and may affect this one too.", (unsigned long)open, (unsigned long)presumed);
-    HOut(@"%lu of these were reported as exploited in the wild.", (unsigned long)exploited);
+    HOut(@"%lu of the CVEs in both groups were reported as exploited in the wild.", (unsigned long)exploited);
     if (absent) HOut(@"%lu more affect code that is not present in this iOS version; they are not counted.", (unsigned long)absent);
     if (unknown) HOut(@"%lu more have an unknown status in Apple's published data.", (unsigned long)unknown);
     if (missing) HOut(@"The database is incomplete: %lu Apple advisories are missing.", (unsigned long)missing);

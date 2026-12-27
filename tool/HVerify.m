@@ -146,8 +146,8 @@ NSDictionary *HVerify(void) {
     for (int i = 0; i < HISN_FIX_COUNT; i++) wantFix |= fix[i].want = on && [p[kFixes[i].key] isEqual:@"1"] && hisn_fix_needed(kFixes[i].since.UTF8String, kFixes[i].fixed.UTF8String, HOSVersion().UTF8String);
     NSArray *bundles = HMediaBundles(), *excluded = [p[@"exclude"] componentsSeparatedByString:@","];
     NSDictionary *texts = @{@"active": @"active, current settings", @"off": @"off, as set", @"outdated": @"running with old settings, reopen it",
-                            @"partial": @"partly active, this did not work: ", @"not_loaded": @"Hisn is NOT loaded",
-                            @"not_started": @"not opened yet: prewarmed by iOS, or tweak injection is off for this app",
+                            @"partial": @"partially active, this did not work: ", @"not_loaded": @"Hisn is NOT loaded",
+                            @"not_started": @"not opened yet: preloaded by iOS, or tweak injection is disabled for it",
                             @"hidden": @"running with old settings; belongs to a system app and ends together with it",
                             @"unknown": @"could not be inspected", @"native_lockdown": @"WebKit's own lockdown process; HisnWeb is not loaded in it",
                             @"rwx": @"JIT is set to off, but RWX memory was found",
@@ -253,7 +253,7 @@ int HCmdVerify(BOOL json) {
     int rc = killed || safe || !applied || [v[@"problems"] boolValue] || [v[@"reboot_for"] count] ? H_FINDINGS : checked ? H_OK : H_FAIL;
     if (json) { HPrintJSON(v); return rc; }
     if (safe) HOut(@"Safe mode is on (%@): Hisn is not loaded.", HSafeModeMarker());
-    if (killed) HOut(@"The kill switch is on: Hisn is not active. Turn it off with: hisnctl enable");
+    if (killed) HOut(@"The kill switch is on: Hisn is not active. Turn Hisn back on with: hisnctl enable");
     else if (![v[@"policy_active"] boolValue]) HOut(@"Hisn is turned off in Settings.");
     if (!applied) HOut(@"Some settings are not applied yet. Run as root: hisnctl apply");
     for (NSDictionary *r in v[@"processes"]) {
@@ -273,7 +273,7 @@ int HCmdVerify(BOOL json) {
         any |= [f[@"on"] boolValue];
         if ([f[@"on"] boolValue]) {
             NSMutableArray *t = [NSMutableArray array];
-            for (NSArray *p in @[@[@"covered", @"active in %@"], @[@"waiting", @"%@ have not loaded the library yet"], @[@"failed", @"FAILED in %@"], @[@"without", @"NOT active in %@ that should have it: HisnFix is not loaded there"], @[@"old", @"%@ with old settings"], @[@"refused", @"rejected so far: %@"]])
+            for (NSArray *p in @[@[@"covered", @"active in %@"], @[@"waiting", @"library not loaded yet in %@"], @[@"failed", @"FAILED in %@"], @[@"without", @"NOT active in %@ that should have it: HisnFix is not loaded there"], @[@"old", @"%@ with old settings"], @[@"refused", @"rejected so far: %@"]])
                 if ([f[p[0]] intValue]) [t addObject:[p[1] stringByReplacingOccurrencesOfString:@"%@" withString:[f[p[0]] stringValue]]];
             HOut(@"  %@: %@", what, t.count ? [t componentsJoinedByString:@", "] : @"no running process needs it");
         } else HOut(@"  %@: %@", what, [HCurrentPolicy(NULL)[f[@"key"]] isEqual:@"1"] ? @"not needed on this iOS version" : @"off, as set");
@@ -281,7 +281,7 @@ int HCmdVerify(BOOL json) {
     if (!any) return rc;
     NSArray *no = v[@"fix_not_covered"];
     NSString *names = !no.count ? @"" : [NSString stringWithFormat:@": %@%@", [[no subarrayWithRange:NSMakeRange(0, MIN(no.count, 5u))] componentsJoinedByString:@", "], no.count > 5 ? @" ... (all: --json)" : @""];
-    if (no.count) HOut(@"  %lu processes run without the patches%@. They started before Hisn was installed (reboot userspace), or tweak injection is off for them.", (unsigned long)no.count, HPlain(names));
-    if ([v[@"fix_unreadable"] intValue]) HOut(@"  %@ processes could not be inspected", v[@"fix_unreadable"]);
+    if (no.count) HOut(@"  Processes without the patches (%lu)%@. Each one started before Hisn was installed (reboot userspace), or has tweak injection disabled.", (unsigned long)no.count, HPlain(names));
+    if ([v[@"fix_unreadable"] intValue]) HOut(@"  Processes that could not be inspected: %@.", v[@"fix_unreadable"]);
     return rc;
 }

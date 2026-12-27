@@ -78,7 +78,7 @@ static NSDictionary<NSString *, NSString *> *packagedPaths(NSMutableArray *notes
 
 // How an item is weak, or why it is left alone: a code for the Settings page, and here its text for the terminal.
 static NSString *wording(NSString *code) {
-    return @{@"owner": @"not owned by root", @"writable": @"writable by others than root", @"owner_writable": @"not owned by root and writable by others",
+    return @{@"owner": @"not owned by root", @"writable": @"writable by users other than root", @"owner_writable": @"not owned by root and writable by other users",
              @"privileged_owner": @"runs with high privileges, so its owner is never changed; check where it came from",
              @"launch_file_writable": @"others could have changed this launch file; check it first",
              @"hard_links": @"has several hard links",
@@ -122,7 +122,7 @@ static NSArray *findWeak(NSMutableArray *notes) {
             [seen addObject:d];
             struct stat st;
             if (!lstat(d.fileSystemRepresentation, &st) && (st.st_uid || st.st_mode & 022))
-                HNote(notes, @"parent_writable", d, [NSString stringWithFormat:@"Parent folder %@ is writable by others than root (uid %u, mode %03o). Not changed automatically.", d, st.st_uid, st.st_mode & 0777]);
+                HNote(notes, @"parent_writable", d, [NSString stringWithFormat:@"Parent folder %@ is writable by users other than root (uid %u, mode %03o). Not changed automatically.", d, st.st_uid, st.st_mode & 0777]);
         }
         char *argv[] = {(char *)root.fileSystemRepresentation, NULL};
         FTS *t = fts_open(argv, FTS_PHYSICAL | FTS_NOCHDIR | FTS_XDEV, NULL);
@@ -273,7 +273,7 @@ static NSArray *accessRisks(void) {
     for (NSString *line in [t componentsSeparatedByString:@"\n"]) {
         NSArray *f = [line componentsSeparatedByString:@":"];
         if (f.count > 1 && [@[@"root", @"mobile"] containsObject:f[0]] && [f[1] isEqual:@"/smx7MYTQIi2M"]) // public default hash
-            [r addObject:@{@"id": [@"default_password_" stringByAppendingString:f[0]], @"detail": [NSString stringWithFormat:@"The %@ account still has the well-known default password. Change it with: passwd %@", f[0], f[0]]}];
+            [r addObject:@{@"id": [@"default_password_" stringByAppendingString:f[0]], @"detail": [NSString stringWithFormat:@"The %@ account still has the well-known default password. Change it with: sudo passwd %@", f[0], f[0]]}];
     }
     NSDictionary *procs = HProcesses();
     for (NSNumber *pid in [procs.allKeys sortedArrayUsingSelector:@selector(compare:)]) {
@@ -316,7 +316,8 @@ int HCmdHarden(NSString *mode, BOOL json) {
     NSUInteger left = fixing ? weak.count - changed.count : weak.count;
     if (!rc && (left || risks.count)) rc = H_FINDINGS;
     if (json) { HPrintJSON(report(weak, risks, notes, changed, failed)); return rc; }
-    HOut(weak.count ? @"%lu item(s) are writable by users other than root:" : @"%lu insecure file permissions in the checked folders.", (unsigned long)weak.count);
+    if (weak.count) HOut(@"%lu item(s) are writable by users other than root:", (unsigned long)weak.count);
+    else HOut(@"No unsafe file permissions found in the checked folders.");
     for (NSDictionary *w in weak) HOut(@"  /var/jb/%@ - %@%@", HPlain(w[@"path"]), wording(w[@"reason"]), w[@"skip"] ? [@"; left alone: " stringByAppendingString:wording(w[@"skip"])] : @"");
     if (fixing && weak.count) HOut(@"Changed %lu item(s). Restore them with: hisnctl harden --undo", (unsigned long)changed.count);
     for (NSString *f in failed) HErr(@"not changed: %@", HPlain(f));

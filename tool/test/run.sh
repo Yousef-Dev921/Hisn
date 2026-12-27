@@ -171,7 +171,7 @@ import struct, sys   # smallest font with one instruction, the undocumented 0x8F
 open(sys.argv[1], 'wb').write(struct.pack('>IHHHH4sIII', 0x10000, 1, 16, 0, 0, b'fpgm', 0, 28, 1) + b'\x8f\0\0\0')
 P
 h check "$T/plain" "$T/bad.ttf"; ok "check: bad font rejected" '[ $rc = 3 ] && grep -q "bad.ttf: REJECTED" "$T/out"'
-h check "$T/plain.link"; ok "check: link refused" '[ $rc = 1 ]'
+h check "$T/plain.link"; ok "check: link refused" '[ $rc = 1 ] && grep -q "plain.link is a symbolic link" "$T/out"'
 h check "$T/none"; ok "check: missing file" '[ $rc = 1 ]'
 h check; ok "check: usage" '[ $rc = 2 ]'
 e="$T/$(printf 'x\033[2Jy')"; cp "$T/plain" "$e"; h check "$e"; ok "check: no escape byte from a file name" '[ $rc = 0 ] && grep -qF "x?[2Jy: " "$T/out" && ! grep -q "$(printf "\033")" "$T/out"'
@@ -220,7 +220,7 @@ touch "$T/ldm"; rm -rf "$E"; mkdir "$E"; h level 1; ok "after the jailbreak was 
 # a state file that says no, although the mark is there: from another /var/jb
 h level 4; plutil -replace native_lockdown_set_by_hisn -bool NO "$E/state.plist"; h level 1; ok "the mark counts more than the state file" '[ $rc = 0 ] && [ ! -e "$T/ldm" ] && [ ! -e "$T/ldm-mark" ]'
 # no state file and no answer: no false success
-h level 4; rm -r "$E"; mkdir "$E"; touch "$T/hang"; h cleanup; ok "cleanup without an answer is an error" '[ $rc = 1 ] && grep -q "cannot read WebKit" "$T/out"'
+h level 4; rm -r "$E"; mkdir "$E"; touch "$T/hang"; h cleanup; ok "cleanup without an answer is an error" '[ $rc = 1 ] && grep -q "cannot read the Lockdown Mode setting" "$T/out"'
 rm "$T/hang"; h cleanup; ok "cleanup after that" '[ $rc = 0 ] && [ ! -e "$T/ldm" ] && [ ! -e "$T/ldm-mark" ] && [ ! -e "$E/state.plist" ]'
 # the helper stops after it wrote the key, and so does the one that should undo it
 touch "$T/hang-after"; h level 4; ok "stopped after writing: still ours" '[ $rc = 1 ] && grep -q "NOT complete" "$T/out" && grep -q "<true/>" "$E/state.plist"'
@@ -266,10 +266,10 @@ touch "$T/air"; h level 2; h level 1; h cleanup; ok "airdrop: what the user sets
 # 5 levels and settings that differ from them
 set_() { python3 -I -c 'import plistlib, sys; plistlib.dump(eval(sys.argv[2]), open(sys.argv[1], "wb"))' "$S.plist" "$1"; }
 set_ '{"level": 1, "web_webgl": False, "exclude": "a.b", "web_future": 1}'; h apply
-hj status; ok "status: applied" 'js "$T/out" "d[\"applied\"] and d[\"kill_reason\"] == \"\" and d[\"ios\"] and d[\"model\"] and not d[\"tested\"] and d[\"dylibs\"][\"HisnFix\"] is False and d[\"version\"] == \"$version\""'
+hj status; ok "status: applied" 'js "$T/out" "d[\"applied\"] and d[\"kill_reason\"] == \"\" and d[\"ios\"] and d[\"model\"] and not d[\"confirmed\"] and d[\"dylibs\"][\"HisnFix\"] is False and d[\"version\"] == \"$version\""'
 set_ '{"level": 2, "web_webgl": True, "exclude": "a.b", "web_future": 1}'
 hj status; ok "status: settings not applied yet" 'js "$T/out" "not d[\"applied\"]"'; h status; ok "status says so" 'grep -q "NOT up to date with your settings" "$T/out"'
-h level 2; ok "level names what it removed" '[ $rc = 0 ] && grep -q "web_webgl=1 was removed" "$T/out" && ! grep -q "exclude.*was removed" "$T/out"'
+h level 2; ok "level names what it removed" '[ $rc = 0 ] && grep -q "web\.webgl=1 was removed" "$T/out" && ! grep -q "exclude.*was removed" "$T/out"'
 ok "level removes only known keys" 'python3 -I -c "import plistlib, sys; assert plistlib.load(open(sys.argv[1], \"rb\")) == {\"level\": 2, \"exclude\": \"a.b\", \"web_future\": 1}" "$S.plist"'
 hj status; ok "applied after level" 'js "$T/out" "d[\"applied\"]"'
 # settings that change while `apply` is running: launchd may not start it again for them
@@ -284,7 +284,7 @@ o = [b'\xd1\1\2', b'Wweb_jit'] + [bytes([0xa2, i + 3, i + 3]) for i in range(50)
 for x in o: at.append(len(d)); d += x
 open(sys.argv[1], 'wb').write(d + bytes(at) + b'\0' * 6 + b'\1\1' + struct.pack('>QQQ', len(o), 0, len(d)))
 P
-rc=0; perl -e 'alarm 10; exec @ARGV' "$T/h" level 2 >"$T/out" 2>&1 || rc=$?; ok "level: nested settings" '[ $rc = 0 ] && grep -q "web_jit=(not valid) was removed" "$T/out"'
+rc=0; perl -e 'alarm 10; exec @ARGV' "$T/h" level 2 >"$T/out" 2>&1 || rc=$?; ok "level: nested settings" '[ $rc = 0 ] && grep -q "web\.jit=(not valid) was removed" "$T/out"'
 h disable; hj status; ok "kill reason: manual" 'js "$T/out" "d[\"kill_reason\"] == \"manual\""'
 echo "automatic: test" >"$E/disabled"; hj status; ok "kill reason: automatic" 'js "$T/out" "d[\"kill_reason\"] == \"automatic\""'
 }
@@ -501,7 +501,7 @@ ok "scan: profiles" 'js "$T/out" "[p[\"kind\"] for p in d[\"device\"][\"profiles
 ok "scan: added root certificates" 'js "$T/out" "d[\"device\"][\"root_certificates\"] == 2"'
 ok "scan: shutdown log" '[ $rc = 3 ] && js "$T/out" "d[\"clean\"] and d[\"device\"][\"shutdown_log\"] == {\"checked\": True, \"entries\": 8, \"developer\": 1, \"suspicious\": [\"/private/var/db/com.apple.xpc.roleaccountd.staging/bh\", \"/private/var/tmp/a (b)\"]}" && ! grep -Eq "Bank|secret-name" "$T/out"'
 ok "scan: lock screen" 'js "$T/out" "d[\"device\"][\"lock_screen\"] == {\"siri\": True, \"control_center\": False}"'
-h scan; ok "scan: text" 'grep -q "8 entries, 2 suspicious" "$T/out" && grep -q "1 from Apple" "$T/out" && grep -q "Usable while locked: Siri\." "$T/out" && ! grep -qi infected "$T/out"'
+h scan; ok "scan: text" 'grep -q "entries: 8, suspicious: 2" "$T/out" && grep -q "1 from Apple" "$T/out" && grep -q "Usable while locked: Siri\." "$T/out" && ! grep -qi infected "$T/out"'
 ok "scan changes nothing" '[ "$(cat "$T"/dev/* | shasum)" = "$sum" ]'
 mv "$T/dev/shutdown.log" "$T/real.log"; ln -s "$T/real.log" "$T/dev/shutdown.log"; echo x >"$T/dev/TrustStore.sqlite3-wal"
 hj scan; ok "scan: linked log, unfinished store" '[ $rc = 0 ] && js "$T/out" "not d[\"device\"][\"shutdown_log\"][\"checked\"] and \"root_certificates\" not in d[\"device\"]"'

@@ -167,7 +167,7 @@ static void printDevice(NSDictionary *d) {
     for (NSDictionary *p in d[@"profiles"])
         HOut(@"  Profile \"%@\"%@", p[@"name"], [p[@"kind"] isEqual:@"mdm"] ? @": MDM, can manage this device remotely" : [p[@"kind"] isEqual:@"root_certificate"] ? @": adds a root certificate" : @"");
     if ([d[@"root_certificates"] integerValue]) HOut(@"  %@ added root certificate(s). Their owners could read encrypted traffic.", d[@"root_certificates"]);
-    if ([log[@"checked"] boolValue]) HOut(@"  Shutdown log: %@ entries, %lu suspicious.", log[@"entries"], (unsigned long)[log[@"suspicious"] count]);
+    if ([log[@"checked"] boolValue]) HOut(@"  Shutdown log entries: %@, suspicious: %lu.", log[@"entries"], (unsigned long)[log[@"suspicious"] count]);
     if ([log[@"developer"] integerValue]) HOut(@"    %@ from Apple's developer tools (Xcode); normal if this device was used for development.", log[@"developer"]);
     for (NSString *p in log[@"suspicious"]) HOut(@"    suspicious: %@", p);
     NSMutableArray *reach = [NSMutableArray array];

@@ -56,7 +56,7 @@ static NSData *readFile(NSString *path, size_t max, ReadRule rule, NSString **er
     char name[PATH_MAX];
     if (![path getFileSystemRepresentation:name maxLength:sizeof name]) { if (error) *error = @"empty or unreadable file name"; return nil; }
     int fd = open(name, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
-    if (fd < 0) { if (error) *error = errnoText(@"cannot open", path); return nil; }
+    if (fd < 0) { if (error) *error = errno == ELOOP ? [path stringByAppendingString:@" is a symbolic link; links are not followed"] : errnoText(@"cannot open", path); return nil; }
     struct stat st;
     if (fstat(fd, &st) || !S_ISREG(st.st_mode) || st.st_size < 0 || (size_t)st.st_size > max) {
         close(fd);

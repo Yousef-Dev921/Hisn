@@ -94,7 +94,7 @@ static BOOL writeAsMobile(NSString *path, NSData *d, mode_t mode) {
     return ok;
 }
 
-// Same behaviour as the Settings page: choosing a level drops the per-feature overrides. The file is written
+// Same behavior as the Settings page: choosing a level drops the per-feature overrides. The file is written
 // directly because Dopamine redirects cfprefsd's copy of this domain to /var/jb/var/mobile.
 static BOOL saveLevel(NSInteger level) {
     BOOL broken;
@@ -176,7 +176,7 @@ static BOOL syncNativeLockdown(BOOL want) {
             if (found == LDM_OURS) { ours = YES; set = k; break; }
         }
         if (!isAnswer(found) && (want || !saved)) { // nothing is saved, so the next run looks again
-            HErr(@"cannot read WebKit's lockdown preference as mobile (code %d)", found);
+            HErr(@"cannot read the Lockdown Mode setting for web pages as mobile (code %d)", found);
             return NO;
         }
         if (ours || !saved) {
@@ -187,14 +187,14 @@ static BOOL syncNativeLockdown(BOOL want) {
     }
     if (ours && (!want || ![set isEqual:key])) { // or iOS was updated to a version with the other key
         // Our key goes away even when iOS Lockdown Mode is on: that mode has its own setting.
-        if (HRunAsMobile("ldm-clear", set.UTF8String, -1) != 0) { HErr(@"could not clear WebKit's lockdown preference"); return NO; }
+        if (HRunAsMobile("ldm-clear", set.UTF8String, -1) != 0) { HErr(@"could not turn off Lockdown Mode for web pages"); return NO; }
         state[kSetByUs] = @NO;
         if (!HWritePlist(H_STATE, state, &e)) { HErr(@"%@", e); return NO; }
         ours = NO;
     }
     if (!want) return YES;
     int cur = HRunAsMobile("ldm-get", key.UTF8String, -1);
-    if (!isAnswer(cur)) { HErr(@"cannot read WebKit's lockdown preference as mobile (code %d)", cur); return NO; }
+    if (!isAnswer(cur)) { HErr(@"cannot read the Lockdown Mode setting for web pages as mobile (code %d)", cur); return NO; }
     if (cur == LDM_ON && !ours) {
         HOut(@"Lockdown Mode for web pages was already on before Hisn. Hisn will not turn it off.");
         return YES;
@@ -207,10 +207,10 @@ static BOOL syncNativeLockdown(BOOL want) {
     if (!HWritePlist(H_STATE, state, &e)) { HErr(@"%@", e); return NO; }
     if (HRunAsMobile("ldm-set", key.UTF8String, -1) == 0) {
         utimes(H_POLICY.fileSystemRepresentation, NULL); // pages that are already open run without it: `verify` compares with this time
-        HOut(@"WebKit lockdown preference: on (applies to newly opened pages).");
+        HOut(@"Lockdown Mode for web pages: on (applies to newly opened pages).");
         return YES;
     }
-    HErr(@"could not turn on WebKit's lockdown preference");
+    HErr(@"could not turn on Lockdown Mode for web pages");
     // The helper may have been stopped after it wrote the key. If that cannot be undone, it stays ours for a later run.
     if (HRunAsMobile("ldm-clear", key.UTF8String, -1) == 0) { state[kSetByUs] = @NO; HWritePlist(H_STATE, state, NULL); }
     return NO;
@@ -235,7 +235,7 @@ static int applyPolicy(NSInteger forced) {
     if (forced) {
         NSDictionary *old = HReadSettings(&broken);
         if (persistLevel(forced)) {
-            for (NSString *k in overridesIn(old)) HOut(@"Custom setting %@=%@ was removed; the level default is used.", stored(k), HNormalizeValue(k, old[stored(k)]) ?: @"(not valid)");
+            for (NSString *k in overridesIn(old)) HOut(@"Custom setting %@=%@ was removed; the level default is used.", k, HNormalizeValue(k, old[stored(k)]) ?: @"(not valid)");
         } else {
             HErr(@"level %ld is applied now, but could not be saved to %@; a later apply may go back", (long)forced, H_PREFS);
             rc = H_FAIL;
@@ -281,7 +281,7 @@ static int applyPolicy(NSInteger forced) {
     if (![data isEqual:HReadTrusted(H_POLICY, 8192)] && !HWriteAtomic(H_POLICY, data, &e)) { HErr(@"%@", e); close(lock); return H_FAIL; }
     struct stat st; // written while the clock was ahead: `guard` and `verify` compare with this time
     if (!stat(H_POLICY.fileSystemRepresentation, &st) && st.st_mtimespec.tv_sec > time(NULL)) utimes(H_POLICY.fileSystemRepresentation, NULL);
-    HOut(@"Policy written: level %@%@%@.", p[@"level"], [p[@"enabled"] isEqual:@"1"] ? @"" : @", turned off in settings", killed ? @", kill switch is on" : @"");
+    HOut(@"Policy written: level %@%@%@.", p[@"level"], [p[@"enabled"] isEqual:@"1"] ? @"" : @", turned off in Settings", killed ? @", kill switch is on" : @"");
     NSDictionary *def = HLevelDefaults([p[@"level"] integerValue]);
     for (NSString *k in HPolicyKeys()) if (![p[k] isEqual:def[k]]) HOut(@"  custom: %@=%@ (level default: %@)", k, p[k], [def[k] length] ? def[k] : @"empty");
     HOut(@"Open apps keep their old settings until they are reopened.");
@@ -342,7 +342,7 @@ static NSString *killReason(void) {
     return [s stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet] ?: @"";
 }
 
-static BOOL tested(void) { return HConfirmed(HReadJSON(H_DEVICES, NULL), HOSVersion(), HProcessor()); }
+static BOOL confirmed(void) { return HConfirmed(HReadJSON(H_DEVICES, NULL), HOSVersion(), HProcessor()); }
 
 BOOL HLockdownMissing(NSDictionary *p) {
     if (![p[@"enabled"] isEqual:@"1"] || ![p[@"web.native_lockdown"] isEqual:@"1"] || !HHasLockdown(HOSVersion()) || !access(H_KILL.fileSystemRepresentation, F_OK)) return NO;
@@ -369,7 +369,7 @@ int HCmdStatus(BOOL json) {
         id made = db[@"generated"], cves = db[@"cves"];
         HPrintJSON(@{@"version": @HISN_VERSION, @"kill_switch": @(killed), @"safe_mode": safe ? @YES : @NO, @"safe_mode_marker": safe ?: @"", @"policy_file_valid": @(valid), @"policy": p,
                      @"dylibs": @{@"HisnWeb": @(web), @"HisnMedia": @(media), @"HisnFix": @(fix)}, @"ios": HOSVersion(), @"model": HModel(),
-                     @"tested": tested() ? @YES : @NO, @"applied": applied ? @YES : @NO, @"kill_reason": !killed ? @"" : [why hasPrefix:@"automatic:"] ? @"automatic" : @"manual",
+                     @"confirmed": confirmed() ? @YES : @NO, @"applied": applied ? @YES : @NO, @"kill_reason": !killed ? @"" : [why hasPrefix:@"automatic:"] ? @"automatic" : @"manual",
                      @"database": @{@"generated": [made isKindOfClass:NSString.class] ? made : @"", @"entries": @([cves isKindOfClass:NSArray.class] ? [cves count] : 0)},
                      @"native_lockdown_set_by_hisn": @(isTrue(HReadPlist(H_STATE)[kSetByUs]))});
         return H_OK;

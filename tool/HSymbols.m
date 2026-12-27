@@ -73,5 +73,5 @@ void HUpdateSymbols(void) {
     char *argv[] = {self, "_symbols", NULL}, *envp[] = {"PATH=/var/jb/usr/bin:/usr/bin:/bin", NULL};
     pid_t pid;
     if (_NSGetExecutablePath(self, &size) || posix_spawn(&pid, self, NULL, NULL, argv, envp)) { HErr(@"could not start the symbol search; symbols.conf was not updated"); return; }
-    if (HWaitChild(pid, 30000)) HErr(@"symbols.conf was not updated; the web feature switches may not work until `hisnctl apply` succeeds");
+    if (HWaitChild(pid, 30000)) HErr(@"symbols.conf was not updated; the web feature switches may not work until hisnctl apply succeeds");
 }
