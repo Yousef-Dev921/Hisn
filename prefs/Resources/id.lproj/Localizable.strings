@@ -116,6 +116,7 @@
 "LV4_GAIN_1" = "Mode Kuncitara Apple untuk halaman web. Pembatasannya lebih luas daripada yang terlihat dari jumlah CVE";
 "LV4_GAIN_2" = "Siri, Tampilan Hari Ini, dan Pencarian mati saat perangkat terkunci";
 "LV4_GAIN_OLD" = "Panggilan di browser (WebRTC) dan rumus matematika (MathML) mati. Mode Kuncitara untuk halaman web memerlukan iOS 16 atau lebih baru";
+"LV4_GAIN_OLD_15" = "Panggilan di browser (WebRTC) mati. Mode Kuncitara untuk halaman web memerlukan iOS 16 atau lebih baru";
 "LV_GAIN_BELOW" = "Semua yang ada di tingkat %@";
 "LV1_COST_1" = "Perhitungan berat di halaman web 2 sampai 10 kali lebih lambat. Penjelajahan biasa tidak terpengaruh";
 "LV1_COST_2" = "File PDF yang dipakai sebagai gambar di halaman web tidak tampil. Membuka PDF tetap berfungsi";
@@ -356,7 +357,7 @@
 "WEB_MATHML" = "Rumus Matematika";
 "WEB_MATHML_SUB" = "MathML: tampil sebagai teks biasa saat mati";
 "WEB_EXTRAS" = "Fitur Web yang Jarang Dipakai";
-"WEB_EXTRAS_SUB" = "Input suara, unggah folder, pratinjau 3D (AR), daftar saran di formulir, pelacakan tautan, enkripsi ujung ke ujung di sebagian panggilan browser, serta beberapa fitur menggambar dan sinkronisasi tab";
+"WEB_EXTRAS_SUB" = "Input suara, unggah folder, pratinjau 3D (AR), daftar saran di formulir, pelacakan tautan (sebelum iOS 26), enkripsi ujung ke ujung di sebagian panggilan browser, serta beberapa fitur menggambar dan sinkronisasi tab";
 "MSG_RARE_PREVIEWS" = "Pratinjau Pass di iMessage";
 "MSG_RARE_PREVIEWS_SUB" = "Pass Dompet, wajah jam, dan pesanan";
 "WEB_SANDBOX" = "Blokir IOKit untuk Halaman Web";
@@ -373,7 +374,7 @@
 "MEDIA_VERIFY" = "Periksa Gambar sebelum Dibuka";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF, dan DNG. Gambar yang rusak mungkin ditolak";
 "ADV_FIXES" = "Patch";
-"ADV_FIXES_FOOTER" = "Patch dengan nomor CVE memperbaiki kerentanan itu di memori saat app atau layanan berjalan. Patch lainnya memblokir fitur yang berisiko. Tidak ada file iOS yang diubah.";
+"ADV_FIXES_FOOTER" = "Patch dengan nomor CVE memperbaiki kerentanan itu, atau membuatnya lebih sulit dieksploitasi, di memori saat app atau layanan berjalan. Patch lainnya memblokir fitur yang berisiko. Tidak ada file iOS yang diubah.";
 "NET_TLS_LEAF" = "Sertifikat TLS";
 "NET_TLS_LEAF_SUB" = "Menolak sertifikat yang tidak dapat dibaca, juga di AirDrop (CVE-2026-114015)";
 "NET_BROTLI" = "Dekompresi Brotli";
@@ -391,7 +392,7 @@
 "WEB_COLOR" = "Ruang Warna WebGL";
 "WEB_COLOR_SUB" = "Halaman web tidak dapat mengubahnya (CVE-2024-23214)";
 "BACKUP_FILES" = "Database di Cadangan";
-"BACKUP_FILES_SUB" = "File yang diterima dicadangkan tanpa dibuka sebagai database (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "File di folder untuk file yang diterima, seperti lampiran Pesan dan Mail serta unduhan, dicadangkan tanpa dibuka sebagai database (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Blokir Pemulihan Cadangan dari Komputer";
 "BACKUP_RESTORE_SUB" = "Pencadangan tetap berfungsi. Matikan ini sebelum memulihkan dengan Finder atau iTunes";
 "MEDIA_MODELS" = "Blokir Pratinjau Model 3D";

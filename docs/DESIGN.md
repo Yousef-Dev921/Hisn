@@ -58,7 +58,7 @@ An app that is already open keeps the settings it started with. `hisnctl restart
 | `web.animation` | Keep an element alive while its animation styles are saved (CVE-2023-32373, up to iOS 16.4) | 1 | 1 | 1 | 1 |
 | `web.history` | Keep the saved state of a page alive while the page navigates (CVE-2022-22620, up to iOS 15.3) | 1 | 1 | 1 | 1 |
 | `web.color` | Web pages cannot change the color space of a WebGL drawing (CVE-2024-23214, iOS 16.4 to 17.2) | 1 | 1 | 1 | 1 |
-| `backup.files` | Received files are copied into a backup without being opened as databases (CVE-2026-145459) | 1 | 1 | 1 | 1 |
+| `backup.files` | Files in folders for received files, such as Messages and Mail attachments and downloads, are copied into a backup without being opened as databases (CVE-2026-145459) | 1 | 1 | 1 | 1 |
 | `backup.restore` | 1 = a computer cannot restore a backup to the device | 0 | 1 | 1 | 1 |
 | `exclude` | Bundle IDs of messaging apps that `media.*` ignores | | | | |
 
@@ -113,7 +113,7 @@ Apple's sandbox profile for WebContent has more switches than the one that denie
 | CVE-2023-32373, animations | WebKit's own check of the animation runs first, and its element is retained until the work is done | Web pages, up to iOS 16.4 |
 | CVE-2022-22620, history | The saved state is retained until the page has navigated | Web pages, up to iOS 15.3 |
 | CVE-2024-23214, WebGL | A change of the color space is ignored, so the drawing keeps the default colors | Web pages, iOS 16.4 to 17.2 |
-| CVE-2026-145459, backups | Received files are copied like photos, and triggers and views in other databases do not run while they are copied | The backup service |
+| CVE-2026-145459, backups | Files in folders for received files are copied like photos, and triggers and views in other databases do not run while they are copied | The backup service |
 | 3D models, dozens of CVEs | Quick Look returns "not supported" before it opens the file (from level 2; counted as mitigated) | Quick Look's two extensions for 3D files |
 
 All patches together take about 0.4 ms and 390 KB in an app, and 0.1 ms and 190 KB in a system service.

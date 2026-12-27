@@ -116,6 +116,7 @@
 "LV4_GAIN_1" = "Le mode Isolement d’Apple pour les pages web. Il restreint davantage que ne le montre le nombre de CVE";
 "LV4_GAIN_2" = "Siri, l’affichage du jour et la recherche sont désactivés quand l’appareil est verrouillé";
 "LV4_GAIN_OLD" = "Les appels dans le navigateur (WebRTC) et les formules mathématiques (MathML) sont désactivés. Le mode Isolement pour les pages web nécessite iOS 16 ou ultérieur";
+"LV4_GAIN_OLD_15" = "Les appels dans le navigateur (WebRTC) sont désactivés. Le mode Isolement pour les pages web nécessite iOS 16 ou ultérieur";
 "LV_GAIN_BELOW" = "Tout ce qu’apporte le niveau %@";
 "LV1_COST_1" = "Les calculs lourds dans les pages web sont 2 à 10 fois plus lents. La navigation normale n’est pas affectée";
 "LV1_COST_2" = "Les fichiers PDF utilisés comme images dans les pages web ne s’affichent pas. Vous pouvez toujours ouvrir un PDF";
@@ -356,7 +357,7 @@
 "WEB_MATHML" = "Formules mathématiques";
 "WEB_MATHML_SUB" = "MathML : affiché en texte brut si désactivé";
 "WEB_EXTRAS" = "Fonctions web peu utilisées";
-"WEB_EXTRAS_SUB" = "Saisie vocale, envoi de dossiers, aperçus 3D (RA), listes de suggestions dans les formulaires, suivi des liens, chiffrement de bout en bout de certains appels dans le navigateur et quelques fonctions de dessin et de synchronisation entre onglets";
+"WEB_EXTRAS_SUB" = "Saisie vocale, envoi de dossiers, aperçus 3D (RA), listes de suggestions dans les formulaires, suivi des liens (avant iOS 26), chiffrement de bout en bout de certains appels dans le navigateur et quelques fonctions de dessin et de synchronisation entre onglets";
 "MSG_RARE_PREVIEWS" = "Aperçus de cartes dans iMessage";
 "MSG_RARE_PREVIEWS_SUB" = "Cartes de l’app Cartes, cadrans de montre et commandes";
 "WEB_SANDBOX" = "Bloquer IOKit pour les pages web";
@@ -373,7 +374,7 @@
 "MEDIA_VERIFY" = "Vérifier les images avant ouverture";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF et DNG. Une image endommagée peut être refusée";
 "ADV_FIXES" = "Patchs";
-"ADV_FIXES_FOOTER" = "Un patch avec un numéro CVE corrige cette vulnérabilité en mémoire pendant qu’une app ou un service fonctionne. Les autres bloquent une fonction à risque. Aucun fichier d’iOS n’est modifié.";
+"ADV_FIXES_FOOTER" = "Un patch avec un numéro CVE corrige cette vulnérabilité, ou rend son exploitation plus difficile, en mémoire pendant qu’une app ou un service fonctionne. Les autres bloquent une fonction à risque. Aucun fichier d’iOS n’est modifié.";
 "NET_TLS_LEAF" = "Certificats TLS";
 "NET_TLS_LEAF_SUB" = "Refuse les certificats illisibles, y compris dans AirDrop (CVE-2026-114015)";
 "NET_BROTLI" = "Décompression Brotli";
@@ -391,7 +392,7 @@
 "WEB_COLOR" = "Espace colorimétrique WebGL";
 "WEB_COLOR_SUB" = "Les pages web ne peuvent pas le modifier (CVE-2024-23214)";
 "BACKUP_FILES" = "Bases de données des sauvegardes";
-"BACKUP_FILES_SUB" = "Les fichiers reçus sont sauvegardés sans être ouverts comme bases de données (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Les fichiers des dossiers de fichiers reçus, comme les pièces jointes de Messages et de Mail et les téléchargements, sont sauvegardés sans être ouverts comme bases de données (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Bloquer la restauration de sauvegardes depuis un ordinateur";
 "BACKUP_RESTORE_SUB" = "Vous pouvez toujours sauvegarder. Désactivez ce réglage avant de restaurer avec le Finder ou iTunes";
 "MEDIA_MODELS" = "Bloquer les aperçus de modèles 3D";

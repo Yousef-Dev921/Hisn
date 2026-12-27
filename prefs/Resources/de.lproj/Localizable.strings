@@ -116,6 +116,7 @@
 "LV4_GAIN_1" = "Apples Blockierungsmodus für Webseiten. Er schränkt mehr ein, als die CVE-Zahlen zeigen";
 "LV4_GAIN_2" = "Siri, die Ansicht „Heute“ und die Suche sind bei gesperrtem Gerät aus";
 "LV4_GAIN_OLD" = "Anrufe im Browser (WebRTC) und mathematische Formeln (MathML) sind aus. Der Blockierungsmodus für Webseiten benötigt iOS 16 oder neuer";
+"LV4_GAIN_OLD_15" = "Anrufe im Browser (WebRTC) sind aus. Der Blockierungsmodus für Webseiten benötigt iOS 16 oder neuer";
 "LV_GAIN_BELOW" = "Alles aus „%@“";
 "LV1_COST_1" = "Aufwendige Berechnungen in Webseiten sind 2- bis 10-mal langsamer. Normales Surfen ist nicht betroffen";
 "LV1_COST_2" = "PDF-Dateien, die als Bild in Webseiten eingebunden sind, werden nicht angezeigt. Das Öffnen von PDFs funktioniert weiterhin";
@@ -356,7 +357,7 @@
 "WEB_MATHML" = "Mathematische Formeln";
 "WEB_MATHML_SUB" = "MathML: wenn deaktiviert, als reiner Text angezeigt";
 "WEB_EXTRAS" = "Selten genutzte Webfunktionen";
-"WEB_EXTRAS_SUB" = "Spracheingabe, Ordner-Upload, 3D-Vorschauen (AR), Vorschlagslisten in Formularen, Link-Tracking, Ende-zu-Ende-Verschlüsselung bei manchen Anrufen im Browser sowie einige wenige Funktionen zum Zeichnen und zum Abgleich zwischen Tabs";
+"WEB_EXTRAS_SUB" = "Spracheingabe, Ordner-Upload, 3D-Vorschauen (AR), Vorschlagslisten in Formularen, Link-Tracking (vor iOS 26), Ende-zu-Ende-Verschlüsselung bei manchen Anrufen im Browser sowie einige wenige Funktionen zum Zeichnen und zum Abgleich zwischen Tabs";
 "MSG_RARE_PREVIEWS" = "Wallet-Vorschauen in iMessage";
 "MSG_RARE_PREVIEWS_SUB" = "Wallet-Karten, Zifferblätter und Bestellungen";
 "WEB_SANDBOX" = "IOKit für Webseiten blockieren";
@@ -373,7 +374,7 @@
 "MEDIA_VERIFY" = "Bilder vor dem Öffnen prüfen";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF und DNG. Ein beschädigtes Bild kann abgelehnt werden";
 "ADV_FIXES" = "Patches";
-"ADV_FIXES_FOOTER" = "Ein Patch mit CVE-Nummer korrigiert diese Schwachstelle im Arbeitsspeicher, während eine App oder ein Dienst läuft. Die anderen blockieren eine riskante Funktion. Es werden keine iOS-Dateien geändert.";
+"ADV_FIXES_FOOTER" = "Ein Patch mit CVE-Nummer korrigiert diese Schwachstelle oder erschwert ihre Ausnutzung, und zwar im Arbeitsspeicher, während eine App oder ein Dienst läuft. Die anderen blockieren eine riskante Funktion. Es werden keine iOS-Dateien geändert.";
 "NET_TLS_LEAF" = "TLS-Zertifikate";
 "NET_TLS_LEAF_SUB" = "Lehnt unlesbare Zertifikate ab, auch bei AirDrop (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli-Dekomprimierung";
@@ -391,7 +392,7 @@
 "WEB_COLOR" = "WebGL-Farbraum";
 "WEB_COLOR_SUB" = "Webseiten können ihn nicht ändern (CVE-2024-23214)";
 "BACKUP_FILES" = "Backup-Datenbanken";
-"BACKUP_FILES_SUB" = "Empfangene Dateien werden gesichert, ohne als Datenbank geöffnet zu werden (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Dateien in Ordnern für empfangene Dateien, etwa Anhänge aus Nachrichten und Mail sowie Downloads, werden gesichert, ohne als Datenbank geöffnet zu werden (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Wiederherstellen von Backups vom Computer blockieren";
 "BACKUP_RESTORE_SUB" = "Backups erstellen funktioniert weiterhin. Deaktiviere diese Option vor dem Wiederherstellen im Finder oder in iTunes";
 "MEDIA_MODELS" = "3D-Modell-Vorschauen blockieren";

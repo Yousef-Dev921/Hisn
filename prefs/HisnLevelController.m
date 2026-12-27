@@ -119,10 +119,14 @@ static NSString *lines(NSString *first, NSString *format) {
     BOOL fixes = NO;
     for (NSString *k in HisnFixKeys()) fixes |= HisnFixNeeded(k, m.version) && [HLevelDefaults(1)[k] isEqual:@"1"]; // not on a version that has all of them from Apple
     NSString *below = level > 1 ? HisnLevelName(level - 1) : nil, *number = [NSString stringWithFormat:@"LV%ld_", (long)level];
-    HisnRow *gains = [HisnRow title:without(level) ? [@[[NSString stringWithFormat:HisnL(@"LV_GAIN_BELOW"), below], HisnL(@"LV4_GAIN_OLD"), HisnL(@"LV4_GAIN_2")] componentsJoinedByString:@"\n"] : lines(below ? [NSString stringWithFormat:HisnL(@"LV_GAIN_BELOW"), below] : fixes ? HisnL(@"LV_GAIN_FIXES") : nil, [number stringByAppendingString:@"GAIN_"]) sub:nil value:nil];
+    HisnRow *gains = [HisnRow title:without(level) ? [@[[NSString stringWithFormat:HisnL(@"LV_GAIN_BELOW"), below], HisnL(HisnLevelLine(@"LV4_GAIN_OLD", m.version)), HisnL(@"LV4_GAIN_2")] componentsJoinedByString:@"\n"] : lines(below ? [NSString stringWithFormat:HisnL(@"LV_GAIN_BELOW"), below] : fixes ? HisnL(@"LV_GAIN_FIXES") : nil, [number stringByAppendingString:@"GAIN_"]) sub:nil value:nil];
     gains.bullet = @"plus.circle.fill"; gains.color = UIColor.systemGreenColor;
     NSString *first = below ? [NSString stringWithFormat:HisnL(@"LV_COST_BELOW"), below] : nil, *lost = lines(first, [number stringByAppendingString:@"COST_"]);
-    if (without(level)) lost = [@[first, HisnL(@"LV4_COST_1"), HisnL(@"LV4_COST_OLD"), HisnL(@"LV4_COST_6")] componentsJoinedByString:@"\n"];
+    if (without(level)) {
+        NSMutableArray *old = [NSMutableArray arrayWithObjects:first, HisnL(@"LV4_COST_1"), HisnL(@"LV4_COST_6"), nil];
+        if (HisnLevelLine(@"LV4_COST_OLD", m.version)) [old insertObject:HisnL(@"LV4_COST_OLD") atIndex:2];
+        lost = [old componentsJoinedByString:@"\n"];
+    }
     HisnRow *costs = [HisnRow title:lost sub:nil value:nil];
     costs.bullet = @"minus.circle.fill"; costs.color = UIColor.systemOrangeColor;
     [sections addObject:[HisnSection header:HisnL(@"GAINS") footer:nil rows:@[gains]]];

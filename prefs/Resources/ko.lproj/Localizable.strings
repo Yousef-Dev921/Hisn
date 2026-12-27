@@ -116,6 +116,7 @@
 "LV4_GAIN_1" = "웹 페이지에 Apple의 차단 모드를 적용합니다. CVE 수에 나타나는 것보다 더 많은 기능을 제한합니다";
 "LV4_GAIN_2" = "기기가 잠긴 동안 Siri, 오늘 보기, 검색이 꺼집니다";
 "LV4_GAIN_OLD" = "브라우저 통화(WebRTC)와 수식(MathML)이 꺼집니다. 웹 페이지용 차단 모드에는 iOS 16 이상이 필요합니다";
+"LV4_GAIN_OLD_15" = "브라우저 통화(WebRTC)가 꺼집니다. 웹 페이지용 차단 모드에는 iOS 16 이상이 필요합니다";
 "LV_GAIN_BELOW" = "‘%@’의 모든 항목";
 "LV1_COST_1" = "웹 페이지의 무거운 계산이 2~10배 느려집니다. 일반적인 브라우징에는 영향이 없습니다";
 "LV1_COST_2" = "웹 페이지에서 이미지로 사용된 PDF 파일이 표시되지 않습니다. PDF 파일은 계속 열 수 있습니다";
@@ -356,7 +357,7 @@
 "WEB_MATHML" = "수식";
 "WEB_MATHML_SUB" = "MathML: 끄면 일반 텍스트로 표시";
 "WEB_EXTRAS" = "드물게 쓰는 웹 기능";
-"WEB_EXTRAS_SUB" = "음성 입력, 폴더 업로드, 3D 미리보기(AR), 양식의 제안 목록, 링크 추적, 일부 브라우저 통화의 종단간 암호화, 몇 가지 그리기 및 탭 동기화 기능";
+"WEB_EXTRAS_SUB" = "음성 입력, 폴더 업로드, 3D 미리보기(AR), 양식의 제안 목록, 링크 추적(iOS 26 이전), 일부 브라우저 통화의 종단간 암호화, 몇 가지 그리기 및 탭 동기화 기능";
 "MSG_RARE_PREVIEWS" = "iMessage의 패스 미리보기";
 "MSG_RARE_PREVIEWS_SUB" = "지갑 패스, 시계 페이스, 주문";
 "WEB_SANDBOX" = "웹 페이지의 IOKit 차단";
@@ -373,7 +374,7 @@
 "MEDIA_VERIFY" = "열기 전에 이미지 검사";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF, DNG. 손상된 이미지는 거부될 수 있음";
 "ADV_FIXES" = "패치";
-"ADV_FIXES_FOOTER" = "CVE 번호가 있는 패치는 앱이나 서비스가 실행되는 동안 해당 취약점을 메모리에서 바로잡습니다. 나머지 패치는 위험한 기능을 차단합니다. iOS 파일은 변경하지 않습니다.";
+"ADV_FIXES_FOOTER" = "CVE 번호가 있는 패치는 앱이나 서비스가 실행되는 동안 메모리에서 해당 취약점을 바로잡거나 악용하기 더 어렵게 만듭니다. 나머지 패치는 위험한 기능을 차단합니다. iOS 파일은 변경하지 않습니다.";
 "NET_TLS_LEAF" = "TLS 인증서";
 "NET_TLS_LEAF_SUB" = "읽을 수 없는 인증서를 거부함, AirDrop 포함(CVE-2026-114015)";
 "NET_BROTLI" = "Brotli 압축 해제";
@@ -391,7 +392,7 @@
 "WEB_COLOR" = "WebGL 색 공간";
 "WEB_COLOR_SUB" = "웹 페이지가 변경할 수 없음(CVE-2024-23214)";
 "BACKUP_FILES" = "백업 데이터베이스";
-"BACKUP_FILES_SUB" = "받은 파일을 데이터베이스로 열지 않고 백업함(CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "메시지와 Mail의 첨부 파일, 다운로드 항목 등 받은 파일 폴더의 파일은 데이터베이스로 열지 않고 백업함(CVE-2026-145459)";
 "BACKUP_RESTORE" = "컴퓨터에서 백업 복원 차단";
 "BACKUP_RESTORE_SUB" = "백업은 계속 가능함. Finder나 iTunes로 복원하기 전에 이 설정을 끄십시오";
 "MEDIA_MODELS" = "3D 모델 미리보기 차단";

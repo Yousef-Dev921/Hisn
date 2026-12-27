@@ -116,6 +116,7 @@
 "LV4_GAIN_1" = "網頁啟用 Apple 封閉模式。它限制的功能比 CVE 計數所呈現的更多";
 "LV4_GAIN_2" = "裝置鎖定時，Siri、「今天概覽」和搜尋會關閉";
 "LV4_GAIN_OLD" = "瀏覽器通話（WebRTC）和數學公式（MathML）已關閉。網頁封閉模式需要 iOS 16 或以上版本";
+"LV4_GAIN_OLD_15" = "瀏覽器通話（WebRTC）已關閉。網頁封閉模式需要 iOS 16 或以上版本";
 "LV_GAIN_BELOW" = "「%@」的所有項目";
 "LV1_COST_1" = "網頁中的大量運算會慢 2 到 10 倍。一般瀏覽不受影響";
 "LV1_COST_2" = "網頁中當作圖片使用的 PDF 檔案不會顯示。打開 PDF 不受影響";
@@ -356,7 +357,7 @@
 "WEB_MATHML" = "數學公式";
 "WEB_MATHML_SUB" = "MathML：關閉時以純文字顯示";
 "WEB_EXTRAS" = "少用的網頁功能";
-"WEB_EXTRAS_SUB" = "語音輸入、檔案夾上傳、AR 預覽、表單中的建議列表、連結追蹤、部分瀏覽器通話的端對端加密，以及少數繪圖和分頁同步功能";
+"WEB_EXTRAS_SUB" = "語音輸入、檔案夾上傳、AR 預覽、表單中的建議列表、連結追蹤（iOS 26 之前）、部分瀏覽器通話的端對端加密，以及少數繪圖和分頁同步功能";
 "MSG_RARE_PREVIEWS" = "iMessage 訊息中的票卡預覽";
 "MSG_RARE_PREVIEWS_SUB" = "錢包票卡、錶面和訂單";
 "WEB_SANDBOX" = "阻擋網頁存取 IOKit";
@@ -373,7 +374,7 @@
 "MEDIA_VERIFY" = "打開前檢查影像";
 "MEDIA_VERIFY_SUB" = "WebP、TIFF 和 DNG。受損的影像可能遭拒絕";
 "ADV_FIXES" = "修補程式";
-"ADV_FIXES_FOOTER" = "附有 CVE 編號的修補程式會在 App 或服務執行時，於記憶體中修正對應的漏洞。其他修補程式則阻擋某項有風險的功能。不會更改任何 iOS 檔案。";
+"ADV_FIXES_FOOTER" = "附有 CVE 編號的修補程式會在 App 或服務執行時，於記憶體中修正對應的漏洞，或使其更難被利用。其他修補程式則阻擋某項有風險的功能。不會更改任何 iOS 檔案。";
 "NET_TLS_LEAF" = "TLS 憑證";
 "NET_TLS_LEAF_SUB" = "拒絕無法讀取的憑證，AirDrop 也包括在內（CVE-2026-114015）";
 "NET_BROTLI" = "Brotli 解壓縮";
@@ -391,7 +392,7 @@
 "WEB_COLOR" = "WebGL 色彩空間";
 "WEB_COLOR_SUB" = "網頁無法更改它（CVE-2024-23214）";
 "BACKUP_FILES" = "備份中的資料庫";
-"BACKUP_FILES_SUB" = "備份你收到的檔案時，不會將其當作資料庫打開（CVE-2026-145459）";
+"BACKUP_FILES_SUB" = "備份接收檔案所在檔案夾中的檔案（例如訊息和郵件的附件及下載項目）時，不會將其當作資料庫打開（CVE-2026-145459）";
 "BACKUP_RESTORE" = "阻擋透過電腦回復備份";
 "BACKUP_RESTORE_SUB" = "仍可照常備份。使用 Finder 或 iTunes 回復前，請關閉此項";
 "MEDIA_MODELS" = "阻擋 3D 模型預覽";

@@ -116,6 +116,7 @@
 "LV4_GAIN_1" = "网页启用Apple锁定模式。它限制的功能比CVE计数所体现的更多";
 "LV4_GAIN_2" = "设备锁定时，Siri、“今天”视图和搜索会关闭";
 "LV4_GAIN_OLD" = "浏览器通话 (WebRTC) 和数学公式 (MathML) 已关闭。网页锁定模式需要iOS 16或更高版本";
+"LV4_GAIN_OLD_15" = "浏览器通话 (WebRTC) 已关闭。网页锁定模式需要iOS 16或更高版本";
 "LV_GAIN_BELOW" = "“%@”中的所有内容";
 "LV1_COST_1" = "网页中的大量计算会慢2到10倍。正常浏览不受影响";
 "LV1_COST_2" = "网页中用作图像的PDF文件不会显示。打开PDF不受影响";
@@ -356,7 +357,7 @@
 "WEB_MATHML" = "数学公式";
 "WEB_MATHML_SUB" = "MathML：关闭后显示为纯文本";
 "WEB_EXTRAS" = "不常用的网页功能";
-"WEB_EXTRAS_SUB" = "语音输入、文件夹上传、AR预览、表单中的建议列表、链接跟踪、部分浏览器通话的端对端加密，以及少数绘图和标签页同步功能";
+"WEB_EXTRAS_SUB" = "语音输入、文件夹上传、AR预览、表单中的建议列表、链接跟踪 (iOS 26之前)、部分浏览器通话的端对端加密，以及少数绘图和标签页同步功能";
 "MSG_RARE_PREVIEWS" = "iMessage信息中的凭证预览";
 "MSG_RARE_PREVIEWS_SUB" = "钱包凭证、表盘和订单";
 "WEB_SANDBOX" = "阻止网页访问IOKit";
@@ -373,7 +374,7 @@
 "MEDIA_VERIFY" = "打开前检查图像";
 "MEDIA_VERIFY_SUB" = "WebP、TIFF和DNG。损坏的图像可能会被拒绝";
 "ADV_FIXES" = "补丁";
-"ADV_FIXES_FOOTER" = "带CVE编号的补丁会在App或服务运行时，在内存中修正对应的漏洞。其他补丁则阻止某项有风险的功能。不会更改任何iOS文件。";
+"ADV_FIXES_FOOTER" = "带CVE编号的补丁会在App或服务运行时，在内存中修正对应的漏洞，或使其更难被利用。其他补丁则阻止某项有风险的功能。不会更改任何iOS文件。";
 "NET_TLS_LEAF" = "TLS证书";
 "NET_TLS_LEAF_SUB" = "拒绝无法读取的证书，隔空投送也包括在内 (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli解压缩";
@@ -391,7 +392,7 @@
 "WEB_COLOR" = "WebGL色彩空间";
 "WEB_COLOR_SUB" = "网页无法更改它 (CVE-2024-23214)";
 "BACKUP_FILES" = "备份中的数据库";
-"BACKUP_FILES_SUB" = "备份你收到的文件时，不会将其作为数据库打开 (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "备份接收文件所在文件夹中的文件（例如信息和邮件的附件以及下载项）时，不会将其作为数据库打开 (CVE-2026-145459)";
 "BACKUP_RESTORE" = "阻止通过电脑恢复备份";
 "BACKUP_RESTORE_SUB" = "仍可照常备份。使用访达 (Finder) 或iTunes恢复前，请关闭此项";
 "MEDIA_MODELS" = "阻止3D模型预览";

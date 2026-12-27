@@ -194,5 +194,7 @@ NSString *HisnLevelLine(NSString *key, NSString *version) {
     if ([key isEqual:@"LV4_COST_2"] && HVersionCompare(version, @"16.4") == NSOrderedAscending) return nil; // Lockdown Mode takes these away only from 16.4 on
     if (([key isEqual:@"LV2_GAIN_5"] || [key isEqual:@"LV2_COST_5"]) && !HAirDropCanAsk()) return nil;
     if ([key isEqual:@"LV2_GAIN_2"] && HVersionCompare(version, @"26.0") != NSOrderedAscending) return nil; // no switch for link pings
+    if ([key isEqual:@"LV4_GAIN_OLD"] && !HisnSwitchHere(@"web.mathml", version)) return @"LV4_GAIN_OLD_15"; // MathML stays on before 15.4
+    if ([key isEqual:@"LV4_COST_OLD"] && !HisnSwitchHere(@"web.mathml", version)) return nil;
     return key;
 }

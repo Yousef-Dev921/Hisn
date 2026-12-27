@@ -361,6 +361,8 @@ static void testLevelLines(void) {
     CHECK([all(@"LV1_GAIN_2") isEqual:@"- - LV1_GAIN_2 LV1_GAIN_2 - - - - -"]);
     CHECK([all(@"LV4_COST_2") isEqual:@"- - - LV4_COST_2 LV4_COST_2 LV4_COST_2 LV4_COST_2 LV4_COST_2 LV4_COST_2"]);
     CHECK([all(@"LV1_COST_2") isEqual:@"- - LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2 LV1_COST_2"]);
+    CHECK([HisnLevelLine(@"LV4_GAIN_OLD", @"15.3.1") isEqual:@"LV4_GAIN_OLD_15"] && !HisnLevelLine(@"LV4_COST_OLD", @"15.3.1")); // MathML stays on before 15.4
+    CHECK([HisnLevelLine(@"LV4_GAIN_OLD", @"15.4") isEqual:@"LV4_GAIN_OLD"] && [HisnLevelLine(@"LV4_COST_OLD", @"15.4") isEqual:@"LV4_COST_OLD"]);
 }
 
 // Every way through the questions of Quick Setup, on versions with and without Lockdown Mode.

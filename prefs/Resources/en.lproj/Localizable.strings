@@ -153,6 +153,7 @@
 "LV4_GAIN_1" = "Apple's Lockdown Mode for web pages. It restricts more than the CVE counts show";
 "LV4_GAIN_2" = "Siri, Today View and Search are off while the device is locked";
 "LV4_GAIN_OLD" = "Browser calls (WebRTC) and math formulas (MathML) are off. Lockdown Mode for web pages needs iOS 16 or later";
+"LV4_GAIN_OLD_15" = "Browser calls (WebRTC) are off. Lockdown Mode for web pages needs iOS 16 or later";
 /* %@ is the name of the level below. */
 "LV_GAIN_BELOW" = "Everything in %@";
 "LV1_COST_1" = "Heavy calculations in web pages are 2 to 10 times slower. Normal browsing is not affected";
@@ -451,7 +452,7 @@
 "WEB_MATHML" = "Math Formulas";
 "WEB_MATHML_SUB" = "MathML: shown as plain text when off";
 "WEB_EXTRAS" = "Rarely Used Web Features";
-"WEB_EXTRAS_SUB" = "Speech input, folder upload, AR previews, form suggestions, link tracking, end-to-end encryption in some browser calls, and a few drawing and tab-sync features";
+"WEB_EXTRAS_SUB" = "Speech input, folder upload, AR previews, form suggestions, link tracking (before iOS 26), end-to-end encryption in some browser calls, and a few drawing and tab-sync features";
 "MSG_RARE_PREVIEWS" = "Previews of Passes in iMessage";
 "MSG_RARE_PREVIEWS_SUB" = "Wallet passes, watch faces and orders";
 "WEB_SANDBOX" = "Block IOKit for Web Pages";
@@ -470,7 +471,7 @@
 "MEDIA_VERIFY" = "Check Images Before Opening";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF and DNG. A damaged image may be rejected";
 "ADV_FIXES" = "Patches";
-"ADV_FIXES_FOOTER" = "A patch with a CVE number corrects that vulnerability in memory while an app or service is running. The others block a risky feature. No iOS files are changed.";
+"ADV_FIXES_FOOTER" = "A patch with a CVE number corrects that vulnerability, or makes it harder to exploit, in memory while an app or service is running. The others block a risky feature. No iOS files are changed.";
 "NET_TLS_LEAF" = "TLS Certificates";
 "NET_TLS_LEAF_SUB" = "Rejects unreadable certificates, also in AirDrop (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli Decompression";
@@ -488,7 +489,7 @@
 "WEB_COLOR" = "WebGL Color Space";
 "WEB_COLOR_SUB" = "Web pages cannot change it (CVE-2024-23214)";
 "BACKUP_FILES" = "Backup Databases";
-"BACKUP_FILES_SUB" = "Received files are backed up without being opened as databases (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Files in folders for received files, such as Messages and Mail attachments and downloads, are backed up without being opened as databases (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Block Restoring Backups from a Computer";
 "BACKUP_RESTORE_SUB" = "Backing up still works. Turn this off before restoring with Finder or iTunes";
 "MEDIA_MODELS" = "Block 3D Model Previews";

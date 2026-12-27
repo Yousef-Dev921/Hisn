@@ -116,6 +116,7 @@
 "LV4_GAIN_1" = "Chế độ phong tỏa của Apple cho trang web. Chế độ này hạn chế nhiều hơn những gì số lượng CVE thể hiện";
 "LV4_GAIN_2" = "Siri, chế độ xem Hôm nay và Tìm kiếm bị tắt khi thiết bị đang khóa";
 "LV4_GAIN_OLD" = "Cuộc gọi trong trình duyệt (WebRTC) và công thức toán (MathML) bị tắt. Chế độ phong tỏa cho trang web cần iOS 16 trở lên";
+"LV4_GAIN_OLD_15" = "Cuộc gọi trong trình duyệt (WebRTC) bị tắt. Chế độ phong tỏa cho trang web cần iOS 16 trở lên";
 "LV_GAIN_BELOW" = "Mọi thứ ở mức %@";
 "LV1_COST_1" = "Các phép tính nặng trong trang web chậm hơn 2 đến 10 lần. Việc duyệt web thông thường không bị ảnh hưởng";
 "LV1_COST_2" = "Tệp PDF dùng làm hình ảnh trong trang web không hiển thị. Việc mở tệp PDF vẫn hoạt động";
@@ -356,7 +357,7 @@
 "WEB_MATHML" = "Công thức toán học";
 "WEB_MATHML_SUB" = "MathML: hiển thị dạng văn bản thuần khi tắt";
 "WEB_EXTRAS" = "Tính năng web ít dùng";
-"WEB_EXTRAS_SUB" = "Nhập bằng giọng nói, tải thư mục lên, xem trước 3D (AR), danh sách gợi ý trong biểu mẫu, theo dõi liên kết, mã hóa đầu cuối trong một số cuộc gọi trên trình duyệt, và vài tính năng vẽ và đồng bộ tab";
+"WEB_EXTRAS_SUB" = "Nhập bằng giọng nói, tải thư mục lên, xem trước 3D (AR), danh sách gợi ý trong biểu mẫu, theo dõi liên kết (trước iOS 26), mã hóa đầu cuối trong một số cuộc gọi trên trình duyệt, và vài tính năng vẽ và đồng bộ tab";
 "MSG_RARE_PREVIEWS" = "Xem trước thẻ Ví trong iMessage";
 "MSG_RARE_PREVIEWS_SUB" = "Thẻ Ví, mặt đồng hồ và đơn hàng";
 "WEB_SANDBOX" = "Chặn IOKit cho trang web";
@@ -373,7 +374,7 @@
 "MEDIA_VERIFY" = "Kiểm tra ảnh trước khi mở";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF và DNG. Ảnh bị hỏng có thể bị từ chối";
 "ADV_FIXES" = "Bản vá";
-"ADV_FIXES_FOOTER" = "Bản vá có số CVE sửa lỗ hổng đó trong bộ nhớ khi ứng dụng hoặc dịch vụ đang chạy. Các bản vá còn lại chặn một tính năng rủi ro. Không tệp iOS nào bị thay đổi.";
+"ADV_FIXES_FOOTER" = "Bản vá có số CVE sửa lỗ hổng đó, hoặc làm cho nó khó bị khai thác hơn, trong bộ nhớ khi ứng dụng hoặc dịch vụ đang chạy. Các bản vá còn lại chặn một tính năng rủi ro. Không tệp iOS nào bị thay đổi.";
 "NET_TLS_LEAF" = "Chứng chỉ TLS";
 "NET_TLS_LEAF_SUB" = "Từ chối chứng chỉ không đọc được, cả trong AirDrop (CVE-2026-114015)";
 "NET_BROTLI" = "Giải nén Brotli";
@@ -391,7 +392,7 @@
 "WEB_COLOR" = "Không gian màu WebGL";
 "WEB_COLOR_SUB" = "Trang web không thể đổi không gian màu (CVE-2024-23214)";
 "BACKUP_FILES" = "Cơ sở dữ liệu trong bản sao lưu";
-"BACKUP_FILES_SUB" = "Các tệp bạn nhận được vẫn được sao lưu nhưng không bị mở như cơ sở dữ liệu (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Tệp trong các thư mục chứa tệp nhận được, như tệp đính kèm của Tin nhắn và Mail và tệp tải về, được sao lưu mà không bị mở như cơ sở dữ liệu (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Chặn khôi phục bản sao lưu từ máy tính";
 "BACKUP_RESTORE_SUB" = "Việc sao lưu vẫn hoạt động. Hãy tắt mục này trước khi khôi phục bằng Finder hoặc iTunes";
 "MEDIA_MODELS" = "Chặn xem trước mô hình 3D";

@@ -14,7 +14,7 @@
 
 Jailbroken devices usually stay on an old iOS version, where vulnerabilities that Apple has since fixed remain open. Hisn protects the parts of iOS that handle untrusted data: WebKit, image decoding, iMessage, TLS, AirDrop and backups.
 
-Of those vulnerabilities, Hisn covers this many CVEs across the supported iOS versions and protection levels:
+How many CVEs Hisn covers across the supported iOS versions and protection levels:
 
 <div align="center">
 
@@ -79,7 +79,7 @@ After a change, open apps have to be reopened. Hisn can close apps that are susp
 Remove Hisn in Sileo or Zebra, then reboot userspace. Removing it also switches back the iOS settings that Hisn changed. If you ran `hisnctl harden --fix` and want the old file permissions back, run `sudo hisnctl harden --undo` before you remove Hisn.
 
 > [!WARNING]
-> Remove Hisn before you remove the jailbreak. Otherwise level 4 leaves Lockdown Mode for web pages on and Siri and Today View off on the Lock Screen, and from level 2 AirDrop keeps asking before every file.
+> Remove Hisn before you remove the jailbreak. Otherwise level 4 leaves Lockdown Mode for web pages on and Siri, Today View and Search off on the Lock Screen, and from level 2 AirDrop keeps asking before every file.
 
 ## Protection levels
 

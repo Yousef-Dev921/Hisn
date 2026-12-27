@@ -116,6 +116,7 @@
 "LV4_GAIN_1" = "Web sayfaları için Apple Kilit Modu. CVE sayılarının gösterdiğinden fazlasını kısıtlar";
 "LV4_GAIN_2" = "Aygıt kilitliyken Siri, Bugün Görüntüsü ve Arama kapalıdır";
 "LV4_GAIN_OLD" = "Tarayıcıdaki görüşmeler (WebRTC) ve matematik formülleri (MathML) kapalıdır. Web sayfaları için Kilit Modu iOS 16 veya sonrasını gerektirir";
+"LV4_GAIN_OLD_15" = "Tarayıcıdaki görüşmeler (WebRTC) kapalıdır. Web sayfaları için Kilit Modu iOS 16 veya sonrasını gerektirir";
 "LV_GAIN_BELOW" = "%@ düzeyindeki her şey";
 "LV1_COST_1" = "Web sayfalarındaki ağır hesaplamalar 2 ila 10 kat yavaşlar. Normal gezinme etkilenmez";
 "LV1_COST_2" = "Web sayfalarında görüntü olarak kullanılan PDF dosyaları gösterilmez. PDF dosyaları yine açılabilir";
@@ -356,7 +357,7 @@
 "WEB_MATHML" = "Matematik Formülleri";
 "WEB_MATHML_SUB" = "MathML: kapalıyken düz metin olarak gösterilir";
 "WEB_EXTRAS" = "Az Kullanılan Web Özellikleri";
-"WEB_EXTRAS_SUB" = "Sesli giriş, klasör yükleme, 3D önizlemeler (AR), formlardaki öneri listeleri, bağlantı izleme, tarayıcıdaki bazı görüşmelerde uçtan uca şifreleme ve birkaç çizim ve sekme eşzamanlama özelliği";
+"WEB_EXTRAS_SUB" = "Sesli giriş, klasör yükleme, 3D önizlemeler (AR), formlardaki öneri listeleri, bağlantı izleme (iOS 26 öncesi), tarayıcıdaki bazı görüşmelerde uçtan uca şifreleme ve birkaç çizim ve sekme eşzamanlama özelliği";
 "MSG_RARE_PREVIEWS" = "iMessage'da Kart Önizlemeleri";
 "MSG_RARE_PREVIEWS_SUB" = "Cüzdan kartları, saat kadranları ve siparişler";
 "WEB_SANDBOX" = "Web Sayfaları İçin IOKit'i Engelle";
@@ -373,7 +374,7 @@
 "MEDIA_VERIFY" = "Açmadan Önce Görüntüleri Denetle";
 "MEDIA_VERIFY_SUB" = "WebP, TIFF ve DNG. Hasarlı bir görüntü reddedilebilir";
 "ADV_FIXES" = "Yamalar";
-"ADV_FIXES_FOOTER" = "CVE numarası olan bir yama, o güvenlik açığını uygulama veya hizmet çalışırken bellekte düzeltir. Diğerleri riskli bir özelliği engeller. Hiçbir iOS dosyası değiştirilmez.";
+"ADV_FIXES_FOOTER" = "CVE numarası olan bir yama, uygulama veya hizmet çalışırken o güvenlik açığını bellekte düzeltir veya istismarını zorlaştırır. Diğerleri riskli bir özelliği engeller. Hiçbir iOS dosyası değiştirilmez.";
 "NET_TLS_LEAF" = "TLS Sertifikaları";
 "NET_TLS_LEAF_SUB" = "Okunamayan sertifikaları reddeder, AirDrop dahil (CVE-2026-114015)";
 "NET_BROTLI" = "Brotli Çözücü";
@@ -391,7 +392,7 @@
 "WEB_COLOR" = "WebGL Renk Uzayı";
 "WEB_COLOR_SUB" = "Web sayfaları bunu değiştiremez (CVE-2024-23214)";
 "BACKUP_FILES" = "Yedeklerdeki Veritabanları";
-"BACKUP_FILES_SUB" = "Alınan dosyalar, veritabanı olarak açılmadan yedeklenir (CVE-2026-145459)";
+"BACKUP_FILES_SUB" = "Mesajlar ve Mail ekleri ile indirilenler gibi, alınan dosyaların klasörlerindeki dosyalar veritabanı olarak açılmadan yedeklenir (CVE-2026-145459)";
 "BACKUP_RESTORE" = "Bilgisayardan Yedek Geri Yüklemeyi Engelle";
 "BACKUP_RESTORE_SUB" = "Yedekleme yine çalışır. Finder veya iTunes ile geri yüklemeden önce bunu kapatın";
 "MEDIA_MODELS" = "3D Model Önizlemelerini Engelle";
