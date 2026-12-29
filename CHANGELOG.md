@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2
+
+The protections are the same as in 1.0.1.
+
+- Help Improve Hisn: when Messages is closed, a tap on its row opens it, and Hisn checks again when you come back.
+- Help Improve Hisn: the report can no longer be sent while the web page is still being checked.
+- Settings pages: fixed a mark drawn over its text while a page loads, and rows that could show old information after scrolling.
+
 ## 1.0.1
 
 - Fixed: a crafted DNG file could pass the structure check for CVE-2025-43300.

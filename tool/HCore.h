@@ -3,7 +3,7 @@
 #include "../shared/hisn_policy.h"
 #include "../shared/hisn_support.h"
 
-#define HISN_VERSION "1.0.1"
+#define HISN_VERSION "1.0.2"
 
 // Dotted numeric versions; missing parts are 0 (16.5 == 16.5.0).
 NSComparisonResult HVersionCompare(NSString *a, NSString *b);

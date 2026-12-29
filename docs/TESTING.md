@@ -6,6 +6,8 @@ Version 1.0.0, 25 to 27 December 2026, iPhone 14 (iPhone14,7), iOS 16.5 (20F66),
 
 Version 1.0.1 was checked on the same iPhone on 29 December 2026, at level 4: the DNG check with crafted files, in the preview picker and in iMessage's attachment service, the patches, the backup protections, the certificate patch, the web features and the scan. The other results on this page are from 1.0.0.
 
+Version 1.0.2 changes the Settings pages and the version number; the protections are the code of 1.0.1. On the same iPhone, on 29 December 2026 at level 4, the patches, the web features, the backup protections and the scan were checked again. The DNG check was not repeated.
+
 No real exploit was used. The tests show that a feature is off or that a deliberately malformed file is rejected.
 
 ## On the iPhone
