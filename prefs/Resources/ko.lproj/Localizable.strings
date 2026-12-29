@@ -406,6 +406,7 @@
 "CR_WEB_HINT" = "테스트 페이지가 응답하지 않음";
 "CR_MESSAGES" = "메시지";
 "CR_MESSAGES_HINT" = "메시지 앱을 종료했다가 다시 연 다음 여기로 돌아오십시오";
+"CR_MESSAGES_OPEN" = "탭하여 메시지 앱을 연 다음 여기로 돌아오십시오";
 "CR_INCLUDED" = "포함됨";
 "CR_NOT_YET" = "아직 포함되지 않음";
 "CR_GITHUB" = "GitHub에서 계속";

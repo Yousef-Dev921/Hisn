@@ -406,6 +406,7 @@
 "CR_WEB_HINT" = "Halaman uji tidak merespons";
 "CR_MESSAGES" = "Pesan";
 "CR_MESSAGES_HINT" = "Tutup dan buka lagi app Pesan, lalu kembali ke sini";
+"CR_MESSAGES_OPEN" = "Ketuk untuk membuka Pesan, lalu kembali ke sini";
 "CR_INCLUDED" = "Disertakan";
 "CR_NOT_YET" = "Belum Disertakan";
 "CR_GITHUB" = "Lanjutkan di GitHub";

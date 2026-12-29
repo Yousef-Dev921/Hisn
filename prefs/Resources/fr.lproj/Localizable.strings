@@ -406,6 +406,7 @@
 "CR_WEB_HINT" = "La page de test n’a pas répondu";
 "CR_MESSAGES" = "Messages";
 "CR_MESSAGES_HINT" = "Fermez et rouvrez Messages, puis revenez ici";
+"CR_MESSAGES_OPEN" = "Touchez pour ouvrir Messages, puis revenez ici";
 "CR_INCLUDED" = "Inclus";
 "CR_NOT_YET" = "Pas encore inclus";
 "CR_GITHUB" = "Continuer sur GitHub";

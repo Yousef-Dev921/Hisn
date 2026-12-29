@@ -406,6 +406,7 @@
 "CR_WEB_HINT" = "Die Testseite hat nicht geantwortet";
 "CR_MESSAGES" = "Nachrichten";
 "CR_MESSAGES_HINT" = "Schließe „Nachrichten“, öffne die App erneut und kehre dann zurück";
+"CR_MESSAGES_OPEN" = "Tippe, um „Nachrichten“ zu öffnen, und kehre dann zurück";
 "CR_INCLUDED" = "Enthalten";
 "CR_NOT_YET" = "Noch nicht enthalten";
 "CR_GITHUB" = "Weiter auf GitHub";

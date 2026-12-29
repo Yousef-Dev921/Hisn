@@ -406,6 +406,7 @@
 "CR_WEB_HINT" = "Test sayfası yanıt vermedi";
 "CR_MESSAGES" = "Mesajlar";
 "CR_MESSAGES_HINT" = "Mesajlar'ı kapatıp yeniden açın, sonra buraya dönün";
+"CR_MESSAGES_OPEN" = "Mesajlar'ı açmak için dokunun, sonra buraya dönün";
 "CR_INCLUDED" = "Eklendi";
 "CR_NOT_YET" = "Henüz Eklenmedi";
 "CR_GITHUB" = "GitHub'da Devam Et";

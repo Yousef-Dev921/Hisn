@@ -406,6 +406,7 @@
 "CR_WEB_HINT" = "テストページから応答がありませんでした";
 "CR_MESSAGES" = "メッセージ";
 "CR_MESSAGES_HINT" = "「メッセージ」を終了して開き直し、ここに戻ってください";
+"CR_MESSAGES_OPEN" = "タップして「メッセージ」を開き、ここに戻ってください";
 "CR_INCLUDED" = "含まれています";
 "CR_NOT_YET" = "まだ含まれていません";
 "CR_GITHUB" = "GitHubで続ける";

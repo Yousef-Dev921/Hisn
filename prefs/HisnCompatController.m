@@ -9,6 +9,7 @@
     NSDate *_answered;            // when the web check ended; the report must be newer
     int _tries;
     BOOL _probing;
+    BOOL _openedMessages;         // the Messages row was tapped; look again when the person is back
 }
 
 - (void)viewDidLoad {
@@ -20,7 +21,10 @@
     [HisnMonitor.shared refresh];
     if (_probing) return;
     if (_web.count > 1) { // the web page still runs; look at the apps that were opened in the meantime
-        if (-HisnMonitor.shared.verify.finished.timeIntervalSinceNow > 10 || !HisnMonitor.shared.verify) [HisnMonitor.shared check:@"verify"];
+        // Back from Messages: look again however new the last result is.
+        if (_openedMessages) [HisnMonitor.shared checkAgain:@"verify"];
+        else if (-HisnMonitor.shared.verify.finished.timeIntervalSinceNow > 10 || !HisnMonitor.shared.verify) [HisnMonitor.shared check:@"verify"];
+        _openedMessages = NO;
         return;
     }
     [self probe];
@@ -99,7 +103,8 @@
     HisnSection *top = [HisnSection header:nil footer:nil rows:[@[head] arrayByAddingObjectsFromArray:[self warnings]]];
 
     BOOL early = _probing || !_answered || (m.verify && [m.verify.finished compare:_answered] == NSOrderedAscending);
-    NSString *text = early && ![m errorFor:@"verify"] ? nil : [m reportWith:_web];
+    // Never while the web page runs, also after a failed check: the report would be sent without it.
+    NSString *text = _probing || (early && ![m errorFor:@"verify"]) ? nil : [m reportWith:_web];
     HisnSection *others = [self others:text];
     if (!text) {
         NSString *error = [m errorFor:@"verify"];
@@ -110,14 +115,28 @@
         if (!waiting) row.tap = ^{ [m check:@"verify"]; [weakSelf update]; };
         return @[top, [HisnSection header:nil footer:nil rows:@[row]], others];
     }
-    BOOL pages = NO, messages = NO;
+    BOOL pages = NO, messages = NO, closed = NO;
     for (NSString *l in m.verify.report) {
         BOOL seen = NO; // the same words as SEEN in tests/compat/reports.py
         for (NSString *result in @[@"active", @"native_lockdown", @"partial", @"not_loaded", @"rwx", @"rwx_unknown", @"unknown"]) seen |= [l containsString:[NSString stringWithFormat:@" %@=", result]];
         if ([l hasPrefix:@"pages "]) pages = seen;
-        if ([l hasPrefix:@"messages "]) messages = seen;
+        if ([l hasPrefix:@"messages "]) {
+            messages = seen;
+            // Not running: opening it is enough. With old settings it has to be closed first.
+            closed = [l isEqualToString:@"messages none"] || ([l containsString:@" not_started="] && ![l containsString:@" outdated="]);
+        }
     }
-    NSArray *parts = @[[self part:@"CR_WEB" done:pages && _web.count > 1 hint:@"CR_WEB_HINT"], [self part:@"CR_MESSAGES" done:messages hint:@"CR_MESSAGES_HINT"]];
+    HisnRow *msg = [self part:@"CR_MESSAGES" done:messages hint:closed ? @"CR_MESSAGES_OPEN" : @"CR_MESSAGES_HINT"];
+    if (closed && !messages) {
+        msg.action = msg.opens = YES;
+        msg.tap = ^{
+            HisnCompatController *page = weakSelf;
+            if (!page) return;
+            page->_openedMessages = YES;
+            [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"messages://"] options:@{} completionHandler:nil];
+        };
+    }
+    NSArray *parts = @[[self part:@"CR_WEB" done:pages && _web.count > 1 hint:@"CR_WEB_HINT"], msg];
 
     NSMutableArray *send = [NSMutableArray array];
     if (HISN_SOURCE_URL.length) {

@@ -406,6 +406,7 @@
 "CR_WEB_HINT" = "Trang thử nghiệm không phản hồi";
 "CR_MESSAGES" = "Tin nhắn";
 "CR_MESSAGES_HINT" = "Đóng ứng dụng Tin nhắn, mở lại rồi quay về đây";
+"CR_MESSAGES_OPEN" = "Chạm để mở Tin nhắn rồi quay về đây";
 "CR_INCLUDED" = "Đã có trong báo cáo";
 "CR_NOT_YET" = "Chưa có trong báo cáo";
 "CR_GITHUB" = "Tiếp tục trên GitHub";

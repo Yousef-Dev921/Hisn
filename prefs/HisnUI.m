@@ -211,6 +211,9 @@ static UILabel *label(UIFontTextStyle style, UIColor *color) {
     return l;
 }
 
+// Only on a change: a stack view counts "hidden" repeated during an animation, and one "shown" then draws the view without room for it.
+static void hide(UIView *v, BOOL hidden) { if (v.hidden != hidden) v.hidden = hidden; }
+
 - (instancetype)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)rid {
     if (!(self = [super initWithStyle:style reuseIdentifier:rid])) return nil;
     _title = label(UIFontTextStyleBody, UIColor.labelColor);
@@ -303,8 +306,8 @@ static UIImage *picture(NSString *name, CGFloat side, UIImageSymbolConfiguration
                                                                       NSForegroundColorAttributeName: r.action && !r.spinning ? UIColor.systemBlueColor : UIColor.labelColor}];
     _value.textColor = r.code && r.tap ? UIColor.systemBlueColor : UIColor.secondaryLabelColor;
     _sub.textColor = r.big ? UIColor.labelColor : UIColor.secondaryLabelColor;
-    for (UILabel *l in @[_title, _sub, _note, _value]) l.hidden = !l.text.length;
-    _bar.hidden = !r.bar;
+    for (UILabel *l in @[_title, _sub, _note, _value]) hide(l, !l.text.length);
+    hide(_bar, !r.bar);
     _bar.parts = r.bar;
     // Three looks: the status in the middle of its row, a square as in Settings, or a plain symbol beside the first line.
     NSString *symbol = r.radio ? r.checked ? @"checkmark.circle.fill" : @"circle" : r.symbol;
@@ -312,7 +315,7 @@ static UIImage *picture(NSString *name, CGFloat side, UIImageSymbolConfiguration
     CGFloat side = [UIFontMetrics.defaultMetrics scaledValueForValue:r.big ? 64 : r.tile ? 29 : 24];
     UIColor *color = r.radio ? r.checked ? UIColor.systemBlueColor : UIColor.systemGray2Color : r.color ?: UIColor.secondaryLabelColor;
     UIImageSymbolConfiguration *size = shape ? [UIImageSymbolConfiguration configurationWithPointSize:side * (r.big ? 0.5 : 0.55) weight:UIImageSymbolWeightMedium] : [UIImageSymbolConfiguration configurationWithTextStyle:UIFontTextStyleBody];
-    _symbol.hidden = !symbol;
+    hide(_symbol, !symbol);
     _symbol.image = picture(symbol, side * (r.big ? 0.62 : r.tile ? 0.72 : 0.92), size);
     _symbolWidth.constant = _symbolHeight.constant = side;
     _symbolHeight.active = shape;
@@ -449,8 +452,12 @@ static UIImage *picture(NSString *name, CGFloat side, UIImageSymbolConfiguration
     BOOL same = [shape isEqual:_shape];
     _shape = shape;
     // Keeping the cells keeps a moving switch, the scroll position and the VoiceOver focus.
-    if (same) [_table reconfigureRowsAtIndexPaths:_table.indexPathsForVisibleRows ?: @[]];
-    else [_table reloadData];
+    if (!same) { [_table reloadData]; return; }
+    // Every row, not only the visible ones: the table keeps cells just off the screen and shows them again as they are.
+    NSMutableArray *rows = [NSMutableArray array];
+    for (NSUInteger s = 0; s < _shown.count; s++)
+        for (NSUInteger r = 0; r < _shown[s].rows.count; r++) [rows addObject:[NSIndexPath indexPathForRow:(NSInteger)r inSection:(NSInteger)s]];
+    [_table reconfigureRowsAtIndexPaths:rows];
 }
 
 - (HisnRow *)rowAt:(NSIndexPath *)ip { return _shown[(NSUInteger)ip.section].rows[(NSUInteger)ip.row]; }

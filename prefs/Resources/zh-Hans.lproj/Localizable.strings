@@ -406,6 +406,7 @@
 "CR_WEB_HINT" = "测试页面没有响应";
 "CR_MESSAGES" = "信息";
 "CR_MESSAGES_HINT" = "关闭并重新打开“信息”，然后返回此处";
+"CR_MESSAGES_OPEN" = "轻点打开“信息”，然后返回此处";
 "CR_INCLUDED" = "已包含";
 "CR_NOT_YET" = "尚未包含";
 "CR_GITHUB" = "在GitHub上继续";

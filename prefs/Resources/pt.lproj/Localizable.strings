@@ -406,6 +406,7 @@
 "CR_WEB_HINT" = "A página de teste não respondeu";
 "CR_MESSAGES" = "Mensagens";
 "CR_MESSAGES_HINT" = "Feche e reabra o app Mensagens, depois volte aqui";
+"CR_MESSAGES_OPEN" = "Toque para abrir o app Mensagens, depois volte aqui";
 "CR_INCLUDED" = "Incluído";
 "CR_NOT_YET" = "Ainda Não Incluído";
 "CR_GITHUB" = "Continuar no GitHub";

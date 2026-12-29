@@ -507,6 +507,7 @@
 "CR_WEB_HINT" = "The test page did not respond";
 "CR_MESSAGES" = "Messages";
 "CR_MESSAGES_HINT" = "Close and reopen Messages, then come back";
+"CR_MESSAGES_OPEN" = "Tap to open Messages, then come back here";
 /* VoiceOver reads these for the symbol before a row. */
 "CR_INCLUDED" = "Included";
 "CR_NOT_YET" = "Not Included Yet";
