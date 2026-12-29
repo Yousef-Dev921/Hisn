@@ -27,4 +27,5 @@ test:
 	$(MAKE) -C tests/verify test
 	python3 db/tools/test_db.py
 	python3 tests/compat/test_reports.py
+	python3 tests/compat/test_firmware.py
 	python3 db/tools/make_coverage.py --check

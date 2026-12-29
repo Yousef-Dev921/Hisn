@@ -41,7 +41,9 @@ A patch is one file in `fixes/` and one line in `shared/hisn_fixes.h`. The dylib
 5. **Texts:** the switch needs a title and an explanation, `KEY` and `KEY_SUB`, in all 16 files `prefs/Resources/*/Localizable.strings`. `KEY` is the name of the setting in capitals, with `_` for the dot (`media.models` → `MEDIA_MODELS`). `make -C prefs hosttest` names any that are missing. The switch also gets an icon: one line in `HisnIconFor` in `prefs/HisnLogic.m`, with the name of a drawing in `prefs/HisnIcons.m`.
 6. **Mac test** in `tests/fixes/test.m`: mock versions of Apple's classes, every branch, and valid data with the same result as before.
 7. **iPhone test:** `tests/device/fixes/run.sh` compares valid data with and without all patches and shows whether each one could be installed. It does not install the package.
-8. **Other iOS versions:** add the names you need to `tests/compat/symbols.py` and run it. It looks them up in the symbol lists of Apple's SDKs from iOS 15.2 to 26.0.
+8. **Other iOS versions:** add the names you need to `tests/compat/symbols.py` and run it. It looks them up in the symbol lists of Apple's SDKs from iOS 15.2 to 26.0. Add them to the lists in `tests/compat/firmware.py` too, which checks a build itself:
+   `python3 tests/compat/firmware.py CACHE` reads its shared cache and says for each thing Hisn uses whether it is there, and for a missing WebKit function or Objective-C method which names are close.
+   With `--programs` it also reads what Hisn uses inside Apple's programs. How to get both is at the top of the file.
 
 `make test` runs all Mac tests. It also compares step 2 with the database, so a wrong version number fails.
 
@@ -53,6 +55,7 @@ A patch is one file in `fixes/` and one line in `shared/hisn_fixes.h`. The dylib
 | `tests/libraries` | a protection that is not turned on or is reported although it does not work, untrusted settings files |
 | `tests/verify` | valid images rejected, malformed ones accepted, crashes with random changes |
 | `tests/compat/symbols.py` | functions that an iOS version does not have |
+| `tests/compat/test_firmware.py` | something that Hisn uses and `firmware.py` does not check |
 | `tests/compat/test_reports.py` | reports that are parsed wrongly, untrusted text that is passed on |
 | `tool/test/run.sh` | settings, levels, kill switch, crash guard, reports, file permissions |
 | `prefs` (`hosttest`) | missing texts, differences between Settings and `hisnctl` |
