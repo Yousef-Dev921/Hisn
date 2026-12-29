@@ -162,22 +162,23 @@ Names and switches differ between versions. They were looked up in the published
 | 16.0 to 16.3 | Lockdown Mode for web pages has another name |
 | 17.0 and later | WebGL has one switch instead of two; iOS always denies IOKit to web pages |
 | 17.2 and later | WebKit sets its own list of image formats for web pages. Hisn no longer limits the formats in other apps |
-| 18.4 and later | WebAssembly has to be turned off by its own option. The TLS library no longer exports the functions that read the certificate list, so Hisn reads it directly |
+| 18.2 and later | The TLS library no longer exports the functions that read the certificate list, so Hisn reads it directly |
+| 18.4 and later | WebAssembly has to be turned off by its own option |
 
 ## Safety rules in the code
 
 - Private WebKit functions are looked up by name, once, by root, and stored with the ID of the iOS build. If a name is missing, Hisn does nothing there; `hisnctl verify` and Settings report it.
 - Every file check has a fixed work limit. A file that needs more is rejected.
 - A rejected image is replaced by an empty one, so that apps which do not check for errors keep working.
-- A file may change while it is being checked. Parts that disappear read as zeros, and the file is checked again.
-- A crash caused by a web page never turns Hisn off, because a page could use that to disable the protection. Only crashes while Hisn itself is loading count.
+- A file may change while it is being checked. Parts that disappear read as zeros, and the file is checked again, up to three times.
+- A web page must not be able to turn Hisn off. Only crashes in code of Hisn that dyld calls directly count, such as its start-up, and in web processes only those in their first 3 seconds.
 
 ## Implementation notes
 
-- iMessage's preview service sets its own image format list at start and exits if that call fails, so Hisn sets its list after the service did.
+- iMessage's preview service sets its own image format list at start and exits if that call fails, so Hisn sets no list there and keeps the file checks.
 - Web pages reach XSLT in three ways: from a script, from an external stylesheet and from one inside the page. All three are blocked.
 - A web feature that is off in pages can still exist in workers, shared workers and service workers. With Lockdown Mode, shared workers would keep IndexedDB, so they are off at level 4.
-- An app may rewrite an image file while it is being checked.
+- An image in a file is checked, and then iOS opens the file again. A program that can write that file could change it in between.
 - A small file can cause a lot of work: a TIFF file of 57 KB can keep a checker busy for seconds. That is why every check has a limit.
 - Many CVEs in Apple's advisories do not affect every iOS version. If a version does not have the vulnerable code, the CVE is not counted there.
 - `harden --fix` runs as root in folders that other users can write to. It never changes the owner of files that do not belong to an installed package.

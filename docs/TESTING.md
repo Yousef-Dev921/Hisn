@@ -4,6 +4,8 @@
 
 Version 1.0.0, 25 to 27 December 2026, iPhone 14 (iPhone14,7), iOS 16.5 (20F66), Dopamine 3.0.13. The device tests are in [tests/device](../tests/device/README.md), the Mac tests run with `make test`. "One-time test" marks a measurement whose program is not in this repository.
 
+Version 1.0.1 was checked on the same iPhone on 29 December 2026, at level 4: the DNG check with crafted files, in the preview picker and in iMessage's attachment service, the patches, the backup protections, the certificate patch, the web features and the scan. The other results on this page are from 1.0.0.
+
 No real exploit was used. The tests show that a feature is off or that a deliberately malformed file is rejected.
 
 ## On the iPhone
@@ -19,7 +21,7 @@ No real exploit was used. The tests show that a feature is off or that a deliber
 | Malformed WebP in Safari | Rejected at every level; valid WebP opens. Not tested without Hisn |
 | iMessage's preview service | JPEG, PNG, HEIC, WebP, TIFF and a good DNG get a preview. AVIF, malformed WebP and malformed DNG do not, and neither do passes, watch faces and orders. Movies and contacts still do |
 | Received pass | Sent to BlastDoor without Hisn, not sent with Hisn. This only covers the automatic preview; a pass that the user opens is opened |
-| CVE-2026-114015, TLS certificates | An unreadable first certificate is rejected, also in lists of up to 5,000 certificates (one-time test), and accepted without Hisn. The way the patch reads the list on iOS 18.4 and later was only simulated on this iPhone. The patch is active in AirDrop's service, but no AirDrop transfer with such a certificate was tested. Ten HTTPS sites work as before (one-time test). About 110 to 190 KB more memory per process that uses TLS (single measurements) |
+| CVE-2026-114015, TLS certificates | An unreadable first certificate is rejected, also in lists of up to 5,000 certificates (one-time test), and accepted without Hisn. The way the patch reads the list after iOS 18.1 was only simulated on this iPhone. The patch is active in AirDrop's service, but no AirDrop transfer with such a certificate was tested. Ten HTTPS sites work as before (one-time test). About 110 to 190 KB more memory per process that uses TLS (single measurements) |
 | AirDrop asks before every file (one-time test) | Apple's switch is on from level 2, and `sharingd` can read it. In its code, this is the only place that decides whether a file is accepted without asking, and the switch is read every time. Level 1, a cleanup and the kill switch revert it. An image sent from a Mac with the same Apple Account, which iOS normally accepts automatically, showed the accept or decline prompt; after Decline nothing was saved. The transfer was not repeated with the switch off |
 | CVE-2023-32373, WebKit animations (one-time test) | iOS 16.5 has Apple's fix, so a test build of the patch treated the iPhone as iOS 16.4. The patch was active, and 23 ordinary uses of animations and history gave the same results with and without it |
 | CVE-2024-23214, WebGL color space | Active; 15 drawings are the same with and without it, two of them with a change of the color space. The patch caught 23 such changes |
@@ -78,12 +80,12 @@ Some of these tasks take only 3 to 6 ms without Hisn, so their numbers vary by a
 
 ## On a Mac
 
-- Image checks: 1,696 valid images and fonts, none rejected. 126 malformed structures, all rejected. 29,609 truncated WebP files, as they occur while loading: 6 were held back until complete. About a million random changes with AddressSanitizer: no crash. Files that Google's decoder still opened after a change were never rejected.
+- Image checks: 1,696 valid images and fonts, none rejected. 134 structural cases, all with the expected result: 73 malformed ones rejected, 61 valid or truncated ones accepted. 29,609 truncated WebP files, as they occur while loading: 6 were held back until complete. About a million random changes with AddressSanitizer: no crash. Files that Google's decoder still opened after a change were never rejected.
 - 59 real camera and TIFF files (one-time test): none rejected.
 - The slowest malicious file takes about 80 ms.
 - An image file that is truncated while it is being checked (one-time test): 20,458 files opened during constant changes, no crash and none rejected by mistake.
-- The certificate patch for iOS 18.4 and later reads a list that Apple does not document. It was checked on macOS 27.3, which has the same list.
-- Patches: 1,003 checks with mock versions of Apple's classes, covering every branch.
+- After iOS 18.1 the certificate patch reads a list that Apple does not document. It was checked on macOS 27.3, which has the same list.
+- Patches: 1,003 checks with mock versions of Apple's classes.
 - Dylibs in a process: 963 checks of what each level turns on, which settings file is accepted, and that a component that does not work reports it.
 - The parser for compatibility reports rejects truncated texts, links, mentions, HTML, unknown lines and combinations that no device has, and counts an issue only once.
 - The root tool, settings logic, crash guard and database have their own tests, all part of `make test`.

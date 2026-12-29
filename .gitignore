@@ -11,5 +11,6 @@ tests/device/transcoder
 tests/device/previews
 tests/device/blastdoor
 tests/device/tls
+tests/device/model
 tests/device/c.pem
 tests/device/c.der

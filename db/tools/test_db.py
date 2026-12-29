@@ -156,7 +156,7 @@ for c in db["cves"]:
         assert corrected.get(c["id"]) in c["m"], "%s: repaired is only for the CVE of a patch in shared/hisn_fixes.h; use reduced or add the patch to `m`" % c["id"]
         assert c["conf"] == "high" and "none" not in c["s"].values() and "reduced" not in c["s"].values(), "%s: repaired needs `conf` high, and no level may be none or reduced" % c["id"]
     assert isinstance(c.get("aka", ""), str), "%s: `aka` must be text" % c["id"]
-undescribed = {m for m in b.MITS if not m.startswith("SCAN_")} - set(cov.MITIGATIONS) - {"JB_PERMS", "JB_SSH"}
+undescribed = {m for m in b.MITS if not m.startswith("SCAN_")} - set(cov.MITIGATIONS)
 assert not undescribed, "add %s to MITIGATIONS in db/tools/make_coverage.py" % sorted(undescribed)
 
 # facts from Apple's pages that a parser change must not lose

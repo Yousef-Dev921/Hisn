@@ -8,7 +8,7 @@
 python3 -I tools/fetch_advisories.py <folder>      # resumable; --refresh downloads every page again
 python3 -I tools/build_db.py <folder>              # no network; --generated DATE sets the date, so the same input gives the same bytes
 python3 tools/test_db.py
-python3 tools/make_coverage.py                     # writes ../docs/COVERAGE.md and VERSIONS.md, the lists for readers
+python3 tools/make_coverage.py                     # writes ../docs/COVERAGE.md, ../docs/VERSIONS.md and the CVE counts in the README files
 ```
 
 A `missing` list in the file names Apple advisories that were not downloaded; their CVEs or older fix versions are absent.

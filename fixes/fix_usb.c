@@ -8,8 +8,6 @@
 // iPhone is unlocked then.
 #include "fix.h"
 #include <CoreFoundation/CoreFoundation.h>
-#include <Block.h>
-#include <dlfcn.h>
 #include <objc/message.h>
 #include <objc/runtime.h>
 #include <string.h>

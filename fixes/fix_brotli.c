@@ -67,8 +67,8 @@ static compression_status destroy(compression_stream *s) {
     return COMPRESSION_STATUS_OK;
 }
 
-// Answers as the system's function does for Brotli: 0 unless the whole stream fits (its header says the size of the room,
-// which is true for other formats), and no large windows.
+// Answers as the system's function does for Brotli: 0 unless the whole output fits, and no large windows. (The SDK header
+// says that a cut output returns the size of the room; that is true for the other formats only.)
 static size_t decode_buffer(uint8_t *restrict out, size_t room, const uint8_t *restrict in, size_t size, void *restrict scratch, compression_algorithm algorithm) {
     if (algorithm != COMPRESSION_BROTLI) return orig_buffer(out, room, in, size, scratch, algorithm);
     return BrotliDecoderDecompress(size, in, &room, out) == BROTLI_DECODER_RESULT_SUCCESS ? room : 0;

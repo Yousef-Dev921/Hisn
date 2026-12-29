@@ -8,7 +8,7 @@ Run the commands below in this folder (`tests/device`). Besides Xcode you need `
 
     python3 web/serve.py LEVEL
 
-Forward the port (`ssh -R 8099:127.0.0.1:8099 root@PHONE`), choose the level, close Safari and open `http://127.0.0.1:8099`. The script shows for every protection whether its feature is off in pages, workers, shared workers and service workers. Run level 0 (`hisnctl disable`) first and pass the time it prints after `number loop:` as `--off-ms` to the later runs; this also checks the JavaScript compilers. `--font FILE.ttf` adds the web font check; any proportional font works.
+Forward the port (`ssh -R 8099:127.0.0.1:8099 root@PHONE`), choose the level, close Safari and open `http://127.0.0.1:8099`. The script shows for each protection in its `CLOSED` table whether its feature is off in pages, workers, shared workers and service workers. Run level 0 (`hisnctl disable`) first and pass the time it prints after `number loop:` as `--off-ms` to the later runs; this also checks the JavaScript compilers. `--font FILE.ttf` adds the web font check; any proportional font works.
 
 More pages use the same script: `features.html` tests 24 common features, `speed.html` measures calculations, `webgl.html` compares drawings, and `repairs.html` compares ordinary uses of animations and history. `--save FILE.json` collects the results of several runs and compares them with level 0.
 

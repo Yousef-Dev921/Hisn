@@ -7,7 +7,7 @@ body:
         - Issues are public, and this one links your GitHub account to a jailbroken device and its settings. Do not add crash logs, screenshots or the output of `hisnctl scan`, `status` or `verify`: they can contain the names of apps, profiles and processes. Name an app only if it is the one that does not work.
         - To turn Hisn off, use **Protection** in **Settings → Hisn** or run `sudo hisnctl disable`, then reopen the app; if a system feature is still affected, reboot userspace ([Troubleshooting](https://github.com/Yousef-Dev921/Hisn/blob/main/README.md#troubleshooting)).
         - To remove Hisn, remove it in Sileo or Zebra, then reboot userspace. Remove Hisn before you remove the jailbreak.
-        - If you ran `sudo hisnctl harden --fix`, neither step puts the old file permissions back: run `sudo hisnctl harden --undo`, before you remove Hisn.
+        - If you ran `sudo hisnctl harden --fix`, neither step puts the old file permissions back: run `sudo hisnctl harden --undo` before you remove Hisn.
   - type: textarea
     id: what
     attributes:

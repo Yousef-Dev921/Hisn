@@ -152,6 +152,12 @@ static void structural(void) {
             dng(be, sub, 7, 3, a, 1, 0); memcpy(dng_bytes + 221, second, sizeof second);
             CHECK(hisn_verify_image(dng_bytes, sizeof dng_bytes) == HISN_REJECT_DNG_COMPONENTS, "dng with SOF3 %u then %u", a, 4 - a); n++;
         }
+        for (int i = 0; i < 2; i++) {  // a segment that does not lower the count must not hide a later SOF3 that does
+            const uint8_t more[] = {0xFF, i ? 0xC0 : 0xC3, 0, 11, 14, 0, 8, 0, 8, 3, 0, 0x11, 0,
+                                    0xFF, 0xC3, 0, 11, 14, 0, 8, 0, 8, 1, 0, 0x11, 0};
+            dng(be, sub, 7, 3, 3, 1, 0); memcpy(dng_bytes + 221, more, sizeof more);
+            CHECK(hisn_verify_image(dng_bytes, sizeof dng_bytes) == HISN_REJECT_DNG_COMPONENTS, "dng with SOF3 3, SOF%d, SOF3 1", i ? 0 : 3); n++;
+        }
     }
     const uint8_t bad1[] = {0xB0, 1, 0x8F}, bad2[] = {0x40, 2, 0x8F, 0x90, 0x90}, bad3[] = {0xB8, 0x8F, 0x90, 0x41, 1, 0x8F, 0x8F, 0x8F};
     const uint8_t ok1[] = {0xB1, 0x8F, 0x90, 0x2D}, ok2[] = {0x40, 3, 0x8F, 0x90, 0x8F, 0x2D}, ok3[] = {0xB9, 0x8F, 0x90, 0x90, 0x8F, 0x41, 1, 0x8F, 0x90, 0x2D};

@@ -90,7 +90,7 @@
 "FIX_REBOOT" = "Les services déjà en cours d’exécution utilisent les réglages actuels après un redémarrage du userspace (« Redémarrer l’environnement ») depuis votre app de jailbreak.";
 "FIX_NEVER" = "Quelques services ne chargent pas les tweaks et restent non patchés.";
 "LV1_SUB" = "Aucun changement perceptible en usage normal";
-"LV2_SUB" = "Pas de 3D sur les sites web, pas de restauration de sauvegardes depuis un ordinateur, aucun ralentissement";
+"LV2_SUB" = "Pas de 3D sur les sites web, pas de restauration de sauvegardes depuis un ordinateur";
 "LV3_SUB" = "JIT désactivé : apps web plus lentes, quelques-unes ne fonctionnent pas";
 "LV4_SUB" = "Mode Isolement pour les pages web, pas de Siri sur l’appareil verrouillé";
 "LV4_SUB_OLD" = "Pas d’appels dans le navigateur, pas de Siri sur l’appareil verrouillé";

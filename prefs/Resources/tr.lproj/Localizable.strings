@@ -90,7 +90,7 @@
 "FIX_REBOOT" = "Zaten çalışan hizmetler, jailbreak uygulamanızdan userspace'i yeniden başlattıktan sonra geçerli ayarları kullanır.";
 "FIX_NEVER" = "Birkaç hizmet tweak yüklemez ve yamasız kalır.";
 "LV1_SUB" = "Normal kullanımda fark edilir bir değişiklik yok";
-"LV2_SUB" = "Web sitelerinde 3D yok, bilgisayardan yedek geri yüklenemez, yavaşlama yok";
+"LV2_SUB" = "Web sitelerinde 3D yok, bilgisayardan yedek geri yüklenemez";
 "LV3_SUB" = "JIT kapalı: web uygulamaları daha yavaş, birkaçı çalışmaz";
 "LV4_SUB" = "Web sayfaları için Kilit Modu, kilitliyken Siri yok";
 "LV4_SUB_OLD" = "Tarayıcıda görüşme yok, kilitliyken Siri yok";

@@ -18,7 +18,7 @@ Do not patch a bug if its cause is not public, if the patch cannot be tested wit
 A patch is one file in `fixes/` and one line in `shared/hisn_fixes.h`. The dylib, the policy, `hisnctl` and the Settings page all read that line. A patch that needs a private WebKit function also adds its name in `shared/hisn_symcache.c` and `tool/HCore.m`, because `hisnctl` looks those up once and WebContent only reads the result.
 
 1. **Understand the cause** from a public source, and check that the vulnerable code is in your iOS version. If it is not, add `absent` in `db/overrides.json` and stop.
-2. **Add the line** in `shared/hisn_fixes.h`: id, short name, setting, mitigation id, first level, CVE, and the first iOS version of each major that has Apple's fix. Hisn skips the patch on those versions. If the bug was introduced in a later version, also give the first one that has it.
+2. **Add the line** in `shared/hisn_fixes.h`: in this order: id, short name, setting, mitigation id, first level, CVE, the first vulnerable iOS version (`""` when 15.0 has it), the first version of each major that has Apple's fix, and the only vulnerable process (`""` when there are several). Hisn skips the patch on fixed versions.
 3. **Write `fixes/fix_NAME.c`** with one `hisn_fix`:
 
    ```c
@@ -37,7 +37,7 @@ A patch is one file in `fixes/` and one line in `shared/hisn_fixes.h`. The dylib
    - For rejected data, return the same result that iOS returns for ordinary invalid data, and call `hisn_fix_refused`.
    - Find functions with `dlsym`. Linking a framework would load it into every process.
    - Keep `here` narrow. A hook costs a process 64 to 112 KB.
-4. **Database:** add the mitigation id to `MITS` in `db/tools/build_db.py`, the CVE to `db/overrides.json` (`repaired` if the patch corrects the cause wherever the library loads, `reduced`, with a `specific` note on how it affects the bug, if it only covers a part of it), and a heading with the test result to `MITIGATIONS` and `WORKS` in `db/tools/make_coverage.py`. Rebuild as described in [db/README.md](../db/README.md).
+4. **Database:** add the mitigation id to `MITS` in `db/tools/build_db.py`, the CVE to `db/overrides.json` (`repaired` if the patch corrects the cause wherever the library loads, `reduced`, with a `specific` note on how it affects the bug, if it only covers a part of it), and a heading with the test result to `MITIGATIONS` and a row to `ROWS` in `db/tools/make_coverage.py` (and to `CHECK` if an internal detail was only confirmed on iOS 16.5). Rebuild as described in [db/README.md](../db/README.md).
 5. **Texts:** the switch needs a title and an explanation, `KEY` and `KEY_SUB`, in all 16 files `prefs/Resources/*/Localizable.strings`. `KEY` is the name of the setting in capitals, with `_` for the dot (`media.models` → `MEDIA_MODELS`). `make -C prefs hosttest` names any that are missing. The switch also gets an icon: one line in `HisnIconFor` in `prefs/HisnLogic.m`, with the name of a drawing in `prefs/HisnIcons.m`.
 6. **Mac test** in `tests/fixes/test.m`: mock versions of Apple's classes, every branch, and valid data with the same result as before.
 7. **iPhone test:** `tests/device/fixes/run.sh` compares valid data with and without all patches and shows whether each one could be installed. It does not install the package.

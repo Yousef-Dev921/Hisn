@@ -122,7 +122,7 @@
 /* Page: Protection Level */
 /* Short summary of each level. */
 "LV1_SUB" = "No noticeable change in normal use";
-"LV2_SUB" = "No 3D on websites, no restoring backups from a computer, no slowdown";
+"LV2_SUB" = "No 3D on websites, no restoring backups from a computer";
 "LV3_SUB" = "JIT off: web apps are slower, a few do not work";
 "LV4_SUB" = "Lockdown Mode for web pages, no Siri while locked";
 "LV4_SUB_OLD" = "No calls in the browser, no Siri while locked";
@@ -528,7 +528,7 @@
 "AB_TAGLINE" = "Patches and mitigations for known iOS vulnerabilities";
 /* The number of the version follows, for example "Version 1.0.0". */
 "AB_VERSION" = "Version";
-/* "15.0–18.7.1 and 26.0–26.0.1" stands beside it. */
+/* A row that opens the page of supported versions, and the title of that page. */
 "AB_SUPPORTED" = "Supported iOS Versions";
 /* A number stands beside it. */
 "AB_FLAWS" = "CVEs in the Database";
@@ -550,7 +550,7 @@
 "AB_MADE" = "Made with ❤️ in KSA";
 
 /* Page: Hisn on Your iOS, the page Supported iOS Versions, and the rows that lead there. */
-/* Title of the new page about this iOS version. */
+/* Title of the page about this iOS version. */
 "SP_TITLE" = "Hisn on Your iOS";
 /* Heading: this version of Hisn was confirmed on this iOS version and processor type. */
 "SP_CONFIRMED" = "Hisn is confirmed on your iOS";
@@ -571,10 +571,10 @@
 /* Heading: the iOS version is outside what the package supports. */
 "SP_OUTSIDE" = "This Hisn does not cover your iOS";
 /* Under SP_OUTSIDE. */
-"SP_OUTSIDE_B" = "You can send a report, but it cannot confirm it.";
+"SP_OUTSIDE_B" = "You can send a report, but it cannot confirm your iOS version.";
 /* Heading. */
 "SP_BETA" = "Your iOS is a beta";
-/* Under SP_BETA. */
+/* Under SP_BETA. Flaw: a security vulnerability. */
 "SP_BETA_B" = "Your report helps but cannot confirm it, and a flaw counted as fixed may still be open.";
 /* Line under the heading. First %@: "iOS 16.5". Second: CHIP_A11, CHIP_A13 or CHIP_NEW, the group of this device. */
 "SP_DEVICE" = "%@ · Chip group: %@";
@@ -586,9 +586,9 @@
 "SP_JAILBREAK" = "The developer tried Hisn with Dopamine only";
 /* Under the heading, on A12 and later: confirmations are not kept per chip group there. */
 "SP_SHARED" = "One confirmation covers A12 and later.";
-/* Row; its value is the title of the main page, such as "Protection Is Working". */
+/* Row; its value is the title of the main page, such as "Protection Is Active". */
 "SP_NOW" = "On your device now";
-/* Under that row. Flaw: a security vulnerability. */
+/* Under that row. */
 "SP_NOW_NOTE" = "Confirmed means Hisn runs well on this version. It was not tested against real attacks.";
 /* Header of a list of protections. Each row: the name of the protection and one of the four values below. */
 "SP_DIFFERS" = "What Differs on Your iOS";

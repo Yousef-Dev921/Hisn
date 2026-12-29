@@ -90,7 +90,7 @@
 "FIX_REBOOT" = "Các dịch vụ đã chạy sẵn sẽ dùng cài đặt hiện tại sau khi bạn khởi động lại userspace từ ứng dụng jailbreak.";
 "FIX_NEVER" = "Một vài dịch vụ không nạp tweak nên không được vá.";
 "LV1_SUB" = "Không có thay đổi rõ rệt khi dùng bình thường";
-"LV2_SUB" = "Không có 3D trên trang web, không khôi phục bản sao lưu từ máy tính, không bị chậm";
+"LV2_SUB" = "Không có 3D trên trang web, không khôi phục bản sao lưu từ máy tính";
 "LV3_SUB" = "Tắt JIT: ứng dụng web chậm hơn, một vài ứng dụng không hoạt động";
 "LV4_SUB" = "Chế độ phong tỏa cho trang web, không có Siri khi khóa";
 "LV4_SUB_OLD" = "Không gọi được trong trình duyệt, không có Siri khi khóa";

@@ -9,6 +9,7 @@ trap 'rm -rf "$w"; $HISN_SSH "rm -rf $phone" 2>/dev/null' EXIT
 # a copy of HisnFix that reads its own policy: everything on
 mkdir -p "$w/src" "$w/out"
 cp -R "$root/shared" "$root/fixes" "$w/src/"; rm -rf "$w/src/fixes/.theos"
+export THEOS="${THEOS:-$HOME/theos}"
 make -C "$w/src/fixes" FINALPACKAGE=1 HISN_TEST_POLICY=$phone/policy.conf >"$w/log" 2>&1 || { cat "$w/log"; exit 1; }
 cp "$w/src/fixes/.theos/obj/HisnFix.dylib" "$w/out/"
 { printf 'version=1\nenabled=1\nlevel=3\n'; sed -n 's/^ *X([A-Z]*, *"[^"]*", *"\([^"]*\)".*/\1=1/p' "$root/shared/hisn_fixes.h"; } >"$w/out/policy.conf"

@@ -474,8 +474,9 @@ static int sof3_components(tiff_t *t, uint64_t at) {
         unsigned m = p[o + 1];
         if (m == 0xFF) { o++; continue; }
         if (m <= 0x01 || (m >= 0xD0 && m <= 0xD8)) { o += 2; continue; }
-        if (m == 0xC3 && n - o >= 10 && (comps < 0 || p[o + 9] < comps)) comps = p[o + 9];  // the last SOF wins in the decoder
-        else if (m == 0xDA || m == 0xD9 || (m >= 0xC0 && m <= 0xCF && m != 0xC4 && m != 0xC8 && m != 0xCC)) return comps;
+        // Decoders may use a later SOF, so every SOF3 up to the scan counts, and the smallest component count is kept.
+        if (m == 0xC3 && n - o >= 10) { if (comps < 0 || p[o + 9] < comps) comps = p[o + 9]; }
+        else if (m == 0xDA || m == 0xD9) return comps;
         size_t len = be16(p + o + 2);
         o += 2 + (len < 2 ? 2 : len);
     }

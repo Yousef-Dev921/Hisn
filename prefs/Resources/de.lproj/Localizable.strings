@@ -90,7 +90,7 @@
 "FIX_REBOOT" = "Dienste, die bereits liefen, verwenden nach einem Userspace-Neustart über deine Jailbreak-App die aktuellen Einstellungen.";
 "FIX_NEVER" = "Einige wenige Dienste laden keine Tweaks und bleiben ungepatcht.";
 "LV1_SUB" = "Keine spürbare Änderung bei normaler Nutzung";
-"LV2_SUB" = "Kein 3D auf Websites, kein Wiederherstellen von Backups vom Computer, keine Verlangsamung";
+"LV2_SUB" = "Kein 3D auf Websites, kein Wiederherstellen von Backups vom Computer";
 "LV3_SUB" = "JIT aus: Web-Apps sind langsamer, einzelne funktionieren nicht";
 "LV4_SUB" = "Blockierungsmodus für Webseiten, kein Siri im Sperrzustand";
 "LV4_SUB_OLD" = "Keine Anrufe im Browser, kein Siri im Sperrzustand";

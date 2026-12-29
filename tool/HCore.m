@@ -190,7 +190,7 @@ NSDictionary<NSString *, NSString *> *HParsePolicy(NSData *data) {
 static NSSet *alwaysAvailable(void) {
     static NSSet *s;
     static dispatch_once_t once;
-    dispatch_once(&once, ^{ s = [NSSet setWithArray:@[@"SCAN_IOC", @"SCAN_PROC", @"JB_PERMS", @"JB_SSH"]]; });
+    dispatch_once(&once, ^{ s = [NSSet setWithArray:@[@"SCAN_IOC", @"SCAN_PROC"]]; });
     return s;
 }
 

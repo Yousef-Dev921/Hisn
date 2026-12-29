@@ -28,9 +28,10 @@ static int openSame(NSString *path, BOOL link, int64_t born, uint64_t ino, NSStr
     return -1;
 }
 
-// Does the file still have the MD5 sum of dpkg's list? An empty sum is not known and says yes.
+// Does the file still have the MD5 sum of dpkg's list? `sum` holds one, or several separated by spaces when several
+// packages list the file. An empty sum is not known and says yes.
 static BOOL hasSum(int fd, NSString *sum) {
-    if (!sum.length) return YES; // one, or several from different packages
+    if (!sum.length) return YES;
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations" // dpkg knows no better sum
     CC_MD5_CTX c; CC_MD5_Init(&c);
@@ -76,7 +77,7 @@ static NSDictionary<NSString *, NSString *> *packagedPaths(NSMutableArray *notes
     return out;
 }
 
-// How an item is weak, or why it is left alone: a code for the Settings page, and here its text for the terminal.
+// How an item is weak, or why it is left alone: a code for --json, and here its text for the terminal.
 static NSString *wording(NSString *code) {
     return @{@"owner": @"not owned by root", @"writable": @"writable by users other than root", @"owner_writable": @"not owned by root and writable by other users",
              @"privileged_owner": @"runs with high privileges, so its owner is never changed; check where it came from",

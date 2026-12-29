@@ -81,7 +81,7 @@ int main(void) {
     for (int i = 0; i < 1001; i++) many[i] = &a;
     many[0] = &text;
     const sent_list longer = {1001, many};
-    for (int i = 0; i < 2; i++) {   // iOS 18.4 and later do not offer sk_num and sk_value
+    for (int i = 0; i < 2; i++) {   // after iOS 18.1, sk_num and sk_value are not offered
         readers = i == 0; CHECK(install()); refusals = 0;
         CHECK(passed(&a, NULL) == 1 && passed(&a, &b) == 2 && passed(&b, &a) == 2 && passed(&a, &a) == 2);
         CHECK(passed(&a, &text) == 1);   // an unreadable extra one is harmless

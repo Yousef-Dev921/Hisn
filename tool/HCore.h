@@ -3,7 +3,7 @@
 #include "../shared/hisn_policy.h"
 #include "../shared/hisn_support.h"
 
-#define HISN_VERSION "1.0.0"
+#define HISN_VERSION "1.0.1"
 
 // Dotted numeric versions; missing parts are 0 (16.5 == 16.5.0).
 NSComparisonResult HVersionCompare(NSString *a, NSString *b);
@@ -45,7 +45,7 @@ NSString *HEffectiveStatus(NSDictionary *cve, NSDictionary *policy, NSSet *activ
 BOOL HPathInside(NSString *path, NSString *dir);
 NSDictionary<NSString *, NSString *> *HStateParts(NSString *state); // "a=1;b=2"
 // Protections of the policy that the state text says could not be installed: policy (the process could not read policy.conf),
-// features, extras, shared (shared workers), pdf, iokit, xslt, types, hooks, msg.
+// features, extras, shared (shared workers), fonts (web fonts), pdf, iokit, xslt, types, hooks, msg.
 NSArray<NSString *> *HStateFailures(NSDictionary *policy, NSString *state, BOOL web);
 // Compares the state text of HisnWeb (web) or HisnMedia with the policy. nil: matches; "outdated": the process
 // still has older settings; "partial": HStateFailures names what is missing.
@@ -56,7 +56,6 @@ NSString *HStateProblem(NSDictionary *policy, NSString *state, NSString *os, BOO
 // or "policy"), fixes and rows (as in `verify`), services (a number).
 NSArray<NSString *> *HReportLines(NSDictionary *facts);
 NSString *HProcessor(void);                                // "arm64" or "arm64e"
-// Is Hisn confirmed to work on this iOS version and processor type? `devices`: db/devices.json.
 
 // The processor groups of shared/hisn_support.h.
 typedef NS_ENUM(NSInteger, HChip) { HChipA11, HChipA13, HChipNewer };

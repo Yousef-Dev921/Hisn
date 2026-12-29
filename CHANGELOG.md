@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed: a crafted DNG file could pass the structure check for CVE-2025-43300.
+- The time limits of `hisnctl` follow the clock, so they no longer stretch on a busy device.
+- The description of level 2 no longer says that it has no slowdown: it keeps the slowdown of level 1.
+
 ## 1.0.0
 
 Initial release for rootless jailbreaks on iOS 15.0 to 18.7.1 and 26.0 to 26.0.1. Tested on an iPhone 14 with iOS 16.5; see [TESTING.md](docs/TESTING.md) and [VERSIONS.md](docs/VERSIONS.md).

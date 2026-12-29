@@ -386,7 +386,7 @@ def render_versions(db):
     p("- web: WebKit has its own format list for web pages; other apps are not limited.")
     p("- pages: off in pages; workers have no Web Audio or WebGL in these versions anyway.")
     p("- WebGPU can be turned off from iOS 17.0 on. Link pings cannot be turned off on iOS 26.")
-    p("- check: expected to work, but one internal detail was only confirmed elsewhere: private method names on iOS %s, or the layout of the certificate list (needed from 18.4 on) on macOS 27. If a class or function is missing, Hisn changes nothing there and `hisnctl verify` reports it. `verify` does not detect a different layout of the certificate list or a backup file without a readable path." % TESTED)
+    p("- check: expected to work, but one internal detail was only confirmed elsewhere: private method names on iOS %s, or the layout of the certificate list (needed after 18.1) on macOS 27. If a class or function is missing, Hisn changes nothing there and `hisnctl verify` reports it. `verify` does not detect a different layout of the certificate list or a backup file without a readable path." % TESTED)
     p("- –: not available in this version and not counted.\n")
     p("## CVE counts by version\n")
     p("CVEs that the version lacks Apple's fix for. ⚠️ counts those exploited in the wild.\n")

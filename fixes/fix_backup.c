@@ -15,7 +15,6 @@
 #include <objc/message.h>
 #include <objc/runtime.h>
 #include <sqlite3.h>
-#include <stdio.h>
 #include <string.h>
 #include <substrate.h>
 

@@ -24,7 +24,7 @@ static const void *(*item)(const void *, size_t);
 static const uint8_t *(*bytes)(const void *);
 static size_t (*length)(const void *);
 
-// The list of what the server sent. iOS 18.4 stopped offering the two functions that read it, so there it is read directly:
+// The list of what the server sent. iOS after 18.1 no longer offers the two functions that read it, so there it is read directly:
 // BoringSSL keeps the number of entries first and the address of the entries second. A list that does not look like
 // that counts as empty, and Apple's result is then passed on unchanged.
 struct list { size_t count; const void *const *items; };

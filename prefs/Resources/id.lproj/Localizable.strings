@@ -90,7 +90,7 @@
 "FIX_REBOOT" = "Layanan yang sudah berjalan akan menggunakan pengaturan saat ini setelah reboot userspace dari app jailbreak Anda.";
 "FIX_NEVER" = "Beberapa layanan tidak memuat tweak dan tetap tidak di-patch.";
 "LV1_SUB" = "Tidak ada perubahan yang terasa dalam penggunaan biasa";
-"LV2_SUB" = "Tanpa 3D di situs web, tanpa pemulihan cadangan dari komputer, tanpa perlambatan";
+"LV2_SUB" = "Tanpa 3D di situs web, tanpa pemulihan cadangan dari komputer";
 "LV3_SUB" = "JIT mati: app web lebih lambat, beberapa tidak berfungsi";
 "LV4_SUB" = "Mode Kuncitara untuk halaman web, tanpa Siri saat terkunci";
 "LV4_SUB_OLD" = "Tanpa panggilan di browser, tanpa Siri saat terkunci";
