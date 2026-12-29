@@ -3,6 +3,7 @@
 
 usage: python3 tests/compat/reports.py check [FILE]        what does this report say? Reads standard input without FILE
        python3 tests/compat/reports.py check --event FILE  the same for GitHub's description of an issue
+       python3 tests/compat/reports.py warn --event FILE   the warning for an issue or comment with the private diagnostic file
        gh issue view NUMBER --json body --jq .body | python3 tests/compat/reports.py add NUMBER [--notes-read]
                                                            count the report of issue NUMBER in db/devices.json
 
@@ -18,6 +19,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 sys.path.insert(0, os.path.join(ROOT, "db", "tools"))
@@ -40,6 +42,13 @@ SEEN = {"active", "native_lockdown", "partial", "not_loaded", "rwx", "rwx_unknow
 EVERYWHERE = ("net.tls_leaf", "text.glyphs")   # patches that every page and app has
 BUILD = {15: 19, 16: 20, 17: 21, 18: 22, 26: 23}   # iOS version: first number of its builds
 REPORT = re.compile(r"^[ \t]*Hisn report (\d{1,4})[ \t]*$(.*?)^[ \t]*end[ \t]*$", re.M | re.S)
+# The private diagnostic file, also quoted or listed: its first two lines, or the line with which its copy of the report starts.
+# The first line alone is only a mention.
+PRIVATE = re.compile(r"^\W{0,20}(?:Hisn diagnostic \d{1,4}\W*\n\W{0,20}(?:note |end lines=\d)|report Hisn report \d{1,4}\W*$)", re.M)
+PRIVATE_FORM = "https://github.com/Yousef-Dev921/Hisn/security/advisories/new"
+PASTED = ("it is the private diagnostic file, which must not be in a public issue. Remove it from this text, also from the "
+          "earlier versions under \"edited\", and send it only through the private form: " + PRIVATE_FORM)
+MARK = "<!-- hisn: private file -->"   # .github/workflows/report.yml leaves a comment that starts with it as it is
 # what an issue from the compatibility form contains around the report, if nothing was typed; GitHub writes "_No response_" for an empty field
 FORM = {"", "### Report", "```text", "```", "### Problems", "_No response_"}
 SHORTENED = "words or lines are missing; copy the complete text again, from \"Hisn report 1\" to \"end\""
@@ -103,8 +112,31 @@ def vocabulary():
             "state": {"on", "off", "disabled", "safe-mode", "stopped"}}
 
 
+def pasted(text):
+    """Is the private diagnostic file in `text`? A copy may have other spaces and line ends, and marks that do not show."""
+    plain = (unicodedata.normalize("NFKC", line) for line in text.splitlines())
+    return bool(PRIVATE.search("\n".join("".join(c for c in line if unicodedata.category(c) != "Cf") for line in plain)))
+
+
+def warning(event):
+    """What to say when a new or edited issue or comment brings the private file. "": nothing."""
+    comment = event.get("comment")
+    changes = event.get("changes", {})
+    if event["action"] == "edited" and "body" not in changes:   # a new title: the text is as it was
+        return ""
+    old = changes.get("body", {}).get("from") or ""
+    if pasted(old) or not pasted((comment or event["issue"])["body"] or ""):
+        return ""
+    where = ("**Delete [this comment](%s).** It holds the private diagnostic file, which must not be public. Editing is not enough: earlier "
+             "versions stay under \"edited\"." % comment["html_url"]) if comment else (
+             "**Remove the private diagnostic file from this issue.** It must not be public. Also delete the earlier versions under \"edited\".")
+    return "%s\n%s Then send the file only through the private form: %s\n" % (MARK, where, PRIVATE_FORM)
+
+
 def parse(text):
     """{line name: [words]} of the first report in `text`."""
+    if pasted(text):
+        raise Bad(PASTED)
     if len(text) > MAX_TEXT:
         raise Bad("the text is too long")
     found = REPORT.search(text.replace("\r", ""))
@@ -123,18 +155,21 @@ def parse(text):
     missing = [n for n in NEEDED if n not in r]
     if missing:
         raise Bad("lines are missing: " + ", ".join(missing))
-    form = {"hisn": (r"\d+(\.\d+){1,2}",), "ios": (r"\d\d(\.\d+){1,2}", r"\d\d[A-Z]\d{1,6}[a-z]?"), "device": (r"(iPhone|iPad|iPod)\d\d?,\d\d?", r"arm64e?")}
+    form = {"hisn": (r"\d+(\.\d+){1,2}",), "ios": (r"\d\d(\.\d+){1,2}", r"\d\d[A-Z]\d{1,6}[a-z]?"), "device": (r"(iPhone|iPad|iPod)\d\d?,\d\d?", r"arm64e?"),
+            "jailbreak": (r"Dopamine=[0-9.]{1,32}|other",)}   # what jailbreak() in tool/HVerify.m writes
     for name, want in form.items():
         if len(r[name]) != len(want) or not all(re.fullmatch(p, w) for p, w in zip(want, r[name])):
             raise Bad("the line \"%s\" has an invalid format" % name)
-    if not re.fullmatch(r"(stopped )?[a-z-]+( Hisn(Web|Media|Fix)\.dylib\+0x[0-9a-f]{1,8})?", " ".join(r["state"])):
+    # as stateWord() in tool/HVerify.m writes it: only the crash guard names a place
+    if not re.fullmatch(r"on|off|disabled|safe-mode|stopped( Hisn(Web|Media|Fix)\.dylib\+0x[0-9a-f]{1,8})?", " ".join(r["state"])):
         raise Bad("the line \"state\" has an invalid format")
     valued = {"settings", "not", "higher", "fixes", "pages", "messages", "apps"}   # their words are name=value
     for name, known in vocabulary().items():
         if any((w.split("=")[0] if name in valued else w) not in known for w in r.get(name, [])[:1 if name == "state" else None]):
             raise Bad("the line \"%s\" has an unknown word; update your copy of the project" % name)
     value = {"settings": lambda k, v: v in {"level": ("1", "2", "3", "4"), "web.jit": ("full", "baseline", "off")}.get(k, ("0", "1")) if k != "exclude" else re.fullmatch(r"[1-9]\d?", v),
-             "not": lambda k, v: v in REASONS, "higher": lambda k, v: v in REASONS, "fixes": lambda k, v: re.fullmatch(r"\d{1,6}/\d{1,6}/\d{1,6}", v)}
+             "not": lambda k, v: v in REASONS, "higher": lambda k, v: v in REASONS, "fixes": lambda k, v: re.fullmatch(r"\d{1,6}/\d{1,6}/\d{1,6}", v),
+             "services": lambda k, v: k == "old" and re.fullmatch(r"[1-9]\d{0,5}", v)}
     for name in ("settings", "not", "higher", "fixes", "pages", "messages", "apps", "services"):
         words = r.get(name, [])
         if name in ("pages", "messages") and words == ["none"]:
@@ -367,7 +402,13 @@ def text_of(args):
 def main(args):
     try:
         if args[:1] == ["check"]:
-            print(describe(parse(text_of(args[1:])), load()), end="")
+            text = text_of(args[1:])
+            if args[1:2] == ["--event"] and pasted(text):   # pasted.yml answers this, in a comment that stays
+                return 0
+            print(describe(parse(text), load()), end="")
+        elif args[:2] == ["warn", "--event"] and len(args) == 3:
+            with open(args[2], encoding="utf8") as f:
+                print(warning(json.load(f)), end="")
         elif args[:1] == ["add"] and len(rest := [a for a in args[1:] if a != "--notes-read"]) in (1, 2) and rest[0].isdigit():
             devices = load()
             d = add(devices, parse(text_of(rest[1:])), int(rest[0]), "--notes-read" in args)

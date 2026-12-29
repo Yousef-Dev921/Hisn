@@ -98,6 +98,69 @@ check("a broken ordinary page", r.problems(with_("web-odd none", "web-odd webp t
 check("stopped by the crash guard", "`HisnWeb.dylib+0x1f0`" in r.problems(with_("state on", "state stopped HisnWeb.dylib+0x1f0"))[0])
 check("what is not covered", len(r.gaps(r.parse(GOOD.replace("messages active=2", "messages none").replace("state on", "state off")))) == 2 and not r.problems(with_("state on", "state off")) and len(r.gaps(with_("web-on ", "services old=1\nweb-on "))) == 1)
 
+# A line holds only what Hisn writes on it: none may carry a person's own words into the answer or the list.
+for name, text in {"words after stopped": GOOD.replace("state on", "state stopped visit-evil-example-now"), "a place behind another state": GOOD.replace("state on", "state on HisnWeb.dylib+0x1"),
+                   "a state Hisn does not have": GOOD.replace("state on", "state stopped-by-me"), "an own jailbreak": GOOD.replace("jailbreak Dopamine=3.0.13", "jailbreak visit evil.example now"),
+                   "words as a jailbreak version": GOOD.replace("Dopamine=3.0.13", "Dopamine=evil.example"), "an own service": GOOD.replace("web-on ", "services visit-evil.example=1\nweb-on "),
+                   "a service beside the count": GOOD.replace("web-on ", "services old=1 visit=1\nweb-on ")}.items():
+    check("refused: " + name, bad(text))
+for name, text in {"another jailbreak": GOOD.replace("Dopamine=3.0.13", "other"), "off": GOOD.replace("state on", "state off"), "disabled": GOOD.replace("state on", "state disabled"),
+                   "safe mode": GOOD.replace("state on", "state safe-mode"), "stopped without a place": GOOD.replace("state on", "state stopped"), "old services": GOOD.replace("web-on ", "services old=12\nweb-on ")}.items():
+    check("read: " + name, not bad(text))
+
+# The private diagnostic file, pasted where everybody can read it: say so, never count it.
+PRIVATE = "Hisn diagnostic 1\nnote private\nreport " + GOOD.replace("\n", "\nreport ", GOOD.count("\n") - 1) + "end lines=40\n"
+for name, text in {"the whole file": PRIVATE, "in the form": "### Report\r\n\r\n```text\r\n" + PRIVATE.replace("\n", "\r\n") + "```\r\n", "without its first lines": PRIVATE.split("note private\n")[1],
+                   "without the report in it": "Hisn diagnostic 1\nnote private\nend lines=3\n", "next to a public report": GOOD + PRIVATE, "too long for a report": PRIVATE + "x" * r.MAX_TEXT}.items():
+    check("private file: " + name, "private diagnostic file" in refused(r.parse, text))
+# as it arrives when quoted, listed or copied with other spaces, direction marks or line ends
+for name, text in {"quoted": "> " + PRIVATE.replace("\n", "\n> "), "quoted under a report": GOOD + "> " + PRIVATE.replace("\n", "\n> "), "as a list": "- " + PRIVATE.replace("\n", "\n- "),
+                   "no-break spaces": PRIVATE.replace(" ", "\u00a0"), "direction marks": PRIVATE.replace("\n", "\u200e\n"), "isolated": "\u2067" + PRIVATE.replace("\n", "\u2069\n\u2067"),
+                   "old line ends": PRIVATE.replace("\n", "\r"), "in backticks": "`" + PRIVATE.replace("\n", "`\n`")}.items():
+    check("private file: " + name, "private diagnostic file" in refused(r.parse, text))
+check("a mention of the file is not the file", "private" not in refused(r.parse, "The Hisn diagnostic file stays empty") and not bad("Is the Hisn diagnostic 1 of use?\n" + GOOD))
+# A mention of the file, however it is set, is not the file: a second line of it has to follow.
+for name, text in {"its first line in backticks": "Its first line is:\n\n`Hisn diagnostic 1`\n\nDo not post it here.", "in bold": "**Hisn diagnostic 1**\nwhat does this button do?",
+                   "a list item": "- Hisn diagnostic 1\n- the public report", "a line of a question": "Where do I find the\nHisn diagnostic 1?", "a list with a report": "- Hisn diagnostic 1\n- report sent through the private form",
+                   "bold, then a report": "**Hisn diagnostic 1**\n\nreport sent through the private form, thanks", "much space": "Hisn diagnostic 1" + "\n" * 60000}.items():
+    check("not the file: " + name, not r.pasted(text))
+
+# The bot's warning (pasted.yml): a comment of its own for the private file in an issue or in a comment.
+URL = "https://github.com/x/y/issues/1#issuecomment-2"
+def bot(command, body, before=None, comment=True):
+    """What `command` prints for a new issue or comment, or for one edited from `before`."""
+    event = {"action": "opened" if before is None else "edited", "issue": {"body": GOOD if comment else body}}
+    if comment:
+        event["comment"] = {"body": body, "html_url": URL}
+    if before is not None:
+        event["changes"] = {} if before == "unchanged" else {"body": {"from": None if before == "null" else before}}
+    with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as out:
+        with open(os.path.join(tmp, "event.json"), "w", encoding="utf8") as f:
+            json.dump(event, f)
+        code = r.main([command, "--event", f.name])
+    return out.getvalue() if code == 0 else "exit %d: %s" % (code, out.getvalue())
+def warned(body, before=None, comment=True):
+    return bot("warn", body, before, comment)
+mark = getattr(r, "MARK", "no mark yet")
+for name, said in {"a comment": warned(PRIVATE), "quoted": warned("> " + PRIVATE.replace("\n", "\n> ")), "added by an edit": warned(PRIVATE, "one moment"),
+                   "an issue": warned(PRIVATE, comment=False), "added to an issue": warned(PRIVATE, GOOD, comment=False),
+                   "added to an issue without text": warned(PRIVATE, "null", comment=False)}.items():
+    check("warned: " + name, said.startswith(mark) and "private diagnostic file" in said and "advisories/new" in said and "iPhone" not in said)
+check("the warning names the comment, or the issue", URL in warned(PRIVATE) and "issue" in warned(PRIVATE, comment=False) and URL not in warned(PRIVATE, comment=False))
+for name, said in {"words": warned("Same here"), "a report": warned(GOOD), "a mention": warned("Send the Hisn diagnostic 1 in private"), "empty": warned(""), "no text": warned(None),
+                   "already warned": warned(PRIVATE + "thanks", PRIVATE), "the file is taken out": warned("removed", PRIVATE), "an edit that left the text": warned(PRIVATE, "unchanged"),
+                   "an issue with a report": warned(GOOD, comment=False), "a new title": warned(PRIVATE, "unchanged", comment=False)}.items():
+    check("not warned: " + name, said == "")
+check("the answer to a report leaves the private file to the warning", bot("check", PRIVATE, comment=False) == "" and bot("check", GOOD + PRIVATE, comment=False) == ""
+      and bot("check", GOOD, comment=False).startswith("**iOS 17.0"))
+pasted_yml = os.path.join(r.ROOT, ".github", "workflows", "pasted.yml")
+pasted_yml = r.source(pasted_yml) if os.path.exists(pasted_yml) else ""
+check("the bot reads issues and comments for the private file", all(part in pasted_yml for part in ("\n  issues:", "\n  issue_comment:", "reports.py warn --event", "!github.event.issue.pull_request",
+      "contains(github.event.comment.body || github.event.issue.body, 'Hisn')")))
+report_yml = r.source(".github", "workflows", "report.yml")
+check("an edited report does not replace a warning", 'startswith("%s") | not' % mark in report_yml and "--edit-last" not in report_yml)
+check("no empty answer is posted", '[ -s "$RUNNER_TEMP/answer.md" ] || exit 0' in report_yml)
+
 gone = "wasm webrtc mathml indexeddb shared-worker webcodecs"
 level4 = GOOD.replace("level=2", "level=4").replace(gone + " camera", "camera").replace("web-off ", "web-off " + gone + " ").replace("works ", "works LOCK_SCREEN_OFF WEB_JIT_OFF WEB_LDM_NATIVE WEB_WASM_OFF WEB_WEBRTC_OFF ")
 check("a good report at level 4", not r.problems(r.parse(level4)) and not r.gaps(r.parse(level4)))

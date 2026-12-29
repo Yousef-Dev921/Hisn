@@ -27,6 +27,10 @@ You need a Mac with Xcode, [Theos](https://theos.dev) in `~/theos`, `iPhoneOS16.
 
 With `brew install webp`, the WebP check is also compared with Google's decoder. The tests in `tests/device` need a jailbroken device.
 
+## Releasing (maintainers)
+
+Keep the debug symbols of the package you publish: right after building it, copy the `*.dSYM` folders under `.theos/obj` to a folder outside the repository, named after the version. The next build overwrites them, and without them a crash in that release cannot be traced to a line. Do not publish them: they hold paths of your Mac.
+
 ## Reports and corrections
 
 - Compatibility reports from other devices and iOS versions are the most useful contribution at the moment: see [how to send one](README.md#compatibility-reports). [Most wanted reports](docs/VERSIONS.md#most-wanted-reports) lists what is missing.

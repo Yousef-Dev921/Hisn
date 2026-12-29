@@ -17,6 +17,11 @@ jobs:
         with: { persist-credentials: false }
       - name: Read the report
         run: python3 -I tests/compat/reports.py check --event "$GITHUB_EVENT_PATH" >"$RUNNER_TEMP/answer.md" || [ $? = 3 ]   # 3 means that it cannot be read, and the answer says why
-      - name: Answer
+      - name: Answer   # the answer of an earlier run is changed; a warning of pasted.yml stays
         env: { GH_TOKEN: "${{ github.token }}", NUMBER: "${{ github.event.issue.number }}" }
-        run: gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body-file "$RUNNER_TEMP/answer.md"
+        shell: bash   # with pipefail: without the list of comments there would be a second answer
+        run: |
+          [ -s "$RUNNER_TEMP/answer.md" ] || exit 0   # a private file: pasted.yml answers it
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --paginate --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- hisn: private file -->") | not)) | .id' | tail -n 1)
+          if [ -n "$id" ]; then gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/answer.md" --silent
+          else gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/answer.md"; fi

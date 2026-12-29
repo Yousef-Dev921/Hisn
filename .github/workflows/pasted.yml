@@ -1,0 +1,23 @@
+# Warns when an issue or a comment holds the private diagnostic file. A comment is never read as a report; report.yml answers
+# the report of an issue. The text is untrusted, so it is only read from the event file by reports.py and never used in a command.
+name: pasted
+on:
+  issues: { types: [opened, edited] }
+  issue_comment: { types: [created, edited] }
+permissions:
+  contents: read
+  issues: write
+jobs:
+  warn:
+    # Only "Hisn": the script also sees the file when it was copied with other spaces, which a longer text here would miss.
+    if: ${{ !github.event.issue.pull_request && contains(github.event.comment.body || github.event.issue.body, 'Hisn') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Read the text
+        run: python3 -I tests/compat/reports.py warn --event "$GITHUB_EVENT_PATH" >"$RUNNER_TEMP/warning.md"
+      - name: Warn   # always a comment of its own, so that nothing replaces it
+        env: { GH_TOKEN: "${{ github.token }}", NUMBER: "${{ github.event.issue.number }}" }
+        run: if [ -s "$RUNNER_TEMP/warning.md" ]; then gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/warning.md"; fi
