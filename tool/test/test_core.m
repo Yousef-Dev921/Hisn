@@ -198,7 +198,8 @@ int main(void) { @autoreleasepool {
         @"rows": @[@{@"kind": @"web", @"result": @"active", @"problems": @[], @"process": @"secret"}, @{@"kind": @"web", @"result": @"partial", @"problems": @[@"extras"]}, @{@"kind": @"web", @"result": @"active", @"problems": @[]}]} mutableCopy];
     NSArray *lines = HReportLines(facts);
     NSString *all = [lines componentsJoinedByString:@"\n"];
-    for (NSString *l in @[@"Hisn report 1", @"ios 16.5 20F66", @"device iPhone14,7 arm64e", @"jailbreak Dopamine=3.0.13", @"state on", @"settings level=2 web.webgl=1 exclude=2", @"missing webGPUEnabledKey jsKeyframeEffect_target FrameLoader.loadInSameDocument odd", @"fixes net.brotli=3/2/1", @"pages active=2 partial=1", @"messages none", @"trouble extras"]) T([lines containsObject:l]);
+    for (NSString *l in @[@"Hisn report 1", @"ios 16.5 20F66", @"device iPhone14,7 arm64e", @"jailbreak Dopamine=3.0.13", @"state on", @"settings level=2 web.webgl=1 exclude=2", @"missing webGPUEnabledKey jsKeyframeEffect_target FrameLoader.loadInSameDocument odd", @"fixes net.brotli=3/2/1", @"pages active=2 partial=1", @"messages none", @"trouble pages.extras", @"blocked none"]) T([lines containsObject:l]);
+    T(![all containsString:@"fix-not-loaded"]);
     T([all containsString:@"not WEB_ANIMATION=ios WEB_EXTRAS_OFF=symbols WEB_HISTORY=ios\n"] && [all containsString:@"WEB_JIT_OPT_OFF"] && ![all containsString:@"WEB_WEBGL_OFF"] && ![all containsString:@"SCAN"] && ![all containsString:@"secret"] && ![all containsString:@"services"]);
     T(![all containsString:@"unapplied"] && ![all containsString:@"higher"] && ![all containsString:@"\napps "]);
     facts[@"services"] = @2; facts[@"unapplied"] = @[@"lock.screen"]; facts[@"policy"] = l1; facts[@"installed"] = @(HLibAll & ~(HLibExtras | HLibWebGL | HLibLockdown));
@@ -206,6 +207,39 @@ int main(void) { @autoreleasepool {
     lines = HReportLines(facts);
     for (NSString *l in @[@"services old=2", @"unapplied lock.screen", @"higher WEB_EXTRAS_OFF=symbols WEB_WEBGL_OFF=symbols", @"pages none", @"messages active=1", @"apps outdated=1"]) if (![lines containsObject:l]) { fails++; printf("FAIL report line %s\n", l.UTF8String); }
     T(![[lines componentsJoinedByString:@" "] containsString:@"whatsapp"]);
+    // where a part failed, what Hisn refused, and a patch that its only program does not have
+    facts[@"installed"] = @(HLibAll); facts[@"unapplied"] = @[]; facts[@"services"] = @0;
+    NSDictionary *chat = @{@"kind": @"app", @"result": @"partial", @"problems": @[@"types"], @"bundle": @"net.secret.chat", @"rejected_images": @-5, @"process": @"secret"};
+    facts[@"rows"] = @[@{@"kind": @"web", @"result": @"partial", @"problems": @[@"features"], @"writable_code_regions": @2, @"rejected_images": @2},
+        @{@"kind": @"web", @"result": @"outdated", @"problems": @[], @"writable_code_regions": @3, @"mismatch": @YES},
+        @{@"kind": @"web", @"result": @"active", @"problems": @[], @"state": @"jit=off;shared=off;fonts=off;types=1"},
+        @{@"kind": @"app", @"result": @"partial", @"problems": @[@"hooks"], @"bundle": @"com.apple.MobileSMS", @"rejected_images": @1, @"state": @"types=1;hooks=0"}, chat,
+        @{@"kind": @"app", @"result": @"active", @"problems": @[], @"bundle": @"net.whatsapp.WhatsApp", @"rejected_images": @5000000}];
+    NSDictionary *(^patch)(NSString *, BOOL, int, int) = ^(NSString *key, BOOL used, int refused, int without) {
+        return @{@"key": key, @"on": @(used), @"covered": @0, @"waiting": @0, @"failed": @0, @"refused": @(refused), @"without": @(without)};
+    };
+    // what msg.resend and lock.usb refuse is only asked for in an attack: a public report does not say that
+    facts[@"fixes"] = @[patch(@"net.tls_leaf", YES, 3, 0), patch(@"web.color", NO, 2, 1), patch(@"msg.resend", YES, 4, 1), patch(@"lock.usb", YES, 5, 2)];
+    lines = HReportLines(facts);
+    for (NSString *l in @[@"fix-not-loaded msg.resend lock.usb", @"blocked pictures.pages=2 pictures.messages=1 pictures.apps=999999 net.tls_leaf=3",
+                          @"trouble apps.types messages.hooks messages.no-image-hook pages.every-web-font-refused pages.features pages.rwx pages.settings-mismatch"])
+        if (![lines containsObject:l]) { fails++; printf("FAIL report line %s\n", l.UTF8String); }
+    all = [lines componentsJoinedByString:@"\n"];
+    T(![all containsString:@"secret"] && ![all containsString:@"whatsapp"] && ![all containsString:@"services-without-fix"]);
+    facts[@"bare"] = @[@"apsd", @"nsurlsessiond"];
+    T([HReportLines(facts) containsObject:@"services-without-fix apsd nsurlsessiond"]);
+    NSPredicate *accepted = [NSPredicate predicateWithFormat:@"SELF MATCHES %@", @"[A-Za-z0-9][A-Za-z0-9 ._,=/+-]{0,1999}"]; // as the reader and Settings accept it
+    T([lines filteredArrayUsingPredicate:accepted].count == lines.count);
+    // some image hooks are there: only the failed part is named
+    facts[@"rows"] = @[@{@"kind": @"web", @"result": @"partial", @"problems": @[@"hooks"], @"state": @"types=1;hooks=6"}];
+    T([HReportLines(facts) containsObject:@"trouble pages.hooks"]);
+    // before 16.4 and from 17.0 on, no web font is refused this way; a process that could not read the policy has its own JIT
+    for (NSString *os in @[@"16.3", @"17.0"]) { facts[@"os"] = os; T(![[HReportLines(facts) componentsJoinedByString:@"\n"] containsString:@"font"]); }
+    facts[@"rows"] = @[@{@"kind": @"web", @"result": @"partial", @"problems": @[@"policy"], @"writable_code_regions": @2}];
+    facts[@"installed"] = @(HLibAll & ~HLibFix);
+    lines = HReportLines(facts);
+    T([lines containsObject:@"trouble pages.policy"] && ![[lines componentsJoinedByString:@"\n"] containsString:@"fix-not-loaded"]); // a missing file is already said
+    T(![[lines componentsJoinedByString:@"\n"] containsString:@"services-without-fix"]);
     // The range of this package: the list in shared/hisn_support.h, the same rule as tests/compat/reports.py.
     T(HSupportCovers(@"15.0", @"iPhone14,7", @"arm64e") && HSupportCovers(@"17.3.1", @"iPhone16,1", @"arm64e") && !HSupportCovers(@"17.4", @"iPhone13,2", @"arm64e"));
     T(HSupportCovers(@"18.7.1", @"iPhone12,1", @"arm64e") && !HSupportCovers(@"18.7.2", @"iPhone12,1", @"arm64e") && HSupportCovers(@"18.0", @"iPad7,11", @"arm64"));

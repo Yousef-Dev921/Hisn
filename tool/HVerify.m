@@ -57,6 +57,9 @@ static BOOL startedBefore(pid_t pid, struct timespec t) {
     return a.tv_sec != t.tv_sec ? a.tv_sec < t.tv_sec : a.tv_usec <= t.tv_nsec / 1000;
 }
 
+// Not for a time that is unknown or still to come: then nothing is known.
+static BOOL startedAfter(pid_t pid, struct timespec t) { return t.tv_sec && t.tv_sec <= time(NULL) && !startedBefore(pid, t); }
+
 // policy.conf is rewritten only when its content changes.
 static struct timespec policyTime(void) {
     struct stat st;
@@ -156,6 +159,7 @@ NSDictionary *HVerify(void) {
     struct timespec changed = policyTime(), installed = installTime();
     NSMutableSet *uncovered = [NSMutableSet set], *services = [NSMutableSet set]; // services: only a userspace reboot gives them the current settings
     NSArray *network = @[@"nsurlsessiond", @"apsd"]; // the downloads and push messages of all apps; other services may never load tweaks
+    NSMutableSet *bare = [NSMutableSet set]; // those of them without HisnFix although they started after it was there
     NSUInteger bad = 0, checked = 0, failed = 0, unreadable = 0;
     for (NSNumber *pid in [procs.allKeys sortedArrayUsingSelector:@selector(compare:)]) @autoreleasepool {
         NSString *path = procs[pid], *name = path.lastPathComponent;
@@ -185,6 +189,8 @@ NSDictionary *HVerify(void) {
             [uncovered addObject:name];
             stale |= before && (HIsApp(path) || [network containsObject:name]);
         }
+        // Also with all tweaks kept out (asleep): a service is not preloaded like an app.
+        if (wantFix && !l.fix && l.tls && !before && [network containsObject:name]) [bare addObject:name];
         if (stale && (HIsApp(path) || [name hasPrefix:@"com.apple.WebKit."])) [old addObject:pid]; // WebKit's helpers end with their app
         else if (stale && !listed && ![path.stringByDeletingLastPathComponent.pathExtension isEqual:@"appex"]) [services addObject:name];
         if (!listed) { HRemoteClose(task); continue; }
@@ -198,6 +204,7 @@ NSDictionary *HVerify(void) {
             if (kill(pid.intValue, 0) && errno == ESRCH) continue;
         }
         NSArray *problems = @[];
+        BOOL mismatch = NO; // other settings although it started after they were written: Hisn reads this iOS wrongly
         if (!l.readable || (l.own && !state)) result = @"unknown";
         else if (!l.own) result = web && [name hasSuffix:@".CaptivePortal"] ? @"native_lockdown" : !want ? @"off" : asleep ? @"not_started" : before ? @"outdated" : @"not_loaded";
         else {
@@ -205,6 +212,7 @@ NSDictionary *HVerify(void) {
             NSString *s = file ? state : [state stringByReplacingOccurrencesOfString:@"policy=default" withString:@"policy=file"];
             if (!HHasLockdown(HOSVersion())) s = [s stringByReplacingOccurrencesOfString:@"shared=UNAVAILABLE" withString:@"shared=off"]; // iOS 15 has no shared workers
             result = HStateProblem(p, s, HOSVersion(), web, want) ?: (want ? @"active" : @"off");
+            mismatch = want && [result isEqual:@"outdated"] && HStateParts(s)[@"types"] && startedAfter(pid.intValue, changed) && startedAfter(pid.intValue, installed);
             // The text does not name every setting, so a start before the last change also counts as old.
             if (want && startedBefore(pid.intValue, changed)) result = @"outdated";
             if ([result isEqual:@"partial"]) problems = HStateFailures(p, s, web);
@@ -217,6 +225,7 @@ NSDictionary *HVerify(void) {
         NSMutableDictionary *r = [@{@"pid": pid, @"process": name, @"bundle": bundle ?: @"", @"kind": web ? @"web" : @"app", @"result": result, @"state": state ?: @"", @"problems": problems,
                                     @"rejected_images": @(rejected.integerValue), @"text": [texts[result] stringByAppendingString:problemNames(problems)]} mutableCopy];
         if (rwx >= 0) r[@"writable_code_regions"] = @(rwx);
+        if (mismatch) r[@"mismatch"] = @YES;
         [rows addObject:r];
         // Not loaded although Hisn was there at the start: something keeps tweaks out of this app, and a new start changes nothing.
         if ([result isEqual:@"outdated"] && ![old containsObject:pid]) [old addObject:pid];
@@ -234,7 +243,8 @@ NSDictionary *HVerify(void) {
     // An iOS without AirDrop's switch is not an error on this device, but the project wants to know which one it is.
     NSArray *unapplied = [p[@"level"] integerValue] > 1 && !HAirDropCanAsk() ? [notApplied arrayByAddingObject:@"airdrop.ask"] : notApplied;
     NSArray *report = HReportLines(@{@"hisn": @HISN_VERSION, @"os": HOSVersion(), @"build": HBuild(), @"model": HModel(), @"cpu": HProcessor(), @"jailbreak": jailbreak(), @"state": stateWord(safe, killed, on), @"policy": p,
-                                     @"installed": @(HInstalledLibs()), @"missing": missingFunctions(), @"fixes": fixes, @"rows": rows, @"unapplied": unapplied, @"services": @(services.count)});
+                                     @"installed": @(HInstalledLibs()), @"missing": missingFunctions(), @"fixes": fixes, @"rows": rows, @"unapplied": unapplied, @"services": @(services.count),
+                                     @"bare": [bare.allObjects sortedArrayUsingSelector:@selector(compare:)]});
     return @{@"report": report, @"processes": rows, @"old_apps": oldApps, @"reboot_for": [services.allObjects sortedArrayUsingSelector:@selector(compare:)], @"checked": @(checked), @"problems": @(bad + failed), @"applied": applied ? @YES : @NO, @"policy_active": on ? @YES : @NO, @"safe_mode": safe ? @YES : @NO, @"kill_switch": killed ? @YES : @NO,
              @"fixes": fixes, @"fix_unreadable": @(unreadable), @"fix_not_covered": [uncovered.allObjects sortedArrayUsingSelector:@selector(compare:)]};
 }

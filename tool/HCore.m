@@ -361,6 +361,9 @@ static NSString *shortName(NSString *symbol) {
     return [@[@"WebPreferencesKey", @"WebCore", @"WebKit"] containsObject:owner] ? parts.lastObject : [NSString stringWithFormat:@"%@.%@", owner, parts.lastObject];
 }
 
+// A count that another process wrote, within what tests/compat/reports.py reads.
+static NSUInteger bounded(long long n) { return (NSUInteger)MIN(MAX(n, 0LL), 999999LL); }
+
 NSArray<NSString *> *HReportLines(NSDictionary *f) {
     NSDictionary *p = f[@"policy"], *states = HMitigationStates(p, [f[@"installed"] unsignedIntegerValue], f[@"os"]);
     NSMutableArray *lines = [NSMutableArray arrayWithObject:@"Hisn report 1"];
@@ -390,20 +393,50 @@ NSArray<NSString *> *HReportLines(NSDictionary *f) {
     add(@"works", works);
     add(@"not", not);
     add(@"higher", higher);
-    NSMutableArray *missing = [NSMutableArray array], *fixes = [NSMutableArray array];
+    NSMutableArray *missing = [NSMutableArray array], *fixes = [NSMutableArray array], *without = [NSMutableArray array], *refused = [NSMutableArray array];
     for (NSString *n in f[@"missing"]) [missing addObject:shortName(n)];
     add(@"missing", missing);
-    for (NSDictionary *x in f[@"fixes"]) if ([x[@"on"] boolValue]) [fixes addObject:[NSString stringWithFormat:@"%@=%@/%@/%@", x[@"key"], x[@"covered"], x[@"waiting"], x[@"failed"]]];
+    for (NSDictionary *x in f[@"fixes"]) {
+        if (![x[@"on"] boolValue]) continue;
+        [fixes addObject:[NSString stringWithFormat:@"%@=%@/%@/%@", x[@"key"], x[@"covered"], x[@"waiting"], x[@"failed"]]];
+        // Its only program does not have HisnFix although it started after it was there; the line "fixes" says 0 for it.
+        if ([x[@"without"] integerValue] && [f[@"installed"] unsignedIntegerValue] & HLibFix) [without addObject:x[@"key"]];
+        // msg.resend and lock.usb refuse only what an attack asks for, and the report is public; `verify` shows their counts.
+        NSUInteger no = [@[@"msg.resend", @"lock.usb"] containsObject:x[@"key"]] ? 0 : bounded([x[@"refused"] longLongValue]);
+        if (no) [refused addObject:[NSString stringWithFormat:@"%@=%lu", x[@"key"], (unsigned long)no]];
+    }
     add(@"fixes", fixes);
+    add(@"fix-not-loaded", without);
+    // The names are fixed (HVerify): the two network services of iOS. Not beside a missing file, which is already said.
+    add(@"services-without-fix", [f[@"installed"] unsignedIntegerValue] & HLibFix ? f[@"bare"] : nil);
     NSMutableSet *trouble = [NSMutableSet set];
+    NSMutableArray *blocked = [NSMutableArray array];
+    // Where web/HisnWeb.c asks Apple's function about each web font: if that fails there, no web font is made.
+    BOOL asksFonts = HVersionCompare(f[@"os"], @"16.4") != NSOrderedAscending && HVersionCompare(f[@"os"], @"17.0") == NSOrderedAscending;
     for (NSString *line in @[@"pages", @"messages", @"apps"]) { // apps: Mail and other messengers, only as a number
         NSCountedSet *n = [NSCountedSet set];
-        for (NSDictionary *r in f[@"rows"]) if ([line isEqual:[r[@"kind"] isEqual:@"web"] ? @"pages" : [r[@"bundle"] hasPrefix:@"com.apple.MobileSMS"] || [r[@"bundle"] hasPrefix:@"com.apple.imtranscoding"] ? @"messages" : @"apps"]) { [n addObject:r[@"result"]]; [trouble addObjectsFromArray:r[@"problems"]]; }
+        NSUInteger pictures = 0;
+        for (NSDictionary *r in f[@"rows"]) {
+            if (![line isEqual:[r[@"kind"] isEqual:@"web"] ? @"pages" : [r[@"bundle"] hasPrefix:@"com.apple.MobileSMS"] || [r[@"bundle"] hasPrefix:@"com.apple.imtranscoding"] ? @"messages" : @"apps"]) continue;
+            [n addObject:r[@"result"]];
+            NSMutableArray *failed = [NSMutableArray arrayWithArray:r[@"problems"]];
+            // The result "partial" hides writable code. A process without the policy has its own JIT setting.
+            if ([r[@"result"] isEqual:@"partial"] && [r[@"writable_code_regions"] integerValue] > 0 && ![failed containsObject:@"policy"]) [failed addObject:@"rwx"];
+            if (asksFonts && [HStateParts(r[@"state"])[@"fonts"] isEqual:@"off"]) [failed addObject:@"every-web-font-refused"];
+            if ([r[@"mismatch"] boolValue]) [failed addObject:@"settings-mismatch"];
+            // None of the image hooks, not even the first one, which the others need.
+            if ([failed containsObject:@"hooks"] && [HStateParts(r[@"state"])[@"hooks"] isEqual:@"0"]) [failed addObject:@"no-image-hook"];
+            for (NSString *part in failed) [trouble addObject:[NSString stringWithFormat:@"%@.%@", line, part]];
+            pictures = bounded((long long)(pictures + bounded([r[@"rejected_images"] longLongValue])));
+        }
+        if (pictures) [blocked addObject:[NSString stringWithFormat:@"pictures.%@=%lu", line, (unsigned long)pictures]];
         NSMutableArray *words = [NSMutableArray array];
         for (NSString *result in [n.allObjects sortedArrayUsingSelector:@selector(compare:)]) [words addObject:[NSString stringWithFormat:@"%@=%lu", result, (unsigned long)[n countForObject:result]]];
         add(line, words.count || [line isEqual:@"apps"] ? words : @[@"none"]);
     }
     add(@"trouble", [trouble.allObjects sortedArrayUsingSelector:@selector(compare:)]);
+    [blocked addObjectsFromArray:refused];
+    add(@"blocked", blocked.count ? blocked : @[@"none"]); // always there: a report without it is of an older Hisn, or cut
     if ([f[@"services"] integerValue]) add(@"services", @[[NSString stringWithFormat:@"old=%@", f[@"services"]]]);
     return lines;
 }

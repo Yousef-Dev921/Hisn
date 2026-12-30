@@ -391,12 +391,18 @@ ok "verify: fixes" 'python3 -I "$T/fix.py" "$T/out"'
 echo 3.0.13 >"$J/basebin/.version"
 h report; ok "report: complete, and tests/compat/reports.py understands it" '[ $rc = 0 ] && grep -qx "jailbreak Dopamine=3.0.13" "$T/out" && grep -q "^fixes net.tls_leaf=2/1/1 " "$T/out" && [ "$(tail -1 "$T/out")" = end ] && sed "s/^device .*/device iPhone10,1 arm64/; s/^\(ios [^ ]*\) .*/\1 20F66/" "$T/out" | python3 -I "$src/../tests/compat/reports.py" check >"$T/md" && awk "length > 1200 { exit 1 }" "$T/out" && grep -q "failed component: .iokit" "$T/md" && grep -q "net.tls_leaf. could not be installed in its library" "$T/md"'
 ok "report: no process names and no paths" '! grep -Eq "tls(yes|none|wait)|IMTranscoder|WebContent|/var|/usr" "$T/out"'
+ok "report: what Hisn refused" 'grep -qx "blocked pictures.pages=21 pictures.messages=3 net.tls_leaf=4 text.glyphs=3" "$T/out"'
+ok "report: where a part failed" 'grep -qx "trouble pages.iokit pages.policy pages.xslt" "$T/out"'
 h verify
 ok "verify: text" 'grep -q "did not work: the IOKit block, the XSLT block" "$T/out" && grep -q "allow-list left to iOS" "$T/out" && grep -q "pid $sleepy.*not opened yet" "$T/out" && [ "$(grep -c CVE-2026-114015 "$T/out")" = 1 ]'
 touch -t 203001010000 "$E/policy.conf"; hj verify; ok "verify: policy written while the clock was ahead" 'r $good result "\"active\""'
 h level 4; old; hj verify; ok "verify: level 4" 'r $three result "\"active\"" && r $unshared problems "[\"shared\"]"'
 lib "$T/fonts/HisnWeb.dylib" "HISNWEB1:$(echo "$web2" | sed 's/off=3;extras=8/off=5;extras=8;shared=off;fonts=UNAVAILABLE/')"
 run "$W" "$T/fonts/HisnWeb.dylib"; sleep 1; hj verify; ok "verify: level 4, web fonts that could not be blocked" 'r $p result "\"partial\"" && r $p problems "[\"fonts\"]" && grep -q "did not work: the block on web fonts" "$T/out"'; kill $p; wait $p 2>/dev/null
+web4="$(echo "$web2" | sed 's/off=3;extras=8/off=5;extras=8;shared=off;fonts=off/')"
+lib "$T/nofont/HisnWeb.dylib" "HISNWEB1:$web4"; lib "$T/jit/HisnWeb.dylib" "HISNWEB1:$(echo "$web4" | sed 's/iokit=denied/iokit=UNAVAILABLE/')"
+run "$W" "$T/nofont/HisnWeb.dylib"; p=$!; run "$W" "$T/jit/HisnWeb.dylib" rwx; q=$!; sleep 1; h report
+ok "report: every web font refused, and writable code beside a failed part" 'grep -q "^trouble .*pages.every-web-font-refused .*pages.iokit .*pages.rwx" "$T/out"'; kill $p $q; wait $p $q 2>/dev/null
 rm "$T/ldm"; hj verify; ok "verify: level 4 without the lockdown preference" '[ $rc = 3 ] && r $three result "\"partial\"" && r $three problems "[\"lockdown\"]" && js "$T/out" "not d[\"applied\"]"'
 h verify; ok "verify: says what to do" 'grep -q "did not work: Lockdown Mode for web pages" "$T/out" && grep -q "Run as root: hisnctl apply" "$T/out"'
 export HISN_OS=15.8.3; hj verify; ok "verify: iOS 15 has neither lockdown nor shared workers" 'r $unshared result "\"active\"" && js "$T/out" "d[\"applied\"]"'; export HISN_OS=16.5; h level 3
@@ -420,6 +426,12 @@ hj verify; ok "verify: a service that needs a userspace reboot is not a success"
 end; sleep 0.2; run "$W" "$L/HisnWeb.dylib"; run "$T/imagent" "$T/sent/HisnFix.dylib"; sleep 1; hj verify; ok "verify: everything in place" '[ $rc = 0 ] && fixed "[1, 0, 0]" 0 "[]"'
 run "$T/imagent" "$J/basebin/systemhook.dylib"; sleep 1; hj verify; ok "verify: tweaks are kept out of the only process with the bug" '[ $rc = 3 ] && fixed "[1, 0, 1]" 1 "[]"'
 h verify; ok "verify: says so" 'grep -q "msg.resend.*active in 1, NOT active in 1 that" "$T/out"'
+h report; ok "report: and so does the report" 'grep -qx "fix-not-loaded msg.resend" "$T/out" && ! grep -q "^services-without-fix" "$T/out"'
+run "$T/apsd" "$TLS"; sleep 1; h report; ok "report: a network service that started without HisnFix" 'grep -qx "services-without-fix apsd" "$T/out"'
+end; h level 3; old; run "$W" "$T/three/HisnWeb.dylib"; sleep 1; h report
+ok "report: a process that started after the change has other settings" 'grep -qx "pages outdated=1" "$T/out" && grep -qx "trouble pages.settings-mismatch" "$T/out"'
+touch -t 203001010000 "$E/policy.conf"; hj verify; ok "report: no mismatch while the time of the change cannot be trusted" 'js "$T/out" "not any(\"mismatch\" in p for p in d[\"processes\"])"'
+sleep 1.1; python3 -I -c 'import os, sys; os.utime(sys.argv[1])' "$E/policy.conf"; h report; ok "report: an old process is no mismatch" 'grep -qx "pages outdated=1" "$T/out" && ! grep -q "settings-mismatch" "$T/out"'
 end; run "$T/closed/com.apple.WebKit.WebContent"; p=$!; sleep 1; hj verify; ok "verify: a web page that cannot be inspected is not a success" '[ $rc = 3 ] && r $p result "\"unknown\"" && js "$T/out" "d[\"problems\"] == 1"'
 lib "$T/esc/HisnWeb.dylib" "HISNWEB1:$(printf '\033[2J')$web2"   # a process can write anything into its own text
 end; run "$W" "$T/esc/HisnWeb.dylib"; p=$!; sleep 1; h verify; ok "verify: no escape byte from another process" 'grep -q "pid $p" "$T/out" && ! grep -q "$(printf "\033")" "$T/out"'

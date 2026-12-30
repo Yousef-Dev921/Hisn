@@ -54,6 +54,9 @@ NSString *HStateProblem(NSDictionary *policy, NSString *state, NSString *os, BOO
 // afterwards. No app names, no names of files, nothing that belongs to one device only. `facts`: hisn, os, build, model, cpu,
 // jailbreak, state (on, off, disabled, safe-mode, stopped), policy, installed, missing (function names), unapplied (setting keys,
 // or "policy"), fixes and rows (as in `verify`), services (a number).
+// Beside them it says where a part failed, what was refused (counts, always a line, also "none"; not for msg.resend and
+// lock.usb, which would tell of an attack), which patch its only program does not have, and (`bare`) which network service runs
+// without HisnFix. A row with "mismatch" started after the last change and yet has other settings.
 NSArray<NSString *> *HReportLines(NSDictionary *facts);
 NSString *HProcessor(void);                                // "arm64" or "arm64e"
 
