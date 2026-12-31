@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+The protections and the CVE statuses are the same as in 1.0.2.
+
+- The page of a CVE in the Vulnerability Report explains it: the affected part of iOS, the type of bug, the impact and the attack path as far as Apple says them, with one sentence for each, in all 16 languages. It also says what each status means, and names the settings that cover the CVE with what they do. Where Apple names only "WebKit", a feature named here is from Hisn's reading of the fix, not from Apple.
+- The search of the report also finds these words.
+- The impact of many CVEs is more exact, for example Installed Apps Exposure instead of Data Exposure.
+- [docs/NOT_COVERED.md](docs/NOT_COVERED.md) lists the CVEs that only an iOS update fixes. The [CVE list](docs/COVERAGE.md) shows the affected part and the type of bug and explains the types of bugs and impacts, and the README files show which parts of iOS have the most covered CVEs.
+- New CVEs in the database get an explanation automatically (`db/tools/explain.py`, `db/parts.json`).
+
 ## 1.0.2
 
 The protections are the same as in 1.0.1.

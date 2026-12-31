@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write docs/COVERAGE.md, docs/VERSIONS.md and the CVE counts in the README files from hisn-db.json.
+"""Write docs/COVERAGE.md, docs/NOT_COVERED.md, docs/VERSIONS.md and the CVE counts in the README files from hisn-db.json.
 
 usage: python3 make_coverage.py [--check | --version IOS]
 --version prints every CVE that this iOS version has no fix for ("!" = used in attacks) and its status at each level.
@@ -9,6 +9,7 @@ In a README, <!--16.5:2:blocked-->107<!----> is replaced by the count for that i
 status from level 1 on, on any iOS version. <!--total--> is the number of CVEs in the database, <!--covered--> of those
 that Hisn blocks, patches or mitigates, <!--stopped--> of those blocked or patched ("xcovered", "xstopped": only CVEs
 exploited in the wild).
+The lines between <!--parts--> and <!--/parts--> are a table in the language of the file, from the app's own texts.
 """
 import collections
 import glob
@@ -24,6 +25,7 @@ import build_db as b  # noqa: E402
 
 OUT = os.path.join(b.DB, "..", "docs", "COVERAGE.md")
 OUT_VERSIONS = os.path.join(b.DB, "..", "docs", "VERSIONS.md")
+OUT_OPEN = os.path.join(b.DB, "..", "docs", "NOT_COVERED.md")
 REPO = "https://github.com/Yousef-Dev921/Hisn"
 REPORT = REPO + "/issues/new?template=version.yml"   # the form for a compatibility report
 TESTED = "16.5"
@@ -95,6 +97,30 @@ def status(c, level, version):
     return "detect" if m & {"SCAN_IOC", "SCAN_PROC"} else "none"
 
 
+_texts = {}
+
+
+def texts(language="en", table="CVE"):
+    """The app's own texts, so that an explanation is written only once: {key: text} of a .strings file."""
+    if (language, table) not in _texts:
+        with open(os.path.join(b.DB, "..", "prefs", "Resources", language + ".lproj", table + ".strings"), encoding="utf8") as f:
+            _texts[language, table] = {k: v.replace('\\"', '"') for k, v in re.findall(r'^"((?:[^"\\]|\\.)+)" = "((?:[^"\\]|\\.)*)";$', f.read(), re.M)}
+    return _texts[language, table]
+
+
+# Components for which Hisn knows more, as in HisnPartName in prefs/HisnUI.m. Apple's other names are exact enough.
+BROAD = ("WebKit", "WebKit Process Model", "WebKit Sandboxing", "Safari", "JavaScriptCore", "WebRTC", "libxml2")
+
+
+def part(c):
+    """The affected part: Apple's component, or the feature where Hisn knows more than "WebKit"."""
+    return c["c"] in BROAD and texts().get("part." + c["part"]) or component(c)
+
+
+def word(c, kind):
+    return texts()["%s.%s" % (kind, c[kind])]
+
+
 def best(c):
     return max((c["s"][l] for l in b.LEVELS), key=RANK.get)
 
@@ -107,6 +133,11 @@ def group(c):
         if m in c["m"] and (c["s"][str(first)] == best(c) or m == "SCAN_IOC"):
             return m
     return next(m for m in MITIGATIONS if m in c["m"])
+
+
+# What in the tables is not Apple's statement.
+SOURCES = ("Apple mostly names only \"WebKit\". Where a feature of it is named here, Hisn found it in the fix in WebKit's source; "
+           "it is not Apple's statement. The type of bug of CVE-2025-6558 is from its public CVE record.")
 
 
 def navigation(page):
@@ -179,13 +210,14 @@ def render(db):
     p(navigation("COVERAGE.md"))
     p("# CVE coverage\n")
     p("Generated from [`db/hisn-db.json`](../db/hisn-db.json) (%s) with `db/tools/make_coverage.py`. Do not edit manually.\n" % db["generated"])
-    p("The database has %d CVEs from %d Apple security advisories. Hisn covers %d of them on at least one supported iOS version and level: %d are blocked or patched, %d are mitigated. For %d more there is only general hardening, which is not counted: nothing shows that it affects them. For %d more, only published traces can be detected. All others need an iOS update.\n" % (len(cves), len(db["sources"]), len(cover), sum(s != "reduced" for s in cover.values()), sum(s == "reduced" for s in cover.values()), len(general), sum(best(c) == "detect" for c in handled)))
+    p("The database has %d CVEs from %d Apple security advisories. Hisn covers %d of them on at least one supported iOS version and level: %d are blocked or patched, %d are mitigated. For %d more there is only general hardening, which is not counted: nothing shows that it affects them. For %d more, only published traces can be detected. All others need an iOS update. [NOT_COVERED.md](NOT_COVERED.md) lists the %d CVEs that are not covered and that a supported version has no fix for.\n" % (len(cves), len(db["sources"]), len(cover), sum(s != "reduced" for s in cover.values()), sum(s == "reduced" for s in cover.values()), len(general), sum(best(c) == "detect" for c in handled), len(uncovered(db))))
     p("| Status | Meaning |\n|---|---|")
     p("| Blocked | The vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected before it gets there |")
     p("| Patched | Hisn corrects the bug itself, in the memory of the programs that load the patch. Programs that do not load it stay vulnerable |")
     p("| Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |")
     p("| General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It does not count: treat the CVE as open |")
     p("| Detection Only | No protection. `hisnctl scan` looks for published traces of the exploit chains that used the CVE |")
+    p("| – | Not covered at this level |")
     p("| ⚠️ | Exploited in the wild according to Apple, CISA or the published reports on Coruna, DarkSword and Triangulation |\n")
     p("| Evidence | Meaning |\n|---|---|")
     p("| Tested | The bug was reproduced on an iPhone 14 with iOS %s without Hisn, and Hisn stopped it there. No real attack was used |" % TESTED)
@@ -208,13 +240,34 @@ def render(db):
         p("| %s | %d | %d | %s |" % (v, len(on), sum(c["exp"] for c in on), " | ".join(cell)))
     p("\n\"General\" counts the CVEs with general hardening only. They are not part of the mitigated count.")
     p("\nA CVE counts as not fixed if the version lacks Apple's fix. Apple does not publish when a bug was introduced, so an older version may not have it. Only iOS %s was tested on a device.\n" % TESTED)
+    p("## What is affected and how Hisn handles it\n")
+    p("The CVEs that Hisn covers, the largest group first. [NOT_COVERED.md](NOT_COVERED.md) lists those that it does not cover.\n")
+    p(SOURCES + "\n")
+    p("| Affected | What it does | CVEs | Protection (from level) |\n|---|---|---|---|")
+    by = collections.defaultdict(list)
+    for c in cves:
+        if c["id"] in cover:
+            by[c["part"]].append(c)
+    for k, cs in sorted(by.items(), key=lambda x: (-len(x[1]), x[0])):
+        ways = collections.Counter(group(c) for c in cs)
+        n = sum(c["exp"] for c in cs)
+        name = texts().get("part." + k) or ", ".join(x for x, _ in collections.Counter(component(c) for c in cs).most_common(3))
+        p("| %s | %s | %d%s | %s |" % (name, texts()["part.%s.text" % k], len(cs), " (⚠️ %d)" % n if n else "", "; ".join("%s (%d)" % (MITIGATIONS[m][0].split(" (")[0], MITIGATIONS[m][1]) for m, _ in ways.most_common())))
+    p("\n## Types of bugs and impacts\n")
+    for kind, name in (("bug", "Types of bugs"), ("imp", "Types of impacts")):   # all of them, also for NOT_COVERED.md
+        p("<details><summary>%s</summary>\n\n| Type | Meaning |\n|---|---|" % name)
+        for k, _ in collections.Counter(c[kind] for c in cves).most_common():
+            p("| %s | %s |" % (texts()["%s.%s" % (kind, k)], texts()["%s.%s.text" % (kind, k)]))
+        p("\n</details>\n")
     p("## CVEs by level\n")
+    p("<details><summary>CVE numbers for each level</summary>\n")
     for l in LEVELS:
         p("### Level %d%s\n" % (l, "" if l == 1 else " adds"))
         for want, name in (("blocked", "Blocked"), ("repaired", "Patched"), ("reduced", "Mitigated"), ("general", "General hardening, not counted")):
             new = [c for c in handled if c["s"][str(l)] == want and (l == 1 or c["s"][str(l - 1)] != want)]
             if new:
                 p("**%s (%d):** %s\n" % (name, len(new), ", ".join(("⚠️ " if c["exp"] else "") + c["id"] for c in new)))
+    p("</details>\n")
     p("## Details by protection\n")
     groups = collections.defaultdict(list)
     for c in handled:
@@ -224,17 +277,49 @@ def render(db):
             continue
         p("### %s\n" % title)
         p("From level %d. %s%s.\n" % (first, "" if tried.startswith("Not tested") else "Tested on the iPhone: ", tried))
-        p("| CVE | Component | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |\n|---|---|---|---|---|---|---|---|---|")
+        p("| CVE | Affected | Bug | Impact | Fixed in iOS | Level 1 | Level 2 | Level 3 | Level 4 | Evidence |\n|---|---|---|---|---|---|---|---|---|---|")
         for c in sorted(groups[m], key=lambda c: (not c["exp"], c["id"].split("-")[1], int(c["id"].split("-")[2]))):
-            p("| %s | %s | %s | %s | %s | %s |" % (link(c), component(c), c["imp"], fixed(c), " | ".join(WORD[c["s"][l]] for l in b.LEVELS), proof(c, fix_known)))
+            p("| %s | %s | %s | %s | %s | %s | %s |" % (link(c), part(c), word(c, "bug"), word(c, "imp"), fixed(c), " | ".join(WORD[c["s"][l]] for l in b.LEVELS), proof(c, fix_known)))
         p("")
     left = [c for c in cves if c["exp"] and best(c) in ("none", "detect", "general") and b.affected(c, TESTED) in ("open", "presumed-open")]
     p("## Exploited in the wild and not covered on iOS %s\n" % TESTED)
     p("Only an iOS update fixes these. General hardening, where there is some, is not counted.\n")
-    p("| CVE | Component | Impact | Fixed in iOS |\n|---|---|---|---|")
+    p("| CVE | Affected | Bug | Impact | Fixed in iOS |\n|---|---|---|---|---|")
     for c in left:
-        p("| %s | %s | %s | %s |" % (link(c), c["c"], c["imp"], fixed(c)))
+        p("| %s | %s | %s | %s | %s |" % (link(c), part(c), word(c, "bug"), word(c, "imp"), fixed(c)))
     return "\n".join(w) + "\n"
+
+
+def uncovered(db):
+    """CVEs that are not covered and open on at least one supported version. General hardening does not cover one."""
+    return [c for c in db["cves"] if c["id"] not in covered(db) and any(b.affected(c, v) in ("open", "presumed-open") for v in releases_of(db))]
+
+
+def render_open(db):
+    """Every CVE that is not covered, by the part of iOS that it affects."""
+    left, general = collections.defaultdict(list), hardened(db)
+    for c in uncovered(db):
+        left[c["part"]].append(c)
+    n = sum(c["id"] in general for cs in left.values() for c in cs)
+    w = []
+    p = w.append
+    p(navigation("NOT_COVERED.md"))
+    p("# CVEs that Hisn does not cover\n")
+    p("Generated from [`db/hisn-db.json`](../db/hisn-db.json) (%s) with `db/tools/make_coverage.py`. Do not edit manually.\n" % db["generated"])
+    p("These %d CVEs are open on at least one supported iOS version, and only an iOS update fixes them. [COVERAGE.md](COVERAGE.md) lists the CVEs that Hisn covers and explains the [types of bugs and impacts](COVERAGE.md#types-of-bugs-and-impacts). ⚠️ means exploited in the wild.\n" % sum(map(len, left.values())))
+    p("† marks the %d CVEs with general hardening: Hisn turns off a feature or a compiler, but nothing shows that this affects the CVE, so it does not count as protection.\n" % n)
+    p(SOURCES + "\n")
+    for k, cs in sorted(left.items(), key=lambda x: (-len(x[1]), x[0])):
+        name = texts().get("part." + k)
+        parts = collections.Counter(component(c) for c in cs)
+        p("## %s\n" % (name or ", ".join(x for x, _ in parts.most_common(4)) + (" and others" if len(parts) > 4 else "")))
+        p(texts()["part.%s.text" % k] + "\n")
+        many = not name and len(parts) > 1   # the column would only repeat the heading
+        p("| CVE | %sBug | Impact | Fixed in iOS |\n|---|%s---|---|---|" % ("Component | " if many else "", "---|" if many else ""))
+        for c in sorted(cs, key=lambda c: (not c["exp"], [-int(x) for x in c["id"].split("-")[1:]])):
+            p("| %s%s | %s%s | %s | %s |" % (link(c), " †" if c["id"] in general else "", component(c) + " | " if many else "", word(c, "bug"), word(c, "imp"), fixed(c)))
+        p("")
+    return "\n".join(w).rstrip("\n") + "\n"
 
 
 BANDS = ("15.0–15.3", "15.4–15.8", "16.0–16.3", "16.4–16.7", "17.0–17.1", "17.2–17.3", "17.4–18.7", "26.0")
@@ -443,7 +528,47 @@ def used(db, level, want):
     return _used[level, want]
 
 
-def readme(text, db):
+JIT = {"WEB_JIT_OPT_OFF": "JIT_BASELINE", "WEB_JIT_OFF": "JIT_OFF", "WEB_REGEX_JIT_OFF": "JIT_OFF", "WEB_WASM_OFF": "JIT_OFF"}
+README_MIN = 5   # a README lists the parts with at least this many covered CVEs
+
+
+def setting(m, language):
+    """The name of a protection in the app, like HisnEntryController in prefs/HisnReportController.m."""
+    t = texts(language, "Localizable")
+    if m in JIT:
+        return t["COUNT_ITEM"].replace("%1$@", t["WEB_JIT"]).replace("%2$@", t[JIT[m]])
+    with open(os.path.join(b.DB, "..", "prefs", "HisnLogic.m"), encoding="utf8") as f:
+        switches = re.findall(r'\{@"([\w.]+)",\s*@"(\w+)",\s*(?:nil|@"\w+"),\s*@"([A-Z_ ]+)"\}', f.read())
+    switches += [(key, "ADV_FIXES", x) for key, x in re.findall(r'X\(\w+,\s*"[^"]*",\s*"([^"]+)",\s*"([^"]+)"', shared("hisn_fixes.h"))]
+    key, kind = next((key, kind) for key, kind, ids in switches if m in ids.split())
+    name = t[key.replace(".", "_").upper()]
+    return t["VD_BY_OFF"].replace("%@", name) if kind == "ADV_ALLOWED" else name
+
+
+def parts_table(db, language, level):
+    own, t = texts(language), texts(language, "Localizable")
+    beside = {"ja": "%s（%s）", "zh-Hans": "%s（%s）", "zh-Hant": "%s（%s）", "ko": "%s(%s)"}.get(language, "%s (%s)")
+    rows = collections.defaultdict(list)
+    for c in db["cves"]:
+        if c["id"] in covered(db):
+            m = group(c)
+            rows[c["part"]].append((c, beside % (setting(m, language), MITIGATIONS[m][1])))
+    w = ["| %s | %s | CVE |\n|---|---|---|" % (t["VD_COMPONENT"], beside % (t["ENABLED"], level))]
+    for k, found in sorted(rows.items(), key=lambda x: (-len(x[1]), x[0])):
+        if len(found) >= README_MIN:
+            cs, names = [c for c, _ in found], [x for x, _ in collections.Counter(x for _, x in found).most_common()]
+            title = own.get("part." + k) or ", ".join(x for x, _ in collections.Counter(c["c"] for c in cs).most_common(2))
+            n = collections.Counter(covered(db)[c["id"]] for c in cs)
+            counts = t["COUNT_SEPARATOR"].join(t["COUNT_ITEM"].replace("%1$@", t["ST_" + x.upper()]).replace("%2$@", str(n[x])) for x in ("blocked", "repaired", "reduced") if n[x])
+            w.append("| **%s**<br>%s | %s | %s |" % (title, own["part.%s.text" % k], "<br>".join(names), counts))
+    return "\n".join(w)
+
+
+def readme(text, db, language="en"):
+    level = re.search(r"^\| ([^|]+) \|.*\n\|[-|]+\n\| 1 ", text, re.M)[1]   # the word in the table of what each level changes
+    text, found = re.subn(r"(?s)<!--parts-->.*?<!--/parts-->", lambda _: "<!--parts-->\n\n%s\n\n<!--/parts-->" % parts_table(db, language, level), text)
+    assert found == 1, "a README file needs one pair of <!--parts--> and <!--/parts-->"
+
     def number(m):
         if m.group(1) == "total":
             n = len(db["cves"])
@@ -468,15 +593,16 @@ def main():
     db = json.load(open(os.path.join(b.DB, "hisn-db.json"), encoding="utf8"))
     if "--version" in sys.argv:
         return list_version(db, sys.argv[sys.argv.index("--version") + 1])
-    want = {OUT: render(db), OUT_VERSIONS: render_versions(db)}
+    want = {OUT: render(db), OUT_OPEN: render_open(db), OUT_VERSIONS: render_versions(db)}
     for f in [os.path.join(root, "README.md")] + sorted(glob.glob(os.path.join(root, "docs", "i18n", "README.*.md"))):
-        want[f] = readme(open(f, encoding="utf8").read(), db)
+        language = os.path.basename(f).split(".")[1].removesuffix("-BR")
+        want[f] = readme(open(f, encoding="utf8").read(), db, "en" if language == "md" else language)
     old = [f for f, text in want.items() if not os.path.exists(f) or open(f, encoding="utf8").read() != text]
     names = ", ".join(os.path.relpath(f, root) for f in old)
     if "--check" in sys.argv:
         if old:
             sys.exit("not up to date: %s. Run python3 db/tools/make_coverage.py" % names)
-        print("ok: the CVE lists and the counts in %d README files are up to date" % (len(want) - 2))
+        print("ok: the CVE lists and the counts in %d README files are up to date" % (len(want) - 3))
         return
     for f in old:
         open(f, "w", encoding="utf8").write(want[f])

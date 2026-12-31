@@ -34,7 +34,7 @@
             rows = [NSMutableArray array];
             [sections addObject:[HisnSection header:HisnL(group) footer:footers[group] ? HisnL(footers[group]) : nil rows:rows]];
         }
-        HisnRow *r = [HisnRow title:HisnL(title) sub:HisnL([key isEqual:@"media.types"] && HVersionCompare(version, @"17.2") != NSOrderedAscending ? @"MEDIA_TYPES_SUB_17" : [title stringByAppendingString:@"_SUB"]) value:nil];
+        HisnRow *r = [HisnRow title:HisnL(title) sub:HisnL(HisnSubKey(key, version)) value:nil];
         r.symbol = HisnIconFor(key); r.tile = YES;
         r.color = @{@"ADV_ALLOWED": UIColor.systemBlueColor, @"ADV_EXTRA": UIColor.systemIndigoColor, @"ADV_IMAGES": UIColor.systemGreenColor}[group] ?: UIColor.systemOrangeColor;
         r.on = [policy[key] isEqual:@"1"];

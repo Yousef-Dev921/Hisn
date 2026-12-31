@@ -580,6 +580,30 @@ static NSArray *specifiers(NSString *s) { // "%@" or "%1$@"; anything else after
     return [out sortedArrayUsingSelector:@selector(compare:)];
 }
 
+// A sentence under a fact of a CVE page must add something to the line above it.
+static void testExplanations(void) {
+    HisnEntry *(^entry)(NSString *, NSString *, NSString *, NSString *) = ^(NSString *component, NSString *part, NSString *bug, NSString *impact) {
+        HisnEntry *e = [HisnEntry new];
+        e.component = component;
+        e.part = part;
+        e.bug = bug;
+        e.impact = impact;
+        return e;
+    };
+    HisnEntry *kernel = entry(@"Kernel", @"kernel", @"uaf", @"Code execution");
+    CHECK(HisnExplains(kernel, @"part") && HisnExplains(kernel, @"bug") && HisnExplains(kernel, @"imp") && HisnShowsBug(kernel));
+    // Apple's own name says it already, or Hisn knows nothing about the part.
+    CHECK(!HisnExplains(entry(@"Weather", @"weather", @"uaf", @"Other"), @"part") && !HisnExplains(entry(@"Safari", @"web_safari", @"uaf", @"Other"), @"part"));
+    CHECK(!HisnExplains(entry(@"Automation", @"system", @"uaf", @"Other"), @"part"));
+    CHECK(HisnExplains(entry(@"802.1X", @"wifi", @"uaf", @"Other"), @"part") && HisnExplains(entry(@"IOHIDFamily", @"input", @"uaf", @"Other"), @"part"));
+    HisnEntry *bare = entry(@"Kernel", @"kernel", @"unknown", @"Other");
+    CHECK(!HisnExplains(bare, @"bug") && !HisnExplains(bare, @"imp") && HisnShowsBug(bare));
+    // The impact row says the same.
+    CHECK(!HisnShowsBug(entry(@"Kernel", @"kernel", @"dos", @"Crash / denial of service")) && HisnShowsBug(entry(@"Kernel", @"kernel", @"dos", @"Data exposure")));
+    CHECK(!HisnShowsBug(entry(@"Siri", @"siri", @"lock", @"Lock screen / physical access")) && HisnShowsBug(entry(@"Siri", @"siri", @"lock", @"Data exposure")));
+    CHECK(!HisnShowsBug(entry(@"Kernel", @"kernel", @"", @"Other")));
+}
+
 static void testStrings(void) {
     NSDictionary *en = [NSDictionary dictionaryWithContentsOfFile:@"Resources/en.lproj/Localizable.strings"];
     CHECK(en.count);
@@ -594,33 +618,49 @@ static void testStrings(void) {
         need(![icon isEqual:@"switches"] && HisnHasIcon(icon), @"add an icon to HisnIconFor in prefs/HisnLogic.m and draw it in prefs/HisnIcons.m");
     }
     NSUInteger languages = 0;
+    NSDictionary *words = [NSDictionary dictionaryWithContentsOfFile:@"Resources/en.lproj/CVE.strings"]; // the explanations of the CVEs
+    CHECK(words.count);
     for (NSString *d in [NSFileManager.defaultManager contentsOfDirectoryAtPath:@"Resources" error:NULL]) {
         if (![d.pathExtension isEqual:@"lproj"]) continue;
         languages++;
-        NSDictionary *other = [NSDictionary dictionaryWithContentsOfFile:[NSString stringWithFormat:@"Resources/%@/Localizable.strings", d]];
-        NSMutableSet *differ = [NSMutableSet setWithArray:en.allKeys], *extra = [NSMutableSet setWithArray:other.allKeys];
-        [differ minusSet:extra];
-        [extra minusSet:[NSSet setWithArray:en.allKeys]];
-        [differ unionSet:extra];
-        for (NSString *k in other) {
-            NSArray *want = specifiers(en[k] ?: @"");
-            NSString *rest = other[k];
-            for (NSString *f in want) rest = [rest stringByReplacingOccurrencesOfString:f withString:@""];
-            // A second kind of "%" would be read as a format when the string has arguments.
-            if (![specifiers(other[k]) isEqual:want] || (want.count && [rest containsString:@"%"]) || ![other[k] length]) [differ addObject:k];
+        for (NSDictionary *own in @[en, words]) {
+            NSString *name = own == en ? @"Localizable" : @"CVE";
+            NSDictionary *other = [NSDictionary dictionaryWithContentsOfFile:[NSString stringWithFormat:@"Resources/%@/%@.strings", d, name]];
+            NSMutableSet *differ = [NSMutableSet setWithArray:own.allKeys], *extra = [NSMutableSet setWithArray:other.allKeys];
+            [differ minusSet:extra];
+            [extra minusSet:[NSSet setWithArray:own.allKeys]];
+            [differ unionSet:extra];
+            for (NSString *k in other) {
+                NSArray *want = specifiers(own[k] ?: @"");
+                NSString *rest = other[k];
+                for (NSString *f in want) rest = [rest stringByReplacingOccurrencesOfString:f withString:@""];
+                // A second kind of "%" would be read as a format when the string has arguments.
+                if (![specifiers(other[k]) isEqual:want] || (want.count && [rest containsString:@"%"]) || ![other[k] length]) [differ addObject:k];
+            }
+            checks++;
+            if (!other || differ.count) { failures++; printf("FAIL %s/%s: %s\n", d.UTF8String, name.UTF8String, [[differ.allObjects sortedArrayUsingSelector:@selector(compare:)] componentsJoinedByString:@" "].UTF8String); }
         }
-        checks++;
-        if (!other || differ.count) { failures++; printf("FAIL %s: %s\n", d.UTF8String, [[differ.allObjects sortedArrayUsingSelector:@selector(compare:)] componentsJoinedByString:@" "].UTF8String); }
     }
     CHECK(languages >= 2);
 
     // The strings that the real database and the code ask for.
     NSData *file = [NSData dataWithContentsOfFile:@"../db/hisn-db.json"];
     NSDictionary *db = file ? [NSJSONSerialization JSONObjectWithData:file options:0 error:NULL] : nil;
+    NSMutableSet *asked = [NSMutableSet set];
     for (NSDictionary *c in db[@"cves"]) {
-        NSString *imp = [@"imp." stringByAppendingString:c[@"imp"]], *area = [@"area." stringByAppendingString:c[@"surface"]];
-        if (!en[imp] || !en[area]) CHECK(!"word of the database without a string");
+        [asked addObject:[@"area." stringByAppendingString:c[@"surface"]]];
+        for (NSString *kind in @[@"part", @"bug", @"imp"]) [asked addObject:[NSString stringWithFormat:@"%@.%@.text", kind, c[kind]]];
+        for (NSString *kind in @[@"bug", @"imp"]) [asked addObject:[NSString stringWithFormat:@"%@.%@", kind, c[kind]]];
+        if (c[@"via"]) [asked addObject:[@"via." stringByAppendingString:c[@"via"]]];
+        // A part of the browser has its own name. Brotli counts as "web" because web pages use it, but it is not a part of the browser.
+        if ([c[@"surface"] isEqual:@"web"] && ![c[@"part"] isEqual:@"archives"]) [asked addObject:[NSString stringWithFormat:@"part.%@", c[@"part"]]];
     }
+    NSMutableSet *missing = [asked mutableCopy], *unused = [NSMutableSet setWithArray:words.allKeys];
+    [missing minusSet:[NSSet setWithArray:words.allKeys]];
+    [unused minusSet:asked];
+    checks++;
+    if (missing.count) { failures++; printf("FAIL no text in CVE.strings: %s\n", [missing.allObjects componentsJoinedByString:@" "].UTF8String); }
+    for (NSString *k in unused) if (![k hasPrefix:@"bug."] && ![k hasPrefix:@"via."] && ![k hasPrefix:@"imp."]) { failures++; printf("FAIL unused text in CVE.strings: %s\n", k.UTF8String); } // the rules can still give the others
     // Whatever a level closes or makes harder must name the setting that does it.
     for (NSInteger level = 1; db && level <= HISN_LEVELS; level++)
         for (HisnEntry *e in [HisnReport reportWithDatabase:db version:@"16.5" policy:HLevelDefaults(level) installed:HLibAll].entries)
@@ -633,12 +673,17 @@ static void testStrings(void) {
         NSString *k = [code substringWithRange:[r rangeAtIndex:1]];
         if (!en[k]) { failures++; printf("FAIL no string %s\n", k.UTF8String); }
     }
+    for (NSString *k in @[@"JIT_BASELINE_HOW", @"JIT_OFF_HOW", @"ST_BLOCKED_TEXT", @"ST_REPAIRED_TEXT", @"ST_REDUCED_TEXT", @"ST_GENERAL_TEXT", @"ST_DETECT_TEXT", @"ST_NONE_TEXT"]) // names that the code puts together
+        if (!en[k]) { failures++; printf("FAIL no string %s\n", k.UTF8String); }
+    CHECK([HisnSubKey(@"media.types", @"17.1.2") isEqual:@"MEDIA_TYPES_SUB"] && [HisnSubKey(@"media.types", @"17.2") isEqual:@"MEDIA_TYPES_SUB_17"]);
+    CHECK([HisnSubKey(@"web.webgl", @"18.0") isEqual:@"WEB_WEBGL_SUB"]);
     for (NSString *f in @[@"jit", @"features", @"extras", @"pdf", @"policy", @"iokit", @"xslt", @"types", @"hooks", @"msg", @"net.tls_leaf", @"lock.usb", @"shared", @"fonts", @"lockdown"]) CHECK(en[HisnTitleKeyForFailure(f) ?: @""]);
     for (NSString *k in en) { // unused strings; the ones that the code puts together are listed here
         if ([code containsString:[NSString stringWithFormat:@"@\"%@\"", k]]) continue;
-        BOOL built = [k hasPrefix:@"imp."] || [k hasPrefix:@"area."];
+        BOOL built = NO;
         for (NSString *p in @[@"LEVEL_", @"LV1_", @"LV2_", @"LV3_", @"LV4_", @"SU_", @"OA_", @"SC_FIND_", @"SC_PROFILE_", @"SC_N_", @"JIT_"]) built |= [k hasPrefix:p];
         for (NSString *c in HisnChoiceKeys()) built |= [k hasPrefix:HisnTitleKey(c)];
+        if ([k hasSuffix:@"_TEXT"]) built |= [code containsString:[NSString stringWithFormat:@"@\"%@\"", [k substringToIndex:k.length - 5]]];
         if ([k hasSuffix:@"_SUB"]) built |= [code containsString:[NSString stringWithFormat:@"@\"%@\"", [k substringToIndex:k.length - 4]]];
         if (!built) { failures++; printf("FAIL unused string %s\n", k.UTF8String); }
     }
@@ -658,6 +703,7 @@ int main(void) { @autoreleasepool {
     testRequests();
     testSafety();
     testReport();
+    testExplanations();
     testAutomaticChecks();
     testLevelLines();
     testSwitches();

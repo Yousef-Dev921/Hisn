@@ -136,7 +136,6 @@
 "LV4_COST_5" = "Beberapa situs modern mungkin tampak tidak lengkap, dan rumus matematika tampil sebagai teks biasa";
 "LV4_COST_6" = "Tanpa Siri saat perangkat terkunci, serta tanpa Tampilan Hari Ini dan Pencarian di Layar Terkunci";
 "LV4_COST_OLD" = "Rumus matematika di situs web tampil sebagai teks biasa";
-"LV_NOTE" = "Diblokir: kode yang rentan tidak dapat dijangkau lewat jalur serangan yang dicakup Hisn, atau data yang cacat ditolak lebih dulu. Di-patch: Hisn memperbaiki bug di memori, kecuali di beberapa layanan yang tidak memuat tweak. Dimitigasi: jalur yang ditutup Hisn atau teknik yang dihilangkannya berpengaruh pada bug, tetapi eksploitasi mungkin masih bisa terjadi. Hardening Umum: sebuah fitur atau kompiler dimatikan, tetapi tidak ada yang menunjukkan bahwa ini berpengaruh pada bug, jadi tidak dihitung sebagai perlindungan.";
 "LV_SOURCE" = "Jumlah untuk %1$@ dari database CVE tanggal %2$@.";
 "LV_MEASURED" = "Diukur pada iPhone 14 dengan iOS 16.5.";
 "CLEAR_TITLE" = "Ubah Tingkat?";
@@ -204,11 +203,17 @@
 "SU_USE" = "Terapkan Pengaturan";
 
 "ST_BLOCKED" = "Diblokir";
+"ST_BLOCKED_TEXT" = "Kode yang rentan tidak dapat dijangkau lewat jalur serangan yang dicakup Hisn, atau data yang cacat ditolak lebih dulu.";
 "ST_REPAIRED" = "Di-patch";
+"ST_REPAIRED_TEXT" = "Hisn memperbaiki bug di memori, kecuali di beberapa layanan yang tidak memuat tweak.";
 "ST_REDUCED" = "Dimitigasi";
+"ST_REDUCED_TEXT" = "Jalur yang ditutup Hisn atau teknik yang dihilangkannya berpengaruh pada bug, tetapi eksploitasi mungkin masih bisa terjadi.";
 "ST_GENERAL" = "Hardening Umum";
+"ST_GENERAL_TEXT" = "Sebuah fitur atau kompiler dimatikan, tetapi tidak ada yang menunjukkan bahwa ini berpengaruh pada bug, jadi tidak dihitung sebagai perlindungan.";
 "ST_DETECT" = "Hanya Deteksi";
+"ST_DETECT_TEXT" = "Tanpa perlindungan. Pemindaian keamanan mencari jejak yang dipublikasikan dari eksploit yang memakai CVE ini.";
 "ST_NONE" = "Tidak Dicakup";
+"ST_NONE_TEXT" = "Tidak ada tingkat yang memblokir, mem-patch, atau memitigasi ini. Hanya pembaruan iOS yang memperbaikinya.";
 "COUNT_ITEM" = "%1$@: %2$@";
 "COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Dieksploitasi dalam Serangan Nyata";
@@ -232,53 +237,18 @@
 "RP_DB_AGE" = "Tanggal database: %@. CVE yang lebih baru mungkin belum tercantum.";
 
 "VD_STATUS" = "Status di Perangkat Anda";
-"VD_BY" = "Dicakup oleh";
 "VD_BY_OFF" = "Dimatikan: %@";
 "VD_LEVELS" = "Status per Tingkat";
 "VD_COMPONENT" = "Komponen";
+"VD_BUG" = "Bug";
 "VD_IMPACT" = "Dampak";
+"VD_VIA" = "Jalur Serangan";
 "VD_FIXED" = "Diperbaiki di";
-"VD_REPAIRED" = "Hisn memperbaiki bug ini di memori, di app Anda dan di layanan iOS. Layanan yang tidak memuat tweak tetap rentan.";
-"VD_GENERAL" = "Hardening Umum mematikan sebuah fitur atau kompiler, tetapi tidak ada yang menunjukkan bahwa ini berpengaruh pada CVE ini. Ini tidak dihitung sebagai perlindungan.";
-"VD_EXPLOITED" = "Pernah dieksploitasi dalam serangan nyata menurut Apple, CISA, atau laporan yang sudah dipublikasikan. Ini tidak berarti perangkat Anda telah diserang.";
+"VD_EXPLOITED" = "Menurut Apple, CISA, atau laporan yang dipublikasikan. Ini tidak berarti perangkat Anda telah diserang.";
 "VD_CAMPAIGN" = "Disebut dalam laporan tentang %@.";
 "VD_PRESUMED" = "Perbaikan hanya tercantum untuk versi utama yang lebih baru. Versi Anda diduga rentan, tetapi ini belum dikonfirmasi.";
-"VD_UPDATE" = "Tidak ada tingkat yang memblokir, mem-patch, atau memitigasi ini. Hanya pembaruan iOS yang memperbaikinya.";
 "VD_COPY" = "Salin Nomor CVE";
 "VD_CORRECT" = "Sarankan Koreksi";
-
-"imp.Crash / denial of service" = "Crash atau Penolakan Layanan";
-"imp.Data exposure" = "Paparan Data";
-"imp.Code execution" = "Eksekusi Kode";
-"imp.Other" = "Lainnya";
-"imp.Kernel memory access" = "Akses Memori Kernel";
-"imp.Kernel code execution" = "Eksekusi Kode Kernel";
-"imp.Memory corruption" = "Kerusakan Memori";
-"imp.Lock screen / physical access" = "Layar Terkunci atau Akses Fisik";
-"imp.Memory disclosure" = "Kebocoran Isi Memori";
-"imp.Privilege escalation" = "Eskalasi Hak Akses";
-"imp.Sandbox escape" = "Lolos dari Sandbox";
-"imp.Privacy preference bypass" = "Melewati Izin Privasi";
-"imp.Cross-origin / script injection" = "Akses Lintas Situs atau Injeksi Skrip";
-"imp.File system access" = "Akses File";
-"imp.Security check bypass" = "Melewati Pemeriksaan Keamanan";
-"imp.Spoofing" = "Pemalsuan (Spoofing)";
-"imp.Network interception" = "Penyadapan Jaringan";
-"imp.Web sandbox escape" = "Lolos dari Sandbox Web";
-
-"area.web" = "Web";
-"area.service" = "Layanan Sistem";
-"area.kernel" = "Kernel";
-"area.image" = "Gambar";
-"area.app" = "App Apple";
-"area.media" = "Audio dan Video";
-"area.driver" = "Driver";
-"area.wireless" = "Nirkabel";
-"area.physical" = "Akses Fisik";
-"area.sandbox" = "Sandbox";
-"area.message" = "Pesan";
-"area.other" = "Lainnya";
-"area.font" = "Font";
 
 "SC_INTRO" = "Mencari jejak exploit kit Coruna dan exploit chain DarkSword, kata sandi bawaan, pengaturan SSH yang berisiko, dan izin file yang tidak aman. Tidak ada yang diubah atau dikirim.";
 "SC_RUN" = "Mulai Pemindaian";
@@ -340,8 +310,10 @@
 "JIT_FULL_SUB" = "Bawaan iOS, tanpa perlindungan";
 "JIT_BASELINE" = "Hanya Baseline";
 "JIT_BASELINE_SUB" = "Perhitungan berat 2 sampai 10 kali lebih lambat";
+"JIT_BASELINE_HOW" = "Kompiler pengoptimal tidak berjalan.";
 "JIT_OFF" = "Mati";
 "JIT_OFF_SUB" = "Perhitungan berat 4 sampai 50 kali lebih lambat, tanpa WebAssembly";
+"JIT_OFF_HOW" = "JIT dan WebAssembly tidak berjalan, dan halaman web tidak mendapat memori yang bisa ditulisi sekaligus dieksekusi.";
 "ADV_ALLOWED" = "Fitur yang Diizinkan";
 "ADV_ALLOWED_FOOTER" = "Mematikan fitur mengurangi permukaan serangan. Situs dan app yang memerlukannya mungkin berhenti berfungsi.";
 "ADV_EXTRA" = "Perlindungan Tambahan";

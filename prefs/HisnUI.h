@@ -7,7 +7,9 @@
 #define HISN_DEVELOPER "yousef_dev921" // on x.com
 
 NSString *HisnL(NSString *key);                    // a missing key falls back to English, then to `key`
-NSString *HisnWord(NSString *kind, NSString *text); // word from the database ("imp", "area"), or `text` as it is
+NSString *HisnWord(NSString *kind, NSString *text); // word from the database ("imp", "area", "bug", "via"), or `text` as it is
+NSString *HisnExplain(NSString *kind, NSString *key); // one sentence of CVE.strings ("part", "bug", "imp"), or nil
+NSString *HisnPartName(HisnEntry *e);              // "WebAssembly" where the database is more exact than Apple's "WebKit"
 NSString *HisnNumber(NSInteger n);
 NSString *HisnLatin(NSString *s);                  // stays left-to-right inside right-to-left text
 NSString *HisnIOS(NSString *version);              // "iOS 16.5" as one unit
@@ -22,6 +24,7 @@ NSString *HisnSupportBody(HSupport *s);            // the sentence under it, or 
 PSViewController *HisnVersionsPage(void);          // "Supported iOS Versions"
 void HisnOpenIssue(NSString *form, NSDictionary<NSString *, NSString *> *fields); // a new report on GitHub, filled in; `form` is a file of .github/ISSUE_TEMPLATE
 NSString *HisnStatusName(HisnStatus status);
+NSString *HisnStatusText(HisnStatus status);        // what it means, one sentence
 NSString *HisnStatusSymbol(HisnStatus status);
 UIColor *HisnStatusColor(HisnStatus status);
 NSString *HisnAppName(NSString *name);
@@ -29,7 +32,7 @@ NSString *HisnOldAppName(HisnOldApp *app);
 
 @interface HisnRow : NSObject
 + (instancetype)title:(NSString *)title sub:(NSString *)sub value:(NSString *)value;
-@property (nonatomic, copy) NSString *title, *sub, *note, *value; // note: in the tint color under `sub`
+@property (nonatomic, copy) NSString *caption, *title, *sub, *note, *value; // caption: small, above the title; note: in the tint color under `sub`
 @property (nonatomic, copy) NSString *symbol;      // of HisnIcons.m, or an SF Symbol; the words must say the same, it is only decoration
 @property (nonatomic, strong) UIColor *color;      // of the symbol
 @property (nonatomic) BOOL tile;                   // the symbol is white on a square of `color`, as in Settings itself; with `big`: as on the Home Screen

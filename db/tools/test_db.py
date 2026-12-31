@@ -46,6 +46,47 @@ ids = [c["id"] for c in db["cves"]]
 assert len(ids) == len(set(ids)), "listed twice: %s; rebuild hisn-db.json" % sorted({i for i in ids if ids.count(i) > 1})
 assert not db.get("missing"), "advisories that were not downloaded: %s; run fetch_advisories.py again, then rebuild" % db.get("missing")
 assert not db.get("empty"), "advisories without any CVE: %s; Apple may have changed the page layout, see parse_folder() in build_db.py" % db.get("empty")
+words = set(re.findall(r'^"([^"]+)" = ', open(os.path.join(b.DB, "..", "prefs", "Resources", "en.lproj", "CVE.strings"), encoding="utf8").read(), re.M))
+parts = json.load(open(os.path.join(b.DB, "parts.json"), encoding="utf8"))
+strange = {i for k in ("cves", "impacts", "bugs", "vias") for i in parts[k]} - set(ids)
+assert not strange, "parts.json names CVEs that are not in hisn-db.json: %s" % sorted(strange)
+for text, bug in (("A use-after-free issue was addressed with improved memory management.", "uaf"),
+                  ("An out-of-bounds write issue was addressed with improved bounds checking.", "oob_write"),
+                  ("The issue was addressed with improved memory handling.", "memory"),
+                  ("The issue was addressed with improved checks.", "unknown"), ("", "unknown")):
+    assert b.explain.bug_of(text) == bug, "explain.py: %r is now %s, not %s" % (text, b.explain.bug_of(text), bug)
+assert b.explain.bug_of("This issue was addressed with improved checks.", "A type confusion issue could lead to memory corruption") == "type"
+assert b.explain.impact_more("An app may be able to corrupt coprocessor memory", "Kernel code execution") == "Memory corruption"
+assert b.explain.via_of("Processing maliciously crafted web content may lead to arbitrary code execution", "WebKit", "web") == "web"
+assert b.explain.via_of("An app may be able to execute arbitrary code with kernel privileges", "Kernel", "kernel") == "app"
+assert b.explain.part_of("CVE-2099-0001", "WebKit", "web", ["WEB_WEBGL_OFF"], parts) == "web_webgl"   # a new CVE still gets a text
+assert b.explain.part_of("CVE-2099-0001", "New Component", "app", [], parts) == "system"
+# nothing that Apple does not say: a fix is not a kind of bug, and a component is not an attack path
+for text, bug in (("This issue was addressed with improved state management.", "unknown"),
+                  ("This issue was addressed through improved state management.", "unknown"),
+                  ("A session management issue was addressed with improved checks.", "unknown"),
+                  ("A logic issue was addressed with improved state management.", "logic"),
+                  ("An issue in the handling of group membership was resolved with improved logic.", "logic")):
+    assert b.explain.bug_of(text) == bug, "explain.py: %r is now %s, not %s" % (text, b.explain.bug_of(text), bug)
+for impact, bug in (("Visiting a website may leak sensitive data", "permission"), ("The original page may be read", "permission"),
+                    ("Loading a malicious iframe may lead to a cross-site scripting attack", "origin")):
+    assert b.explain.bug_of("A permissions issue was addressed with additional restrictions.", impact, True) == bug, "explain.py: web permission bug, %r" % impact
+MEDIA = "Processing a maliciously crafted media file may lead to unexpected app termination or corrupt process memory"
+for impact, comp, surface, via in ((MEDIA, "Model I/O", "image", "file"), (MEDIA, "CoreText", "font", "file"), (MEDIA, "ImageIO", "image", "image"),
+                                   ("A remote attacker may be able to cause unexpected app termination", "SceneKit", "image", "network"),
+                                   ("A remote user may be able to cause kernel code execution", "AppleAVD", "media", "network"),
+                                   ("A remote attacker may be able to cause a denial of service", "Wi-Fi", "wireless", "network"),
+                                   ("A remote attacker may be able to cause a denial-of-service", "Messages", "message", "message")):
+    assert b.explain.via_of(impact, comp, surface) == via, "explain.py: %s, %r is now %r, not %s" % (comp, impact, b.explain.via_of(impact, comp, surface), via)
+# single CVEs where the rules or the old notes said more than Apple and webkit-evidence.json do
+said = {c["id"]: c for c in db["cves"]}
+for key, want, listed in (("part", "webkit", "2022-32888 2023-40447 2023-41976 2023-43010 2025-24213 2025-31238 2026-20652 2026-43735"),
+                       ("part", "math", "2022-22633 2026-28991"),
+                       ("part", "web_js", "2024-27834"),   # its fix changes several compilers and the interpreter
+                       ("via", None, "2021-30992 2021-30998 2022-22643 2023-23498 2023-40445 2024-23219 2024-23228 2024-54503 2025-31253 "
+                                     "2025-43454 2025-43542 2026-65414 2026-112500")):
+    for cid in ("CVE-" + x for x in listed.split()):
+        assert said[cid].get(key) == want, "%s: %s is %r, not %r; see parts.json" % (cid, key, said[cid].get(key), want)
 scanned = {e["src"] for k in ("sha256", "paths", "processes") for e in ioc[k] if not e.get("legit")}
 for c in db["cves"]:
     cid = c["id"]
@@ -55,6 +96,9 @@ for c in db["cves"]:
     assert c["surface"] in b.SURFACES, "%s: unknown surface %s; add it to SURFACES in build_db.py" % (cid, c["surface"])
     assert set(c["m"]) <= set(b.MITS), "%s: unknown protection %s; add it to MITS in build_db.py" % (cid, sorted(set(c["m"]) - set(b.MITS)))
     assert isinstance(c["exp"], bool), "%s: `exp` must be true or false" % cid
+    for kind in ("part", "bug", "imp"):
+        assert "%s.%s.text" % (kind, c[kind]) in words, "%s: no text for %s.%s; add it to every prefs/Resources/*.lproj/CVE.strings" % (cid, kind, c[kind])
+    assert "via" not in c or "via." + c["via"] in words, "%s: no text for via.%s; add it to every CVE.strings" % (cid, c["via"])
     assert set(c["s"]) == set(b.LEVELS) and set(c["s"].values()) <= set(b.STATUS), "%s: needs one status of %s for each level, has %s" % (cid, b.STATUS, c["s"])
     if c["surface"] in ("kernel", "driver"):
         assert set(c["s"].values()) <= {"none", "detect"}, "%s: Hisn does not change the kernel or drivers, so only none or detect is possible; correct its entry" % cid
@@ -125,6 +169,8 @@ for name in ("HisnLogic.h", "HisnAboutController.m"):
     with open(os.path.join(root, "prefs", name), encoding="utf8") as f:
         assert not re.search(r"\d\d\.\d(\.\d)?–\d\d\.\d", f.read()), "prefs/%s: write no version range here; use shared/hisn_support.h" % name
 
+ui = re.search(r"BOOL broad = \[@\[(.*?)\]", open(os.path.join(b.DB, "..", "prefs", "HisnUI.m"), encoding="utf8").read())[1]
+assert set(re.findall(r'@"([^"]+)"', ui)) == set(cov.BROAD), "BROAD in make_coverage.py and HisnPartName in prefs/HisnUI.m must name the same components"
 rows = re.findall(r'^ *X\([A-Z]+, *"([a-z]+)", *"([a-z_.]+)", *"([A-Z_]+)", *([1-4]), *"([^"]*)", *"([^"]*)", *"([^"]*)", *"[^"]*"\)', open(os.path.join(b.DB, "..", "shared", "hisn_fixes.h"), encoding="utf8").read(), re.M)
 assert len(rows) >= 11, "only %d patches read from shared/hisn_fixes.h; its layout may have changed, see the pattern above" % len(rows)
 for i, what in enumerate(("name", "key", "protection")):
@@ -189,3 +235,6 @@ for name, cs in groups:
     for l in b.LEVELS:
         print("   level", l, total(cs, l))
 print("evidence applied:", sum("conf" in c for c in db["cves"]))
+new = sorted({c["c"] for c in db["cves"] if c["surface"] != "web" and c["c"] not in parts["components"]}) + [c["id"] for c in db["cves"] if c["surface"] == "web" and c["id"] not in parts["cves"]]
+if new:   # no error: they get the general text until somebody adds them
+    print("parts.json has no entry for: " + ", ".join(new))

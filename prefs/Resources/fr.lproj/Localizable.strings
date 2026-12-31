@@ -136,7 +136,6 @@
 "LV4_COST_5" = "Certains sites modernes peuvent sembler incomplets, et les formules mathématiques s’affichent en texte brut";
 "LV4_COST_6" = "Pas de Siri quand l’appareil est verrouillé, ni d’affichage du jour ou de recherche sur l’écran verrouillé";
 "LV4_COST_OLD" = "Les formules mathématiques des sites web s’affichent en texte brut";
-"LV_NOTE" = "Bloquée : le code vulnérable est inaccessible par la voie d’attaque que Hisn couvre, ou les données malformées sont refusées avant de l’atteindre. Patchée : Hisn corrige le bug en mémoire, sauf dans quelques services qui ne chargent pas les tweaks. Atténuée : une voie que Hisn ferme ou une technique qu’il supprime a un effet sur ce bug, mais son exploitation peut rester possible. Durcissement général : une fonction ou un compilateur est désactivé, mais rien ne montre que cela ait un effet sur ce bug ; cela ne compte donc pas comme une protection.";
 "LV_SOURCE" = "Chiffres pour %1$@, d’après la base de données CVE du %2$@.";
 "LV_MEASURED" = "Mesuré sur un iPhone 14 avec iOS 16.5.";
 "CLEAR_TITLE" = "Changer de niveau ?";
@@ -204,11 +203,17 @@
 "SU_USE" = "Appliquer les réglages";
 
 "ST_BLOCKED" = "Bloquée";
+"ST_BLOCKED_TEXT" = "Le code vulnérable est inaccessible par la voie d’attaque que Hisn couvre, ou les données malformées sont refusées avant de l’atteindre.";
 "ST_REPAIRED" = "Patchée";
+"ST_REPAIRED_TEXT" = "Hisn corrige le bug en mémoire, sauf dans quelques services qui ne chargent pas les tweaks.";
 "ST_REDUCED" = "Atténuée";
+"ST_REDUCED_TEXT" = "Une voie que Hisn ferme ou une technique qu’il supprime a un effet sur ce bug, mais son exploitation peut rester possible.";
 "ST_GENERAL" = "Durcissement général";
+"ST_GENERAL_TEXT" = "Une fonction ou un compilateur est désactivé, mais rien ne montre que cela ait un effet sur ce bug ; cela ne compte donc pas comme une protection.";
 "ST_DETECT" = "Détection seule";
+"ST_DETECT_TEXT" = "Aucune protection. L’analyse de sécurité recherche les traces publiées d’exploits qui ont utilisé cette CVE.";
 "ST_NONE" = "Non couverte";
+"ST_NONE_TEXT" = "Aucun niveau ne la bloque, ne la patche ni ne l’atténue. Seule une mise à jour d’iOS la corrige.";
 "COUNT_ITEM" = "%1$@ : %2$@";
 "COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Activement exploitée";
@@ -232,53 +237,18 @@
 "RP_DB_AGE" = "Date de la base de données : %@. Des CVE plus récentes peuvent manquer.";
 
 "VD_STATUS" = "État sur votre appareil";
-"VD_BY" = "Couverte par";
 "VD_BY_OFF" = "Désactivé : %@";
 "VD_LEVELS" = "État par niveau";
 "VD_COMPONENT" = "Composant";
+"VD_BUG" = "Bug";
 "VD_IMPACT" = "Impact";
+"VD_VIA" = "Vecteur d’attaque";
 "VD_FIXED" = "Corrigée dans";
-"VD_REPAIRED" = "Hisn corrige ce bug en mémoire, dans vos apps et dans des services d’iOS. Les services qui ne chargent pas les tweaks restent vulnérables.";
-"VD_GENERAL" = "Le durcissement général désactive une fonction ou un compilateur, mais rien ne montre que cela ait un effet sur cette CVE. Il ne compte pas comme une protection.";
-"VD_EXPLOITED" = "Activement exploitée selon Apple, la CISA ou des rapports publiés. Cela ne signifie pas que votre appareil a été attaqué.";
+"VD_EXPLOITED" = "Selon Apple, la CISA ou des rapports publiés. Cela ne signifie pas que votre appareil a été attaqué.";
 "VD_CAMPAIGN" = "Citée dans des rapports sur %@.";
 "VD_PRESUMED" = "Un correctif n’est indiqué que pour une version majeure plus récente. Votre version est présumée vulnérable, mais ce n’est pas confirmé.";
-"VD_UPDATE" = "Aucun niveau ne la bloque, ne la patche ni ne l’atténue. Seule une mise à jour d’iOS la corrige.";
 "VD_COPY" = "Copier le numéro CVE";
 "VD_CORRECT" = "Proposer une correction";
-
-"imp.Crash / denial of service" = "Plantage ou déni de service";
-"imp.Data exposure" = "Exposition de données";
-"imp.Code execution" = "Exécution de code";
-"imp.Other" = "Autre";
-"imp.Kernel memory access" = "Accès à la mémoire du noyau";
-"imp.Kernel code execution" = "Exécution de code dans le noyau";
-"imp.Memory corruption" = "Corruption de la mémoire";
-"imp.Lock screen / physical access" = "Écran verrouillé ou accès physique";
-"imp.Memory disclosure" = "Divulgation de la mémoire";
-"imp.Privilege escalation" = "Élévation de privilèges";
-"imp.Sandbox escape" = "Évasion du bac à sable";
-"imp.Privacy preference bypass" = "Contournement d’une autorisation de confidentialité";
-"imp.Cross-origin / script injection" = "Accès intersite ou injection de scripts";
-"imp.File system access" = "Accès aux fichiers";
-"imp.Security check bypass" = "Contournement d’un contrôle de sécurité";
-"imp.Spoofing" = "Usurpation";
-"imp.Network interception" = "Interception réseau";
-"imp.Web sandbox escape" = "Évasion du bac à sable web";
-
-"area.web" = "Web";
-"area.service" = "Services système";
-"area.kernel" = "Noyau";
-"area.image" = "Images";
-"area.app" = "Apps Apple";
-"area.media" = "Audio et vidéo";
-"area.driver" = "Pilotes";
-"area.wireless" = "Sans fil";
-"area.physical" = "Accès physique";
-"area.sandbox" = "Bac à sable";
-"area.message" = "Messages";
-"area.other" = "Autre";
-"area.font" = "Polices";
 
 "SC_INTRO" = "Recherche les traces du kit d’exploitation Coruna et de la chaîne d’exploits DarkSword, les mots de passe par défaut, les réglages SSH risqués et les autorisations de fichiers non sûres. Rien n’est modifié ni envoyé.";
 "SC_RUN" = "Lancer l’analyse";
@@ -340,8 +310,10 @@
 "JIT_FULL_SUB" = "Réglage par défaut d’iOS, aucune protection";
 "JIT_BASELINE" = "Baseline seul";
 "JIT_BASELINE_SUB" = "Les calculs lourds sont 2 à 10 fois plus lents";
+"JIT_BASELINE_HOW" = "Les compilateurs optimisants ne s’exécutent pas.";
 "JIT_OFF" = "Désactivé";
 "JIT_OFF_SUB" = "Les calculs lourds sont 4 à 50 fois plus lents, pas de WebAssembly";
+"JIT_OFF_HOW" = "JIT et WebAssembly ne s’exécutent pas, et les pages web n’ont pas de mémoire à la fois inscriptible et exécutable.";
 "ADV_ALLOWED" = "Fonctions autorisées";
 "ADV_ALLOWED_FOOTER" = "Désactiver une fonction réduit la surface d’attaque. Les sites et les apps qui en ont besoin peuvent cesser de fonctionner.";
 "ADV_EXTRA" = "Protection supplémentaire";

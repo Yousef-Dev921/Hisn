@@ -8,7 +8,7 @@
 python3 -I tools/fetch_advisories.py <folder>      # resumable; --refresh downloads every page again
 python3 -I tools/build_db.py <folder>              # no network; --generated DATE sets the date, so the same input gives the same bytes
 python3 tools/test_db.py
-python3 tools/make_coverage.py                     # writes ../docs/COVERAGE.md, ../docs/VERSIONS.md and the CVE counts in the README files
+python3 tools/make_coverage.py                     # writes ../docs/COVERAGE.md, NOT_COVERED.md, VERSIONS.md and the CVE counts and tables in the README files
 ```
 
 A `missing` list in the file names Apple advisories that were not downloaded; their CVEs or older fix versions are absent.
@@ -18,8 +18,23 @@ improvements. The builder cannot use them; compare their CVEs with the database 
 ## Fields
 `id`, `c` component, `fix` fixed version per major branch, `imp` impact category (our wording, not Apple's),
 `exp` exploited according to Apple, to CISA's KEV list (`kev: true`) or to the published reports on Coruna, DarkSword and Triangulation (`camp`), `surface`, `m` mitigation ids, `s` status per level
-(`none`, `detect`, `general`, `reduced`, `repaired` or `blocked`, see the rules below).
-Optional: `absent` last iOS version known not to have the vulnerable code, `bz` WebKit Bugzilla number, `rsr` Rapid Security Response that also fixed it, `camp` campaigns named in published reports, `maybe` ImageIO CVE whose image format Apple does not name (the allow-list may help, but it is not counted, and no program reads this field), `why` and `conf` from an override.
+(`none`, `detect`, `general`, `reduced`, `repaired` or `blocked`, see the rules below), `part` what is affected, `bug` type of bug.
+Optional: `via` attack path, `absent` last iOS version known not to have the vulnerable code, `bz` WebKit Bugzilla number, `rsr` Rapid Security Response that also fixed it, `camp` campaigns named in published reports, `maybe` ImageIO CVE whose image format Apple does not name (the allow-list may help, but it is not counted, and no program reads this field), `why` and `conf` from an override.
+
+## Explanations
+`part`, `bug`, `via` and `imp` are keys. Their texts are in `prefs/Resources/*.lproj/CVE.strings`, a name and a sentence for each key in all 16
+languages (a part of iOS outside WebKit has only the sentence, and an attack path only the name), and the app and the generated lists use the same texts.
+So every CVE has an explanation, new ones included. These fields do not change any status.
+
+- `tools/explain.py` finds `bug`, `via` and the more exact values of `imp` in Apple's wording. If Apple does not name the type of bug, it is `unknown`.
+- `parts.json` names the part for each of Apple's components and, for WebKit, for each CVE (from the fix commits). A new WebKit CVE gets the part
+  that belongs to its protection, or `webkit`; a new component gets `system`. Add them to `parts.json` for a better text.
+- Apple mostly names only "WebKit". The feature that `parts.json` then gives a CVE is Hisn's reading of the fix, not Apple's statement; where
+  `webkit-evidence.json` does not show which feature it is, the part is `webkit`. The one `bug` that is not from Apple's text (CVE-2025-6558)
+  is from the public CVE record.
+- `impacts`, `bugs` and `vias` in `parts.json` correct `imp`, `bug` and `via` for single CVEs.
+
+A new key needs a text in every language; `test_db.py` and `make -C prefs hosttest` report missing ones.
 
 ## Is a device affected?
 `affected(cve, version)` in `tools/build_db.py`, checked in this order:

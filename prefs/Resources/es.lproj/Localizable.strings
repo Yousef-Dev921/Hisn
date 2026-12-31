@@ -136,7 +136,6 @@
 "LV4_COST_5" = "Algunos sitios modernos pueden verse incompletos, y las fórmulas aparecen como texto sin formato";
 "LV4_COST_6" = "Sin Siri con el dispositivo bloqueado, y sin visualización Hoy ni búsqueda en la pantalla bloqueada";
 "LV4_COST_OLD" = "Las fórmulas matemáticas de los sitios web aparecen como texto sin formato";
-"LV_NOTE" = "Bloqueada: no se puede llegar al código vulnerable por la vía de ataque que cubre Hisn, o los datos mal formados se rechazan antes. Parcheada: Hisn corrige el fallo en la memoria, salvo en unos pocos servicios que no cargan tweaks. Mitigada: una vía que Hisn cierra o una técnica que elimina influye en el fallo, pero la explotación aún puede ser posible. Refuerzo general: se desactiva una función o un compilador, pero nada demuestra que eso afecte al fallo, así que no cuenta como protección.";
 "LV_SOURCE" = "Cifras para %1$@ según la base de datos de CVE del %2$@.";
 "LV_MEASURED" = "Medido en un iPhone 14 con iOS 16.5.";
 "CLEAR_TITLE" = "¿Cambiar el nivel?";
@@ -204,11 +203,17 @@
 "SU_USE" = "Aplicar ajustes";
 
 "ST_BLOCKED" = "Bloqueada";
+"ST_BLOCKED_TEXT" = "No se puede llegar al código vulnerable por la vía de ataque que cubre Hisn, o los datos mal formados se rechazan antes.";
 "ST_REPAIRED" = "Parcheada";
+"ST_REPAIRED_TEXT" = "Hisn corrige el fallo en la memoria, salvo en unos pocos servicios que no cargan tweaks.";
 "ST_REDUCED" = "Mitigada";
+"ST_REDUCED_TEXT" = "Una vía que Hisn cierra o una técnica que elimina influye en el fallo, pero la explotación aún puede ser posible.";
 "ST_GENERAL" = "Refuerzo general";
+"ST_GENERAL_TEXT" = "Se desactiva una función o un compilador, pero nada demuestra que eso afecte al fallo, así que no cuenta como protección.";
 "ST_DETECT" = "Solo detección";
+"ST_DETECT_TEXT" = "Sin protección. El análisis de seguridad busca rastros publicados de exploits que usaron esta vulnerabilidad.";
 "ST_NONE" = "No cubierta";
+"ST_NONE_TEXT" = "Ningún nivel la bloquea, la parchea ni la mitiga. Solo una actualización de iOS la corrige.";
 "COUNT_ITEM" = "%1$@: %2$@";
 "COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Con explotación activa";
@@ -232,53 +237,18 @@
 "RP_DB_AGE" = "Fecha de la base de datos: %@. Pueden faltar CVE más recientes.";
 
 "VD_STATUS" = "Estado en tu dispositivo";
-"VD_BY" = "Cubierta por";
 "VD_BY_OFF" = "Desactivado: %@";
 "VD_LEVELS" = "Estado por nivel";
 "VD_COMPONENT" = "Componente";
+"VD_BUG" = "Fallo";
 "VD_IMPACT" = "Impacto";
+"VD_VIA" = "Vector de ataque";
 "VD_FIXED" = "Corregida en";
-"VD_REPAIRED" = "Hisn corrige este fallo en la memoria, en tus apps y en servicios de iOS. Los servicios que no cargan tweaks siguen siendo vulnerables.";
-"VD_GENERAL" = "El refuerzo general desactiva una función o un compilador, pero nada demuestra que eso afecte a esta CVE. No cuenta como protección.";
-"VD_EXPLOITED" = "Explotada activamente según Apple, la CISA o informes publicados. Esto no significa que tu dispositivo haya sido atacado.";
+"VD_EXPLOITED" = "Según Apple, la CISA o informes publicados. Esto no significa que tu dispositivo haya sido atacado.";
 "VD_CAMPAIGN" = "Mencionada en informes sobre %@.";
 "VD_PRESUMED" = "Solo consta una corrección para una versión principal más nueva. Se presume que tu versión es vulnerable, pero no está confirmado.";
-"VD_UPDATE" = "Ningún nivel la bloquea, la parchea ni la mitiga. Solo una actualización de iOS la corrige.";
 "VD_COPY" = "Copiar número de CVE";
 "VD_CORRECT" = "Sugerir una corrección";
-
-"imp.Crash / denial of service" = "Cierre inesperado o denegación de servicio";
-"imp.Data exposure" = "Exposición de datos";
-"imp.Code execution" = "Ejecución de código";
-"imp.Other" = "Otro";
-"imp.Kernel memory access" = "Acceso a la memoria del kernel";
-"imp.Kernel code execution" = "Ejecución de código en el kernel";
-"imp.Memory corruption" = "Corrupción de memoria";
-"imp.Lock screen / physical access" = "Pantalla bloqueada o acceso físico";
-"imp.Memory disclosure" = "Divulgación de memoria";
-"imp.Privilege escalation" = "Escalada de privilegios";
-"imp.Sandbox escape" = "Escape de la sandbox";
-"imp.Privacy preference bypass" = "Elusión de permisos de privacidad";
-"imp.Cross-origin / script injection" = "Acceso entre sitios o inyección de scripts";
-"imp.File system access" = "Acceso a archivos";
-"imp.Security check bypass" = "Elusión de controles de seguridad";
-"imp.Spoofing" = "Suplantación";
-"imp.Network interception" = "Interceptación de red";
-"imp.Web sandbox escape" = "Escape de la sandbox web";
-
-"area.web" = "Web";
-"area.service" = "Servicios del sistema";
-"area.kernel" = "Kernel";
-"area.image" = "Imágenes";
-"area.app" = "Apps de Apple";
-"area.media" = "Audio y vídeo";
-"area.driver" = "Controladores";
-"area.wireless" = "Inalámbrico";
-"area.physical" = "Acceso físico";
-"area.sandbox" = "Sandbox";
-"area.message" = "Mensajes";
-"area.other" = "Otros";
-"area.font" = "Tipos de letra";
 
 "SC_INTRO" = "Busca rastros del kit de exploits Coruna y de la cadena de exploits DarkSword, contraseñas predeterminadas, ajustes de SSH arriesgados y permisos de archivo inseguros. No se cambia ni se envía nada.";
 "SC_RUN" = "Iniciar análisis";
@@ -340,8 +310,10 @@
 "JIT_FULL_SUB" = "Valor predeterminado de iOS, sin protección";
 "JIT_BASELINE" = "Solo Baseline";
 "JIT_BASELINE_SUB" = "Los cálculos pesados son entre 2 y 10 veces más lentos";
+"JIT_BASELINE_HOW" = "Los compiladores optimizadores no se ejecutan.";
 "JIT_OFF" = "Desactivado";
 "JIT_OFF_SUB" = "Los cálculos pesados son entre 4 y 50 veces más lentos, sin WebAssembly";
+"JIT_OFF_HOW" = "No se ejecutan JIT ni WebAssembly, y las páginas web no obtienen memoria escribible y ejecutable a la vez.";
 "ADV_ALLOWED" = "Funciones permitidas";
 "ADV_ALLOWED_FOOTER" = "Desactivar una función reduce la superficie de ataque. Los sitios y las apps que la necesiten pueden dejar de funcionar.";
 "ADV_EXTRA" = "Protección adicional";

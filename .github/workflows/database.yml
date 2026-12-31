@@ -47,6 +47,7 @@ jobs:
               echo "**\`test_db.py\` failed.** Correct this before merging:"
               echo; echo '~~~text'; tail -c 6000 "$RUNNER_TEMP/test.txt"; echo; echo '~~~'
             fi
+            grep '^parts.json has no entry' "$RUNNER_TEMP/test.txt" || true
           } >"$RUNNER_TEMP/text.md"
       - name: Pull request
         env: { GH_TOKEN: "${{ github.token }}", OWNER_ID: "${{ github.repository_owner_id }}" }

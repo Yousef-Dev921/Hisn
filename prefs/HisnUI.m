@@ -3,16 +3,22 @@
 
 static NSBundle *bundle(void) { return [NSBundle bundleForClass:HisnPage.class]; }
 
-static NSString *lookup(NSString *key) {
-    NSString *none = @"\x01", *s = [bundle() localizedStringForKey:key value:none table:nil];
+static NSString *lookup(NSString *key, NSString *table) {
+    NSString *none = @"\x01", *s = [bundle() localizedStringForKey:key value:none table:table];
     if (![s isEqual:none]) return s;
     NSString *en = [bundle() pathForResource:@"en" ofType:@"lproj"];
-    s = en ? [[NSBundle bundleWithPath:en] localizedStringForKey:key value:none table:nil] : none;
+    s = en ? [[NSBundle bundleWithPath:en] localizedStringForKey:key value:none table:table] : none;
     return [s isEqual:none] ? nil : s;
 }
 
-NSString *HisnL(NSString *key) { return lookup(key) ?: key; }
-NSString *HisnWord(NSString *kind, NSString *text) { return lookup([NSString stringWithFormat:@"%@.%@", kind, text]) ?: HisnLatin(text); }
+NSString *HisnL(NSString *key) { return lookup(key, nil) ?: key; }
+static NSString *word(NSString *kind, NSString *key) { return key.length ? lookup([NSString stringWithFormat:@"%@.%@", kind, key], @"CVE") : nil; }
+NSString *HisnWord(NSString *kind, NSString *text) { return word(kind, text) ?: HisnLatin(text); }
+NSString *HisnExplain(NSString *kind, NSString *key) { return key.length ? word(kind, [key stringByAppendingString:@".text"]) : nil; }
+NSString *HisnPartName(HisnEntry *e) {
+    BOOL broad = [@[@"WebKit", @"WebKit Process Model", @"WebKit Sandboxing", @"Safari", @"JavaScriptCore", @"WebRTC", @"libxml2"] containsObject:e.component]; // Apple's other names are exact enough
+    return (broad ? word(@"part", e.part) : nil) ?: HisnLatin(e.component);
+}
 
 // The device's own formats, unless Hisn has no translation for its language: a list or a date in another language than the
 // text around it is hard to read.
@@ -95,14 +101,16 @@ void HisnOpenIssue(NSString *form, NSDictionary<NSString *, NSString *> *fields)
 
 NSString *HisnLevelName(NSInteger level) { return HisnL([NSString stringWithFormat:@"LEVEL_%ld", (long)level]); }
 
-NSString *HisnStatusName(HisnStatus s) { return HisnL(@[@"ST_BLOCKED", @"ST_REPAIRED", @"ST_REDUCED", @"ST_GENERAL", @"ST_DETECT", @"ST_NONE"][(NSUInteger)s]); }
+static NSString *statusKey(HisnStatus s) { return @[@"ST_BLOCKED", @"ST_REPAIRED", @"ST_REDUCED", @"ST_GENERAL", @"ST_DETECT", @"ST_NONE"][(NSUInteger)s]; }
+NSString *HisnStatusName(HisnStatus s) { return HisnL(statusKey(s)); }
+NSString *HisnStatusText(HisnStatus s) { return HisnL([statusKey(s) stringByAppendingString:@"_TEXT"]); }
 NSString *HisnStatusSymbol(HisnStatus s) { return @[@"checkmark.circle.fill", @"wrench.fill", @"circle.lefthalf.filled", @"circle.dashed", @"eye.fill", @"circle"][(NSUInteger)s]; }
 UIColor *HisnStatusColor(HisnStatus s) { return s <= HisnStatusReduced ? UIColor.systemGreenColor : UIColor.secondaryLabelColor; }
 
 NSString *HisnAppName(NSString *name) {
     if ([name isEqual:@"web"]) return HisnL(@"OA_WEB");
     // Brand names stay as they are; Apple's apps have a translated name.
-    return lookup([@"OA_" stringByAppendingString:name]) ?: @{@"Telegraph": @"Telegram", @"signal": @"Signal"}[name] ?: HisnLatin(name);
+    return lookup([@"OA_" stringByAppendingString:name], nil) ?: @{@"Telegraph": @"Telegram", @"signal": @"Signal"}[name] ?: HisnLatin(name);
 }
 
 @interface LSApplicationProxy : NSObject // MobileCoreServices
@@ -112,7 +120,7 @@ NSString *HisnAppName(NSString *name) {
 
 NSString *HisnOldAppName(HisnOldApp *a) {
     if (!a.bundle.length) return HisnAppName([a.title hasPrefix:@"com.apple.WebKit."] ? @"web" : a.title);
-    NSString *own = lookup([@"OA_" stringByAppendingString:[a.bundle componentsSeparatedByString:@"."].lastObject]);
+    NSString *own = lookup([@"OA_" stringByAppendingString:[a.bundle componentsSeparatedByString:@"."].lastObject], nil);
     if (own) return own;
     Class c = NSClassFromString(@"LSApplicationProxy"); // the name as the Home Screen shows it
     id proxy = [c respondsToSelector:@selector(applicationProxyForIdentifier:)] ? [c applicationProxyForIdentifier:a.bundle] : nil;
@@ -195,7 +203,7 @@ NSArray<NSNumber *> *HisnBarOf(const NSInteger count[HisnStatusCount]) {
 
 @implementation HisnCell {
     UIImageView *_symbol;
-    UILabel *_title, *_sub, *_note, *_value;
+    UILabel *_caption, *_title, *_sub, *_note, *_value;
     UIStackView *_outer, *_body;
     UISwitch *_switch;
     HisnBar *_bar;
@@ -216,6 +224,7 @@ static void hide(UIView *v, BOOL hidden) { if (v.hidden != hidden) v.hidden = hi
 
 - (instancetype)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)rid {
     if (!(self = [super initWithStyle:style reuseIdentifier:rid])) return nil;
+    _caption = label(UIFontTextStyleFootnote, UIColor.secondaryLabelColor);
     _title = label(UIFontTextStyleBody, UIColor.labelColor);
     _sub = label(UIFontTextStyleSubheadline, UIColor.secondaryLabelColor);
     _note = label(UIFontTextStyleSubheadline, UIColor.systemBlueColor);
@@ -229,7 +238,7 @@ static void hide(UIView *v, BOOL hidden) { if (v.hidden != hidden) v.hidden = hi
     _symbolHeight.priority = UILayoutPriorityRequired - 1;
     _symbol.layer.cornerCurve = kCACornerCurveContinuous;
     _bar = [HisnBar new];
-    UIStackView *texts = [[UIStackView alloc] initWithArrangedSubviews:@[_title, _sub, _note]];
+    UIStackView *texts = [[UIStackView alloc] initWithArrangedSubviews:@[_caption, _title, _sub, _note]];
     texts.axis = UILayoutConstraintAxisVertical;
     texts.spacing = 3;
     _body = [[UIStackView alloc] initWithArrangedSubviews:@[texts, _value]];
@@ -292,7 +301,7 @@ static UIImage *picture(NSString *name, CGFloat side, UIImageSymbolConfiguration
 
 - (void)setRow:(HisnRow *)r {
     _row = r;
-    _sub.text = directed(r.sub); _note.text = directed(r.note); _value.text = directed(r.value);
+    _caption.text = directed(r.caption); _sub.text = directed(r.sub); _note.text = directed(r.note); _value.text = directed(r.value);
     UIFont *font = [UIFont preferredFontForTextStyle:r.big ? UIFontTextStyleTitle3 : r.bold ? UIFontTextStyleHeadline : UIFontTextStyleBody];
     if (r.big) font = [UIFont fontWithDescriptor:[font.fontDescriptor fontDescriptorWithSymbolicTraits:UIFontDescriptorTraitBold] ?: font.fontDescriptor size:0];
     if (r.code) font = [[UIFontMetrics metricsForTextStyle:UIFontTextStyleBody] scaledFontForFont:[UIFont monospacedSystemFontOfSize:15 weight:UIFontWeightRegular]];
@@ -306,7 +315,7 @@ static UIImage *picture(NSString *name, CGFloat side, UIImageSymbolConfiguration
                                                                       NSForegroundColorAttributeName: r.action && !r.spinning ? UIColor.systemBlueColor : UIColor.labelColor}];
     _value.textColor = r.code && r.tap ? UIColor.systemBlueColor : UIColor.secondaryLabelColor;
     _sub.textColor = r.big ? UIColor.labelColor : UIColor.secondaryLabelColor;
-    for (UILabel *l in @[_title, _sub, _note, _value]) hide(l, !l.text.length);
+    for (UILabel *l in @[_caption, _title, _sub, _note, _value]) hide(l, !l.text.length);
     hide(_bar, !r.bar);
     _bar.parts = r.bar;
     // Three looks: the status in the middle of its row, a square as in Settings, or a plain symbol beside the first line.
@@ -344,7 +353,7 @@ static UIImage *picture(NSString *name, CGFloat side, UIImageSymbolConfiguration
     // One element per row for VoiceOver.
     self.accessibilityCustomActions = r.info ? @[[[UIAccessibilityCustomAction alloc] initWithName:HisnL(@"DETAILS") actionHandler:^BOOL(UIAccessibilityCustomAction *__unused a) { r.info(); return YES; }]] : nil;
     NSMutableArray *spoken = [NSMutableArray array];
-    for (NSString *t in @[r.title ?: @"", r.sub ?: @"", r.note ?: @""]) if (t.length) [spoken addObject:t];
+    for (NSString *t in @[r.caption ?: @"", r.title ?: @"", r.sub ?: @"", r.note ?: @""]) if (t.length) [spoken addObject:t];
     self.accessibilityLabel = [spoken componentsJoinedByString:@". "];
     self.accessibilityValue = r.toggle ? _switch.accessibilityValue : r.value ?: r.spoken;
     self.accessibilityTraits = r.toggle ? _switch.accessibilityTraits : (r.tap ? UIAccessibilityTraitButton : UIAccessibilityTraitStaticText) | (r.checked ? UIAccessibilityTraitSelected : 0) | (r.big ? UIAccessibilityTraitHeader : 0);
@@ -382,7 +391,7 @@ static UIImage *picture(NSString *name, CGFloat side, UIImageSymbolConfiguration
     _body.spacing = below ? 3 : 12;
     [_value setContentHuggingPriority:below ? UILayoutPriorityDefaultLow : UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
     _value.preferredMaxLayoutWidth = room;
-    for (UILabel *l in @[_title, _sub, _note]) l.preferredMaxLayoutWidth = below || !value ? room : room - value - 12;
+    for (UILabel *l in @[_caption, _title, _sub, _note]) l.preferredMaxLayoutWidth = below || !value ? room : room - value - 12;
     return [super systemLayoutSizeFittingSize:size withHorizontalFittingPriority:h verticalFittingPriority:v];
 }
 @end

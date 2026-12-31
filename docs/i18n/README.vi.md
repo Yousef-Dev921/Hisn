@@ -112,7 +112,26 @@ Số liệu áp dụng cho iOS 16.5, phiên bản chưa có bản sửa lỗi c�
 | Đã giảm thiểu | Khó tấn công hơn, chứ chưa được sửa. Hisn đóng một đường dẫn đến lỗi, hoặc loại bỏ thứ mà một cuộc tấn công vào lỗi đó cần đến, và có thông tin đã biết về CVE này cho thấy điều đó có tác dụng. Cuộc tấn công vẫn có thể thành công |
 | Gia cố chung | Hisn đã tắt một tính năng hoặc trình biên dịch, nhưng không có gì cho thấy việc này tạo ra khác biệt nào đối với lỗi này. Nó không được tính là đã giảm thiểu hay đã xử lý: hãy coi CVE này vẫn còn mở |
 
-Việc tắt các thành phần cũng có thể bảo vệ trước những lỗi trong đó chưa được công khai. [Danh sách CVE](../COVERAGE.md) liệt kê mọi CVE mà Hisn xử lý hoặc phát hiện được, kèm trạng thái ở mỗi mức và căn cứ, cùng những CVE đã bị khai thác trong thực tế mà Hisn không xử lý trên iOS 16.5. `hisnctl audit --all` liệt kê mọi CVE mà phiên bản iOS của bạn chưa sửa.
+Việc tắt các thành phần cũng có thể bảo vệ trước những lỗi trong đó chưa được công khai. [Danh sách CVE](../COVERAGE.md) liệt kê mọi CVE mà Hisn xử lý hoặc phát hiện được, kèm trạng thái ở mỗi mức và căn cứ, cùng những CVE đã bị khai thác trong thực tế mà Hisn không xử lý trên iOS 16.5. `hisnctl audit --all` liệt kê mọi CVE mà phiên bản iOS của bạn chưa sửa. [NOT_COVERED.md](../NOT_COVERED.md) liệt kê những CVE mà chỉ bản cập nhật iOS mới sửa được.
+
+<details><summary><b>Các phần của iOS có nhiều CVE được xử lý nhất, tính trên mọi phiên bản được hỗ trợ</b></summary>
+
+<!--parts-->
+
+| Thành phần | Bảo vệ (Mức) | CVE |
+|---|---|---|
+| **Trình biên dịch JIT tối ưu**<br>Chuyển mã trang web được dùng thường xuyên thành mã máy chạy rất nhanh. | JavaScript JIT: Chỉ Baseline (1) | Đã chặn: 57, Đã giảm thiểu: 2 |
+| **WebAssembly**<br>Chạy mã đã biên dịch trên trang web với tốc độ cao, ví dụ trong trò chơi. | JavaScript JIT: Tắt (3) | Đã chặn: 32 |
+| **WebGL**<br>Vẽ đồ họa 3D trên trang web, ví dụ trong trò chơi và bản đồ. | Đã tắt: Đồ họa 3D (2)<br>Không gian màu WebGL (1)<br>Chế độ phong tỏa cho trang web (4) | Đã chặn: 11, Đã giảm thiểu: 3 |
+| **Siri**<br>Lắng nghe yêu cầu bằng giọng nói, trả lời câu hỏi và điều khiển ứng dụng. | Tắt Siri và chế độ xem Hôm nay khi khóa (4) | Đã giảm thiểu: 13 |
+| **Web Audio**<br>Tạo và biến đổi âm thanh trên trang web, ví dụ trong trò chơi và công cụ âm nhạc. | Đã tắt: Xử lý âm thanh (2) | Đã chặn: 9 |
+| **XSLT**<br>Định dạng các trang XML, ví dụ trên trang web cũ và trong một số nguồn tin RSS. | Đã tắt: Trang XML có định dạng (1) | Đã chặn: 7, Đã giảm thiểu: 1 |
+| **WebGPU**<br>Cho phép trang web dùng chip đồ họa cho đồ họa 3D và tính toán. | Đã tắt: Đồ họa 3D (2) | Đã chặn: 7 |
+| **WebRTC**<br>Giúp thực hiện cuộc gọi thoại và video ngay trong trình duyệt. | Đã tắt: Cuộc gọi trong trình duyệt (4)<br>Đã tắt: Tính năng web ít dùng (2) | Đã chặn: 5, Đã giảm thiểu: 1 |
+
+<!--/parts-->
+
+</details>
 
 <details><summary><b>CVE đã bị khai thác trong thực tế mà Hisn chặn hoặc vá</b></summary>
 

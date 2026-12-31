@@ -136,7 +136,6 @@
 "LV4_COST_5" = "Manche modernen Websites erscheinen eventuell unvollständig, und mathematische Formeln werden als reiner Text angezeigt";
 "LV4_COST_6" = "Kein Siri bei gesperrtem Gerät sowie keine Ansicht „Heute“ und keine Suche auf dem Sperrbildschirm";
 "LV4_COST_OLD" = "Mathematische Formeln auf Websites erscheinen als reiner Text";
-"LV_NOTE" = "Blockiert: Der anfällige Code ist über den Angriffsweg, den Hisn abdeckt, nicht erreichbar, oder fehlerhaft aufgebaute Daten werden vorher abgelehnt. Gepatcht: Hisn korrigiert den Fehler im Arbeitsspeicher, außer in einigen wenigen Diensten, die keine Tweaks laden. Abgeschwächt: Ein Weg, den Hisn schließt, oder eine Technik, die Hisn entfernt, wirkt sich auf den Fehler aus, eine Ausnutzung ist aber eventuell weiterhin möglich. Allgemeine Härtung: Eine Funktion oder ein Compiler ist aus, aber nichts zeigt, dass sich das auf den Fehler auswirkt. Deshalb zählt das nicht als Schutz.";
 "LV_SOURCE" = "Zahlen für %1$@ aus der CVE-Datenbank vom %2$@.";
 "LV_MEASURED" = "Gemessen auf einem iPhone 14 mit iOS 16.5.";
 "CLEAR_TITLE" = "Stufe ändern?";
@@ -204,11 +203,17 @@
 "SU_USE" = "Einstellungen anwenden";
 
 "ST_BLOCKED" = "Blockiert";
+"ST_BLOCKED_TEXT" = "Der anfällige Code ist über den Angriffsweg, den Hisn abdeckt, nicht erreichbar, oder fehlerhaft aufgebaute Daten werden vorher abgelehnt.";
 "ST_REPAIRED" = "Gepatcht";
+"ST_REPAIRED_TEXT" = "Hisn korrigiert den Fehler im Arbeitsspeicher, außer in einigen wenigen Diensten, die keine Tweaks laden.";
 "ST_REDUCED" = "Abgeschwächt";
+"ST_REDUCED_TEXT" = "Ein Weg, den Hisn schließt, oder eine Technik, die Hisn entfernt, wirkt sich auf den Fehler aus, eine Ausnutzung ist aber eventuell weiterhin möglich.";
 "ST_GENERAL" = "Allgemeine Härtung";
+"ST_GENERAL_TEXT" = "Eine Funktion oder ein Compiler ist aus, aber nichts zeigt, dass sich das auf den Fehler auswirkt. Deshalb zählt das nicht als Schutz.";
 "ST_DETECT" = "Nur Erkennung";
+"ST_DETECT_TEXT" = "Kein Schutz. Der Sicherheitsscan sucht nach veröffentlichten Spuren von Exploits, die diese CVE genutzt haben.";
 "ST_NONE" = "Nicht abgedeckt";
+"ST_NONE_TEXT" = "Keine Stufe blockiert oder patcht diese Schwachstelle oder schwächt sie ab. Nur ein iOS-Update behebt sie.";
 "COUNT_ITEM" = "%1$@: %2$@";
 "COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Aktiv ausgenutzt";
@@ -232,53 +237,18 @@
 "RP_DB_AGE" = "Stand der Datenbank: %@. Neuere CVEs fehlen eventuell.";
 
 "VD_STATUS" = "Status auf deinem Gerät";
-"VD_BY" = "Abgedeckt durch";
 "VD_BY_OFF" = "Deaktiviert: %@";
 "VD_LEVELS" = "Status je Stufe";
 "VD_COMPONENT" = "Komponente";
+"VD_BUG" = "Fehlertyp";
 "VD_IMPACT" = "Auswirkung";
+"VD_VIA" = "Angriffsweg";
 "VD_FIXED" = "Behoben in";
-"VD_REPAIRED" = "Hisn korrigiert diesen Fehler im Arbeitsspeicher, in deinen Apps und in iOS-Diensten. Dienste, die keine Tweaks laden, bleiben anfällig.";
-"VD_GENERAL" = "Die allgemeine Härtung schaltet eine Funktion oder einen Compiler aus, aber nichts zeigt, dass sich das auf diese CVE auswirkt. Sie zählt nicht als Schutz.";
-"VD_EXPLOITED" = "Laut Apple, CISA oder veröffentlichten Berichten aktiv ausgenutzt. Das bedeutet nicht, dass dein Gerät angegriffen wurde.";
+"VD_EXPLOITED" = "Laut Apple, CISA oder veröffentlichten Berichten. Das bedeutet nicht, dass dein Gerät angegriffen wurde.";
 "VD_CAMPAIGN" = "Genannt in Berichten über %@.";
 "VD_PRESUMED" = "Ein Fix ist nur für eine neuere Hauptversion aufgeführt. Es wird angenommen, dass deine Version anfällig ist, das ist aber nicht bestätigt.";
-"VD_UPDATE" = "Keine Stufe blockiert oder patcht diese Schwachstelle oder schwächt sie ab. Nur ein iOS-Update behebt sie.";
 "VD_COPY" = "CVE-Nummer kopieren";
 "VD_CORRECT" = "Korrektur vorschlagen";
-
-"imp.Crash / denial of service" = "Absturz oder Denial of Service";
-"imp.Data exposure" = "Offenlegung von Daten";
-"imp.Code execution" = "Codeausführung";
-"imp.Other" = "Sonstiges";
-"imp.Kernel memory access" = "Zugriff auf Kernel-Speicher";
-"imp.Kernel code execution" = "Codeausführung im Kernel";
-"imp.Memory corruption" = "Speicherbeschädigung";
-"imp.Lock screen / physical access" = "Sperrbildschirm oder physischer Zugriff";
-"imp.Memory disclosure" = "Offenlegung von Speicherinhalten";
-"imp.Privilege escalation" = "Rechteausweitung";
-"imp.Sandbox escape" = "Ausbruch aus der Sandbox";
-"imp.Privacy preference bypass" = "Umgehung von Datenschutzberechtigungen";
-"imp.Cross-origin / script injection" = "Cross-Site-Zugriff oder Script-Injection";
-"imp.File system access" = "Dateizugriff";
-"imp.Security check bypass" = "Umgehung einer Sicherheitsprüfung";
-"imp.Spoofing" = "Spoofing";
-"imp.Network interception" = "Abfangen von Netzwerkverkehr";
-"imp.Web sandbox escape" = "Ausbruch aus der Web-Sandbox";
-
-"area.web" = "Web";
-"area.service" = "Systemdienste";
-"area.kernel" = "Kernel";
-"area.image" = "Bilder";
-"area.app" = "Apple-Apps";
-"area.media" = "Audio und Video";
-"area.driver" = "Treiber";
-"area.wireless" = "Funk";
-"area.physical" = "Physischer Zugriff";
-"area.sandbox" = "Sandbox";
-"area.message" = "Nachrichten";
-"area.other" = "Sonstiges";
-"area.font" = "Schriften";
 
 "SC_INTRO" = "Sucht nach Spuren des Exploit-Kits Coruna und der Exploit-Kette DarkSword, nach Standardpasswörtern, riskanten SSH-Einstellungen und unsicheren Dateirechten. Es wird nichts geändert oder gesendet.";
 "SC_RUN" = "Scan starten";
@@ -340,8 +310,10 @@
 "JIT_FULL_SUB" = "iOS-Standard, kein Schutz";
 "JIT_BASELINE" = "Nur Baseline";
 "JIT_BASELINE_SUB" = "Aufwendige Berechnungen sind 2- bis 10-mal langsamer";
+"JIT_BASELINE_HOW" = "Die optimierenden Compiler laufen nicht.";
 "JIT_OFF" = "Aus";
 "JIT_OFF_SUB" = "Aufwendige Berechnungen sind 4- bis 50-mal langsamer, kein WebAssembly";
+"JIT_OFF_HOW" = "JIT und WebAssembly laufen nicht; Webseiten bekommen keinen zugleich beschreib- und ausführbaren Speicher.";
 "ADV_ALLOWED" = "Erlaubte Funktionen";
 "ADV_ALLOWED_FOOTER" = "Eine Funktion zu deaktivieren verkleinert die Angriffsfläche. Websites und Apps, die sie benötigen, funktionieren dann eventuell nicht mehr.";
 "ADV_EXTRA" = "Zusätzlicher Schutz";

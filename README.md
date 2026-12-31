@@ -112,7 +112,26 @@ The counts are for iOS 16.5, which lacks Apple's fix for <!--16.5:open-->1642<!-
 | Mitigated | Harder to attack, not fixed. Hisn closes one way to the bug, or removes something that an attack on it needs, and something known about this CVE shows that this matters. An attack may still work |
 | General hardening | Hisn has turned off a feature or a compiler, but nothing shows that this makes any difference for this bug. It is not counted as mitigated or covered: treat the CVE as open |
 
-Turning components off can also protect against bugs in them that are not public yet. The [CVE list](docs/COVERAGE.md) has every CVE that Hisn covers or can detect, with its status at each level and the evidence, and the exploited ones that it does not cover on iOS 16.5. `hisnctl audit --all` lists every CVE that your iOS version does not fix.
+Turning components off can also protect against bugs in them that are not public yet. The [CVE list](docs/COVERAGE.md) has every CVE that Hisn covers or can detect, with its status at each level and the evidence, and the exploited ones that it does not cover on iOS 16.5. `hisnctl audit --all` lists every CVE that your iOS version does not fix. [NOT_COVERED.md](docs/NOT_COVERED.md) lists the CVEs that only an iOS update fixes.
+
+<details><summary><b>Parts of iOS with the most covered CVEs, on all supported versions</b></summary>
+
+<!--parts-->
+
+| Component | Protection (Level) | CVE |
+|---|---|---|
+| **Optimizing JIT Compilers**<br>Turn frequently used website code into very fast machine code. | JavaScript JIT: Baseline Only (1) | Blocked: 57, Mitigated: 2 |
+| **WebAssembly**<br>Runs compiled code on websites at high speed, for example in games. | JavaScript JIT: Off (3) | Blocked: 32 |
+| **WebGL**<br>Draws 3D graphics on websites, for example in games and maps. | Turned Off: 3D Graphics (2)<br>WebGL Color Space (1)<br>Lockdown Mode for Web Pages (4) | Blocked: 11, Mitigated: 3 |
+| **Siri**<br>Listens to voice requests, answers questions and controls apps. | No Siri or Today View While Locked (4) | Mitigated: 13 |
+| **Web Audio**<br>Creates and changes sound on websites, for example in games and music tools. | Turned Off: Audio Processing (2) | Blocked: 9 |
+| **XSLT**<br>Styles XML pages, for example on old websites and in some RSS feeds. | Turned Off: Styled XML Pages (1) | Blocked: 7, Mitigated: 1 |
+| **WebGPU**<br>Lets websites use the graphics chip for 3D graphics and calculations. | Turned Off: 3D Graphics (2) | Blocked: 7 |
+| **WebRTC**<br>Makes voice and video calls possible in the browser. | Turned Off: Calls in the Browser (4)<br>Turned Off: Rarely Used Web Features (2) | Blocked: 5, Mitigated: 1 |
+
+<!--/parts-->
+
+</details>
 
 <details><summary><b>CVEs exploited in the wild that Hisn blocks or patches</b></summary>
 

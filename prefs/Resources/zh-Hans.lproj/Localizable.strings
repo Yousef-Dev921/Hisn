@@ -136,7 +136,6 @@
 "LV4_COST_5" = "部分新式网站可能显示不完整，数学公式显示为纯文本";
 "LV4_COST_6" = "设备锁定时无法使用Siri，锁定屏幕上无法使用“今天”视图和搜索";
 "LV4_COST_OLD" = "网站上的数学公式显示为纯文本";
-"LV_NOTE" = "已阻断：无法通过Hisn覆盖的攻击路径触及存在漏洞的代码，或格式异常的数据会先被拒绝。已修补：Hisn在内存中修正错误，但少数不加载插件的服务除外。已缓解：Hisn关闭的某条路径或移除的某种技术对该漏洞有影响，但仍可能被利用。仅通用加固：某项功能或某个编译器已关闭，但没有任何证据表明这对该漏洞有影响，因此不算作防护。";
 "LV_SOURCE" = "计数适用于%1$@，基于%2$@的CVE数据库。";
 "LV_MEASURED" = "在搭载iOS 16.5的iPhone 14上测得。";
 "CLEAR_TITLE" = "要更改级别吗？";
@@ -204,11 +203,17 @@
 "SU_USE" = "应用设置";
 
 "ST_BLOCKED" = "已阻断";
+"ST_BLOCKED_TEXT" = "无法通过Hisn覆盖的攻击路径触及存在漏洞的代码，或格式异常的数据会先被拒绝。";
 "ST_REPAIRED" = "已修补";
+"ST_REPAIRED_TEXT" = "Hisn在内存中修正错误，但少数不加载插件的服务除外。";
 "ST_REDUCED" = "已缓解";
+"ST_REDUCED_TEXT" = "Hisn关闭的某条路径或移除的某种技术对该漏洞有影响，但仍可能被利用。";
 "ST_GENERAL" = "仅通用加固";
+"ST_GENERAL_TEXT" = "某项功能或某个编译器已关闭，但没有任何证据表明这对该漏洞有影响，因此不算作防护。";
 "ST_DETECT" = "仅可检测";
+"ST_DETECT_TEXT" = "没有防护。对于利用过此CVE的攻击，安全扫描会查找其已公开的痕迹。";
 "ST_NONE" = "未覆盖";
+"ST_NONE_TEXT" = "任何级别都无法阻断、修补或缓解此漏洞。只有更新iOS才能修复。";
 "COUNT_ITEM" = "%1$@：%2$@";
 "COUNT_SEPARATOR" = "，";
 "RP_EXPLOITED" = "已遭在野利用";
@@ -232,53 +237,18 @@
 "RP_DB_AGE" = "数据库日期：%@。可能未包含较新的CVE。";
 
 "VD_STATUS" = "在你设备上的状态";
-"VD_BY" = "对应防护";
 "VD_BY_OFF" = "已关闭：%@";
 "VD_LEVELS" = "各级别的状态";
 "VD_COMPONENT" = "组件";
+"VD_BUG" = "漏洞类型";
 "VD_IMPACT" = "影响";
+"VD_VIA" = "攻击途径";
 "VD_FIXED" = "修复版本";
-"VD_REPAIRED" = "Hisn在你的App和iOS服务的内存中修正此错误。不加载插件的服务仍存在此漏洞。";
-"VD_GENERAL" = "“仅通用加固”指关闭了某项功能或某个编译器，但没有任何证据表明这对此CVE有影响。它不算作防护。";
-"VD_EXPLOITED" = "据Apple、CISA或公开报告称，此漏洞已遭在野利用。这并不表示你的设备遭到过攻击。";
+"VD_EXPLOITED" = "依据Apple、CISA或已公开的报告。这并不表示你的设备遭到过攻击。";
 "VD_CAMPAIGN" = "有关%@的报告中提及了此漏洞。";
 "VD_PRESUMED" = "仅在更高的主要版本中列有修复。推定你的版本存在此漏洞，但尚未得到确认。";
-"VD_UPDATE" = "任何级别都无法阻断、修补或缓解此漏洞。只有更新iOS才能修复。";
 "VD_COPY" = "拷贝CVE编号";
 "VD_CORRECT" = "建议更正";
-
-"imp.Crash / denial of service" = "崩溃或拒绝服务";
-"imp.Data exposure" = "数据泄露";
-"imp.Code execution" = "代码执行";
-"imp.Other" = "其他";
-"imp.Kernel memory access" = "访问内核内存";
-"imp.Kernel code execution" = "内核代码执行";
-"imp.Memory corruption" = "内存损坏";
-"imp.Lock screen / physical access" = "锁定屏幕或物理接触";
-"imp.Memory disclosure" = "内存信息泄露";
-"imp.Privilege escalation" = "权限提升";
-"imp.Sandbox escape" = "沙盒逃逸";
-"imp.Privacy preference bypass" = "绕过隐私权限";
-"imp.Cross-origin / script injection" = "跨站访问或脚本注入";
-"imp.File system access" = "文件访问";
-"imp.Security check bypass" = "绕过安全检查";
-"imp.Spoofing" = "欺骗";
-"imp.Network interception" = "网络拦截";
-"imp.Web sandbox escape" = "网页沙盒逃逸";
-
-"area.web" = "网页";
-"area.service" = "系统服务";
-"area.kernel" = "内核";
-"area.image" = "图像";
-"area.app" = "Apple App";
-"area.media" = "音频与视频";
-"area.driver" = "驱动程序";
-"area.wireless" = "无线";
-"area.physical" = "物理接触";
-"area.sandbox" = "沙盒";
-"area.message" = "信息";
-"area.other" = "其他";
-"area.font" = "字体";
 
 "SC_INTRO" = "查找Coruna漏洞利用工具包和DarkSword漏洞利用链的痕迹、默认密码、有风险的SSH设置和不安全的文件权限。不会更改或发送任何内容。";
 "SC_RUN" = "开始扫描";
@@ -340,8 +310,10 @@
 "JIT_FULL_SUB" = "iOS默认设置，无防护";
 "JIT_BASELINE" = "仅Baseline";
 "JIT_BASELINE_SUB" = "大量计算慢2到10倍";
+"JIT_BASELINE_HOW" = "优化编译器不会运行。";
 "JIT_OFF" = "关闭";
 "JIT_OFF_SUB" = "大量计算慢4到50倍，无法使用WebAssembly";
+"JIT_OFF_HOW" = "JIT编译器和WebAssembly都不会运行，网页也无法获得既可写又可执行的内存。";
 "ADV_ALLOWED" = "允许的功能";
 "ADV_ALLOWED_FOOTER" = "关闭某项功能可缩小攻击面。需要该功能的网站和App可能无法正常工作。";
 "ADV_EXTRA" = "额外防护";

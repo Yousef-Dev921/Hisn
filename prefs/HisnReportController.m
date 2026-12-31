@@ -89,7 +89,7 @@
     if (_area && ![e.area isEqual:_area]) return NO;
     if (!_query.length) return YES;
     // Both the shown words and the English ones of the database.
-    for (NSString *t in @[e.cveID, e.component, e.impact, e.area, HisnWord(@"imp", e.impact), HisnWord(@"area", e.area)])
+    for (NSString *t in @[e.cveID, e.component, e.impact, e.area, HisnPartName(e), HisnWord(@"bug", e.bug), HisnWord(@"imp", e.impact), HisnWord(@"via", e.via), HisnWord(@"area", e.area)])
         if ([t rangeOfString:_query options:NSCaseInsensitiveSearch | NSDiacriticInsensitiveSearch].location != NSNotFound) return YES;
     return NO;
 }
@@ -132,7 +132,7 @@
         if (inScope) count[status]++;
         if ((_status >= 0 && status != _status) || ![self matches:e]) continue;
         NSMutableArray *sub = [NSMutableArray array];
-        if (e.component.length) [sub addObject:HisnLatin(e.component)];
+        if (e.component.length) [sub addObject:HisnPartName(e)];
         if (e.impact.length) [sub addObject:HisnWord(@"imp", e.impact)];
         HisnRow *r = [HisnRow title:HisnLatin(e.cveID) sub:[sub componentsJoinedByString:@" · "] value:nil]; // the rows above explain the symbols
         r.spoken = HisnStatusName(status);
@@ -253,35 +253,89 @@
     return r;
 }
 
-- (NSArray<HisnSection *> *)sections {
+- (NSArray<HisnRow *> *)warning {
     HisnEntry *e = _entry;
-    NSMutableArray *causes = [NSMutableArray array], *levels = [NSMutableArray array], *notes = [NSMutableArray array];
+    if (!e.exploited) return @[];
+    NSMutableArray *names = [NSMutableArray array], *text = [NSMutableArray arrayWithObject:HisnL(@"VD_EXPLOITED")];
+    for (NSString *c in e.campaigns) [names addObject:HisnLatin(@{@"coruna": @"Coruna", @"darksword": @"DarkSword", @"triangulation": @"Operation Triangulation"}[c] ?: c)];
+    if (names.count) [text addObject:[NSString stringWithFormat:HisnL(@"VD_CAMPAIGN"), HisnList(names)]];
+    HisnRow *r = [HisnRow title:HisnL(@"RP_EXPLOITED") sub:[text componentsJoinedByString:@"\n"] value:nil];
+    r.symbol = @"exclamationmark.triangle.fill";
+    r.color = UIColor.systemOrangeColor;
+    return @[r];
+}
+
+// The explanation is put together from facts in the database, so every CVE has one in every language.
+- (HisnRow *)fact:(NSString *)caption title:(NSString *)title sub:(NSString *)sub {
+    HisnRow *r = [HisnRow title:title sub:sub value:nil];
+    r.caption = caption;
+    return r;
+}
+
+- (NSArray<HisnRow *> *)about {
+    HisnEntry *e = _entry;
+    NSMutableArray *rows = [NSMutableArray array];
+    NSString *part = HisnPartName(e), *of = [e.component componentsSeparatedByString:@" "].firstObject; // "WebKit: WebGL", but only "Safari"
+    if (of.length && ![part containsString:of]) part = [NSString stringWithFormat:HisnL(@"COUNT_ITEM"), HisnLatin(of), part];
+    NSString *(^more)(NSString *, NSString *) = ^NSString *(NSString *kind, NSString *key) { return HisnExplains(e, kind) ? HisnExplain(kind, key) : nil; };
+    [rows addObject:[self fact:HisnL(@"VD_COMPONENT") title:part sub:more(@"part", e.part)]];
+    [rows addObject:[HisnRow title:HisnL(@"RP_AREA") sub:nil value:HisnWord(@"area", e.area)]];
+    if (HisnShowsBug(e)) [rows addObject:[self fact:HisnL(@"VD_BUG") title:HisnWord(@"bug", e.bug) sub:more(@"bug", e.bug)]];
+    [rows addObject:[self fact:HisnL(@"VD_IMPACT") title:HisnWord(@"imp", e.impact) sub:more(@"imp", e.impact)]];
+    BOOL said = [e.via isEqual:@"physical"] && [e.impact isEqual:@"Lock screen / physical access"]; // the row above says the same
+    if (e.via.length && !said) [rows addObject:[HisnRow title:HisnL(@"VD_VIA") sub:nil value:HisnWord(@"via", e.via)]];
+    return rows;
+}
+
+- (BOOL)covered {
+    for (NSInteger l = 1; l <= HISN_LEVELS; l++) if ([_entry statusAtLevel:l] <= HisnStatusReduced) return YES;
+    return NO;
+}
+
+- (NSArray<HisnRow *> *)protection {
+    HisnEntry *e = _entry;
+    if (_planned) return @[];
+    HisnRow *now = [self fact:HisnL(@"VD_STATUS") title:HisnStatusName(e.status) sub:nil];
+    now.symbol = HisnStatusSymbol(e.status);
+    now.color = HisnStatusColor(e.status);
+    if (e.status != HisnStatusNone || !self.covered) { // otherwise the levels below say what helps
+        NSMutableArray *text = [NSMutableArray arrayWithObject:HisnStatusText(e.status)];
+        // These two do not say by themselves that no level helps.
+        if (!self.covered && (e.status == HisnStatusGeneral || e.status == HisnStatusDetect)) [text addObject:HisnStatusText(HisnStatusNone)];
+        now.sub = [text componentsJoinedByString:@"\n"];
+    }
+    NSMutableArray *rows = [NSMutableArray arrayWithObject:now];
     for (NSString *key in e.causes) {
-        NSString *title = HisnL(HisnTitleKey(key));
+        NSString *title = HisnL(HisnTitleKey(key)), *sub = HisnSubKey(key, HisnMonitor.shared.version);
         BOOL allowed = NO; // for a web feature it is "off" that helps
         for (NSUInteger i = 0; i < HisnSwitchCount; i++) allowed |= [HisnSwitches[i].key isEqual:key] && [HisnSwitches[i].group isEqual:@"ADV_ALLOWED"];
-        if ([key isEqual:@"web.jit"]) title = [NSString stringWithFormat:HisnL(@"COUNT_ITEM"), title, HisnL([@"JIT_" stringByAppendingString:[HisnMonitor.shared.policy[key] uppercaseString] ?: @""])];
-        [causes addObject:allowed ? [NSString stringWithFormat:HisnL(@"VD_BY_OFF"), title] : title];
+        if ([key isEqual:@"web.jit"]) {
+            NSString *value = [@"JIT_" stringByAppendingString:[HisnMonitor.shared.policy[key] uppercaseString] ?: @""];
+            title = [NSString stringWithFormat:HisnL(@"COUNT_ITEM"), title, HisnL(value)];
+            sub = [value stringByAppendingString:@"_HOW"];
+        }
+        NSString *text = HisnL(sub), *own = [NSString stringWithFormat:@" ?[(（]%@[)）]", e.cveID]; // the title of this page
+        text = [text stringByReplacingOccurrencesOfString:own withString:@"" options:NSRegularExpressionSearch range:NSMakeRange(0, text.length)];
+        HisnRow *r = [HisnRow title:allowed ? [NSString stringWithFormat:HisnL(@"VD_BY_OFF"), title] : title sub:allowed ? nil : text value:nil];
+        r.symbol = HisnIconFor(key);
+        r.color = UIColor.secondaryLabelColor;
+        [rows addObject:r];
     }
-    NSMutableArray *first = [NSMutableArray arrayWithObject:[self status:e.status title:HisnL(@"VD_STATUS")]];
-    if (_planned) [first removeAllObjects];
-    else if (causes.count) [first addObject:[HisnRow title:HisnL(@"VD_BY") sub:nil value:[causes componentsJoinedByString:@"\n"]]];
-    BOOL covered = NO, general = e.status == HisnStatusGeneral;
-    for (NSInteger l = 1; l <= HISN_LEVELS; l++) {
-        HisnStatus s = [e statusAtLevel:l];
-        covered |= s <= HisnStatusReduced;
-        general |= s == HisnStatusGeneral;
-        [levels addObject:[self status:s title:HisnLevelName(l)]];
-    }
-    if (e.status == HisnStatusRepaired) [notes addObject:HisnL(@"VD_REPAIRED")];
-    // not under Blocked, Patched or Mitigated, which its "does not count as protection" would seem to deny
-    if (general && e.status > HisnStatusReduced) [notes addObject:HisnL(@"VD_GENERAL")];
-    if (e.exploited) [notes addObject:HisnL(@"VD_EXPLOITED")];
-    NSMutableArray *names = [NSMutableArray array];
-    for (NSString *c in e.campaigns) [names addObject:HisnLatin(@{@"coruna": @"Coruna", @"darksword": @"DarkSword", @"triangulation": @"Operation Triangulation"}[c] ?: c)];
-    if (names.count) [notes addObject:[NSString stringWithFormat:HisnL(@"VD_CAMPAIGN"), HisnList(names)]];
-    if (e.presumed) [notes addObject:HisnL(@"VD_PRESUMED")];
-    if (!covered) [notes addObject:HisnL(@"VD_UPDATE")];
+    return rows;
+}
+
+- (NSArray<HisnSection *> *)sections {
+    HisnEntry *e = _entry;
+    NSMutableArray *levels = [NSMutableArray array];
+    BOOL general = NO;
+    for (NSInteger l = 1; l <= HISN_LEVELS; l++) general |= [e statusAtLevel:l] == HisnStatusGeneral;
+    // Where no level covers or hardens, four equal rows would say nothing.
+    for (NSInteger l = 1; (self.covered || general) && l <= HISN_LEVELS; l++) [levels addObject:[self status:[e statusAtLevel:l] title:HisnLevelName(l)]];
+    // What General hardening means: not under Blocked, Patched or Mitigated, which its "does not count as protection" would
+    // seem to deny, and not again where the status row above has it.
+    BOOL said = !_planned && e.status == HisnStatusGeneral;
+    NSString *note = general && !said && e.status > HisnStatusReduced ? [NSString stringWithFormat:HisnL(@"COUNT_ITEM"), HisnStatusName(HisnStatusGeneral), HisnStatusText(HisnStatusGeneral)] : nil;
+    HisnRow *fixed = e.presumed ? [self fact:HisnL(@"VD_FIXED") title:HisnIOS(e.fixedIn) sub:HisnL(@"VD_PRESUMED")] : [HisnRow title:HisnL(@"VD_FIXED") sub:nil value:HisnIOS(e.fixedIn)];
 
     __weak HisnEntryController *weakSelf = self;
     HisnRow *copy = [HisnRow title:HisnL(_copied ? @"COPIED" : @"VD_COPY") sub:nil value:nil];
@@ -301,10 +355,9 @@
         correct.tap = ^{ HisnOpenIssue(@"claim", @{@"title": e.cveID, @"cve": e.cveID}); };
         [last addObject:correct];
     }
-    return @[[HisnSection header:nil footer:notes.count ? [notes componentsJoinedByString:@"\n\n"] : nil rows:first],
-             [HisnSection header:HisnL(@"VD_LEVELS") footer:nil rows:levels],
-             [HisnSection header:nil footer:nil rows:@[[HisnRow title:HisnL(@"VD_COMPONENT") sub:nil value:HisnLatin(e.component)], [HisnRow title:HisnL(@"RP_AREA") sub:nil value:HisnWord(@"area", e.area)],
-                                                       [HisnRow title:HisnL(@"VD_IMPACT") sub:nil value:HisnWord(@"imp", e.impact)], [HisnRow title:HisnL(@"VD_FIXED") sub:nil value:HisnIOS(e.fixedIn)]]],
-             [HisnSection header:nil footer:nil rows:last]];
+    NSMutableArray *sections = [NSMutableArray array];
+    for (NSArray *rows in @[self.warning, self.protection, levels, [self.about arrayByAddingObject:fixed], last])
+        if (rows.count) [sections addObject:[HisnSection header:rows == levels ? HisnL(@"VD_LEVELS") : nil footer:rows == levels ? note : nil rows:rows]];
+    return sections;
 }
 @end

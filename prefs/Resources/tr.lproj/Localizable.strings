@@ -136,7 +136,6 @@
 "LV4_COST_5" = "Bazı modern siteler eksik görünebilir ve matematik formülleri düz metin olarak gösterilir";
 "LV4_COST_6" = "Aygıt kilitliyken Siri yok, Kilitli Ekran'da Bugün Görüntüsü ve Arama yok";
 "LV4_COST_OLD" = "Sitelerdeki matematik formülleri düz metin olarak gösterilir";
-"LV_NOTE" = "Engellendi: güvenlik açığı bulunan koda Hisn'in kapsadığı saldırı yolundan ulaşılamaz veya bozuk biçimli veriler önceden reddedilir. Yamalandı: Hisn hatayı bellekte düzeltir; tweak yüklemeyen birkaç hizmet hariç. Zorlaştırıldı: Hisn'in kapattığı bir yol veya kaldırdığı bir teknik hatayı etkiliyor, ancak istismar yine de mümkün olabilir. Genel sıkılaştırma: bir özellik veya derleyici kapalıdır, ancak bunun hatayı etkilediğini gösteren hiçbir şey yoktur; bu yüzden koruma sayılmaz.";
 "LV_SOURCE" = "Sayılar %1$@ içindir ve %2$@ tarihli CVE veritabanından alınmıştır.";
 "LV_MEASURED" = "iOS 16.5 yüklü bir iPhone 14'te ölçüldü.";
 "CLEAR_TITLE" = "Düzey Değiştirilsin mi?";
@@ -204,11 +203,17 @@
 "SU_USE" = "Ayarları Uygula";
 
 "ST_BLOCKED" = "Engellendi";
+"ST_BLOCKED_TEXT" = "Güvenlik açığı bulunan koda Hisn'in kapsadığı saldırı yolundan ulaşılamaz veya bozuk biçimli veriler önceden reddedilir.";
 "ST_REPAIRED" = "Yamalandı";
+"ST_REPAIRED_TEXT" = "Hisn hatayı bellekte düzeltir; tweak yüklemeyen birkaç hizmet hariç.";
 "ST_REDUCED" = "Zorlaştırıldı";
+"ST_REDUCED_TEXT" = "Hisn'in kapattığı bir yol veya kaldırdığı bir teknik hatayı etkiliyor, ancak istismar yine de mümkün olabilir.";
 "ST_GENERAL" = "Genel Sıkılaştırma";
+"ST_GENERAL_TEXT" = "Bir özellik veya derleyici kapalıdır, ancak bunun hatayı etkilediğini gösteren hiçbir şey yoktur; bu yüzden koruma sayılmaz.";
 "ST_DETECT" = "Yalnızca Tespit";
+"ST_DETECT_TEXT" = "Koruma yok. Güvenlik taraması, bu açığı kullanan exploit'lerin yayımlanmış izlerini arar.";
 "ST_NONE" = "Kapsanmıyor";
+"ST_NONE_TEXT" = "Hiçbir düzey bu açığı engellemez, yamalamaz veya istismarını zorlaştırmaz. Onu yalnızca bir iOS güncellemesi düzeltir.";
 "COUNT_ITEM" = "%1$@: %2$@";
 "COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Gerçek Saldırılarda Kullanılan";
@@ -232,53 +237,18 @@
 "RP_DB_AGE" = "Veritabanı tarihi: %@. Daha yeni CVE'ler eksik olabilir.";
 
 "VD_STATUS" = "Aygıtınızdaki Durum";
-"VD_BY" = "Kapsayan Ayar";
 "VD_BY_OFF" = "Kapatılan: %@";
 "VD_LEVELS" = "Düzeylere Göre Durum";
 "VD_COMPONENT" = "Bileşen";
+"VD_BUG" = "Hata";
 "VD_IMPACT" = "Etki";
+"VD_VIA" = "Saldırı Yolu";
 "VD_FIXED" = "Düzeltildiği Sürüm";
-"VD_REPAIRED" = "Hisn bu hatayı uygulamalarınızda ve iOS hizmetlerinde bellekte düzeltir. Tweak yüklemeyen hizmetler savunmasız kalır.";
-"VD_GENERAL" = "Genel sıkılaştırma bir özelliği veya derleyiciyi kapatır, ancak bunun bu CVE'yi etkilediğini gösteren hiçbir şey yoktur. Bu, koruma sayılmaz.";
-"VD_EXPLOITED" = "Apple'a, CISA'ya veya yayımlanmış raporlara göre gerçek saldırılarda kullanıldı. Bu, aygıtınıza saldırıldığı anlamına gelmez.";
+"VD_EXPLOITED" = "Apple'a, CISA'ya veya yayımlanmış raporlara göre. Bu, aygıtınıza saldırıldığı anlamına gelmez.";
 "VD_CAMPAIGN" = "%@ ile ilgili raporlarda adı geçiyor.";
 "VD_PRESUMED" = "Düzeltme yalnızca daha yeni bir ana sürüm için listelenmiş. Sürümünüzde de bu açığın olduğu varsayılıyor ancak bu doğrulanmadı.";
-"VD_UPDATE" = "Hiçbir düzey bu açığı engellemez, yamalamaz veya istismarını zorlaştırmaz. Onu yalnızca bir iOS güncellemesi düzeltir.";
 "VD_COPY" = "CVE Numarasını Kopyala";
 "VD_CORRECT" = "Düzeltme Öner";
-
-"imp.Crash / denial of service" = "Çökme veya Hizmet Reddi";
-"imp.Data exposure" = "Verilerin Açığa Çıkması";
-"imp.Code execution" = "Kod Yürütme";
-"imp.Other" = "Diğer";
-"imp.Kernel memory access" = "Çekirdek Belleğine Erişim";
-"imp.Kernel code execution" = "Çekirdekte Kod Yürütme";
-"imp.Memory corruption" = "Bellek Bozulması";
-"imp.Lock screen / physical access" = "Kilitli Ekran veya Fiziksel Erişim";
-"imp.Memory disclosure" = "Bellek İçeriğinin Sızması";
-"imp.Privilege escalation" = "Ayrıcalık Yükseltme";
-"imp.Sandbox escape" = "Korumalı Alandan Kaçış";
-"imp.Privacy preference bypass" = "Gizlilik İznini Atlatma";
-"imp.Cross-origin / script injection" = "Siteler Arası Erişim veya Betik Ekleme";
-"imp.File system access" = "Dosya Erişimi";
-"imp.Security check bypass" = "Güvenlik Denetimini Atlatma";
-"imp.Spoofing" = "Yanıltma (Spoofing)";
-"imp.Network interception" = "Ağ Trafiğini Ele Geçirme";
-"imp.Web sandbox escape" = "Web Korumalı Alanından Kaçış";
-
-"area.web" = "Web";
-"area.service" = "Sistem Hizmetleri";
-"area.kernel" = "Çekirdek";
-"area.image" = "Görüntüler";
-"area.app" = "Apple Uygulamaları";
-"area.media" = "Ses ve Video";
-"area.driver" = "Sürücüler";
-"area.wireless" = "Kablosuz";
-"area.physical" = "Fiziksel Erişim";
-"area.sandbox" = "Korumalı Alan";
-"area.message" = "Mesajlar";
-"area.other" = "Diğer";
-"area.font" = "Yazı Tipleri";
 
 "SC_INTRO" = "Coruna exploit kitinin ve DarkSword exploit zincirinin izlerini, varsayılan parolaları, riskli SSH ayarlarını ve güvenli olmayan dosya izinlerini arar. Hiçbir şey değiştirilmez veya gönderilmez.";
 "SC_RUN" = "Taramayı Başlat";
@@ -340,8 +310,10 @@
 "JIT_FULL_SUB" = "iOS varsayılanı, koruma yok";
 "JIT_BASELINE" = "Yalnızca Baseline";
 "JIT_BASELINE_SUB" = "Ağır hesaplamalar 2 ila 10 kat yavaşlar";
+"JIT_BASELINE_HOW" = "İyileştirici derleyiciler çalışmaz.";
 "JIT_OFF" = "Kapalı";
 "JIT_OFF_SUB" = "Ağır hesaplamalar 4 ila 50 kat yavaşlar, WebAssembly yok";
+"JIT_OFF_HOW" = "JIT derleyicileri ve WebAssembly çalışmaz ve web sayfaları hem yazılabilir hem yürütülebilir bellek alamaz.";
 "ADV_ALLOWED" = "İzin Verilen Özellikler";
 "ADV_ALLOWED_FOOTER" = "Bir özelliği kapatmak saldırı yüzeyini azaltır. Ona ihtiyaç duyan siteler ve uygulamalar çalışmayabilir.";
 "ADV_EXTRA" = "Ek Koruma";

@@ -112,7 +112,26 @@ Jumlah ini untuk iOS 16.5, yang tidak memiliki perbaikan Apple untuk <!--16.5:op
 | Dimitigasi | Lebih sulit diserang, bukan diperbaiki. Hisn menutup salah satu jalan menuju bug, atau menghilangkan sesuatu yang diperlukan serangan terhadapnya, dan ada hal yang diketahui tentang CVE ini yang menunjukkan bahwa itu berpengaruh. Serangan mungkin masih berhasil |
 | Hardening umum | Hisn telah mematikan sebuah fitur atau kompiler, tetapi tidak ada yang menunjukkan bahwa ini membuat perbedaan apa pun untuk bug ini. Ini tidak dihitung sebagai dimitigasi atau dicakup: anggap CVE ini masih terbuka |
 
-Mematikan komponen juga dapat melindungi dari bug di dalamnya yang belum diketahui publik. [Daftar CVE](../COVERAGE.md) mencantumkan setiap CVE yang dicakup atau bisa dideteksi Hisn, beserta statusnya di setiap tingkat dan buktinya, serta CVE yang pernah dieksploitasi dalam serangan nyata tetapi tidak dicakupnya di iOS 16.5. `hisnctl audit --all` mencantumkan setiap CVE yang belum diperbaiki versi iOS Anda.
+Mematikan komponen juga dapat melindungi dari bug di dalamnya yang belum diketahui publik. [Daftar CVE](../COVERAGE.md) mencantumkan setiap CVE yang dicakup atau bisa dideteksi Hisn, beserta statusnya di setiap tingkat dan buktinya, serta CVE yang pernah dieksploitasi dalam serangan nyata tetapi tidak dicakupnya di iOS 16.5. `hisnctl audit --all` mencantumkan setiap CVE yang belum diperbaiki versi iOS Anda. [NOT_COVERED.md](../NOT_COVERED.md) mencantumkan CVE yang hanya diperbaiki oleh pembaruan iOS.
+
+<details><summary><b>Bagian iOS dengan CVE yang dicakup terbanyak, di semua versi yang didukung</b></summary>
+
+<!--parts-->
+
+| Komponen | Perlindungan (Tingkat) | CVE |
+|---|---|---|
+| **Kompiler JIT Pengoptimal**<br>Mengubah kode situs web yang sering dipakai menjadi kode mesin yang sangat cepat. | JIT JavaScript: Hanya Baseline (1) | Diblokir: 57, Dimitigasi: 2 |
+| **WebAssembly**<br>Menjalankan kode terkompilasi di situs web dengan kecepatan tinggi, misalnya dalam game. | JIT JavaScript: Mati (3) | Diblokir: 32 |
+| **WebGL**<br>Menggambar grafis 3D di situs web, misalnya dalam game dan peta. | Dimatikan: Grafis 3D (2)<br>Ruang Warna WebGL (1)<br>Mode Kuncitara untuk Halaman Web (4) | Diblokir: 11, Dimitigasi: 3 |
+| **Siri**<br>Mendengarkan permintaan suara, menjawab pertanyaan, dan mengontrol app. | Tanpa Siri dan Tampilan Hari Ini Saat Terkunci (4) | Dimitigasi: 13 |
+| **Web Audio**<br>Membuat dan mengubah suara di situs web, misalnya dalam game dan alat pembuat musik. | Dimatikan: Pemrosesan Audio (2) | Diblokir: 9 |
+| **XSLT**<br>Mengatur gaya halaman XML, misalnya di situs web lama dan di sebagian umpan RSS. | Dimatikan: Halaman XML Bergaya (1) | Diblokir: 7, Dimitigasi: 1 |
+| **WebGPU**<br>Memungkinkan situs web memakai chip grafis untuk grafis 3D dan perhitungan. | Dimatikan: Grafis 3D (2) | Diblokir: 7 |
+| **WebRTC**<br>Memungkinkan panggilan suara dan video di browser. | Dimatikan: Panggilan di Browser (4)<br>Dimatikan: Fitur Web yang Jarang Dipakai (2) | Diblokir: 5, Dimitigasi: 1 |
+
+<!--/parts-->
+
+</details>
 
 <details><summary><b>CVE yang pernah dieksploitasi dalam serangan nyata yang diblokir atau di-patch Hisn</b></summary>
 

@@ -136,7 +136,6 @@
 "LV4_COST_5" = "Một số trang web hiện đại có thể hiển thị thiếu, và công thức toán hiện dưới dạng văn bản thuần";
 "LV4_COST_6" = "Không có Siri khi thiết bị đang khóa, không có chế độ xem Hôm nay và Tìm kiếm trên Màn hình khóa";
 "LV4_COST_OLD" = "Công thức toán trên trang web hiện dưới dạng văn bản thuần";
-"LV_NOTE" = "Đã chặn: không thể tiếp cận mã có lỗ hổng qua đường tấn công mà Hisn xử lý, hoặc dữ liệu sai định dạng bị từ chối trước. Đã vá: Hisn sửa lỗi trong bộ nhớ, trừ một số ít dịch vụ không nạp tweak. Đã giảm thiểu: một đường mà Hisn đóng lại hoặc một kỹ thuật mà Hisn loại bỏ có ảnh hưởng đến lỗi, nhưng vẫn có thể bị khai thác. Gia cố chung: một tính năng hoặc trình biên dịch đã bị tắt, nhưng không có gì cho thấy việc này ảnh hưởng đến lỗi, nên không được tính là bảo vệ.";
 "LV_SOURCE" = "Số liệu cho %1$@, theo cơ sở dữ liệu CVE ngày %2$@.";
 "LV_MEASURED" = "Được đo trên iPhone 14 chạy iOS 16.5.";
 "CLEAR_TITLE" = "Đổi mức bảo vệ?";
@@ -204,11 +203,17 @@
 "SU_USE" = "Áp dụng cài đặt";
 
 "ST_BLOCKED" = "Đã chặn";
+"ST_BLOCKED_TEXT" = "Không thể tiếp cận mã có lỗ hổng qua đường tấn công mà Hisn xử lý, hoặc dữ liệu sai định dạng bị từ chối trước.";
 "ST_REPAIRED" = "Đã vá";
+"ST_REPAIRED_TEXT" = "Hisn sửa lỗi trong bộ nhớ, trừ một số ít dịch vụ không nạp tweak.";
 "ST_REDUCED" = "Đã giảm thiểu";
+"ST_REDUCED_TEXT" = "Một đường mà Hisn đóng lại hoặc một kỹ thuật mà Hisn loại bỏ có ảnh hưởng đến lỗi, nhưng vẫn có thể bị khai thác.";
 "ST_GENERAL" = "Gia cố chung";
+"ST_GENERAL_TEXT" = "Một tính năng hoặc trình biên dịch đã bị tắt, nhưng không có gì cho thấy việc này ảnh hưởng đến lỗi, nên không được tính là bảo vệ.";
 "ST_DETECT" = "Chỉ phát hiện";
+"ST_DETECT_TEXT" = "Không có bảo vệ. Tính năng quét bảo mật tìm dấu vết đã công bố của các mã khai thác từng dùng CVE này.";
 "ST_NONE" = "Không xử lý";
+"ST_NONE_TEXT" = "Không mức nào chặn, vá hoặc giảm thiểu được CVE này. Chỉ bản cập nhật iOS mới sửa được.";
 "COUNT_ITEM" = "%1$@: %2$@";
 "COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "Đã bị khai thác trong thực tế";
@@ -232,53 +237,18 @@
 "RP_DB_AGE" = "Ngày cơ sở dữ liệu: %@. Có thể thiếu các CVE mới hơn.";
 
 "VD_STATUS" = "Trạng thái trên thiết bị của bạn";
-"VD_BY" = "Được xử lý bởi";
 "VD_BY_OFF" = "Đã tắt: %@";
 "VD_LEVELS" = "Trạng thái theo mức";
 "VD_COMPONENT" = "Thành phần";
+"VD_BUG" = "Lỗi";
 "VD_IMPACT" = "Tác động";
+"VD_VIA" = "Đường tấn công";
 "VD_FIXED" = "Đã sửa trong";
-"VD_REPAIRED" = "Hisn sửa lỗi này trong bộ nhớ, ở các ứng dụng của bạn và các dịch vụ của iOS. Những dịch vụ không nạp tweak vẫn có lỗ hổng.";
-"VD_GENERAL" = "Gia cố chung là tắt một tính năng hoặc trình biên dịch, nhưng không có gì cho thấy việc này ảnh hưởng đến CVE này. Nó không được tính là bảo vệ.";
-"VD_EXPLOITED" = "Đã bị khai thác trong thực tế theo Apple, CISA hoặc các báo cáo đã công bố. Điều này không có nghĩa là thiết bị của bạn đã bị tấn công.";
+"VD_EXPLOITED" = "Theo Apple, CISA hoặc các báo cáo đã công bố. Điều này không có nghĩa là thiết bị của bạn đã bị tấn công.";
 "VD_CAMPAIGN" = "Được nêu trong các báo cáo về %@.";
 "VD_PRESUMED" = "Bản sửa lỗi chỉ được liệt kê cho một phiên bản chính mới hơn. Phiên bản của bạn được cho là có lỗ hổng, nhưng điều này chưa được xác nhận.";
-"VD_UPDATE" = "Không mức nào chặn, vá hoặc giảm thiểu được CVE này. Chỉ bản cập nhật iOS mới sửa được.";
 "VD_COPY" = "Sao chép số CVE";
 "VD_CORRECT" = "Đề xuất đính chính";
-
-"imp.Crash / denial of service" = "Crash hoặc từ chối dịch vụ";
-"imp.Data exposure" = "Lộ dữ liệu";
-"imp.Code execution" = "Thực thi mã";
-"imp.Other" = "Khác";
-"imp.Kernel memory access" = "Truy cập bộ nhớ kernel";
-"imp.Kernel code execution" = "Thực thi mã trong kernel";
-"imp.Memory corruption" = "Hỏng bộ nhớ";
-"imp.Lock screen / physical access" = "Màn hình khóa hoặc truy cập vật lý";
-"imp.Memory disclosure" = "Lộ nội dung bộ nhớ";
-"imp.Privilege escalation" = "Leo thang đặc quyền";
-"imp.Sandbox escape" = "Thoát khỏi sandbox";
-"imp.Privacy preference bypass" = "Vượt qua cài đặt quyền riêng tư";
-"imp.Cross-origin / script injection" = "Truy cập chéo trang hoặc chèn script";
-"imp.File system access" = "Truy cập tệp";
-"imp.Security check bypass" = "Vượt qua kiểm tra bảo mật";
-"imp.Spoofing" = "Giả mạo";
-"imp.Network interception" = "Chặn bắt dữ liệu mạng";
-"imp.Web sandbox escape" = "Thoát khỏi sandbox web";
-
-"area.web" = "Web";
-"area.service" = "Dịch vụ hệ thống";
-"area.kernel" = "Kernel";
-"area.image" = "Hình ảnh";
-"area.app" = "Ứng dụng Apple";
-"area.media" = "Âm thanh và video";
-"area.driver" = "Trình điều khiển";
-"area.wireless" = "Không dây";
-"area.physical" = "Truy cập vật lý";
-"area.sandbox" = "Sandbox";
-"area.message" = "Tin nhắn";
-"area.other" = "Khác";
-"area.font" = "Phông chữ";
 
 "SC_INTRO" = "Tìm dấu vết của bộ công cụ khai thác Coruna và chuỗi khai thác DarkSword, mật khẩu mặc định, cài đặt SSH rủi ro và quyền tệp không an toàn. Không thay đổi và không gửi gì cả.";
 "SC_RUN" = "Bắt đầu quét";
@@ -340,8 +310,10 @@
 "JIT_FULL_SUB" = "Mặc định của iOS, không có bảo vệ";
 "JIT_BASELINE" = "Chỉ Baseline";
 "JIT_BASELINE_SUB" = "Các phép tính nặng chậm hơn 2 đến 10 lần";
+"JIT_BASELINE_HOW" = "Các trình biên dịch tối ưu không chạy.";
 "JIT_OFF" = "Tắt";
 "JIT_OFF_SUB" = "Các phép tính nặng chậm hơn 4 đến 50 lần, không có WebAssembly";
+"JIT_OFF_HOW" = "Trình biên dịch JIT và WebAssembly không chạy, và trang web không nhận được bộ nhớ vừa ghi được vừa thực thi được.";
 "ADV_ALLOWED" = "Tính năng được phép";
 "ADV_ALLOWED_FOOTER" = "Tắt một tính năng sẽ giảm bề mặt tấn công. Trang web và ứng dụng cần tính năng đó có thể ngừng hoạt động.";
 "ADV_EXTRA" = "Bảo vệ bổ sung";

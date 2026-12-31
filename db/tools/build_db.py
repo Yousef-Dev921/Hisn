@@ -3,8 +3,8 @@
 
 usage: python3 -I build_db.py <advisory folder> [-o out.json] [--generated YYYY-MM-DD]
 
-Reads a_<id>.html + list.json (and kev.json, if there), then ../webkit-evidence.json and
-../overrides.json (relative to this file) when they exist, and from ../ioc.json which kits
+Reads a_<id>.html + list.json (and kev.json, if there), ../parts.json (relative to this file), then
+../webkit-evidence.json and ../overrides.json when they exist, and from ../ioc.json which kits
 the scan knows. Same input gives byte-identical output.
 Advisory text is untrusted: it is only matched with regexes, never executed.
 """
@@ -17,6 +17,9 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import explain  # noqa: E402
+
 DB = os.path.dirname(HERE)
 LEVELS = "1234"  # HISN_LEVELS in shared/hisn_policy.h
 # `general`: a part or a compiler is off, but nothing shows that this affects the bug. It is not counted as mitigated.
@@ -344,12 +347,13 @@ def build(folder, generated):
     for e in entries:
         e["comp"] = ALIAS.get(e["comp"], e["comp"])
         by[e["cve"]].append(e)
-    cves = []
+    cves, said = [], {}
     for cid in sorted(by, key=lambda c: tuple(int(x) for x in c.split("-")[1:])):
         es = by[cid]
         cnt = collections.Counter(e["comp"] for e in es)
         comp = min(cnt, key=lambda c: (-cnt[c], c != "RawCamera", c))  # the more exact name when both were used
         main = min((e for e in es if e["comp"] == comp), key=lambda e: (vkey(e["ver"]), e["src"]))
+        said[cid] = main["impact"], main["desc"]
         fix, best, rsr = {}, {}, None
         for e in es:
             if e["rsr"]:  # a Rapid Security Response is not visible in the version number
@@ -392,9 +396,20 @@ def build(folder, generated):
     parsed = {e["src"] for e in entries}
     empty = [s["id"] for s in sources if s["id"] not in parsed]
     index = {r["id"]: r for r in cves}
+    with open(os.path.join(DB, "parts.json"), encoding="utf8") as f:
+        parts = json.load(f)
     for name, data in load_overrides():
         n = sum(apply_override(index[c], o, name) for c, o in sorted(data.items()) if c in index)
         print("%s: %d applied of %d" % (name, n, len(data)), file=sys.stderr)
+    # The facts that the explanation of a CVE is put together from. They do not change any status.
+    for r in cves:
+        impact, desc = said[r["id"]]
+        r["part"] = explain.part_of(r["id"], r["c"], r["surface"], r["m"], parts)
+        via = parts["vias"].get(r["id"], explain.via_of(impact, r["c"], r["surface"]))
+        r["bug"] = parts["bugs"].get(r["id"]) or explain.bug_of(desc, impact, via == "web" and r["surface"] == "web")
+        if via:
+            r["via"] = via
+        r["imp"] = parts["impacts"].get(r["id"]) or explain.impact_more(impact, r["imp"])
     db = {"schema": 1, "generated": generated, "note": NOTE, "sources": sources, "cves": cves}
     if missing:
         db["missing"] = missing

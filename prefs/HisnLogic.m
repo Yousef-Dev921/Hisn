@@ -97,6 +97,11 @@ NSString *HisnIconFor(NSString *key) {
 
 NSString *HisnTitleKey(NSString *key) { return [key stringByReplacingOccurrencesOfString:@"." withString:@"_"].uppercaseString; }
 
+NSString *HisnSubKey(NSString *key, NSString *version) {
+    if ([key isEqual:@"media.types"] && HVersionCompare(version, @"17.2") != NSOrderedAscending) return @"MEDIA_TYPES_SUB_17"; // only PDF is left to block there
+    return [HisnTitleKey(key) stringByAppendingString:@"_SUB"];
+}
+
 NSString *HisnTitleKeyForFailure(NSString *failure) {
     for (NSUInteger i = 0; i < HisnSwitchCount; i++) if ([HisnSwitches[i].failure isEqual:failure]) return HisnTitleKey(HisnSwitches[i].key);
     if ([HisnFixKeys() containsObject:failure]) return HisnTitleKey(failure);
@@ -143,6 +148,20 @@ static NSArray<NSString *> *causes(NSSet *mitigations) {
 
 @implementation HisnYear
 @end
+
+BOOL HisnExplains(HisnEntry *e, NSString *kind) {
+    if ([kind isEqual:@"bug"]) return ![e.bug isEqual:@"unknown"]; // "Not Published" says it
+    if ([kind isEqual:@"imp"]) return ![e.impact isEqual:@"Other"];
+    // A part that Hisn has no words for, or one whose name already says what it does.
+    return ![@[@"system", @"web_safari", @"web_downloads"] containsObject:e.part] &&
+           ![@[@"Wi-Fi", @"Mail", @"Maps", @"Weather", @"Messages", @"Contacts", @"Calendar", @"Notes", @"Photos"] containsObject:e.component];
+}
+
+BOOL HisnShowsBug(HisnEntry *e) {
+    if ([e.bug isEqual:@"dos"]) return ![e.impact isEqual:@"Crash / denial of service"];
+    if ([e.bug isEqual:@"lock"]) return ![e.impact isEqual:@"Lock screen / physical access"];
+    return e.bug.length > 0;
+}
 
 NSArray<HisnYear *> *HisnYears(NSArray<HisnEntry *> *entries) {
     NSMutableDictionary<NSNumber *, NSMutableArray *> *found = [NSMutableDictionary dictionary];
@@ -204,6 +223,9 @@ NSString *HisnYearRange(NSArray<HisnYear *> *years) {
         if (HisnText(c[@"aka"])) e.component = [NSString stringWithFormat:@"%@ (%@)", e.component, c[@"aka"]];
         e.impact = HisnText(c[@"imp"]) ?: @"";
         e.area = HisnText(c[@"surface"]) ?: @"";
+        e.part = HisnText(c[@"part"]) ?: @"";
+        e.bug = HisnText(c[@"bug"]) ?: @"";
+        e.via = HisnText(c[@"via"]) ?: @"";
         e.exploited = HisnInt(c[@"exp"]) != 0;
         e.presumed = exposure == HExposurePresumedOpen;
         e.status = parse(HEffectiveStatus(c, policy, active));

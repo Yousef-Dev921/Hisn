@@ -136,7 +136,6 @@
 "LV4_COST_5" = "일부 최신 사이트가 불완전하게 보일 수 있고 수식은 일반 텍스트로 표시됩니다";
 "LV4_COST_6" = "기기가 잠긴 동안 Siri를 사용할 수 없고, 잠금 화면에서 오늘 보기와 검색을 사용할 수 없습니다";
 "LV4_COST_OLD" = "웹 사이트의 수식이 일반 텍스트로 표시됩니다";
-"LV_NOTE" = "차단됨: Hisn이 대응하는 공격 경로로는 취약한 코드에 도달할 수 없거나, 형식이 잘못된 데이터가 먼저 거부됩니다. 패치됨: Hisn이 메모리에서 버그를 바로잡습니다(트윅을 로드하지 않는 일부 서비스 제외). 완화됨: Hisn이 막는 경로나 제거하는 기법이 이 버그와 관련이 있지만, 여전히 악용될 수 있습니다. 일반 하드닝: 기능이나 컴파일러는 꺼지지만, 그것이 이 버그에 영향을 준다는 근거가 없으므로 보호로 간주하지 않습니다.";
 "LV_SOURCE" = "%1$@ 기준 개수이며, %2$@ CVE 데이터베이스에서 가져왔습니다.";
 "LV_MEASURED" = "iOS 16.5가 설치된 iPhone 14에서 측정했습니다.";
 "CLEAR_TITLE" = "수준을 변경하겠습니까?";
@@ -204,11 +203,17 @@
 "SU_USE" = "설정 적용";
 
 "ST_BLOCKED" = "차단됨";
+"ST_BLOCKED_TEXT" = "Hisn이 대응하는 공격 경로로는 취약한 코드에 도달할 수 없거나, 형식이 잘못된 데이터가 먼저 거부됩니다.";
 "ST_REPAIRED" = "패치됨";
+"ST_REPAIRED_TEXT" = "Hisn이 메모리에서 버그를 바로잡습니다(트윅을 로드하지 않는 일부 서비스 제외).";
 "ST_REDUCED" = "완화됨";
+"ST_REDUCED_TEXT" = "Hisn이 막는 경로나 제거하는 기법이 이 버그와 관련이 있지만, 여전히 악용될 수 있습니다.";
 "ST_GENERAL" = "일반 하드닝";
+"ST_GENERAL_TEXT" = "기능이나 컴파일러는 꺼지지만, 그것이 이 버그에 영향을 준다는 근거가 없으므로 보호로 간주하지 않습니다.";
 "ST_DETECT" = "탐지만 가능";
+"ST_DETECT_TEXT" = "보호되지 않습니다. 보안 검사는 이 CVE를 사용한 익스플로잇의 공개된 흔적을 찾습니다.";
 "ST_NONE" = "미대응";
+"ST_NONE_TEXT" = "어떤 수준에서도 이 CVE를 차단, 패치 또는 완화할 수 없습니다. iOS 업데이트로만 수정됩니다.";
 "COUNT_ITEM" = "%1$@: %2$@";
 "COUNT_SEPARATOR" = ", ";
 "RP_EXPLOITED" = "실제 공격에 악용됨";
@@ -232,53 +237,18 @@
 "RP_DB_AGE" = "데이터베이스 날짜: %@. 더 새로운 CVE가 빠져 있을 수 있습니다.";
 
 "VD_STATUS" = "내 기기에서의 상태";
-"VD_BY" = "대응하는 보호 기능";
 "VD_BY_OFF" = "끈 기능: %@";
 "VD_LEVELS" = "수준별 상태";
 "VD_COMPONENT" = "구성요소";
+"VD_BUG" = "버그";
 "VD_IMPACT" = "영향";
+"VD_VIA" = "공격 경로";
 "VD_FIXED" = "수정된 버전";
-"VD_REPAIRED" = "Hisn이 사용자의 앱과 iOS 서비스의 메모리에서 이 버그를 바로잡습니다. 트윅을 로드하지 않는 서비스는 여전히 취약합니다.";
-"VD_GENERAL" = "일반 하드닝은 기능이나 컴파일러를 끄지만, 그것이 이 CVE에 영향을 준다는 근거는 없습니다. 보호로 간주하지 않습니다.";
-"VD_EXPLOITED" = "Apple, CISA 또는 공개된 보고서에 따르면 실제 공격에 악용되었습니다. 사용자의 기기가 공격받았다는 의미는 아닙니다.";
+"VD_EXPLOITED" = "Apple, CISA 또는 공개된 보고서에 따른 정보입니다. 사용자의 기기가 공격받았다는 의미는 아닙니다.";
 "VD_CAMPAIGN" = "%@에 관한 보고서에서 언급되었습니다.";
 "VD_PRESUMED" = "수정 사항이 더 새로운 메이저 버전에만 명시되어 있습니다. 사용 중인 버전도 취약한 것으로 추정되지만, 확인된 사실은 아닙니다.";
-"VD_UPDATE" = "어떤 수준에서도 이 CVE를 차단, 패치 또는 완화할 수 없습니다. iOS 업데이트로만 수정됩니다.";
 "VD_COPY" = "CVE 번호 복사";
 "VD_CORRECT" = "정정 제안";
-
-"imp.Crash / denial of service" = "충돌 또는 서비스 거부";
-"imp.Data exposure" = "데이터 노출";
-"imp.Code execution" = "코드 실행";
-"imp.Other" = "기타";
-"imp.Kernel memory access" = "커널 메모리 접근";
-"imp.Kernel code execution" = "커널 코드 실행";
-"imp.Memory corruption" = "메모리 손상";
-"imp.Lock screen / physical access" = "잠금 화면 또는 물리적 접근";
-"imp.Memory disclosure" = "메모리 정보 유출";
-"imp.Privilege escalation" = "권한 상승";
-"imp.Sandbox escape" = "샌드박스 탈출";
-"imp.Privacy preference bypass" = "개인정보 보호 권한 우회";
-"imp.Cross-origin / script injection" = "교차 사이트 접근 또는 스크립트 삽입";
-"imp.File system access" = "파일 접근";
-"imp.Security check bypass" = "보안 검사 우회";
-"imp.Spoofing" = "스푸핑";
-"imp.Network interception" = "네트워크 가로채기";
-"imp.Web sandbox escape" = "웹 샌드박스 탈출";
-
-"area.web" = "웹";
-"area.service" = "시스템 서비스";
-"area.kernel" = "커널";
-"area.image" = "이미지";
-"area.app" = "Apple 앱";
-"area.media" = "오디오 및 비디오";
-"area.driver" = "드라이버";
-"area.wireless" = "무선";
-"area.physical" = "물리적 접근";
-"area.sandbox" = "샌드박스";
-"area.message" = "메시지";
-"area.other" = "기타";
-"area.font" = "서체";
 
 "SC_INTRO" = "익스플로잇 키트 Coruna와 익스플로잇 체인 DarkSword의 흔적, 기본 암호, 위험한 SSH 설정, 안전하지 않은 파일 권한을 찾습니다. 아무것도 변경하거나 전송하지 않습니다.";
 "SC_RUN" = "검사 시작";
@@ -340,8 +310,10 @@
 "JIT_FULL_SUB" = "iOS 기본값, 보호 없음";
 "JIT_BASELINE" = "Baseline만";
 "JIT_BASELINE_SUB" = "무거운 계산이 2~10배 느려짐";
+"JIT_BASELINE_HOW" = "최적화 컴파일러가 실행되지 않습니다.";
 "JIT_OFF" = "끔";
 "JIT_OFF_SUB" = "무거운 계산이 4~50배 느려짐, WebAssembly 사용 불가";
+"JIT_OFF_HOW" = "JIT 컴파일러와 WebAssembly가 실행되지 않고, 웹 페이지는 쓰기와 실행이 모두 가능한 메모리를 받지 못합니다.";
 "ADV_ALLOWED" = "허용된 기능";
 "ADV_ALLOWED_FOOTER" = "기능을 끄면 공격 표면이 줄어듭니다. 해당 기능이 필요한 사이트와 앱은 작동하지 않을 수 있습니다.";
 "ADV_EXTRA" = "추가 보호";

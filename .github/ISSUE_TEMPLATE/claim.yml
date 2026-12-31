@@ -1,5 +1,5 @@
 name: Wrong or missing CVE
-description: A CVE is missing or has the wrong status
+description: A CVE is missing, or has the wrong status or explanation
 body:
   - type: input
     id: cve

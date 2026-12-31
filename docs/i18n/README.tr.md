@@ -112,7 +112,26 @@ Sayılar iOS 16.5 içindir. Bu sürümde bilinen <!--16.5:open-->1642<!----> CVE
 | Zorlaştırıldı | Saldırmak daha zordur, ancak hata düzeltilmemiştir. Hisn hataya giden bir yolu kapatır veya ona yönelik bir saldırının ihtiyaç duyduğu bir şeyi kaldırır ve bu CVE hakkında bilinen bir şey, bunun önemli olduğunu gösterir. Saldırı yine de başarılı olabilir |
 | Genel sıkılaştırma | Hisn bir özelliği veya derleyiciyi kapatmıştır, ancak bunun bu hata için herhangi bir fark yarattığını gösteren hiçbir şey yoktur. Zorlaştırılmış veya kapsanan sayılmaz: CVE'yi açık kabul edin |
 
-Bileşenleri kapatmak, bunlardaki henüz herkese açıklanmamış hatalara karşı da koruyabilir. [CVE listesi](../COVERAGE.md), Hisn'in kapsadığı veya tespit edebildiği her CVE'yi her düzeydeki durumu ve dayanağıyla birlikte, ayrıca gerçek saldırılarda kullanılıp iOS 16.5'te kapsamadığı CVE'leri listeler. `hisnctl audit --all`, iOS sürümünüzde düzeltilmemiş tüm CVE'leri listeler.
+Bileşenleri kapatmak, bunlardaki henüz herkese açıklanmamış hatalara karşı da koruyabilir. [CVE listesi](../COVERAGE.md), Hisn'in kapsadığı veya tespit edebildiği her CVE'yi her düzeydeki durumu ve dayanağıyla birlikte, ayrıca gerçek saldırılarda kullanılıp iOS 16.5'te kapsamadığı CVE'leri listeler. `hisnctl audit --all`, iOS sürümünüzde düzeltilmemiş tüm CVE'leri listeler. [NOT_COVERED.md](../NOT_COVERED.md), yalnızca bir iOS güncellemesinin düzelttiği CVE'leri listeler.
+
+<details><summary><b>Desteklenen sürümlerin toplamında en çok CVE'nin kapsandığı iOS bölümleri</b></summary>
+
+<!--parts-->
+
+| Bileşen | Koruma (Düzey) | CVE |
+|---|---|---|
+| **İyileştirici JIT Derleyicileri**<br>Web sitelerinin sık kullanılan kodunu çok hızlı makine koduna dönüştürür. | JavaScript JIT: Yalnızca Baseline (1) | Engellendi: 57, Zorlaştırıldı: 2 |
+| **WebAssembly**<br>Web sitelerinde derlenmiş kodu yüksek hızda çalıştırır, örneğin oyunlarda. | JavaScript JIT: Kapalı (3) | Engellendi: 32 |
+| **WebGL**<br>Web sitelerinde 3D grafikler çizer, örneğin oyunlarda ve haritalarda. | Kapatılan: 3D Grafikler (2)<br>WebGL Renk Uzayı (1)<br>Web Sayfaları İçin Kilit Modu (4) | Engellendi: 11, Zorlaştırıldı: 3 |
+| **Siri**<br>Sesli istekleri dinler, soruları yanıtlar ve uygulamaları kontrol eder. | Kilitliyken Siri ve Bugün Görüntüsü Yok (4) | Zorlaştırıldı: 13 |
+| **Web Audio**<br>Web sitelerinde ses oluşturur ve değiştirir, örneğin oyunlarda ve müzik araçlarında. | Kapatılan: Ses İşleme (2) | Engellendi: 9 |
+| **XSLT**<br>XML sayfalarını biçimlendirir, örneğin eski web sitelerinde ve bazı RSS akışlarında. | Kapatılan: Biçimlendirilmiş XML Sayfaları (1) | Engellendi: 7, Zorlaştırıldı: 1 |
+| **WebGPU**<br>Web sitelerinin 3D grafikler ve hesaplamalar için grafik çipini kullanmasını sağlar. | Kapatılan: 3D Grafikler (2) | Engellendi: 7 |
+| **WebRTC**<br>Tarayıcıda sesli ve görüntülü görüşme yapılmasını sağlar. | Kapatılan: Tarayıcıda Görüşmeler (4)<br>Kapatılan: Az Kullanılan Web Özellikleri (2) | Engellendi: 5, Zorlaştırıldı: 1 |
+
+<!--/parts-->
+
+</details>
 
 <details><summary><b>Gerçek saldırılarda kullanılan ve Hisn'in engellediği veya yamaladığı CVE'ler</b></summary>
 

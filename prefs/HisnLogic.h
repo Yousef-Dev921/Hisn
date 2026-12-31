@@ -19,6 +19,7 @@ BOOL HisnFixNeeded(NSString *policyKey, NSString *version); // NO: this iOS vers
 BOOL HisnSwitchHere(NSString *policyKey, NSString *version); // NO: this iOS version has no such switch, or does it by itself
 NSString *HisnIconFor(NSString *policyKey);            // a name of HisnIcons.m
 NSString *HisnTitleKey(NSString *policyKey);           // "web.webgl" -> "WEB_WEBGL"
+NSString *HisnSubKey(NSString *policyKey, NSString *version); // the line below the title: "WEB_WEBGL_SUB"
 NSString *HisnTitleKeyForFailure(NSString *failure);   // nil when unknown
 
 // What a protection does on an iOS version, as far as the version alone can tell. `name` is a mitigation id of the
@@ -46,6 +47,7 @@ typedef NS_ENUM(NSInteger, HisnStatus) { HisnStatusBlocked, HisnStatusRepaired, 
 
 @interface HisnEntry : NSObject
 @property (nonatomic, copy) NSString *cveID, *component, *impact, *area, *fixedIn;
+@property (nonatomic, copy) NSString *part, *bug, *via;    // keys of CVE.strings: what is affected, what goes wrong, how it is reached
 @property (nonatomic, copy) NSArray<NSString *> *campaigns;
 @property (nonatomic, copy) NSArray<NSString *> *causes;   // policy keys of the settings behind `status`
 @property (nonatomic) BOOL exploited, presumed;            // presumed: only a newer major version has a fix
@@ -54,6 +56,11 @@ typedef NS_ENUM(NSInteger, HisnStatus) { HisnStatusBlocked, HisnStatusRepaired, 
 - (HisnStatus)statusAtLevel:(NSInteger)level;              // with the plain values of the level
 - (BOOL)isAddedByLevel:(NSInteger)level;                   // closed or made harder there, and better than one level below
 @end
+
+// The CVE page: whether the sentence of CVE.strings below a fact ("part", "bug" or "imp") says more than the fact itself,
+BOOL HisnExplains(HisnEntry *e, NSString *kind);
+// and whether the type of bug needs a row of its own: not where the impact row says the same.
+BOOL HisnShowsBug(HisnEntry *e);
 
 // CVEs by year, the newest first. The few from before HISN_FIRST_YEAR come last, as year 0.
 enum { HISN_FIRST_YEAR = 2021 };

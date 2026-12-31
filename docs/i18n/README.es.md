@@ -112,7 +112,26 @@ Las cifras son para iOS 16.5, que no tiene la corrección de Apple para <!--16.5
 | Mitigada | Más difícil de atacar, pero no corregida. Hisn cierra una vía hacia el fallo, o quita algo que un ataque contra él necesita, y algo que se sabe de esta CVE demuestra que esto importa. Un ataque aún puede funcionar |
 | Refuerzo general | Hisn ha desactivado una función o un compilador, pero nada demuestra que eso cambie algo para este fallo. No se cuenta como mitigada ni cubierta: considera la CVE abierta |
 
-Desactivar componentes también puede proteger frente a fallos en ellos que aún no son públicos. La [lista de CVE](../COVERAGE.md) enumera todas las CVE que Hisn cubre o puede detectar, con su estado en cada nivel y las pruebas en que se basa, y las explotadas activamente que no cubre en iOS 16.5. `hisnctl audit --all` enumera todas las CVE que tu versión de iOS no corrige.
+Desactivar componentes también puede proteger frente a fallos en ellos que aún no son públicos. La [lista de CVE](../COVERAGE.md) enumera todas las CVE que Hisn cubre o puede detectar, con su estado en cada nivel y las pruebas en que se basa, y las explotadas activamente que no cubre en iOS 16.5. `hisnctl audit --all` enumera todas las CVE que tu versión de iOS no corrige. [NOT_COVERED.md](../NOT_COVERED.md) enumera las CVE que solo corrige una actualización de iOS.
+
+<details><summary><b>Partes de iOS con más CVE cubiertas, en el conjunto de las versiones compatibles</b></summary>
+
+<!--parts-->
+
+| Componente | Protección (Nivel) | CVE |
+|---|---|---|
+| **Compiladores JIT optimizadores**<br>Convierten el código web que se usa a menudo en código máquina muy rápido. | JIT de JavaScript: Solo Baseline (1) | Bloqueada: 57, Mitigada: 2 |
+| **WebAssembly**<br>Ejecuta código compilado en sitios web a gran velocidad, por ejemplo en juegos. | JIT de JavaScript: Desactivado (3) | Bloqueada: 32 |
+| **WebGL**<br>Dibuja gráficos 3D en sitios web, por ejemplo en juegos y mapas. | Desactivado: Gráficos 3D (2)<br>Espacio de color de WebGL (1)<br>Modo de aislamiento para la web (4) | Bloqueada: 11, Mitigada: 3 |
+| **Siri**<br>Escucha peticiones por voz, responde preguntas y controla apps. | Sin Siri ni visualización Hoy al estar bloqueado (4) | Mitigada: 13 |
+| **Web Audio**<br>Crea y modifica sonido en sitios web, por ejemplo en juegos y herramientas de música. | Desactivado: Procesamiento de audio (2) | Bloqueada: 9 |
+| **XSLT**<br>Da formato a páginas XML, por ejemplo en sitios web antiguos y en algunas fuentes RSS. | Desactivado: Páginas XML con formato (1) | Bloqueada: 7, Mitigada: 1 |
+| **WebGPU**<br>Permite a los sitios web usar el chip gráfico para gráficos 3D y cálculos. | Desactivado: Gráficos 3D (2) | Bloqueada: 7 |
+| **WebRTC**<br>Hace posibles las llamadas de voz y vídeo en el navegador. | Desactivado: Llamadas en el navegador (4)<br>Desactivado: Funciones web poco usadas (2) | Bloqueada: 5, Mitigada: 1 |
+
+<!--/parts-->
+
+</details>
 
 <details><summary><b>CVE explotadas activamente que Hisn bloquea o parchea</b></summary>
 

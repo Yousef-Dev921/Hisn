@@ -174,8 +174,6 @@
 "LV4_COST_5" = "Some modern sites may look incomplete, and math formulas show as plain text";
 "LV4_COST_6" = "No Siri while the device is locked, and no Today View or Search on the Lock Screen";
 "LV4_COST_OLD" = "Math formulas on websites show as plain text";
-/* Use the same words as ST_BLOCKED, ST_REPAIRED, ST_REDUCED and ST_GENERAL. */
-"LV_NOTE" = "Blocked: the vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first. Patched: Hisn corrects the bug in memory, except in a few services that do not load tweaks. Mitigated: a path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible. General hardening: a feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 /* %1$@ is "iOS 16.5", %2$@ is a date. */
 "LV_SOURCE" = "Counts for %1$@ from the CVE database dated %2$@.";
 "LV_MEASURED" = "Measured on an iPhone 14 with iOS 16.5.";
@@ -259,16 +257,22 @@
 /* Page: Vulnerability Report */
 /* Status of a CVE. Also a table row with a number. */
 "ST_BLOCKED" = "Blocked";
+"ST_BLOCKED_TEXT" = "The vulnerable code cannot be reached through the attack path that Hisn covers, or malformed data is rejected first.";
 /* Status: Hisn patches the bug in memory. */
 "ST_REPAIRED" = "Patched";
+"ST_REPAIRED_TEXT" = "Hisn corrects the bug in memory, except in a few services that do not load tweaks.";
 /* Status: harder to exploit, but still possible. */
 "ST_REDUCED" = "Mitigated";
+"ST_REDUCED_TEXT" = "A path that Hisn closes or a technique that it removes affects the bug, but exploitation may still be possible.";
 /* Status: a feature or a compiler is off, but nothing shows that this affects the CVE. Not protection. */
 "ST_GENERAL" = "General Hardening";
+"ST_GENERAL_TEXT" = "A feature or a compiler is off, but nothing shows that this affects the bug, so it does not count as protection.";
 /* Status: only traces of an attack can be found. */
 "ST_DETECT" = "Detection Only";
+"ST_DETECT_TEXT" = "No protection. The security scan looks for published traces of exploits that used this CVE.";
 /* Status: Hisn does nothing about this CVE. */
 "ST_NONE" = "Not Covered";
+"ST_NONE_TEXT" = "No level blocks, patches or mitigates this. Only an iOS update fixes it.";
 /* A name and its value: "Blocked: 34". */
 "COUNT_ITEM" = "%1$@: %2$@";
 /* Between two counts, "Blocked: 34, Patched: 6", and between the names in a shortened list of apps. Keep the space if your language has one. */
@@ -307,61 +311,24 @@
 
 /* Page of one CVE */
 "VD_STATUS" = "Status on Your Device";
-/* Row that names the Hisn setting that covers the CVE. */
-"VD_BY" = "Covered By";
 /* %@ is the name of a web feature, for example "3D Graphics". */
 "VD_BY_OFF" = "Turned Off: %@";
 "VD_LEVELS" = "Status by Level";
 /* Vulnerable part of iOS. */
 "VD_COMPONENT" = "Component";
+/* The type of the bug, for example "Use After Free", stands below it. */
+"VD_BUG" = "Bug";
 "VD_IMPACT" = "Impact";
+/* Where an attack comes from, for example "Malicious Web Page". */
+"VD_VIA" = "Attack Path";
 /* iOS versions stand beside it. */
 "VD_FIXED" = "Fixed In";
-"VD_REPAIRED" = "Hisn corrects this bug in memory, in your apps and in iOS services. Services that do not load tweaks stay vulnerable.";
-/* Shown with the status General Hardening. */
-"VD_GENERAL" = "General hardening turns off a feature or a compiler, but nothing shows that this affects this CVE. It does not count as protection.";
-"VD_EXPLOITED" = "Exploited in the wild according to Apple, CISA or published reports. This does not mean that your device was attacked.";
+"VD_EXPLOITED" = "According to Apple, CISA or published reports. This does not mean that your device was attacked.";
 /* %@ is a list of names of attack tools. */
 "VD_CAMPAIGN" = "Named in reports about %@.";
 "VD_PRESUMED" = "A fix is listed only for a newer major version. Your version is presumed vulnerable, but this is not confirmed.";
-"VD_UPDATE" = "No level blocks, patches or mitigates this. Only an iOS update fixes it.";
 "VD_COPY" = "Copy CVE Number";
 "VD_CORRECT" = "Suggest a Correction";
-
-/* Impact words from the database */
-"imp.Crash / denial of service" = "Crash or Denial of Service";
-"imp.Data exposure" = "Data Exposure";
-"imp.Code execution" = "Code Execution";
-"imp.Other" = "Other";
-"imp.Kernel memory access" = "Kernel Memory Access";
-"imp.Kernel code execution" = "Kernel Code Execution";
-"imp.Memory corruption" = "Memory Corruption";
-"imp.Lock screen / physical access" = "Lock Screen or Physical Access";
-"imp.Memory disclosure" = "Memory Disclosure";
-"imp.Privilege escalation" = "Privilege Escalation";
-"imp.Sandbox escape" = "Sandbox Escape";
-"imp.Privacy preference bypass" = "Privacy Permission Bypass";
-"imp.Cross-origin / script injection" = "Cross-Site Access or Script Injection";
-"imp.File system access" = "File Access";
-"imp.Security check bypass" = "Security Check Bypass";
-"imp.Spoofing" = "Spoofing";
-"imp.Network interception" = "Network Interception";
-"imp.Web sandbox escape" = "Web Sandbox Escape";
-
-/* Area words from the database */
-"area.web" = "Web";
-"area.service" = "System Services";
-"area.kernel" = "Kernel";
-"area.image" = "Images";
-"area.app" = "Apple Apps";
-"area.media" = "Audio and Video";
-"area.driver" = "Drivers";
-"area.wireless" = "Wireless";
-"area.physical" = "Physical Access";
-"area.sandbox" = "Sandbox";
-"area.message" = "Messages";
-"area.other" = "Other";
-"area.font" = "Fonts";
 
 /* Page: Security Scan */
 "SC_INTRO" = "Looks for traces of the Coruna exploit kit and the DarkSword exploit chain, default passwords, risky SSH settings and unsafe file permissions. Nothing is changed or sent.";
@@ -436,8 +403,11 @@
 "JIT_FULL_SUB" = "iOS default, no protection";
 "JIT_BASELINE" = "Baseline Only";
 "JIT_BASELINE_SUB" = "Heavy calculations are 2 to 10 times slower";
+/* What this setting does against a CVE. */
+"JIT_BASELINE_HOW" = "The optimizing compilers do not run.";
 "JIT_OFF" = "Off";
 "JIT_OFF_SUB" = "Heavy calculations are 4 to 50 times slower, no WebAssembly";
+"JIT_OFF_HOW" = "No JIT compiler and no WebAssembly runs, and web pages get no memory that is both writable and executable.";
 "ADV_ALLOWED" = "Allowed Features";
 "ADV_ALLOWED_FOOTER" = "Turning a feature off removes attack surface. Sites and apps that need it may stop working.";
 "ADV_EXTRA" = "Extra Protection";
