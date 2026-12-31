@@ -486,7 +486,7 @@
 "CR_GITHUB_NOTE" = "Opens a GitHub issue with the text filled in. Issues are public.";
 "CR_SHARE" = "Copy or Share";
 "CR_TEXT" = "Full Text";
-"CR_NOTE" = "Nothing is sent automatically. The report contains your device model and processor, iOS and jailbreak versions, Hisn settings and what works on your device, but no app names, accounts or files.";
+"CR_NOTE" = "Nothing is sent automatically. The report contains your device model and processor, iOS and jailbreak versions, Hisn settings, what works on your device and how many pictures and other data Hisn refused, but no app names, accounts or files.";
 "CR_MORE" = "More Ways to Help";
 "CR_PROBLEM" = "Report a Problem";
 "CR_FLAW" = "Correct or Add a CVE";

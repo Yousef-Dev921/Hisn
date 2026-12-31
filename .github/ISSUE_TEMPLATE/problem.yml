@@ -48,5 +48,5 @@ body:
     id: report
     attributes:
       label: "Report"
-      description: "The text from Settings → Hisn → Help Improve Hisn, or from `sudo hisnctl report`. It contains your device model and processor, iOS and jailbreak versions, Hisn settings and what works on your device, but no app names, accounts or files."
+      description: "The text from Settings → Hisn → Help Improve Hisn, or from `sudo hisnctl report`. It contains your device model and processor, iOS and jailbreak versions, Hisn settings, what works on your device and how many pictures and other data Hisn refused, but no app names, accounts or files."
       render: text

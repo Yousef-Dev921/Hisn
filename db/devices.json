@@ -3,6 +3,7 @@
  "devices": [
   {"ios": "16.5", "build": "20F66", "cpu": "arm64e", "models": ["iPhone14,7"], "hisn": "1.0.0", "levels": [1, 2, 3, 4], "works": 0, "confirmed": true, "problems": [], "from": [], "developer": "1.0.0"},
   {"ios": "16.5", "build": "20F66", "cpu": "arm64e", "models": ["iPhone14,7"], "hisn": "1.0.1", "levels": [4], "works": 0, "confirmed": true, "problems": [], "from": [], "developer": "1.0.1"},
-  {"ios": "16.5", "build": "20F66", "cpu": "arm64e", "models": ["iPhone14,7"], "hisn": "1.0.2", "levels": [4], "works": 0, "confirmed": true, "problems": [], "from": [], "developer": "1.0.2"}
+  {"ios": "16.5", "build": "20F66", "cpu": "arm64e", "models": ["iPhone14,7"], "hisn": "1.0.2", "levels": [4], "works": 0, "confirmed": true, "problems": [], "from": [], "developer": "1.0.2"},
+  {"ios": "16.5", "build": "20F66", "cpu": "arm64e", "models": ["iPhone14,7"], "hisn": "1.0.3", "levels": [4], "works": 0, "confirmed": true, "problems": [], "from": [], "developer": "1.0.3"}
  ]
 }

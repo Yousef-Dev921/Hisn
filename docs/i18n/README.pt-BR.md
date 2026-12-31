@@ -112,9 +112,11 @@ As contagens são para o iOS 16.5, que não tem a correção da Apple para <!--1
 | Mitigada | Mais difícil de atacar, mas não corrigida. O Hisn fecha um caminho até o bug, ou remove algo de que um ataque a ele precisa, e algo que se sabe sobre esta CVE mostra que isso importa. Um ataque ainda pode funcionar |
 | Reforço geral | O Hisn desativou um recurso ou um compilador, mas nada mostra que isso faça diferença para este bug. A CVE não é contada como mitigada nem coberta: considere-a em aberto |
 
-Desativar componentes também pode proteger contra bugs neles que ainda não são públicos. A [lista de CVEs](../COVERAGE.md) traz cada CVE que o Hisn cobre ou consegue detectar, com seu status em cada nível e as evidências que o sustentam, além das exploradas ativamente que ele não cobre no iOS 16.5. `hisnctl audit --all` lista cada CVE que a sua versão do iOS não corrige. O [NOT_COVERED.md](../NOT_COVERED.md) lista as CVEs que só uma atualização do iOS corrige.
+Desativar componentes também pode proteger contra bugs neles que ainda não são públicos. A [lista de CVEs](../COVERAGE.md) traz cada CVE que o Hisn cobre ou consegue detectar, com seu status em cada nível e as evidências que o sustentam, além das exploradas ativamente que ele não cobre no iOS 16.5. `hisnctl audit --all` lista cada CVE que a sua versão do iOS não corrige. O [NOT_COVERED.md](../NOT_COVERED.md) lista as CVEs que o Hisn não cobre em nenhuma versão do iOS; as que ele cobre só em algumas versões não estão nele.
 
 <details><summary><b>Partes do iOS com mais CVEs cobertas, no conjunto das versões compatíveis</b></summary>
+
+*A Apple geralmente cita apenas "WebKit"; os recursos citados aqui são uma dedução do Hisn a partir das correções, não uma afirmação da Apple.*
 
 <!--parts-->
 
@@ -167,7 +169,7 @@ O Hisn foi testado com arquivos comuns e malformados, não com exploits reais. U
 O Hisn usa funções privadas do iOS que mudam entre versões, então relatórios de outros dispositivos são bem-vindos, principalmente de iPads, de dispositivos com A8 a A11 e do iOS 15.0 a 15.3, 17, 18 e 26 ([os mais procurados](../VERSIONS.md#most-wanted-reports)).
 
 1. Abra um site no Safari e abra o app Mensagens. Depois vá para **Ajustes → Hisn → Ajudar a Melhorar o Hisn**.
-2. Confira o texto. Ele contém o modelo e o processador do dispositivo, as versões do iOS e do jailbreak, os ajustes do Hisn e o que funciona no seu dispositivo, mas nenhuma conta, nenhum arquivo e nenhum nome de app. Nada é enviado automaticamente.
+2. Confira o texto. Ele contém o modelo e o processador do dispositivo, as versões do iOS e do jailbreak, os ajustes do Hisn, o que funciona no seu dispositivo e quantas imagens e outros dados o Hisn recusou, mas nenhuma conta, nenhum arquivo e nenhum nome de app. Nada é enviado automaticamente.
 3. Toque em **Continuar no GitHub**. Se você não tem conta no GitHub, toque em **Copiar ou Compartilhar** e envie o texto para [@yousef_dev921](https://x.com/yousef_dev921) no X.
 
 Formulários: [Relatório de compatibilidade](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) · [Corrigir ou adicionar uma CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Relatar um problema](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)

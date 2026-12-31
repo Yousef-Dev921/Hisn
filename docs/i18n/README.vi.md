@@ -112,9 +112,11 @@ Số liệu áp dụng cho iOS 16.5, phiên bản chưa có bản sửa lỗi c�
 | Đã giảm thiểu | Khó tấn công hơn, chứ chưa được sửa. Hisn đóng một đường dẫn đến lỗi, hoặc loại bỏ thứ mà một cuộc tấn công vào lỗi đó cần đến, và có thông tin đã biết về CVE này cho thấy điều đó có tác dụng. Cuộc tấn công vẫn có thể thành công |
 | Gia cố chung | Hisn đã tắt một tính năng hoặc trình biên dịch, nhưng không có gì cho thấy việc này tạo ra khác biệt nào đối với lỗi này. Nó không được tính là đã giảm thiểu hay đã xử lý: hãy coi CVE này vẫn còn mở |
 
-Việc tắt các thành phần cũng có thể bảo vệ trước những lỗi trong đó chưa được công khai. [Danh sách CVE](../COVERAGE.md) liệt kê mọi CVE mà Hisn xử lý hoặc phát hiện được, kèm trạng thái ở mỗi mức và căn cứ, cùng những CVE đã bị khai thác trong thực tế mà Hisn không xử lý trên iOS 16.5. `hisnctl audit --all` liệt kê mọi CVE mà phiên bản iOS của bạn chưa sửa. [NOT_COVERED.md](../NOT_COVERED.md) liệt kê những CVE mà chỉ bản cập nhật iOS mới sửa được.
+Việc tắt các thành phần cũng có thể bảo vệ trước những lỗi trong đó chưa được công khai. [Danh sách CVE](../COVERAGE.md) liệt kê mọi CVE mà Hisn xử lý hoặc phát hiện được, kèm trạng thái ở mỗi mức và căn cứ, cùng những CVE đã bị khai thác trong thực tế mà Hisn không xử lý trên iOS 16.5. `hisnctl audit --all` liệt kê mọi CVE mà phiên bản iOS của bạn chưa sửa. [NOT_COVERED.md](../NOT_COVERED.md) liệt kê những CVE mà Hisn không bao quát trên bất kỳ phiên bản iOS nào; những CVE chỉ được bao quát trên một số phiên bản không có trong đó.
 
 <details><summary><b>Các phần của iOS có nhiều CVE được xử lý nhất, tính trên mọi phiên bản được hỗ trợ</b></summary>
+
+*Apple thường chỉ ghi "WebKit"; các tính năng nêu ở đây là do Hisn suy ra từ bản sửa lỗi, không phải công bố của Apple.*
 
 <!--parts-->
 
@@ -167,7 +169,7 @@ Hisn được thử nghiệm với các tệp thông thường và tệp sai đ�
 Hisn dùng các hàm riêng tư của iOS, vốn thay đổi giữa các phiên bản, nên rất cần báo cáo từ các thiết bị khác, đặc biệt là từ iPad, thiết bị A8 đến A11, và iOS 15.0 đến 15.3, 17, 18 và 26 ([những báo cáo cần nhất](../VERSIONS.md#most-wanted-reports)).
 
 1. Mở một trang web trong Safari và mở ứng dụng Tin nhắn, rồi vào **Cài đặt → Hisn → Giúp cải thiện Hisn**.
-2. Kiểm tra nội dung. Nội dung chứa kiểu máy và bộ xử lý, phiên bản iOS và jailbreak, cài đặt của Hisn và những gì hoạt động trên thiết bị của bạn, nhưng không chứa tên ứng dụng, tài khoản hay tệp nào. Không có gì được gửi tự động.
+2. Kiểm tra nội dung. Nội dung chứa kiểu máy và bộ xử lý, phiên bản iOS và jailbreak, cài đặt của Hisn, những gì hoạt động trên thiết bị của bạn và số ảnh cùng dữ liệu khác mà Hisn đã từ chối, nhưng không chứa tên ứng dụng, tài khoản hay tệp nào. Không có gì được gửi tự động.
 3. Chạm **Tiếp tục trên GitHub**. Nếu không có tài khoản GitHub, hãy chạm **Sao chép hoặc chia sẻ** rồi gửi nội dung cho [@yousef_dev921](https://x.com/yousef_dev921) trên X.
 
 Biểu mẫu: [Báo cáo tương thích](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) · [Đính chính hoặc thêm CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Báo cáo sự cố](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)

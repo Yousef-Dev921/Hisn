@@ -112,9 +112,11 @@ Hisn需要带有ElleKit和PreferenceLoader的无根（rootless）越狱。
 | 已缓解 | 更难攻击，但并未修复。Hisn封堵了通往该漏洞的一条途径，或移除了攻击它所需的某个条件，并且关于此CVE的已知信息表明这确实有作用。攻击仍可能成功 |
 | 仅通用加固 | Hisn关闭了某项功能或某个编译器，但没有任何证据表明这对该漏洞有任何影响。它不计为已缓解或已覆盖：请将该CVE视为未解决 |
 
-关闭某个组件还可能防范其中尚未公开的漏洞。[CVE列表](../COVERAGE.md)列出了Hisn能覆盖或检测的每个CVE在各级别的状态及其依据，以及它在iOS 16.5上未覆盖的已遭在野利用的CVE。`hisnctl audit --all` 列出你的iOS版本未修复的所有CVE。[NOT_COVERED.md](../NOT_COVERED.md)列出了只有更新iOS才能修复的CVE。
+关闭某个组件还可能防范其中尚未公开的漏洞。[CVE列表](../COVERAGE.md)列出了Hisn能覆盖或检测的每个CVE在各级别的状态及其依据，以及它在iOS 16.5上未覆盖的已遭在野利用的CVE。`hisnctl audit --all` 列出你的iOS版本未修复的所有CVE。[NOT_COVERED.md](../NOT_COVERED.md)列出了Hisn在任何iOS版本上都未覆盖的CVE；仅在部分版本上覆盖的CVE不在其中。
 
 <details><summary><b>在所有支持的版本中，已覆盖CVE最多的iOS组成部分</b></summary>
+
+*Apple通常只写“WebKit”；这里列出的功能是Hisn根据修复内容判断的，并非Apple的说法。*
 
 <!--parts-->
 
@@ -167,7 +169,7 @@ Hisn使用正常文件和格式异常的文件进行了测试，未使用真实�
 Hisn使用的iOS私有函数会随版本变化，因此欢迎提交来自其他设备的报告，尤其是iPad、A8至A11设备，以及iOS 15.0至15.3、17、18和26（[最需要的报告](../VERSIONS.md#most-wanted-reports)）。
 
 1. 在Safari浏览器中打开一个网站，并打开“信息”，然后前往**设置 → Hisn → 帮助改进Hisn**。
-2. 检查文本。其中包含你的设备型号和处理器、iOS和越狱版本、Hisn设置，以及哪些功能在你的设备上可用，但不包含任何App名称、账户或文件。不会自动发送任何内容。
+2. 检查文本。其中包含你的设备型号和处理器、iOS和越狱版本、Hisn设置，哪些功能在你的设备上可用，以及Hisn拒绝了多少图片和其他数据，但不包含任何App名称、账户或文件。不会自动发送任何内容。
 3. 轻点**在GitHub上继续**。如果没有GitHub账户，请轻点**拷贝或共享**，然后在X上将文本发送给[@yousef_dev921](https://x.com/yousef_dev921)。
 
 表单： [兼容性报告](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) · [更正或添加CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [报告问题](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)

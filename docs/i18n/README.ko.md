@@ -112,9 +112,11 @@ Sileo 또는 Zebra에서 Hisn을 제거한 다음 Userspace를 재시작합니�
 | 완화됨 | 공격이 더 어려워지지만 수정된 것은 아닙니다. Hisn이 버그에 이르는 경로 하나를 막거나 공격에 필요한 것을 제거하며, 이 CVE에 대해 알려진 내용상 그것이 의미가 있습니다. 그래도 공격이 성공할 수 있습니다 |
 | 일반 하드닝 | Hisn이 기능이나 컴파일러를 껐지만, 그것이 이 버그에 어떤 차이를 만든다는 근거가 없습니다. 완화된 것으로도, 대응하는 것으로도 세지 않습니다. 이 CVE는 열려 있는 것으로 간주하십시오 |
 
-구성요소를 끄면 그 안에 있는 아직 공개되지 않은 버그로부터도 보호될 수 있습니다. [CVE 목록](../COVERAGE.md)에는 Hisn이 대응하거나 탐지할 수 있는 모든 CVE의 수준별 상태와 근거, 그리고 iOS 16.5에서 대응하지 않는, 실제 공격에 악용된 CVE가 정리되어 있습니다. `hisnctl audit --all`은 사용 중인 iOS 버전에서 수정되지 않은 모든 CVE를 보여 줍니다. [NOT_COVERED.md](../NOT_COVERED.md)에는 iOS 업데이트로만 수정되는 CVE가 정리되어 있습니다.
+구성요소를 끄면 그 안에 있는 아직 공개되지 않은 버그로부터도 보호될 수 있습니다. [CVE 목록](../COVERAGE.md)에는 Hisn이 대응하거나 탐지할 수 있는 모든 CVE의 수준별 상태와 근거, 그리고 iOS 16.5에서 대응하지 않는, 실제 공격에 악용된 CVE가 정리되어 있습니다. `hisnctl audit --all`은 사용 중인 iOS 버전에서 수정되지 않은 모든 CVE를 보여 줍니다. [NOT_COVERED.md](../NOT_COVERED.md)에는 Hisn이 어떤 iOS 버전에서도 대응하지 않는 CVE가 정리되어 있습니다. 일부 버전에서만 대응하는 CVE는 포함되지 않습니다.
 
 <details><summary><b>지원하는 모든 버전에서 Hisn이 대응하는 CVE가 가장 많은 iOS 영역</b></summary>
+
+*Apple은 대부분 "WebKit"이라고만 밝힙니다. 여기에 적힌 기능은 Hisn이 수정 내용을 보고 판단한 것이며 Apple의 발표가 아닙니다.*
 
 <!--parts-->
 
@@ -167,7 +169,7 @@ Hisn은 일반 파일과 형식이 잘못된 파일로 테스트했으며, 실�
 Hisn은 버전마다 달라지는 iOS 비공개 함수를 사용하므로 다른 기기에서 보낸 보고서를 환영합니다. 특히 iPad, A8~A11 기기, iOS 15.0~15.3, 17, 18, 26의 보고서가 필요합니다([가장 필요한 보고서](../VERSIONS.md#most-wanted-reports)).
 
 1. Safari에서 웹 사이트를 열고 메시지 앱도 연 다음, **설정 → Hisn → Hisn 개선 돕기**로 이동합니다.
-2. 텍스트를 확인합니다. 기기 모델과 프로세서, iOS 및 탈옥 버전, Hisn 설정, 사용 중인 기기에서 작동하는 기능이 포함되지만 앱 이름, 계정, 파일은 포함되지 않습니다. 자동으로 전송되는 것은 없습니다.
+2. 텍스트를 확인합니다. 기기 모델과 프로세서, iOS 및 탈옥 버전, Hisn 설정, 사용 중인 기기에서 작동하는 기능, Hisn이 거부한 이미지와 기타 데이터의 수가 포함되지만 앱 이름, 계정, 파일은 포함되지 않습니다. 자동으로 전송되는 것은 없습니다.
 3. **GitHub에서 계속**을 탭합니다. GitHub 계정이 없다면 **복사 또는 공유**를 탭하고 X에서 [@yousef_dev921](https://x.com/yousef_dev921)에게 텍스트를 보내십시오.
 
 양식: [호환성 보고서](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) · [CVE 정정 또는 추가](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [문제 보고](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)

@@ -8,6 +8,8 @@ Version 1.0.1 was checked on the same iPhone on 29 December 2026, at level 4: th
 
 Version 1.0.2 changes the Settings pages and the version number; the protections are the code of 1.0.1. On the same iPhone, on 29 December 2026 at level 4, the patches, the web features, the backup protections and the scan were checked again. The DNG check was not repeated.
 
+Version 1.0.3 changes the CVE pages, the compatibility report and the version number; the protections are the code of 1.0.2. On the same iPhone, on 31 December 2026 at level 4, the patches (also with the test programs of `tests/device/fixes`), the web features of open pages and the scan were checked. The web features per level, message apps, the backup protections and the DNG check were not repeated.
+
 No real exploit was used. The tests show that a feature is off or that a deliberately malformed file is rejected.
 
 ## On the iPhone

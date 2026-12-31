@@ -385,7 +385,7 @@
 "CR_GITHUB_NOTE" = "GitHub s’ouvre avec le rapport déjà rempli. Tout le monde voit ce que vous y publiez.";
 "CR_SHARE" = "Copier ou partager";
 "CR_TEXT" = "Texte complet";
-"CR_NOTE" = "Rien n’est envoyé automatiquement. Le rapport contient le modèle et le processeur de votre appareil, les versions d’iOS et du jailbreak, les réglages de Hisn et ce qui fonctionne sur votre appareil, mais aucun nom d’app, aucun compte ni aucun fichier.";
+"CR_NOTE" = "Rien n’est envoyé automatiquement. Le rapport contient le modèle et le processeur de votre appareil, les versions d’iOS et du jailbreak, les réglages de Hisn, ce qui fonctionne sur votre appareil et combien d’images et d’autres données Hisn a refusées, mais aucun nom d’app, aucun compte ni aucun fichier.";
 "CR_MORE" = "Autres façons d’aider";
 "CR_PROBLEM" = "Signaler un problème";
 "CR_FLAW" = "Corriger ou ajouter une CVE";

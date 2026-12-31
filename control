@@ -1,6 +1,6 @@
 Package: com.yousef.hisn
 Name: Hisn
-Version: 1.0.2
+Version: 1.0.3
 Architecture: iphoneos-arm64
 Description: Patches and mitigations for known iOS vulnerabilities
  Four protection levels for WebKit, images, iMessage, TLS, AirDrop and backups: patches for bugs in Apple's libraries (for example CVE-2026-114015), checks for malformed images, and switches for JIT, WebGL and other web features up to Lockdown Mode for web pages. Includes a report on the known CVEs that your iOS version does not fix, with the status of each, and a scan for traces of the Coruna exploit kit and the DarkSword exploit chain. No always-running daemon. Does not replace iOS updates. Settings in 16 languages.

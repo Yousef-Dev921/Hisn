@@ -385,7 +385,7 @@
 "CR_GITHUB_NOTE" = "Mở GitHub với báo cáo soạn sẵn, chỉ việc gửi. Ai cũng xem được báo cáo.";
 "CR_SHARE" = "Sao chép hoặc chia sẻ";
 "CR_TEXT" = "Toàn bộ văn bản";
-"CR_NOTE" = "Không có gì được gửi tự động. Báo cáo chứa kiểu máy và bộ xử lý, phiên bản iOS và jailbreak, cài đặt của Hisn và những gì hoạt động trên thiết bị của bạn, nhưng không chứa tên ứng dụng, tài khoản hay tệp nào.";
+"CR_NOTE" = "Không có gì được gửi tự động. Báo cáo chứa kiểu máy và bộ xử lý, phiên bản iOS và jailbreak, cài đặt của Hisn, những gì hoạt động trên thiết bị của bạn và số ảnh cùng dữ liệu khác mà Hisn đã từ chối, nhưng không chứa tên ứng dụng, tài khoản hay tệp nào.";
 "CR_MORE" = "Cách khác để giúp";
 "CR_PROBLEM" = "Báo cáo sự cố";
 "CR_FLAW" = "Đính chính hoặc thêm CVE";

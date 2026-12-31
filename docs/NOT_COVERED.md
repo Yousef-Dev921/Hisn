@@ -4,7 +4,7 @@
 
 Generated from [`db/hisn-db.json`](../db/hisn-db.json) (2026-12-25) with `db/tools/make_coverage.py`. Do not edit manually.
 
-These 2009 CVEs are open on at least one supported iOS version, and only an iOS update fixes them. [COVERAGE.md](COVERAGE.md) lists the CVEs that Hisn covers and explains the [types of bugs and impacts](COVERAGE.md#types-of-bugs-and-impacts). ⚠️ means exploited in the wild.
+These 2009 CVEs are open on at least one supported iOS version, and only an iOS update fixes them. [COVERAGE.md](COVERAGE.md) lists the CVEs that Hisn covers and explains the [types of bugs and impacts](COVERAGE.md#types-of-bugs-and-impacts). ⚠️ means exploited in the wild. CVEs that Hisn covers only on some iOS versions are not listed here; for your version, see the Vulnerability Report in Settings or `hisnctl audit --all`.
 
 † marks the 132 CVEs with general hardening: Hisn turns off a feature or a compiler, but nothing shows that this affects the CVE, so it does not count as protection.
 

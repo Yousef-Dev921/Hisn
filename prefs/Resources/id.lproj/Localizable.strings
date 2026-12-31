@@ -385,7 +385,7 @@
 "CR_GITHUB_NOTE" = "Membuka GitHub dengan laporan yang siap dikirim. Laporan bisa dilihat siapa saja.";
 "CR_SHARE" = "Salin atau Bagikan";
 "CR_TEXT" = "Teks Lengkap";
-"CR_NOTE" = "Tidak ada yang dikirim secara otomatis. Laporan berisi model dan prosesor perangkat Anda, versi iOS dan jailbreak, pengaturan Hisn, serta apa yang berfungsi di perangkat Anda, tetapi tidak berisi nama app, akun, atau file.";
+"CR_NOTE" = "Tidak ada yang dikirim secara otomatis. Laporan berisi model dan prosesor perangkat Anda, versi iOS dan jailbreak, pengaturan Hisn, apa yang berfungsi di perangkat Anda, serta berapa banyak gambar dan data lain yang ditolak Hisn, tetapi tidak berisi nama app, akun, atau file.";
 "CR_MORE" = "Cara Lain untuk Membantu";
 "CR_PROBLEM" = "Laporkan Masalah";
 "CR_FLAW" = "Koreksi atau Tambahkan CVE";

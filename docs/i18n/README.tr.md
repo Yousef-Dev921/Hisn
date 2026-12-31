@@ -112,9 +112,11 @@ Sayılar iOS 16.5 içindir. Bu sürümde bilinen <!--16.5:open-->1642<!----> CVE
 | Zorlaştırıldı | Saldırmak daha zordur, ancak hata düzeltilmemiştir. Hisn hataya giden bir yolu kapatır veya ona yönelik bir saldırının ihtiyaç duyduğu bir şeyi kaldırır ve bu CVE hakkında bilinen bir şey, bunun önemli olduğunu gösterir. Saldırı yine de başarılı olabilir |
 | Genel sıkılaştırma | Hisn bir özelliği veya derleyiciyi kapatmıştır, ancak bunun bu hata için herhangi bir fark yarattığını gösteren hiçbir şey yoktur. Zorlaştırılmış veya kapsanan sayılmaz: CVE'yi açık kabul edin |
 
-Bileşenleri kapatmak, bunlardaki henüz herkese açıklanmamış hatalara karşı da koruyabilir. [CVE listesi](../COVERAGE.md), Hisn'in kapsadığı veya tespit edebildiği her CVE'yi her düzeydeki durumu ve dayanağıyla birlikte, ayrıca gerçek saldırılarda kullanılıp iOS 16.5'te kapsamadığı CVE'leri listeler. `hisnctl audit --all`, iOS sürümünüzde düzeltilmemiş tüm CVE'leri listeler. [NOT_COVERED.md](../NOT_COVERED.md), yalnızca bir iOS güncellemesinin düzelttiği CVE'leri listeler.
+Bileşenleri kapatmak, bunlardaki henüz herkese açıklanmamış hatalara karşı da koruyabilir. [CVE listesi](../COVERAGE.md), Hisn'in kapsadığı veya tespit edebildiği her CVE'yi her düzeydeki durumu ve dayanağıyla birlikte, ayrıca gerçek saldırılarda kullanılıp iOS 16.5'te kapsamadığı CVE'leri listeler. `hisnctl audit --all`, iOS sürümünüzde düzeltilmemiş tüm CVE'leri listeler. [NOT_COVERED.md](../NOT_COVERED.md), Hisn'in hiçbir iOS sürümünde kapsamadığı CVE'leri listeler; yalnızca bazı sürümlerde kapsadıkları listede yoktur.
 
 <details><summary><b>Desteklenen sürümlerin toplamında en çok CVE'nin kapsandığı iOS bölümleri</b></summary>
+
+*Apple çoğunlukla yalnızca "WebKit" der; burada adı geçen özellikleri Hisn düzeltmelerden çıkarmıştır, Apple'ın açıklaması değildir.*
 
 <!--parts-->
 
@@ -167,7 +169,7 @@ Hisn, gerçek exploit'lerle değil, normal ve bozuk dosyalarla test edildi. iOS 
 Hisn, iOS'in sürümden sürüme değişen özel (private) işlevlerini kullanır. Bu yüzden başka aygıtlardan gelen raporlar memnuniyetle karşılanır; özellikle iPad'lerden, A8 ile A11 arası aygıtlardan ve iOS 15.0-15.3, 17, 18 ve 26 sürümlerinden ([en çok arananlar](../VERSIONS.md#most-wanted-reports)).
 
 1. Safari'de bir web sitesi açın ve Mesajlar'ı açın, ardından **Ayarlar → Hisn → Hisn'e Katkıda Bulun** sayfasına gidin.
-2. Metni kontrol edin. Aygıtınızın modelini ve işlemcisini, iOS ve jailbreak sürümlerini, Hisn ayarlarını ve aygıtınızda nelerin çalıştığını içerir; uygulama adlarını, hesapları veya dosyaları içermez. Hiçbir şey otomatik olarak gönderilmez.
+2. Metni kontrol edin. Aygıtınızın modelini ve işlemcisini, iOS ve jailbreak sürümlerini, Hisn ayarlarını, aygıtınızda nelerin çalıştığını ve Hisn'in kaç görseli ve başka veriyi reddettiğini içerir; uygulama adlarını, hesapları veya dosyaları içermez. Hiçbir şey otomatik olarak gönderilmez.
 3. **GitHub'da Devam Et** düğmesine dokunun. GitHub hesabınız yoksa **Kopyala veya Paylaş** düğmesine dokunup metni X'te [@yousef_dev921](https://x.com/yousef_dev921) hesabına gönderin.
 
 Formlar: [Uyumluluk raporu](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) · [CVE düzeltin veya ekleyin](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Sorun bildirin](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)

@@ -385,7 +385,7 @@
 "CR_GITHUB_NOTE" = "GitHub, rapor yazılmış halde açılır. Orada paylaşılanı herkes görür.";
 "CR_SHARE" = "Kopyala veya Paylaş";
 "CR_TEXT" = "Tam Metin";
-"CR_NOTE" = "Hiçbir şey otomatik olarak gönderilmez. Rapor aygıtınızın modelini ve işlemcisini, iOS ve jailbreak sürümlerini, Hisn ayarlarını ve aygıtınızda nelerin çalıştığını içerir; uygulama adlarını, hesapları veya dosyaları içermez.";
+"CR_NOTE" = "Hiçbir şey otomatik olarak gönderilmez. Rapor aygıtınızın modelini ve işlemcisini, iOS ve jailbreak sürümlerini, Hisn ayarlarını, aygıtınızda nelerin çalıştığını ve Hisn'in kaç görseli ve başka veriyi reddettiğini içerir; uygulama adlarını, hesapları veya dosyaları içermez.";
 "CR_MORE" = "Diğer Katkı Yolları";
 "CR_PROBLEM" = "Sorun Bildir";
 "CR_FLAW" = "CVE Düzelt veya Ekle";

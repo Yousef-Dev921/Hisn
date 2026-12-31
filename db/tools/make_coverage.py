@@ -306,7 +306,7 @@ def render_open(db):
     p(navigation("NOT_COVERED.md"))
     p("# CVEs that Hisn does not cover\n")
     p("Generated from [`db/hisn-db.json`](../db/hisn-db.json) (%s) with `db/tools/make_coverage.py`. Do not edit manually.\n" % db["generated"])
-    p("These %d CVEs are open on at least one supported iOS version, and only an iOS update fixes them. [COVERAGE.md](COVERAGE.md) lists the CVEs that Hisn covers and explains the [types of bugs and impacts](COVERAGE.md#types-of-bugs-and-impacts). ⚠️ means exploited in the wild.\n" % sum(map(len, left.values())))
+    p("These %d CVEs are open on at least one supported iOS version, and only an iOS update fixes them. [COVERAGE.md](COVERAGE.md) lists the CVEs that Hisn covers and explains the [types of bugs and impacts](COVERAGE.md#types-of-bugs-and-impacts). ⚠️ means exploited in the wild. CVEs that Hisn covers only on some iOS versions are not listed here; for your version, see the Vulnerability Report in Settings or `hisnctl audit --all`.\n" % sum(map(len, left.values())))
     p("† marks the %d CVEs with general hardening: Hisn turns off a feature or a compiler, but nothing shows that this affects the CVE, so it does not count as protection.\n" % n)
     p(SOURCES + "\n")
     for k, cs in sorted(left.items(), key=lambda x: (-len(x[1]), x[0])):

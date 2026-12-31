@@ -112,9 +112,11 @@ Jumlah ini untuk iOS 16.5, yang tidak memiliki perbaikan Apple untuk <!--16.5:op
 | Dimitigasi | Lebih sulit diserang, bukan diperbaiki. Hisn menutup salah satu jalan menuju bug, atau menghilangkan sesuatu yang diperlukan serangan terhadapnya, dan ada hal yang diketahui tentang CVE ini yang menunjukkan bahwa itu berpengaruh. Serangan mungkin masih berhasil |
 | Hardening umum | Hisn telah mematikan sebuah fitur atau kompiler, tetapi tidak ada yang menunjukkan bahwa ini membuat perbedaan apa pun untuk bug ini. Ini tidak dihitung sebagai dimitigasi atau dicakup: anggap CVE ini masih terbuka |
 
-Mematikan komponen juga dapat melindungi dari bug di dalamnya yang belum diketahui publik. [Daftar CVE](../COVERAGE.md) mencantumkan setiap CVE yang dicakup atau bisa dideteksi Hisn, beserta statusnya di setiap tingkat dan buktinya, serta CVE yang pernah dieksploitasi dalam serangan nyata tetapi tidak dicakupnya di iOS 16.5. `hisnctl audit --all` mencantumkan setiap CVE yang belum diperbaiki versi iOS Anda. [NOT_COVERED.md](../NOT_COVERED.md) mencantumkan CVE yang hanya diperbaiki oleh pembaruan iOS.
+Mematikan komponen juga dapat melindungi dari bug di dalamnya yang belum diketahui publik. [Daftar CVE](../COVERAGE.md) mencantumkan setiap CVE yang dicakup atau bisa dideteksi Hisn, beserta statusnya di setiap tingkat dan buktinya, serta CVE yang pernah dieksploitasi dalam serangan nyata tetapi tidak dicakupnya di iOS 16.5. `hisnctl audit --all` mencantumkan setiap CVE yang belum diperbaiki versi iOS Anda. [NOT_COVERED.md](../NOT_COVERED.md) mencantumkan CVE yang tidak dicakup Hisn di versi iOS mana pun; CVE yang hanya dicakup di sebagian versi tidak ada di dalamnya.
 
 <details><summary><b>Bagian iOS dengan CVE yang dicakup terbanyak, di semua versi yang didukung</b></summary>
+
+*Apple umumnya hanya menyebut "WebKit"; fitur yang disebut di sini disimpulkan Hisn dari perbaikannya, bukan pernyataan Apple.*
 
 <!--parts-->
 
@@ -167,7 +169,7 @@ Hisn diuji dengan file biasa dan file cacat, bukan dengan eksploit sungguhan. Se
 Hisn memakai fungsi privat iOS yang berubah antarversi, sehingga laporan dari perangkat lain sangat diharapkan, terutama dari iPad, perangkat A8 hingga A11, serta iOS 15.0 hingga 15.3, 17, 18, dan 26 ([paling dicari](../VERSIONS.md#most-wanted-reports)).
 
 1. Buka sebuah situs web di Safari dan buka Pesan, lalu buka **Pengaturan → Hisn → Bantu Tingkatkan Hisn**.
-2. Periksa teksnya. Isinya model dan prosesor perangkat Anda, versi iOS dan jailbreak, pengaturan Hisn, serta apa yang berfungsi di perangkat Anda, tetapi tidak ada nama app, akun, atau file. Tidak ada yang dikirim secara otomatis.
+2. Periksa teksnya. Isinya model dan prosesor perangkat Anda, versi iOS dan jailbreak, pengaturan Hisn, apa yang berfungsi di perangkat Anda, serta berapa banyak gambar dan data lain yang ditolak Hisn, tetapi tidak ada nama app, akun, atau file. Tidak ada yang dikirim secara otomatis.
 3. Ketuk **Lanjutkan di GitHub**. Jika tidak punya akun GitHub, ketuk **Salin atau Bagikan** dan kirim teksnya ke [@yousef_dev921](https://x.com/yousef_dev921) di X.
 
 Formulir: [Laporan kompatibilitas](https://github.com/Yousef-Dev921/Hisn/issues/new?template=version.yml) · [Koreksi atau tambahkan CVE](https://github.com/Yousef-Dev921/Hisn/issues/new?template=claim.yml) · [Laporkan masalah](https://github.com/Yousef-Dev921/Hisn/issues/new?template=problem.yml)
